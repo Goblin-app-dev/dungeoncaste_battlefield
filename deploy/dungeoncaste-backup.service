@@ -1,0 +1,13 @@
+[Unit]
+Description=DungeonCaste off-box realm backup
+# After the game service so a restart night still backs up; wants nothing itself.
+After=dungeoncaste.service
+
+[Service]
+Type=oneshot
+User=dungeoncaste
+WorkingDirectory=/opt/dungeoncaste
+# Holds BACKUP_DEST and the rclone/scp credentials. Never committed (see .gitignore).
+EnvironmentFile=/opt/dungeoncaste/deploy/backup.env
+ExecStart=/opt/dungeoncaste/deploy/backup.sh
+Nice=10

@@ -9,3 +9,5 @@ dev-dist
 .agent_tmp
 *.log
 server-data
+*.env
+!*.env.example

@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily off-box realm backup (nothing ever more than a day old)
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

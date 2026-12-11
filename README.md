@@ -47,6 +47,7 @@ src/app      React shell: useGame hook, App layout, combat loop
 src/components  art plate, logs, command input, exit bar, character panel, minimap, inspector
 src/net      what the browser and the game server say to each other
 server       the shared world: accounts, groups, guilds (docs/multiplayer.md)
+deploy       hosting artifacts: off-box backup (backup.sh), restore runbook (restore.md)
 src/storage  IndexedDB adapter with localStorage and memory fallbacks; save versioning
 tests        vitest, including an audit that fails advertised-but-dead verbs
 ```
