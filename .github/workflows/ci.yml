@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        # arm64 matters: the deploy target is Oracle Always Free A1 (aarch64).
+        # ubuntu-24.04-arm is a free standard runner on public repositories.
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      # vitest joins CI once the 7 pre-existing baseline failures
+      # (tests/commands, tests/midgaard, tests/suggest) are fixed.
