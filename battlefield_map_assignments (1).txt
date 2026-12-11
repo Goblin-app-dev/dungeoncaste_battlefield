@@ -1,0 +1,88 @@
+# DungeonCaste — Base Battlemap Assignments (10 Categories)
+# Note: Only area hubs/rooms referenced in the uploaded HANDOFF.md and prior turns are listed here;
+# upload `rooms-only.txt` from `src/data/areas/*.ts` to populate every individual room ID.
+
+## Image Labels (in order)
+1. `hall` — Stone hall with recessed wall bays/pillars around the edges and wide-open flagstones in the middle (`watermarked_img_9216093623209848418.jpg`)
+2. `dungeon` — Flagstone chamber with corner grates and stone wall border (`watermarked_img_7948954022673402955.jpg`)
+3. `cave` — Natural cavern rim and stalagmites framing a clear dirt/rock floor (`watermarked_img_6864695074142545334.jpg`)
+4. `street` — Cobblestone plaza with corner curbs and timber/stone building edges (`watermarked_img_5879697337112883078.jpg`)
+5. `forest` — Woodland clearing with trees, bushes, and fallen logs around the border (`watermarked_img_14353173537722711222.jpg`)
+6. `ruins` — Cracked stone floor framed by broken columns, rubble, and low ruined walls (`watermarked_img_17868823407673793589.jpg`)
+7. `canyon` — Dry rocky ground framed by terraced canyon ledges and boulders (`watermarked_img_168843748654731627.jpg`)
+8. `desert` — Wind-rippled sand and clay with low stone borders and sparse scrub (`watermarked_img_6826845248852309297.jpg`)
+9. `snow` — Snow-dusted rock ledges and soft drifts framing an open snowy floor (`watermarked_img_13974446370716892379.jpg`)
+10. `water` — Shoreline with coastal rocks/driftwood on one side and gentle surf ripples on the other (`watermarked_img_278871736962648711.jpg`)
+
+## 1. hall
+- midgaard (temples & inn)
+- dwarves (castle, halls, barracks)
+- drow (chambers & temple)
+- chapel
+- haondor (cabin)
+- gnome village (houses)
+- watchtower (interior / hall / upper)
+- sorcerer's tower
+- redferne's residence
+- calibration (vestibule)
+
+## 2. dungeon
+- calibration wing 10023 (`calib-cell`, cells, cistern, aqueduct, sump, sluice, vault)
+- sewers (`dump` descent & sewer passages)
+- orcs (smooth lab, cages, theatre)
+- watchtower (cellar)
+- deepcity (`thalos-bath` descent & subterranean halls)
+
+## 3. cave
+- mines (`mine-end`, underground shafts & caverns)
+- orcs (caves & chief's lair)
+- haondor (cave)
+- mahn-tor (caves)
+- elemental canyon (dark caves)
+- gnome village (mine shaft)
+
+## 4. street
+- midgaard (`temple-square`, `west-gate`, `east-gate`, squares, streets, shops)
+- streets
+- training (training yard)
+- dwarves (village road)
+- drow (streets)
+- gnome village (lanes)
+
+## 5. forest
+- haondor (woods & cabin trails)
+- midennir (`miden-hq`, forest paths)
+- arachnos (`arachnos-threads`, web-forest)
+- mahn-tor (dark woods & swamp)
+- orcs (forest clearings)
+- blizzard pass (lower valley & woods)
+- gnome village (paths)
+
+## 6. ruins
+- graveyard (graves, monuments, ruined chapel)
+- thalos (inner ruins)
+- midennir (burned inn)
+- elemental/snow temples
+- mountainside tombs
+
+## 7. canyon
+- plains crossroads (`plains-cross`, open plains & paths)
+- elemental canyon (canyon floor & mesas)
+- mahn-tor (rocky hillsides & foothills)
+- mines (approach path)
+
+## 8. desert
+- thalos (desert road & outer sands)
+- ylsrim (bazaar & adobe streets)
+- desert oasis approaches
+
+## 9. snow
+- blizzard pass (high passes, blizzard, crevasse, gate of sorcerers)
+
+## 10. water
+- saltreach (coast, pier, shoreline)
+- mahn-tor (shoreline)
+- elemental canyon (river & bay)
+- gnome village (stream)
+- haon-dor (lake)
+- arachnos (still pool)
