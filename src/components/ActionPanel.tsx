@@ -48,6 +48,8 @@ interface ActionPanelProps {
   onMove?: (unitId: string, dest: GridCoord) => void;
   /** Aims the skill in hand at a foe on the grid. */
   onSkillTarget?: (mobId: string) => void;
+  /** The player leads their group, so its other units take orders. */
+  leading?: boolean;
   /** Pointer drag starter for Room Loot icons. */
   pickUp?: (payload: DragPayload) => (event: React.PointerEvent<HTMLElement>) => void;
   wasDragged?: () => boolean;
@@ -95,6 +97,7 @@ export function ActionPanel({
   onSkill,
   onMove,
   onSkillTarget,
+  leading = false,
   pickUp: _pickUp,
   wasDragged: _wasDragged,
   onHoverItem: _onHoverItem,
@@ -209,7 +212,8 @@ export function ActionPanel({
   const [autoOpen, setAutoOpen] = useState(false);
   // Which of the player's units takes the next order. A Synthetic Anomaly in the group can be led the same way.
   const [selectedUnitId, setSelectedUnitId] = useState(PLAYER_UNIT);
-  const selectedUnit = state.battlefield?.units[selectedUnitId] ? selectedUnitId : PLAYER_UNIT;
+  const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
+  const selectedUnit = state.battlefield?.units[wanted] ? wanted : PLAYER_UNIT;
   const weaponRange = classifyWeaponRange(equippedItem(world, state.character, 'weapon'));
 
   if (fighting) {
@@ -265,7 +269,9 @@ export function ActionPanel({
           mobs={mobs}
           selectedUnitId={selectedUnit}
           aimingSkill={aiming}
-          onSelectUnit={setSelectedUnitId}
+          onSelectUnit={(unitId) => {
+            if (unitId === PLAYER_UNIT || leading) setSelectedUnitId(unitId);
+          }}
           onMoveUnit={onMove}
           onSelectTarget={(mobId) => {
             if (aiming) {
