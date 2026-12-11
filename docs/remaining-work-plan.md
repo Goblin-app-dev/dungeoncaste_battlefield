@@ -1,0 +1,78 @@
+# Remaining work — Oracle Always Free deploy plan
+
+Status as of 2026-12-11, after T2/T3/T7/T9. Source plan: the cloud session's T1–T9 prompt
+(saved locally at `Downloads/Qwen_markdown_20261211_q7ci0xzlf.md`).
+
+## Done
+
+| Task | Commit | Notes |
+| --- | --- | --- |
+| T3 — production start path | `d80a8ed` | `npm start`; README warns devDeps are runtime deps (`npm ci`, never `--omit=dev`); sharp verified prebuilt on linux-arm64, art-script-only |
+| T7 — off-box backup + restore | `ede3bce` | `deploy/backup.sh` (rclone/scp/local), daily systemd timer, `deploy/restore.md`; restore drill passed locally. **rclone/scp legs still unproven — must be exercised on the VM** |
+| T2 — operator origins | `ba85b9d` | `WATCHTOWER_ORIGINS`, exact `URL.host`, read once at startup (`server/listen.ts`) |
+| T9 — arm64 CI | `aca0fe0` | `.github/workflows/ci.yml`: tsc + build on x64 and arm64; first run green on both. Vitest joins once the baseline failures are fixed |
+
+Baseline: full suite 1267 passed / 7 failed / 1 skipped. The 7 failures (1 `commands`, 2 `midgaard`,
+4 `suggest`) pre-exist and are out of scope per the plan — do not "fix" them as a side effect.
+
+## Remaining code tasks (recommended order)
+
+### 1. T1 — resolve the cookie question (held)
+The plan assumes a `watchtower_session` cookie with `SameSite=Lax`; **this repo has no cookies** —
+sessions are in-memory tokens sent over WebSocket (`src/app/useOnline.ts`). Awaiting the cloud
+session's answer: different repo state, or cookie sessions intended as new work? If the latter, that
+is a feature decision for the owner, not a one-line change. Otherwise mark T1 not-applicable.
+
+### 2. T4 — provision script, service, runbook
+- `deploy/install.sh`: idempotent, non-root service user, Node 22 LTS arm64 via NodeSource,
+  `npm ci` (never `--omit=dev`), `npm run build`.
+- `deploy/dungeoncaste.service`: `Restart=always`, `EnvironmentFile=`, `WATCHTOWER_PORT=12001`,
+  `WorkingDirectory=`, hardening (`NoNewPrivileges`, `ProtectSystem=strict`, `ReadWritePaths=` for
+  `server-data/` only).
+- `deploy/oracle-setup.md`: click-by-click runbook (A1.Flex sizing, boot volume ≤200 GB total,
+  VCN + security list 80/443 only — never 12001, SSH keys, Ubuntu 24.04 arm64, cost guardrails,
+  capacity errors and retries). Inherits T3's runtime-deps warning and links T7's backup/restore.
+- `.gitignore` already covers `*.env` (done in T7).
+
+### 3. T5 — ingress artifacts (needs owner prerequisites first)
+- `deploy/cloudflared.config.yml.example`: named tunnel, credentials file outside the repo,
+  ingress → `http://localhost:80`.
+- `deploy/Caddyfile`: automatic HTTPS, HSTS, `X-Content-Type-Options`, `Referrer-Policy`,
+  sensible `Permissions-Policy`; **no trailing-slash redirect** (would 301 the WebSocket upgrade).
+- Runbook section: named tunnel + DNS + optional Cloudflare Access (who may play).
+
+### 4. T6 — `deploy/smoke.sh`
+Asserts `/` 200, manifest + `sw.js` served, WebSocket upgrade with good origin accepted / evil
+origin rejected, and a command from one client reaches a second. Browser-only checks (service-worker
+offline, two-tab group sync, sign-in persistence) documented as manual steps — do not pretend
+curl covers them.
+
+### 5. T8 — idle-reclamation honesty (after T4 + T7)
+Section in `deploy/oracle-setup.md`: the 7-day / 95th-percentile <20% CPU+network+memory rule in
+plain terms; recovery is cheap because install.sh + latest backup restores in minutes; Pay As You Go
+reportedly ends reclamation while Always Free stays free — **flag "confirm with Oracle", not fact**;
+daily backups so nothing is ever more than a day old. **No fake load, ever.**
+
+## Owner-side prerequisites (only the owner can do these)
+
+- Oracle Cloud account; home region chosen for Always Free A1 capacity (cannot change later);
+  tenancy name for the Always-Free IAM policy; budget alert.
+- Cloudflare account + a domain on it; named tunnel; Access policy decision (who may play).
+- R2 bucket (**private**) + API token for `deploy/backup.sh`.
+- SSH key pair for the VM.
+
+## VM execution sequence (after T4/T5 artifacts + prerequisites)
+
+1. Provision A1.Flex Ubuntu 24.04 arm64; security list 80/443 only; 12001 stays closed.
+2. `install.sh` → `npm ci` → build → systemd service up.
+3. **Real off-box backup + restore drill on the VM** (T7's unproven rclone/scp legs): back up to R2,
+   move `server-data/` aside, restore, sign in, confirm characters/records. Treat the backup as
+   unproven until this passes.
+4. cloudflared named tunnel + Caddy + DNS; set `WATCHTOWER_ORIGINS` to the real hostname.
+5. `deploy/smoke.sh` + the manual browser checks.
+6. Optional rehearsal: quick tunnel from a home machine first.
+
+## Deferred / optional
+
+- Fix the 7 baseline test failures (explicitly out of scope today) — then add vitest to the CI matrix.
+- T1 cookie-session work, if the cloud session confirms it was intended as new functionality.
