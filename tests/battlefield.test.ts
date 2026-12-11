@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { ACTIVE_SKILLS } from '@/data/skills';
 import { world as defaultWorld } from '@/data/world';
-import { mobSwings, playerSpirit } from '@/engine/combat';
+import { mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
 import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
 import { skillWait, skillsReady } from '@/engine/royalFight';
 import {
   BATTLEFIELD_COLS,
   BATTLEFIELD_ROWS,
   PLAYER_UNIT,
-  approachTarget,
   canReachTarget,
   canStandOn,
   canUseMonsterSkill,
@@ -227,7 +226,7 @@ describe('the beat', () => {
 });
 
 describe('reaching a target', () => {
-  it('says a melee blow cannot cross the room, then closes the gap', () => {
+  it('says a melee blow cannot cross the room, and does not walk the grid for you', () => {
     const game = graveyard();
     ensureBattlefield(game.world, game.state);
     expect(checkPlayerTargetReach(game.world, game.state, 'skeleton')).toEqual({
@@ -236,10 +235,13 @@ describe('reaching a target', () => {
       range: 'melee',
     });
 
-    expect(approachTarget(game.world, game.state, 'skeleton')).toBe(true);
-    const reach = checkPlayerTargetReach(game.world, game.state, 'skeleton');
-    expect(reach.ok).toBe(true);
-    expect(reach.distance).toBe(1);
+    const stood = { ...game.state.battlefield!.units[PLAYER_UNIT] };
+    const health = game.state.mobs.skeleton!.hp;
+    const outcome = strikeMob(game.world, game.state, 'skeleton');
+    expect(outcome.tier).toBe('failure');
+    expect(outcome.text).toMatch(/cannot reach/i);
+    expect(game.state.battlefield!.units[PLAYER_UNIT]).toMatchObject({ col: stood.col, row: stood.row });
+    expect(game.state.mobs.skeleton!.hp).toBe(health);
   });
 
   it('lets a missile weapon cross the room but not strike a neighbour', () => {
@@ -666,6 +668,17 @@ describe('what a weapon reaches', () => {
     expect(classifyWeaponRange(undefined)).toBe('melee');
     expect(classifyWeaponRange({ rangeType: 'reach' })).toBe('reach');
     expect(classifyWeaponRange({ rangeType: 'missile' })).toBe('missile');
+  });
+
+  it('has the item data say how far every weapon reaches', () => {
+    const missile = /\b(bow|crossbow|sling|javelin|dart|throwing)\b/i;
+    const reach = /\b(spear|pike|lance|halberd|glaive|polearm|harpoon|trident)\b/i;
+    for (const item of Object.values(defaultWorld.items)) {
+      if (item.slot !== 'weapon') continue;
+      const words = `${item.name} ${item.keywords.join(' ')}`;
+      if (missile.test(words)) expect(item.rangeType, item.id).toBe('missile');
+      else if (reach.test(words)) expect(item.rangeType, item.id).toBe('reach');
+    }
   });
 
   it('changes reach the moment the weapon changes', () => {

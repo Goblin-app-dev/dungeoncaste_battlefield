@@ -19,6 +19,7 @@ import type {
   MobId,
   MobSkill,
   MobState,
+  RangeType,
   World,
 } from '../models/types';
 import { LEVEL_PERCENT, attempt, between, chanceWith, drawAt, happens } from './chance';
@@ -66,7 +67,6 @@ import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
 import {
   PLAYER_UNIT,
-  approachTarget,
   canUseMonsterSkill,
   canUseRoyalSkill,
   checkPlayerTargetReach,
@@ -583,12 +583,16 @@ function useSkill(world: World, state: GameState, skill: ActiveSkill, to?: strin
     }
   }
 
-  const target = strikeTarget(world, state);
+  let target = strikeTarget(world, state);
   // Shadow Lunge and Meteor Charge carry the player a square in before the blow.
   const reach = getRoyalSkillSpec(skill.name);
   if (target && state.battlefield && reach?.step !== undefined) {
     const steps = reach.step === 'move' ? (state.battlefield.units[PLAYER_UNIT]?.move ?? 0) : reach.step;
     stepUnitCloser(state.battlefield, PLAYER_UNIT, target.id, steps);
+  }
+  // Gale Cleave sweeps what is beside the player, never a foe picked out across the room.
+  if (skill.name === 'Gale Cleave' && state.battlefield) {
+    target = foes.find((foe) => distanceBetween(state.battlefield!, PLAYER_UNIT, foe.id) === 1);
   }
   const others = foes.filter((foe) => foe.id !== target?.id);
   // Gale Cleave is a sweep of the blade: only the foes beside the player are caught.
@@ -602,7 +606,12 @@ function useSkill(world: World, state: GameState, skill: ActiveSkill, to?: strin
         })
       : others;
   const health = target?.state.hp ?? 0;
-  const main = autoStrike(world, state, skill);
+  const main =
+    skill.name === 'Gale Cleave'
+      ? target
+        ? strikeMob(world, state, target.id, skill)
+        : ({ tier: 'failure', tone: 'miss', text: 'There is nothing beside you to sweep.' } as ActionOutcome)
+      : autoStrike(world, state, skill);
   const dealt = health - (target?.state.hp ?? 0);
   const { splash } = skill;
   const buffText = buffs.length > 0 ? ` [${buffs.join(' · ')}]` : '';
@@ -615,6 +624,13 @@ function useSkill(world: World, state: GameState, skill: ActiveSkill, to?: strin
           .flatMap((foe) => wear(world, state, foe, dealt * splash.share, skill.name))
       : []),
   ]);
+}
+
+/** What a weapon's reach means when a blow falls short. */
+function reachWords(range: RangeType): string {
+  if (range === 'missile') return 'a missile weapon needs two squares between you';
+  if (range === 'reach') return 'a reach weapon needs it one or two squares away';
+  return 'a melee weapon needs it beside you';
 }
 
 /** What the player does with this beat: what they asked for, or a blow. */
@@ -814,8 +830,17 @@ export function strikeMob(
   if (!mob.alive) return { tier: 'neutral', text: `${def.name} is already down.` };
 
   if (!caught) engage(world, state, mob, mobId);
-  // The grid keeps the fight's positions; a blow carries the player into reach of the aimed foe.
-  if (!caught && !checkPlayerTargetReach(world, state, mobId).ok) approachTarget(world, state, mobId);
+  // A blow only lands on a foe the weapon actually reaches; the grid is not walked for you.
+  if (!caught) {
+    const reach = checkPlayerTargetReach(world, state, mobId);
+    if (!reach.ok) {
+      return {
+        tier: 'failure',
+        tone: 'miss',
+        text: `You cannot reach the ${def.shortName} from here: ${reachWords(reach.range)}.`,
+      };
+    }
+  }
 
   const rolled = swing(state, playerHitChance(world, state, def));
   const keen = extraCritical(world, state, mob, skill);
@@ -1051,6 +1076,18 @@ export function mobSwings(
       continue;
     }
     const skill = hasTag(state, mob, 'silenced') ? undefined : nextSkill(state, def, mob);
+    // A plain blow is a swing from where the monster stands: it walks in first, or it does not land.
+    if (!skill && state.battlefield) {
+      const unit = state.battlefield.units[def.id];
+      if (unit && (unit.move ?? 0) > 0) {
+        unit.move -= stepUnitCloser(state.battlefield, def.id, PLAYER_UNIT, unit.move);
+      }
+      const distance = distanceBetween(state.battlefield, def.id, PLAYER_UNIT);
+      if (distance !== undefined && distance !== 1) {
+        log(state, 'narrative', `${def.name} closes in.`, 'miss');
+        continue;
+      }
+    }
     const using = skill ? ` uses ${skill.name} and` : '';
     const chance = Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0));
     const result = swing(state, chance);

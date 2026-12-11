@@ -10,7 +10,7 @@ import {
 } from '../engine/combat';
 import type { MenuWho } from '../engine/menu';
 import type { GridCoord } from '../engine/battlefield';
-import { PLAYER_UNIT, canReachTarget, classifyWeaponRange } from '../engine/battlefield';
+import { PLAYER_UNIT, canReachTarget, canUseRoyalSkill, classifyWeaponRange } from '../engine/battlefield';
 import { equippedItem } from '../models/character';
 import type { MenuTrigger } from './useMenuTrigger';
 import { ASPECT_LEVEL, SKILL_PREFIX, isSupport, skillCost, skillText, skillWait, skillsReady } from '../engine/royalFight';
@@ -296,15 +296,18 @@ export function ActionPanel({
             const skillCooldown = skillWait(state, skill);
             const cost = skillCost(state, skill);
             const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
-            const ready = !disabled && skillCooldown === 0 && spirit >= cost;
+            const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
+            const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
             const unready = !ready && !queued;
             const metaText = queued
               ? 'queued · click to cancel'
-              : skillCooldown > 0
-                ? `wait ${skillCooldown}b`
-                : spirit < cost
-                  ? `need ${cost} sp`
-                  : `${cost} sp`;
+              : !inRange
+                ? 'out of range'
+                : skillCooldown > 0
+                  ? `wait ${skillCooldown}b`
+                  : spirit < cost
+                    ? `need ${cost} sp`
+                    : `${cost} sp`;
             const iconSrc = skillIconSrc(skill.name);
             return (
               <button

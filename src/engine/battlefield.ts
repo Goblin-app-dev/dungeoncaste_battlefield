@@ -63,7 +63,7 @@ export function mobMove(def?: MobDefinition): number {
 
 /** What the player's weapon reaches, or a fist when nothing is held. */
 export function weaponRange(world: World, state: GameState): RangeType {
-  return equippedItem(world, state.character, 'weapon')?.rangeType ?? 'melee';
+  return classifyWeaponRange(equippedItem(world, state.character, 'weapon'));
 }
 
 /** Melee touches a neighbour, reach two squares, a missile anything but a neighbour. */
@@ -82,7 +82,11 @@ export function sameCoord(a: Cell, b: Cell): boolean {
   return a.col === b.col && a.row === b.row;
 }
 
-/** The reach of a weapon; melee when the weapon says nothing. */
+/**
+ * The reach of a weapon, read from the weapon itself. The item data says which
+ * weapons are missile or reach weapons (`rangeType`), so this is set once, where
+ * the weapon is defined; a fist and anything that says nothing are melee.
+ */
 export function classifyWeaponRange(item: { rangeType?: RangeType } | undefined): RangeType {
   return item?.rangeType ?? 'melee';
 }
@@ -483,11 +487,12 @@ function place(
 }
 
 /** Every square next to one, in a stable order. */
-function adjacentCells(battlefield: BattlefieldState, from: Cell): Cell[] {
+/** Every square exactly `distance` from `from`, middle of the room first. */
+function cellsAway(battlefield: BattlefieldState, from: Cell, distance: number): Cell[] {
   const cells: Cell[] = [];
-  for (let row = 0; row < battlefield.rows; row += 1) {
-    for (let col = 0; col < battlefield.cols; col += 1) {
-      if (chebyshev({ col, row }, from) === 1) cells.push({ col, row });
+  for (const row of middleOut(battlefield.rows)) {
+    for (const col of middleOut(battlefield.cols)) {
+      if (chebyshev({ col, row }, from) === distance) cells.push({ col, row });
     }
   }
   return cells;
@@ -512,10 +517,11 @@ function syncUnits(
     if (id !== PLAYER_UNIT && !live.includes(id)) delete battlefield.units[id];
   }
 
-  // The foe the fight opened on is already on top of the player; the rest hold the far side.
+  // The foe the fight opened on starts within reach of the weapon in hand; the rest hold the far side.
   const player = battlefield.units[PLAYER_UNIT];
   if (focus && player && live.includes(focus) && !battlefield.units[focus]) {
-    const beside = freeCell(battlefield, adjacentCells(battlefield, player));
+    const inReach = cellsAway(battlefield, player, weaponRange(world, state) === 'missile' ? 2 : 1);
+    const beside = freeCell(battlefield, inReach);
     if (beside) place(battlefield, focus, 'monster', beside, mobMove(world.mobs[focus]));
   }
 
@@ -587,33 +593,3 @@ export function moveUnit(state: GameState, id: string, col: number, row: number)
   return true;
 }
 
-/**
- * Steps the player into reach of a mob. Until movement is the player's to
- * spend, a blow carries them in, so a fight never stalls on an empty grid.
- */
-export function approachTarget(world: World, state: GameState, mobId: MobId): boolean {
-  const battlefield = state.battlefield;
-  const player = battlefield?.units[PLAYER_UNIT];
-  const target = battlefield?.units[mobId];
-  if (!battlefield || !player || !target) return false;
-  const range = weaponRange(world, state);
-  if (inWeaponRange(range, chebyshev(player, target))) return true;
-
-  const squares: Cell[] = [];
-  for (let col = 0; col < battlefield.cols; col += 1) {
-    for (let row = 0; row < battlefield.rows; row += 1) {
-      const cell = { col, row };
-      if (!canStandOn(battlefield, col, row)) continue;
-      if (inWeaponRange(range, chebyshev(cell, target))) squares.push(cell);
-    }
-  }
-  const nearest = squares.sort(
-    (a, b) => chebyshev(player, a) - chebyshev(player, b) || a.row - b.row || a.col - b.col,
-  )[0];
-  if (!nearest) return false;
-
-  player.move = Math.max(0, player.move - chebyshev(player, nearest));
-  player.col = nearest.col;
-  player.row = nearest.row;
-  return true;
-}

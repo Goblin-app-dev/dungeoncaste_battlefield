@@ -222,13 +222,11 @@ export function BattlefieldOverlay({
           onClick={unit ? undefined : () => tapCell(coord)}
         >
           {unit ? (
-            isPlayer ? (
-              <span className="battlefield__glyph" aria-hidden="true">
-                {unit.id === PLAYER_UNIT ? '@' : '+'}
-              </span>
-            ) : (
-              <Portrait of="mobs" id={unit.id} name={name} />
-            )
+            <Portrait
+              of={isPlayer ? 'people' : 'mobs'}
+              id={isPlayer ? state.character.portrait || state.character.name : unit.id}
+              name={name}
+            />
           ) : legalMove ? (
             <span className="battlefield__dot" aria-hidden="true" />
           ) : null}
@@ -239,6 +237,15 @@ export function BattlefieldOverlay({
 
   return (
     <div className="battlefield" role="group" aria-label="Tactical battlefield">
+      <div className="battlefield__head">
+        <span className="battlefield__move">
+          Move {activePos?.move ?? 0}
+          {activePos && activePos.id !== PLAYER_UNIT ? ` · ${activePos.id}` : ''}
+        </span>
+        <span className="battlefield__reach">
+          {aimingSkill ? `Aiming ${aimingSkill}` : `Reach ${weaponRange}`}
+        </span>
+      </div>
       <div
         className="battlefield__grid"
         ref={gridRef}

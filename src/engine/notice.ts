@@ -1,5 +1,6 @@
 import { ATTRIBUTES, ATTRIBUTE_LABELS } from '../models/stats';
 import type { ActionId, GameState, MobDefinition, World } from '../models/types';
+import { ensureBattlefield } from './battlefield';
 import { drawAt, happens, taskChance } from './chance';
 import { mobsHere, type LiveMob } from './combat';
 import { joinList } from './describe';
@@ -67,6 +68,7 @@ export function rouse(world: World, state: GameState): void {
     if (whyAttacks(mob.def, { engaged: mob.state.engaged, unseen: true, provoked: true }) !== 'provoked') continue;
     mob.state.engaged = true;
     state.combat = true;
+    ensureBattlefield(world, state);
     state.combatTarget ??= mob.id;
     log(state, 'harm', `${mob.def.name} will not have that, and comes at you.`);
   }
