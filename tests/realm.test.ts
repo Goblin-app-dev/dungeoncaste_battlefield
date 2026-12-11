@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';
 import { world } from '@/data/world';
 import type { ServerMessage } from '@/net/protocol';
@@ -242,6 +242,43 @@ describe('the server', () => {
     expect(allowedOrigin(`https://${tunnel}`, tunnel)).toBe(true);
     expect(allowedOrigin('https://other.trycloudflare.com', tunnel)).toBe(false);
     expect(allowedOrigin('https://example.com', 'example.com')).toBe(false);
+  });
+
+  it('lets the operator list their own hosts, exactly and no wider', async () => {
+    const before = process.env.WATCHTOWER_ORIGINS;
+    const withOrigins = async (value: string | undefined) => {
+      if (value === undefined) delete process.env.WATCHTOWER_ORIGINS;
+      else process.env.WATCHTOWER_ORIGINS = value;
+      vi.resetModules();
+      return (await import('../server/listen')).allowedOrigin;
+    };
+    try {
+      const listed = await withOrigins('mud.example.com, 203.0.113.7:12001');
+      expect(listed('https://mud.example.com')).toBe(true);
+      expect(listed('http://203.0.113.7:12001')).toBe(true);
+      // Exact host only: no subdomain, no suffix, no other port.
+      expect(listed('https://evil.mud.example.com')).toBe(false);
+      expect(listed('https://mud.example.com.evil.com')).toBe(false);
+      expect(listed('http://203.0.113.7:9999')).toBe(false);
+      expect(listed('https://example.com')).toBe(false);
+      // The old rules still hold alongside the list.
+      expect(listed('http://localhost:12000')).toBe(true);
+      const tunnel = 'a-b-c.trycloudflare.com';
+      expect(listed(`https://${tunnel}`, tunnel)).toBe(true);
+      expect(listed('https://other.trycloudflare.com', tunnel)).toBe(false);
+
+      // Empty or unset behaves exactly as before.
+      for (const value of ['', undefined]) {
+        const plain = await withOrigins(value);
+        expect(plain('https://mud.example.com')).toBe(false);
+        expect(plain('http://localhost:12000')).toBe(true);
+        expect(plain('https://example.com')).toBe(false);
+      }
+    } finally {
+      if (before === undefined) delete process.env.WATCHTOWER_ORIGINS;
+      else process.env.WATCHTOWER_ORIGINS = before;
+      vi.resetModules();
+    }
   });
 
   it('hands out the built game and nothing beside it', async () => {

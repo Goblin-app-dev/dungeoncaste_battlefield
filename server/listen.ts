@@ -30,12 +30,20 @@ const PING_MS = 30_000;
 /** Cloudflare's quick tunnels, which run on this computer and give the game a public address. */
 const TUNNEL = '.trycloudflare.com';
 const ORDERS: RecordsOrder[] = ['reset', 'pause', 'resume'];
+/** The operator's own hosts, as exact URL.host values (port included when given). Read once, at startup. */
+const OPERATOR_HOSTS = new Set(
+  (process.env.WATCHTOWER_ORIGINS ?? '')
+    .split(',')
+    .map((each) => each.trim())
+    .filter(Boolean),
+);
 
 /** Any site can open a socket to this computer from your browser, so ask where the page came from. A tunnel's page must be this server's own. */
 export function allowedOrigin(origin: string | undefined, host?: string): boolean {
   if (!origin) return true;
   try {
     const from = new URL(origin);
+    if (OPERATOR_HOSTS.has(from.host)) return true;
     if (from.hostname.endsWith(TUNNEL)) return from.protocol === 'https:' && from.host === host;
     return ['localhost', '127.0.0.1', '[::1]'].includes(from.hostname);
   } catch {

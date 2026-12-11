@@ -28,6 +28,10 @@ npm start            # production: the shared world, for whoever hosts it (same 
 > devDependencies (`vite`, `typescript`) are **required at runtime**, not just for building.
 > A production install that omits them will not start.
 >
+> Serving the page from your own hostname? Set `WATCHTOWER_ORIGINS` to a comma-separated list of
+> exact hosts (e.g. `mud.example.com`, port included when non-standard) — only those pages, localhost,
+> and this server's own quick-tunnel pages may open a socket.
+>
 > On ARM64 (e.g. Oracle Always Free A1): `sharp` is a devDependency with native binaries, but
 > prebuilt ones (`@img/sharp-linux-arm64`) are in the lockfile, so `npm ci` downloads them —
 > no compiler needed. `sharp` is only used by the art script (`scripts/generate-art.mjs`),
