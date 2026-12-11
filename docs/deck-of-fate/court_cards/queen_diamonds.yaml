@@ -1,0 +1,66 @@
+card_id: queen_diamonds
+title: Queen of Diamonds
+suit: diamonds
+rank: queen
+world_perks:
+  - field_gear_repair
+  - prospect_ore_veins
+skills:
+  - skill_id: queens_presence_diamonds
+    name: Queen's Presence
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: modify_stat_aura
+    coefficient: 0.08
+    aura_effect:
+      target: allies_in_room
+      stat: physical_armor_pct
+      value: 0.08
+      cc_resist_pct: 0.20
+    tags_applied: []
+  - skill_id: spire_thrust
+    name: Spire Thrust
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 1
+    priority_tier: 3
+    primitive: deal_physical
+    coefficient: 0.80
+    lone_card_bonus_mult: 1.15
+    tags_applied: ["[Rooted]"]
+    cc_duration_ticks: 2
+    aspect_a_mod: "Aspect of the Quarry: Applies 1 stack of [Sunder] each tick while target remains [Rooted]."
+    aspect_b_mod: "Aspect of the Vault: Grants you a 0.35x [Ward] when rooting a target."
+  - skill_id: obsidian_sanctum
+    name: Obsidian Sanctum
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 24
+    cooldown_ticks: 7
+    priority_tier: 2
+    primitive: spawn_room_hazard
+    hazard_id: obsidian_sanctum_monolith
+    duration_ticks: 3
+    coefficient: 0.25
+    aoe_damage_reduction_pct: 0.25
+    tags_applied: ["[Bolstered]"]
+    aspect_a_mod: "Aspect of the Quarry: Pulses 0.25x earth damage per tick to [Rooted] enemies."
+    aspect_b_mod: "Aspect of the Vault: Halves gear durability loss and restores +3 Spirit/tick to allies."
+    sovereign_evolution_name: Bastion Monolith
+    sovereign_evolution_mod: "Obsidian Sanctum reflects 25% of all melee attacks made against allies inside the room."
+  - skill_id: stone_skin_proc
+    name: Stone Skin
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 1
+    primitive: on_low_hp_trigger
+    trigger_condition:
+      single_hit_pct_max_hp: 0.15
+    coefficient: 0.40
+    tags_applied: ["[Bolstered]", "[Ward]"]

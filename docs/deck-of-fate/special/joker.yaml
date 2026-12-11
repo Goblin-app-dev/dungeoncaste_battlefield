@@ -1,0 +1,47 @@
+item_id: joker_wildcard
+title: The Joker (Wildcard)
+is_joker: true
+max_equipped_in_spread: 1
+drop_rate_base: 0.001
+rules:
+  imprint_allowed_targets:
+    - king_spades
+    - queen_spades
+    - jack_spades
+    - king_hearts
+    - queen_hearts
+    - jack_hearts
+    - king_diamonds
+    - queen_diamonds
+    - jack_diamonds
+    - king_clubs
+    - queen_clubs
+    - jack_clubs
+  can_slot_in_level_44_splice: true
+  reimprint_at_sanctuary:
+    cost_tokens: 0
+    cost_xp: 0
+    cost_gold: 0
+    cooldown: once_per_delve_or_day
+  preserves_card_xp_on_reimprint: true
+rarity_scaling:
+  unbound:
+    potency_multiplier: 1.00
+    max_resonance_bonus: 0
+    room_entry_prose: "A faint silvered grin flickers at the edge of {player}'s drawn card."
+  inked:
+    potency_multiplier: 1.05
+    max_resonance_bonus: 0
+    room_entry_prose: "Dark mercurial ink shifts across the blank face of {player}'s card."
+  gilded:
+    potency_multiplier: 1.10
+    max_resonance_bonus: 0
+    room_entry_prose: "Gold-leaf fool's sigils shimmer around {player} as the deck hums."
+  arcane:
+    potency_multiplier: 1.15
+    max_resonance_bonus: 0
+    room_entry_prose: "Starlit illusions ripple around {player}, blurring suit and rank alike."
+  sovereign:
+    potency_multiplier: 1.20
+    max_resonance_bonus: 1
+    room_entry_prose: "Reality bends in a kaleidoscope of fool's gold as {player}, Sovereign of the Unwritten Card, enters."

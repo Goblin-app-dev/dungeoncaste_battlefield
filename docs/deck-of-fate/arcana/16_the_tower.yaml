@@ -1,0 +1,33 @@
+arcana_id: 16_the_tower
+title: "XVI. The Tower"
+lead_suit: clubs
+role: offense
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 1.45
+  per_res_dmg_mult: 0.50
+  base_sustain_mult: 0.40
+  per_res_sustain_mult: 0.15
+  control_weight: 0.55
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Attacks against [Ward], [Chill], or [Burn] targets deal +15% break/crit damage."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Applying [Scorch] or [Chill] grants +1 Resonance and deals 0.35x shock/burn burst."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Cataclysm"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: strip_ward
+  tags_applied: ['[Scorch]', '[Silenced]']
+  description: "Shatters wards (+75% ward damage) for 1.45x + 0.50x/Res AoE damage and inflicts [Scorch] + [Silenced] (1t)."

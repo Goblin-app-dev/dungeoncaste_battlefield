@@ -1,0 +1,33 @@
+arcana_id: 05_the_hierophant
+title: "V. The Hierophant"
+lead_suit: diamonds
+role: sustain_control
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 0.80
+  per_res_dmg_mult: 0.25
+  base_sustain_mult: 1.10
+  per_res_sustain_mult: 0.40
+  control_weight: 0.50
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Room ground grants +10% status resistance and +10% healing efficiency."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Applying [Marked] or [Tethered] grants +1 Resonance and restores 12 Spirit to self/ally."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Consecrated Ground"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: spawn_room_hazard
+  tags_applied: ['[Rooted]', '[Marked]']
+  description: "Creates a 3-tick sanctum (1.10x + 0.40x/Res total heal/shield) and inflicts [Rooted] + [Marked] on primary foe."

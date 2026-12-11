@@ -1,0 +1,613 @@
+{
+ "cards": [
+  {
+   "id": "jack of clubs",
+   "title": "Jack of Clubs",
+   "skills": [
+    {
+     "name": "Jack's Gambit",
+     "level": 1,
+     "text": "Restore spirit, 15% power. Applies Vengeance.",
+     "upgrades": []
+    },
+    {
+     "name": "Meteor Charge",
+     "level": 1,
+     "text": "Charge room, 80% power. Applies Prone. Costs 14 spirit. Ready every 2 beats.",
+     "upgrades": [
+      "Aspect of the Vanguard: Leaves a trail of fire applying 1 [Burn] to room foes.",
+      "Aspect of the Lion: Grants +1 stack of [Vengeance] on impact.",
+      "Cataclysmic Rush: Meteor Charge resets its cooldown once per 4 ticks if the target has [Burn] or [Scorch], dealing +0.35x fire damage."
+     ]
+    },
+    {
+     "name": "Roar of Defiance",
+     "level": 5,
+     "text": "Apply tag, 50% power. Applies Bolstered and Vengeance. Costs 18 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of the Vanguard: Grants a 0.40x [Ward] when taunting 2 or more enemies.",
+      "Aspect of the Lion: Interrupts enemy telegraphs in the room if you have >= 3 [Vengeance] stacks."
+     ]
+    },
+    {
+     "name": "Flashpoint",
+     "level": 32,
+     "text": "Cleanse tag, 10% power. Applies Vengeance. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "jack of diamonds",
+   "title": "Jack of Diamonds",
+   "skills": [
+    {
+     "name": "Jack's Gambit",
+     "level": 1,
+     "text": "Durability loss reduction 25%.",
+     "upgrades": []
+    },
+    {
+     "name": "Shrapnel Snare",
+     "level": 1,
+     "text": "Deal physical, 80% power. Applies Sunder. Costs 14 spirit. Ready every 1 beats.",
+     "upgrades": [
+      "Aspect of Sabotage: Interrupts 1-tick enemy finisher telegraphs on hit.",
+      "Aspect of the Broker: Restores 6 Spirit if target is already [Sunder] or [Marked].",
+      "Tectonic Minefield: Shrapnel Snare leaves an active trap in the room that triggers a second time on the next enemy entry or strike."
+     ]
+    },
+    {
+     "name": "Brace Impact",
+     "level": 5,
+     "text": "Reflect damage pct, 50% power. Applies Vengeance. Costs 18 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of Sabotage: Applies 1 stack of [Sunder] to melee attackers while braced.",
+      "Aspect of the Broker: Converts stored [Vengeance] stacks into 5 Spirit/stack when Brace expires."
+     ]
+    },
+    {
+     "name": "Guardian Intercept",
+     "level": 32,
+     "text": "Intercept ally damage, 25% power. Applies Marked. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "jack of hearts",
+   "title": "Jack of Hearts",
+   "skills": [
+    {
+     "name": "Jack's Gambit",
+     "level": 1,
+     "text": "Tactical spirit cost reduction 15%.",
+     "upgrades": []
+    },
+    {
+     "name": "Riptide Ward",
+     "level": 1,
+     "text": "Grant ward, 75% power. Applies Ward. Costs 14 spirit. Ready every 1 beats.",
+     "upgrades": [
+      "Aspect of Mist: Grants [Shrouded] (1 tick) when the ward is applied to an ally below 50% HP.",
+      "Aspect of Rebound: Increases strike damage by +0.15x and applies 1 stack of [Chill]."
+     ]
+    },
+    {
+     "name": "Undertow",
+     "level": 5,
+     "text": "Pull target, 50% power. Applies Shrouded. Costs 18 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of Mist: Grants 1 stack of [Bolstered] to pulled allies.",
+      "Aspect of Rebound: Deals 0.75x water damage and delays enemy Balance by 0.20s when pulling a foe."
+     ]
+    },
+    {
+     "name": "Mirror Pool",
+     "level": 32,
+     "text": "On ward break trigger, 45% power. Applies Blind. Ready every 2 beats.",
+     "upgrades": [
+      "Aspect of Rebound: Deals 0.45x water splash damage to the attacker when your [Ward] breaks.",
+      "Tidal Reflection: Mirror Pool immediately reforms 40% of the shattered [Ward] after splashing [Blind]."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jack of spades",
+   "title": "Jack of Spades",
+   "skills": [
+    {
+     "name": "Jack's Gambit",
+     "level": 1,
+     "text": "Evasion chance 10%.",
+     "upgrades": []
+    },
+    {
+     "name": "Shadow Lunge",
+     "level": 1,
+     "text": "Blink behind, 80% power. Applies Shrouded. Costs 14 spirit. Ready every 2 beats.",
+     "upgrades": [
+      "Aspect of the Duelist: Grants +15% critical strike chance on your next strike.",
+      "Aspect of the Zephyr: Can cross 1 exit into an adjacent room without triggering exit traps."
+     ]
+    },
+    {
+     "name": "Riposte",
+     "level": 5,
+     "text": "Interrupt telegraph, 65% power. Applies Parrying and Bleed. Costs 18 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of the Duelist: Reflects 60% of negated melee damage back at the attacker.",
+      "Aspect of the Zephyr: Advances your Balance by 0.25s upon successful deflection.",
+      "Phantom Riposte: Riposte automatically triggers a free Shadow Lunge counterattack upon a successful parry."
+     ]
+    },
+    {
+     "name": "Slipstream",
+     "level": 32,
+     "text": "On dodge or parry trigger, 100% power. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "king of clubs",
+   "title": "King of Clubs",
+   "skills": [
+    {
+     "name": "King's Decree",
+     "level": 1,
+     "text": "Outgoing damage per vengeance stack 4%.",
+     "upgrades": []
+    },
+    {
+     "name": "Cinder Smash",
+     "level": 1,
+     "text": "Deal elemental, 90% power. Applies Burn. Costs 12 spirit.",
+     "upgrades": [
+      "Aspect of the Pyre: Applies [Scorch] if target already has 3 stacks of [Burn].",
+      "Aspect of the Berserker: Costs 0 Spirit while you have 4 or more stacks of [Vengeance]."
+     ]
+    },
+    {
+     "name": "Pyre Detonation",
+     "level": 5,
+     "text": "Consume tag burst, 45% power. Costs 22 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of the Pyre: Applies 1 stack of [Scorch] to every enemy hit by the explosion.",
+      "Aspect of the Berserker: Grants +1 stack of [Vengeance] per target hit.",
+      "Supernova Collapse: Pyre Detonation leaves a 2-tick molten floor hazard applying 1 [Burn] to all enemies each heartbeat."
+     ]
+    },
+    {
+     "name": "Unyielding Will",
+     "level": 32,
+     "text": "On tag proc trigger, 8% power. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "king of diamonds",
+   "title": "King of Diamonds",
+   "skills": [
+    {
+     "name": "King's Decree",
+     "level": 1,
+     "text": "Crit chance vs sunder or marked 15%.",
+     "upgrades": []
+    },
+    {
+     "name": "Crushing Blow",
+     "level": 1,
+     "text": "Deal physical, 90% power. Applies Sunder. Costs 12 spirit.",
+     "upgrades": [
+      "Aspect of the Anvil: Deals +35% bonus damage against [Prone] or [Rooted] targets.",
+      "Aspect of the Appraiser: Applies [Marked] if target already has 3 stacks of [Sunder]."
+     ]
+    },
+    {
+     "name": "Pinpoint Spike",
+     "level": 5,
+     "text": "Ward shred strike, 105% power. Applies Marked. Costs 22 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of the Anvil: Applies 1 additional stack of [Sunder].",
+      "Aspect of the Appraiser: Refunds 15 Spirit if the target dies while [Marked].",
+      "Shatterpoint: Pinpoint Spike detonates all [Sunder] stacks on critical hits for 0.30x armor-bypass damage per stack."
+     ]
+    },
+    {
+     "name": "Faultline Crit",
+     "level": 32,
+     "text": "On crit trigger, 50% power. Applies Prone. Ready every 3 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "king of hearts",
+   "title": "King of Hearts",
+   "skills": [
+    {
+     "name": "King's Decree",
+     "level": 1,
+     "text": "Heal and ward spirit ratio bonus 15%.",
+     "upgrades": []
+    },
+    {
+     "name": "Tide Surge",
+     "level": 1,
+     "text": "Deal elemental, 85% power. Applies Bolstered. Costs 14 spirit.",
+     "upgrades": [
+      "Aspect of the Chalice: When cast on an ally, bounces to heal a second wounded ally for 50%.",
+      "Aspect of the Blood-Tide: Applies 1 stack of [Tethered] if target has no active link."
+     ]
+    },
+    {
+     "name": "Sympathetic Lance",
+     "level": 5,
+     "text": "Splash tethered, 110% power. Costs 22 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of the Chalice: Converts 50% of self-healing from this skill into a party-wide pulse.",
+      "Aspect of the Blood-Tide: Splashes 30% non-propagating damage to all other [Tethered] enemies.",
+      "Abyssal Deluge: Sympathetic Lance strikes all [Tethered] enemies simultaneously at 85% effectiveness (non-propagating)."
+     ]
+    },
+    {
+     "name": "Overflow",
+     "level": 32,
+     "text": "Overheal to ward, 50% power. Applies Ward. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "king of spades",
+   "title": "King of Spades",
+   "skills": [
+    {
+     "name": "King's Decree",
+     "level": 1,
+     "text": "On crit trigger, 20% power. Applies Bleed.",
+     "upgrades": []
+    },
+    {
+     "name": "Sever",
+     "level": 1,
+     "text": "Deal physical, 90% power. Costs 12 spirit.",
+     "upgrades": [
+      "Aspect of the Razor: Consumes all [Bleed] stacks for +0.22x burst physical damage per stack.",
+      "Aspect of the North Wind: Grants +10% critical strike chance against [Chill] targets.",
+      "Rift Sever: If Sever kills a target or shatters a [Ward], it immediately strikes a second enemy in the room at 0 Spirit cost."
+     ]
+    },
+    {
+     "name": "Gale Cleave",
+     "level": 5,
+     "text": "Cleave room, 105% power. Applies Chill. Costs 22 spirit. Ready every 6 beats.",
+     "upgrades": [
+      "Aspect of the Razor: Applies 1 stack of [Bleed] to the primary target.",
+      "Aspect of the North Wind: Applies +1 additional stack of [Chill] to all targets hit."
+     ]
+    },
+    {
+     "name": "Arterial Echo",
+     "level": 32,
+     "text": "On tag proc trigger, 45% power. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "queen of clubs",
+   "title": "Queen of Clubs",
+   "skills": [
+    {
+     "name": "Queen's Presence",
+     "level": 1,
+     "text": "Reflect damage pct, 15% power.",
+     "upgrades": []
+    },
+    {
+     "name": "Searing Brand",
+     "level": 1,
+     "text": "Ward shred strike, 80% power. Applies Scorch. Costs 14 spirit. Ready every 1 beats.",
+     "upgrades": [
+      "Aspect of the Hearth: Restores 8 Spirit when striking a [Scorch] target.",
+      "Aspect of Cinders: Applies 1 stack of [Burn] if the target had an active [Ward]."
+     ]
+    },
+    {
+     "name": "Blazing Ring",
+     "level": 5,
+     "text": "Spawn room hazard, 35% power. Applies Burn. Costs 24 spirit. Ready every 7 beats.",
+     "upgrades": [
+      "Aspect of the Hearth: Heals allies in the room for 0.20x per tick.",
+      "Aspect of Cinders: Breaking a [Ward] on a [Scorch] enemy spreads 1 [Burn] across the room."
+     ]
+    },
+    {
+     "name": "Hearth Ward",
+     "level": 32,
+     "text": "On low hp trigger, 35% power. Applies Ward. Ready every 3 beats.",
+     "upgrades": [
+      "Phoenix Pyre: Hearth Ward no longer consumes your [Vengeance] stacks when granting its emergency [Ward]."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "queen of diamonds",
+   "title": "Queen of Diamonds",
+   "skills": [
+    {
+     "name": "Queen's Presence",
+     "level": 1,
+     "text": "Physical armor pct 8%.",
+     "upgrades": []
+    },
+    {
+     "name": "Spire Thrust",
+     "level": 1,
+     "text": "Deal physical, 80% power. Applies Rooted. Costs 14 spirit. Ready every 1 beats.",
+     "upgrades": [
+      "Aspect of the Quarry: Applies 1 stack of [Sunder] each tick while target remains [Rooted].",
+      "Aspect of the Vault: Grants you a 0.35x [Ward] when rooting a target."
+     ]
+    },
+    {
+     "name": "Obsidian Sanctum",
+     "level": 5,
+     "text": "Spawn room hazard, 25% power. Applies Bolstered. Costs 24 spirit. Ready every 7 beats.",
+     "upgrades": [
+      "Aspect of the Quarry: Pulses 0.25x earth damage per tick to [Rooted] enemies.",
+      "Aspect of the Vault: Halves gear durability loss and restores +3 Spirit/tick to allies.",
+      "Bastion Monolith: Obsidian Sanctum reflects 25% of all melee attacks made against allies inside the room."
+     ]
+    },
+    {
+     "name": "Stone Skin",
+     "level": 32,
+     "text": "On low hp trigger, 40% power. Applies Bolstered and Ward. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "queen of hearts",
+   "title": "Queen of Hearts",
+   "skills": [
+    {
+     "name": "Queen's Presence",
+     "level": 1,
+     "text": "Healing received pct 10%.",
+     "upgrades": []
+    },
+    {
+     "name": "Soul Tether",
+     "level": 1,
+     "text": "Apply tag, 75% power. Applies Tethered. Costs 14 spirit. Ready every 1 beats.",
+     "upgrades": [
+      "Aspect of Empathy: Allied [Tethered] links redirect 25% of incoming damage into your [Ward] first.",
+      "Aspect of Malice: Healing yourself deals 30% of heal value as non-propagating magic damage to hostile [Tethered] foes.",
+      "Tri-Soul Web: Soul Tether links up to 3 targets simultaneously instead of 2 (all shared damage marked non-propagating)."
+     ]
+    },
+    {
+     "name": "Spring of Grace",
+     "level": 5,
+     "text": "Spawn room hazard, 35% power. Costs 24 spirit. Ready every 7 beats.",
+     "upgrades": [
+      "Aspect of Empathy: Grants 1 stack of [Bolstered] to allies on tick 1.",
+      "Aspect of Malice: Deals 0.25x water damage per tick to hostile [Tethered] enemies in the room."
+     ]
+    },
+    {
+     "name": "Martyr Link",
+     "level": 32,
+     "text": "On low hp trigger, 70% power. Applies Ward. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  },
+  {
+   "id": "queen of spades",
+   "title": "Queen of Spades",
+   "skills": [
+    {
+     "name": "Queen's Presence",
+     "level": 1,
+     "text": "Balance delay seconds 15%.",
+     "upgrades": []
+    },
+    {
+     "name": "Frost Lash",
+     "level": 1,
+     "text": "Deal elemental, 80% power. Applies Chill. Costs 14 spirit. Ready every 1 beats.",
+     "upgrades": [
+      "Aspect of Stillness: Reduces target accuracy by 10% for 2 ticks.",
+      "Aspect of the Scythe: Target takes +15% [Bleed] tick damage while chilled."
+     ]
+    },
+    {
+     "name": "Rime Squall",
+     "level": 5,
+     "text": "Spawn room hazard, 35% power. Applies Chill. Costs 24 spirit. Ready every 7 beats.",
+     "upgrades": [
+      "Aspect of Stillness: Inflicts [Blind] (1 tick) on all enemies in the room on tick 3.",
+      "Aspect of the Scythe: Deals +0.15x bonus damage per tick to targets with [Bleed].",
+      "Absolute Zero: Rime Squall freezes any enemy reaching 3 [Chill] stacks for 1 tick, bypassing up to 2 ticks of [Control Immunity]."
+     ]
+    },
+    {
+     "name": "Shatter Counter",
+     "level": 32,
+     "text": "Restore spirit, 14% power. Ready every 2 beats.",
+     "upgrades": []
+    }
+   ]
+  }
+ ],
+ "arcana": [
+  {
+   "id": "01_the_magician",
+   "title": "I. The Magician",
+   "aura": "[Tethered] and [Chill] targets take +10% precision damage.",
+   "catalyst": "Hitting a [Chill] or [Tethered] foe with a strike grants +1 Resonance and restores 10 Spirit.",
+   "finisher": {
+    "name": "Arcane Severance",
+    "text": "Strikes target for 1.15x + 0.35x/Res damage, pulses 0.75x + 0.25x/Res heal to lowest-HP ally, and inflicts [Silenced] (1t)."
+   }
+  },
+  {
+   "id": "02_the_high_priestess",
+   "title": "II. The High Priestess",
+   "aura": "Allies in room gain +10% Spirit regen and +10% resist to [Silenced] and [Blind].",
+   "catalyst": "Applying [Tethered] or [Chill] grants +1 Resonance and restores 12 HP to lowest-HP ally.",
+   "finisher": {
+    "name": "Tidal Sanctuary",
+    "text": "Heals party for 1.15x + 0.40x/Res, applies [Bolstered] (2 stacks), and inflicts [Chill] on room foes."
+   }
+  },
+  {
+   "id": "03_the_empress",
+   "title": "III. The Empress",
+   "aura": "Party [Ward] shields and healing received increase by +12%.",
+   "catalyst": "Healing or shielding a [Rooted] or [Bolstered] ally grants +1 Resonance and a 0.25x [Ward].",
+   "finisher": {
+    "name": "Verdant Bastion",
+    "text": "Grants party a [Ward] (1.25x + 0.45x/Res), deals 0.70x + 0.20x/Res earth/water pulse, and roots primary foe (2t)."
+   }
+  },
+  {
+   "id": "04_the_emperor",
+   "title": "IV. The Emperor",
+   "aura": "Room allies gain +12% physical/fire mitigation and threat stability.",
+   "catalyst": "Applying [Sunder], [Rooted], or [Vengeance] grants +1 Resonance and +8% armor for 2 ticks.",
+   "finisher": {
+    "name": "Sovereign Mandate",
+    "text": "Slams room foes for 0.95x + 0.30x/Res damage, applies [Sunder] + [Marked], and grants party [Ward] (1.00x + 0.35x/Res)."
+   }
+  },
+  {
+   "id": "05_the_hierophant",
+   "title": "V. The Hierophant",
+   "aura": "Room ground grants +10% status resistance and +10% healing efficiency.",
+   "catalyst": "Applying [Marked] or [Tethered] grants +1 Resonance and restores 12 Spirit to self/ally.",
+   "finisher": {
+    "name": "Consecrated Ground",
+    "text": "Creates a 3-tick sanctum (1.10x + 0.40x/Res total heal/shield) and inflicts [Rooted] + [Marked] on primary foe."
+   }
+  },
+  {
+   "id": "06_the_lovers",
+   "title": "VI. The Lovers",
+   "aura": "Linked/allied targets share +10% damage/healing output and +10% Spirit regen.",
+   "catalyst": "Applying [Burn] or [Tethered] grants +1 Resonance and heals lowest-HP ally for 0.45x.",
+   "finisher": {
+    "name": "Twin Flame & Tide",
+    "text": "Deals 1.10x + 0.35x/Res fire damage, heals/bolsters bonded ally for 0.90x + 0.30x/Res, and applies [Scorch]."
+   }
+  },
+  {
+   "id": "07_the_chariot",
+   "title": "VII. The Chariot",
+   "aura": "Moving rooms or breaking guards grants +12% tempo and +8% damage for 2 ticks.",
+   "catalyst": "Applying [Bleed], [Burn], or [Sunder] grants +1 Resonance and advances Balance by 0.20s.",
+   "finisher": {
+    "name": "Relentless Charge",
+    "text": "Deals 1.40x + 0.45x/Res physical/fire damage, inflicts [Prone] (1t), and grants a [Ward] (0.50x + 0.20x/Res)."
+   }
+  },
+  {
+   "id": "08_strength",
+   "title": "VIII. Strength",
+   "aura": "[Vengeance] max stacks +1 and incoming heavy hit damage reduced by 12%.",
+   "catalyst": "Gaining [Vengeance] or applying [Burn]/[Sunder] grants +1 Resonance and +10% crit chance (2t).",
+   "finisher": {
+    "name": "Unbroken Might",
+    "text": "Consumes [Vengeance] for 1.35x + 0.45x/Res burst, knocks [Prone] (1t), and grants [Bolstered] (2 stacks)."
+   }
+  },
+  {
+   "id": "11_justice",
+   "title": "XI. Justice",
+   "aura": "Targets with [Sunder] or [Marked] suffer -10% evasion and -10% ward strength.",
+   "catalyst": "Landing a crit or interrupting a telegraph grants +1 Resonance and refreshes [Marked] or [Sunder].",
+   "finisher": {
+    "name": "Scale of Ruin",
+    "text": "Deals 1.35x + 0.45x/Res damage (+35% if target has 2+ tags) and strips enemy wards."
+   }
+  },
+  {
+   "id": "13_death",
+   "title": "XIII. Death",
+   "aura": "Enemies below 40% HP in the room take +12% damage from your attacks.",
+   "catalyst": "Consuming [Bleed] or [Burn] stacks grants +1 Resonance and deals 0.25x splash damage.",
+   "finisher": {
+    "name": "Final Severance",
+    "text": "High-execution strike (1.55x + 0.55x/Res; +50% below 35% HP) applying [Bleed] and [Burn]."
+   }
+  },
+  {
+   "id": "14_temperance",
+   "title": "XIV. Temperance",
+   "aura": "Converts 15% of overhealing or [Vengeance] into a balanced HP/Spirit pool.",
+   "catalyst": "Triggering [Burn] or [Tethered] damage grants +1 Resonance and cleanses 1 debuff from self/ally.",
+   "finisher": {
+    "name": "Alchemical Crucible",
+    "text": "Balances party HP% (0.95x + 0.30x/Res heal) and deals 1.05x + 0.35x/Res fire/water burst."
+   }
+  },
+  {
+   "id": "15_the_devil",
+   "title": "XV. The Devil",
+   "aura": "Enemies with [Sunder] or [Bleed] suffer -15% healing received and +12% crit damage taken.",
+   "catalyst": "Hitting a [Rooted], [Marked], or [Bleed] target grants +1 Resonance and deals 0.30x bonus damage.",
+   "finisher": {
+    "name": "Iron Shackles",
+    "text": "Deals 1.40x + 0.45x/Res damage, inflicts [Rooted] (2t) + [Sunder], and drains 15 Spirit."
+   }
+  },
+  {
+   "id": "16_the_tower",
+   "title": "XVI. The Tower",
+   "aura": "Attacks against [Ward], [Chill], or [Burn] targets deal +15% break/crit damage.",
+   "catalyst": "Applying [Scorch] or [Chill] grants +1 Resonance and deals 0.35x shock/burn burst.",
+   "finisher": {
+    "name": "Cataclysm",
+    "text": "Shatters wards (+75% ward damage) for 1.45x + 0.50x/Res AoE damage and inflicts [Scorch] + [Silenced] (1t)."
+   }
+  },
+  {
+   "id": "19_the_sun",
+   "title": "XIX. The Sun",
+   "aura": "All allies gain +10% outgoing damage and +10% healing in lit/open rooms.",
+   "catalyst": "Breaking a [Ward] or landing a [Tethered]/burn hit grants +1 Resonance and bolsters allies.",
+   "finisher": {
+    "name": "Solar Surge",
+    "text": "Cleanses negative tags on party, grants [Bolstered] + [Ward] (0.90x + 0.30x/Res), and blasts foes for 1.10x + 0.35x/Res."
+   }
+  },
+  {
+   "id": "20_judgement",
+   "title": "XX. Judgement",
+   "aura": "When below 50% HP, gain +15% damage/healing and +1 Resonance on next trigger.",
+   "catalyst": "Triggering a Slot-4 reaction or [Scorch]/[Marked] hit grants +1 Resonance and 15 Spirit.",
+   "finisher": {
+    "name": "Final Reckoning",
+    "text": "Deals 1.15x + 0.38x/Res AoE damage, cleanses self debuffs, and restores 0.85x + 0.30x/Res HP/Ward."
+   }
+  },
+  {
+   "id": "21_the_world",
+   "title": "XXI. The World",
+   "aura": "Grants +8% to all resistances and +8% to all outgoing damage/healing.",
+   "catalyst": "Any status combo ([Sunder] + [Bleed]/[Burn]/[Tethered]) grants +1 Resonance and 10 HP/Spirit.",
+   "finisher": {
+    "name": "Worldbreaker",
+    "text": "Full-room tremor dealing 1.10x + 0.35x/Res damage, knocking [Prone] (1t), and granting party [Ward] (0.85x + 0.30x/Res)."
+   }
+  }
+ ]
+}

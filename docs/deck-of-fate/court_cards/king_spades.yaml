@@ -1,0 +1,71 @@
+card_id: king_spades
+title: King of Spades
+suit: spades
+rank: king
+world_perks:
+  - armor_pen_crits
+  - duel_authority
+skills:
+  - skill_id: kings_decree_spades
+    name: King's Decree
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: on_crit_trigger
+    coefficient: 0.20
+    tags_applied: ["[Bleed]"]
+    aspect_a_mod: null
+    aspect_b_mod: null
+    sovereign_evolution_name: null
+    sovereign_evolution_mod: null
+  - skill_id: sever
+    name: Sever
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 12
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: deal_physical
+    coefficient: 0.90
+    tags_applied: []
+    bonus_condition:
+      target_has_any_tag: ["[Bleed]", "[Chill]"]
+      multiplier: 1.25
+    aspect_a_mod: "Aspect of the Razor: Consumes all [Bleed] stacks for +0.22x burst physical damage per stack."
+    aspect_b_mod: "Aspect of the North Wind: Grants +10% critical strike chance against [Chill] targets."
+    sovereign_evolution_name: Rift Sever
+    sovereign_evolution_mod: "If Sever kills a target or shatters a [Ward], it immediately strikes a second enemy in the room at 0 Spirit cost."
+  - skill_id: gale_cleave
+    name: Gale Cleave
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 22
+    cooldown_ticks: 6
+    priority_tier: 3
+    primitive: cleave_room
+    max_targets: 2
+    coefficient: 1.05
+    tags_applied: ["[Chill]"]
+    aspect_a_mod: "Aspect of the Razor: Applies 1 stack of [Bleed] to the primary target."
+    aspect_b_mod: "Aspect of the North Wind: Applies +1 additional stack of [Chill] to all targets hit."
+    sovereign_evolution_name: null
+    sovereign_evolution_mod: null
+  - skill_id: arterial_echo
+    name: Arterial Echo
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 3
+    primitive: on_tag_proc_trigger
+    trigger_condition:
+      target_tag: "[Bleed]"
+      min_stacks: 5
+    coefficient: 0.45
+    tags_applied: []
+    aspect_a_mod: null
+    aspect_b_mod: null
+    sovereign_evolution_name: null
+    sovereign_evolution_mod: null

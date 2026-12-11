@@ -1,0 +1,33 @@
+arcana_id: 11_justice
+title: "XI. Justice"
+lead_suit: spades
+role: offense
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 1.35
+  per_res_dmg_mult: 0.45
+  base_sustain_mult: 0.45
+  per_res_sustain_mult: 0.15
+  control_weight: 0.60
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Targets with [Sunder] or [Marked] suffer -10% evasion and -10% ward strength."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Landing a crit or interrupting a telegraph grants +1 Resonance and refreshes [Marked] or [Sunder]."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Scale of Ruin"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: ward_shred_strike
+  tags_applied: ['[Sunder]', '[Marked]']
+  description: "Deals 1.35x + 0.45x/Res damage (+35% if target has 2+ tags) and strips enemy wards."

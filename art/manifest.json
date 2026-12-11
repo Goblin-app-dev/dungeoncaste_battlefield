@@ -1,0 +1,1077 @@
+{
+  "angry-goose": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5c91f239a7d5a14f"
+  },
+  "arachnos-edge": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "816e89db0653ffa0"
+  },
+  "arachnos-lair": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "62550bf3dd3b5f8b"
+  },
+  "arachnos-pool": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "30bb2fda27e0b180"
+  },
+  "arachnos-threads": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a55fac79a51df0e5"
+  },
+  "armory": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "544c0836491b7ae4"
+  },
+  "armourer": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "679fe09409d50d87"
+  },
+  "baker": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "26b9d8b0df45a33d"
+  },
+  "bakery": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3348a03f0489344e"
+  },
+  "barley-beetle": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "f0926808ebdbdc25"
+  },
+  "blackwater-snake": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c0a58e05ac237f6e"
+  },
+  "broken-nose": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "86efa266c271c05f"
+  },
+  "broken-thing": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3c59a7e710707321"
+  },
+  "brown-bear": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "8ca20c80789c9a08"
+  },
+  "caged-scribe": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a159cc21e174ca7a"
+  },
+  "caged-terror": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "baba5699dbd1119e"
+  },
+  "calib-aqueduct": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5665677ed19a953a"
+  },
+  "calib-cell": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "56b7324cd422c3d4"
+  },
+  "calib-cistern": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "484c87183a7a526d"
+  },
+  "calib-gallery": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "653ecd3aed96e69d"
+  },
+  "calib-sluice": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "55c5c08c302e1a20"
+  },
+  "calib-sump": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "07e4557c344ace0e"
+  },
+  "calib-vault": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "cad6fbe1df9db6ed"
+  },
+  "calib-vestibule": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5d58b60771aaf98b"
+  },
+  "carrion-vulture": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "98126494d195be20"
+  },
+  "castle-champion": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "514788204f943a16"
+  },
+  "cave-centipede": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6fe9ca869891524a"
+  },
+  "cave-lizard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3b05bec5103846bf"
+  },
+  "cave-roach": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "14b2e59cbecdc755"
+  },
+  "cellar": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "28f0b39fd401d261"
+  },
+  "cellar-wraith": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ee91c09ed43dfe5c"
+  },
+  "chapel": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "46dcfd32c60f4927"
+  },
+  "dark-curls": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9a7e3c4c09875391"
+  },
+  "dark-horseman": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3b820444d78c964d"
+  },
+  "deep-centipede": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6546cb436b47aa7c"
+  },
+  "drain-beetle": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "0eeb495d4be571bf"
+  },
+  "drain-hag": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b1a049f9b02039fb"
+  },
+  "drow-champion": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c69ec48fb7498413"
+  },
+  "drow-mage": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "cb0c626ef8f3286f"
+  },
+  "drow-priestess": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "94e3a5aa513367fe"
+  },
+  "drow-slaver": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "21c70468d7b96269"
+  },
+  "drow-warrior": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "f6f311f78e6c41da"
+  },
+  "drow-weaponsmaster": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "858607e2f154d9fa"
+  },
+  "dump": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "20f2abc56ea57b96"
+  },
+  "dwarf-miner": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "d5d796c6e80f3344"
+  },
+  "dwarf-sentry": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "91157460a458e528"
+  },
+  "dwarf-surgeon": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5544ff758546ad00"
+  },
+  "east-gate": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "75eda99c7fe759ed"
+  },
+  "east-guard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "35de221acfacf4a9"
+  },
+  "elstar": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9c86504d0f19e5e5"
+  },
+  "forked-beard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "4425b055187cbf4e"
+  },
+  "garden-golem": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "7fa9e07af79db130"
+  },
+  "gatehouse": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "19d54412b0c78758"
+  },
+  "general-store": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "63f2f9061b6c474d"
+  },
+  "ghoul": {
+    "style": "v1",
+    "seed": 2,
+    "prompt": "f6c192c6c3b6f450"
+  },
+  "giant-spider": {
+    "style": "v1",
+    "seed": 2,
+    "prompt": "8292d845432219a2"
+  },
+  "gleaner": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5ea5b8870e554df7"
+  },
+  "goblin-archer": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "1e58a66d87b4078e"
+  },
+  "goblin-drummer": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "cf48515445468404"
+  },
+  "goblin-lieutenant": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "249680e698eb6da0"
+  },
+  "goblin-scout": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "18b536d10c061e94"
+  },
+  "goblin-warlord": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6789bb917a14392d"
+  },
+  "grain-rat": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "e245bd767be53641"
+  },
+  "graveyard-end": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "8514b909d2d29928"
+  },
+  "graveyard-north": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b5a8b00b1c823be0"
+  },
+  "graveyard-road": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "4ad66f28c67cf178"
+  },
+  "grey-braid": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "fdd72f1541d55644"
+  },
+  "grey-fox": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "13a71064403065ce"
+  },
+  "grey-wanderer": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b7c1335223ff12c6"
+  },
+  "grubby-inn": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5ee46307ad424400"
+  },
+  "hall": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "46d6163082f224a0"
+  },
+  "haon-cabin": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6ced1d278c59d8a9"
+  },
+  "haon-cabin-yard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9e9688df97b05ddb"
+  },
+  "haon-cave": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "67163ad8b1c59c73"
+  },
+  "haon-clearing": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5d42d262b287347a"
+  },
+  "haon-dense": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "71f6567e2b5458cd"
+  },
+  "haon-edge": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "d6010e3010c64751"
+  },
+  "haon-fallen": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9490cc345ebb559a"
+  },
+  "haon-field": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "295916c9e855954e"
+  },
+  "haon-lake": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "55f15a8f32d2b359"
+  },
+  "haon-oak": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "40bdbb849b981462"
+  },
+  "haon-oak-top": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "cec04955d0474c7e"
+  },
+  "haon-path": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "970be72f8cd9ecaf"
+  },
+  "haon-trail": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "78f7bc62a814a016"
+  },
+  "headless-watchman": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "8a0d86236f43a86c"
+  },
+  "hill-giant": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "1883378156fceb05"
+  },
+  "hobgoblin-reaver": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a6ccf444cab8df6e"
+  },
+  "hollow-spider": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b6ecdadd4f437670"
+  },
+  "hunter-spider": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "59cc11d41339d392"
+  },
+  "inn-bar": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "43709ddb854cdb30"
+  },
+  "inn-hall": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "07b17f1d993fa0ab"
+  },
+  "innkeeper": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5a449d326c3c76b6"
+  },
+  "jagged-wyvern": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c3723de282a5546d"
+  },
+  "kobold-trapper": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "02d300ff9ae2019e"
+  },
+  "like-forest": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9472550e2e0e749f"
+  },
+  "like-hall": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ed9ff7048fdb720f"
+  },
+  "like-ruins": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a42d6e0f2921e8ed"
+  },
+  "like-sewer": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "dc3fa0bf4444efe3"
+  },
+  "like-street": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c9f43da9a6130b6a"
+  },
+  "like-tunnel": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a51b248a57ef04ee"
+  },
+  "log-badger": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b4e9320efd6c34cf"
+  },
+  "lost-warrior": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "17c5cead14f7fd11"
+  },
+  "low-hood": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "407815b7bad59ea0"
+  },
+  "mad-hare": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "d181b39d5d45c74d"
+  },
+  "many-eyed-overseer": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "41064f622029da2a"
+  },
+  "mapmaker": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "fd99a9e05c20d099"
+  },
+  "market": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "7cdc6deafac5b519"
+  },
+  "matron-who-remembers": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "bbcdd4aefe12f461"
+  },
+  "miden-alcove": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "23d5db1d3535aed8"
+  },
+  "miden-ambush": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "29328c857249e199"
+  },
+  "miden-carnage": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b83d34ba9e01f5e5"
+  },
+  "miden-crossroads": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "e45a608c21180b8d"
+  },
+  "miden-dark": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a577d845d81807d3"
+  },
+  "miden-dead-end": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "92407421d899189f"
+  },
+  "miden-deep": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "69935d0a74d98cec"
+  },
+  "miden-hq": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "952e8c6e3442d203"
+  },
+  "miden-inn": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "e9f73b2ebcf90836"
+  },
+  "miden-mud": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "709778a209a00d7e"
+  },
+  "miden-trail": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "30e647cae30cc20e"
+  },
+  "miden-tunnel": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "8aea95b682b8703d"
+  },
+  "mine-bones": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "42932cbd182f678d"
+  },
+  "mine-cave": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "815fade024279464"
+  },
+  "mine-chamber": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "647e30a3cadac906"
+  },
+  "mine-end": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b9e604750f7ab670"
+  },
+  "mine-fire": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "161bd156a21cceb7"
+  },
+  "mine-great": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "dd4bfb5e01f039af"
+  },
+  "mine-hole": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "58b844fb5ee88007"
+  },
+  "mine-light": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6a2ae3968c7b3a86"
+  },
+  "mine-many": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "64fccf946ca0cecd"
+  },
+  "mine-path": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "188a8c14ba8b8ec6"
+  },
+  "mine-troll": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9a6993d52ddc35ce"
+  },
+  "mine-tunnel": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "dd81651b5b1f505a"
+  },
+  "mist-handmaiden": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ae513f4d3a4bdc62"
+  },
+  "oak-bobcat": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a1859ae0db693915"
+  },
+  "old-buck": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "7f57991dee9b19b2"
+  },
+  "old-warden": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "2dc8fb4fba601581"
+  },
+  "orc-barrier": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "1f24c8c6b6baa4ea"
+  },
+  "orc-cage": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "f56931baaccd1898"
+  },
+  "orc-cave-mouth": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5d531dd49b57ccfa"
+  },
+  "orc-chief": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "273a283ae7a04c40"
+  },
+  "orc-clearing": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "f301edebbba953b1"
+  },
+  "orc-digger": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "352c9654d30593f9"
+  },
+  "orc-fork": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5c7109255a071cd0"
+  },
+  "orc-hall": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3800494cd236dac2"
+  },
+  "orc-hunter": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "25bb55db672969ea"
+  },
+  "orc-lab": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ae93221e47933505"
+  },
+  "orc-rock": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9442b126c29206d2"
+  },
+  "orc-shaman": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "114b2c6431ce218e"
+  },
+  "orc-sick": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6be3e9ff3a565e53"
+  },
+  "orc-smooth": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "2ad46a48436d6bc9"
+  },
+  "orc-study": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "4dbaba9e98aecfa5"
+  },
+  "orc-theatre": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "f1ea1d246b0854bb"
+  },
+  "orc-throne": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "10256a7c18eb6553"
+  },
+  "outfitter": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "d64424645b0de2d1"
+  },
+  "pale-lemure": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "8327e38a6f752ef7"
+  },
+  "patient-chest": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "0ed0420a6be515bb"
+  },
+  "pillbug": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b10c7aeaeaa57b2a"
+  },
+  "pipe-homunculus": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "18bd43c3abf12a8e"
+  },
+  "plains-cross": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "29fdebd6589412b6"
+  },
+  "plains-worg": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "f0e223a9a40e53c7"
+  },
+  "portal-room": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b70e24770c069464"
+  },
+  "priest": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c1feedd10da50509"
+  },
+  "queen-spider": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c330a6002db18701"
+  },
+  "queen-under-stone": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "82b2b225486c99f3"
+  },
+  "rock-viper": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "307e75012af53252"
+  },
+  "roof-howler": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "93dd14aef6374171"
+  },
+  "sand-lizard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "370518c87ef733aa"
+  },
+  "scholar": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5a0b99ef9c185ef8"
+  },
+  "sewer-grand": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "de53ca74d669021c"
+  },
+  "sewer-junction": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6f833a5f1fdf35d6"
+  },
+  "sewer-ledge": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "4ddb475a888c124d"
+  },
+  "sewer-mud": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "148d2c4425b8c3c7"
+  },
+  "sewer-mudhole": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "4643d7c8b3144be4"
+  },
+  "sewer-passage": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "16058fd8a60abc1a"
+  },
+  "sewer-pool": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ef728cd2d094f69f"
+  },
+  "sewer-quiet": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "262899a1c493c61e"
+  },
+  "sewer-store": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5eec7808d81f4563"
+  },
+  "sewer-valves": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "1edd01a4a9a2ca44"
+  },
+  "sewer-watery": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "637322028dcda8a8"
+  },
+  "sewer-well": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "15366bef0abc9a70"
+  },
+  "skeleton": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "45829d9b506e3440"
+  },
+  "split-brow": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "1a4c6284b11250b2"
+  },
+  "stag-beetle": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c2000792736ee3a3"
+  },
+  "stranger-woodcutter": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "19764715b595c740"
+  },
+  "straw-dummy": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "f8e5b7c323a60e27"
+  },
+  "straw-scribe": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "1c3f686bad6fae4b"
+  },
+  "stray-dog": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "b3620edef5d0df4a"
+  },
+  "street-east": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a2094185f8175ba0"
+  },
+  "street-east-end": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "df82dd68886fb053"
+  },
+  "street-west": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "71f8dc7d7fbc21af"
+  },
+  "street-west-end": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "fa230fe75e308206"
+  },
+  "teller": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5f05a6c020077c1f"
+  },
+  "temple": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "d1d5ed726e1807f5"
+  },
+  "temple-altar": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ab1c5609a55d5f93"
+  },
+  "temple-sentinel": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "339b21a6c5253d5d"
+  },
+  "temple-square": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "d75341d3ce361fcc"
+  },
+  "thalos-lamia": {
+    "style": "v1",
+    "seed": 5,
+    "prompt": "1ee415a09a762a1e"
+  },
+  "trainer": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "e26dc3458c294d4f"
+  },
+  "training-pen": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "dd14d6526d05bd28"
+  },
+  "training-store": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "411f3b08dbde64f4"
+  },
+  "training-yard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6e063daa1e98a57e"
+  },
+  "tunnel-wurm": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "7503fb3d00c51aab"
+  },
+  "twisted-orc": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "959da199d8ffc26e"
+  },
+  "two-headed-jones": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "8e8f0b7a4b69d32f"
+  },
+  "upper": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "361648a7700b1714"
+  },
+  "valve-keeper": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "349a0fafb5184435"
+  },
+  "velvet-mite": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "9e7f3b13256a4023"
+  },
+  "vinegaroon": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "5eb809a7ef454a90"
+  },
+  "weapon-shop": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ce14191c0f2035f3"
+  },
+  "weaponsmith": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "c224ff370c8fd2ff"
+  },
+  "web-runner": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "23bcaf0ae1378d50"
+  },
+  "west-gate": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "841cec8eaed547de"
+  },
+  "west-guard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3ffe80deade3f729"
+  },
+  "world-map": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a516640503687c20"
+  },
+  "zombie": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "4c2e2a807d67f2a4"
+  }
+}

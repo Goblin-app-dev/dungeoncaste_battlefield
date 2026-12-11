@@ -1,0 +1,33 @@
+arcana_id: 04_the_emperor
+title: "IV. The Emperor"
+lead_suit: diamonds
+role: sustain_control
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 0.95
+  per_res_dmg_mult: 0.30
+  base_sustain_mult: 1.00
+  per_res_sustain_mult: 0.35
+  control_weight: 0.45
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Room allies gain +12% physical/fire mitigation and threat stability."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Applying [Sunder], [Rooted], or [Vengeance] grants +1 Resonance and +8% armor for 2 ticks."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Sovereign Mandate"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: cleave_room
+  tags_applied: ['[Sunder]', '[Marked]', '[Ward]']
+  description: "Slams room foes for 0.95x + 0.30x/Res damage, applies [Sunder] + [Marked], and grants party [Ward] (1.00x + 0.35x/Res)."

@@ -1,0 +1,65 @@
+card_id: jack_spades
+title: Jack of Spades
+suit: spades
+rank: jack
+world_perks:
+  - disarm_traps
+  - read_telegraphs_through_blind
+skills:
+  - skill_id: jacks_gambit_spades
+    name: Jack's Gambit
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: modify_stat_aura
+    coefficient: 0.10
+    aura_effect:
+      target: self
+      stat: evasion_chance
+      value: 0.10
+    tags_applied: []
+  - skill_id: shadow_lunge
+    name: Shadow Lunge
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 2
+    priority_tier: 2
+    primitive: blink_behind
+    coefficient: 0.80
+    lone_card_bonus_mult: 1.15
+    lone_card_cd_reduction: 1
+    tags_applied: ["[Shrouded]"]
+    tag_target: self
+    tag_duration_ticks: 1
+    aspect_a_mod: "Aspect of the Duelist: Grants +15% critical strike chance on your next strike."
+    aspect_b_mod: "Aspect of the Zephyr: Can cross 1 exit into an adjacent room without triggering exit traps."
+  - skill_id: riposte
+    name: Riposte
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 18
+    cooldown_ticks: 6
+    priority_tier: 1
+    primitive: interrupt_telegraph
+    coefficient: 0.65
+    tags_applied: ["[Parrying]", "[Bleed]"]
+    parry_duration_ticks: 1
+    counter_bleed_stacks: 2
+    aspect_a_mod: "Aspect of the Duelist: Reflects 60% of negated melee damage back at the attacker."
+    aspect_b_mod: "Aspect of the Zephyr: Advances your Balance by 0.25s upon successful deflection."
+    sovereign_evolution_name: Phantom Riposte
+    sovereign_evolution_mod: "Riposte automatically triggers a free Shadow Lunge counterattack upon a successful parry."
+  - skill_id: slipstream
+    name: Slipstream
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 2
+    primitive: on_dodge_or_parry_trigger
+    coefficient: 1.00
+    cooldown_reduction_ticks: 1
+    tags_applied: []

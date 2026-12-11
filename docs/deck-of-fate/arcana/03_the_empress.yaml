@@ -1,0 +1,33 @@
+arcana_id: 03_the_empress
+title: "III. The Empress"
+lead_suit: hearts
+role: sustain_control
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 0.70
+  per_res_dmg_mult: 0.20
+  base_sustain_mult: 1.25
+  per_res_sustain_mult: 0.45
+  control_weight: 0.45
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Party [Ward] shields and healing received increase by +12%."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Healing or shielding a [Rooted] or [Bolstered] ally grants +1 Resonance and a 0.25x [Ward]."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Verdant Bastion"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: grant_party_ward
+  tags_applied: ['[Ward]', '[Rooted]']
+  description: "Grants party a [Ward] (1.25x + 0.45x/Res), deals 0.70x + 0.20x/Res earth/water pulse, and roots primary foe (2t)."

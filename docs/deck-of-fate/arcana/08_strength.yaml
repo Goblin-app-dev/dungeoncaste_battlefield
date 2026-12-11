@@ -1,0 +1,33 @@
+arcana_id: 08_strength
+title: "VIII. Strength"
+lead_suit: clubs
+role: offense
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 1.35
+  per_res_dmg_mult: 0.45
+  base_sustain_mult: 0.55
+  per_res_sustain_mult: 0.20
+  control_weight: 0.50
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "[Vengeance] max stacks +1 and incoming heavy hit damage reduced by 12%."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Gaining [Vengeance] or applying [Burn]/[Sunder] grants +1 Resonance and +10% crit chance (2t)."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Unbroken Might"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: consume_tag_burst
+  tags_applied: ['[Prone]', '[Bolstered]']
+  description: "Consumes [Vengeance] for 1.35x + 0.45x/Res burst, knocks [Prone] (1t), and grants [Bolstered] (2 stacks)."

@@ -1,0 +1,33 @@
+arcana_id: 02_the_high_priestess
+title: "II. The High Priestess"
+lead_suit: hearts
+role: sustain_control
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 0.75
+  per_res_dmg_mult: 0.25
+  base_sustain_mult: 1.15
+  per_res_sustain_mult: 0.40
+  control_weight: 0.50
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Allies in room gain +10% Spirit regen and +10% resist to [Silenced] and [Blind]."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Applying [Tethered] or [Chill] grants +1 Resonance and restores 12 HP to lowest-HP ally."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Tidal Sanctuary"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: heal_party
+  tags_applied: ['[Bolstered]', '[Chill]']
+  description: "Heals party for 1.15x + 0.40x/Res, applies [Bolstered] (2 stacks), and inflicts [Chill] on room foes."

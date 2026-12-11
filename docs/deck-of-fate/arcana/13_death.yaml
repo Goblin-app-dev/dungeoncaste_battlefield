@@ -1,0 +1,33 @@
+arcana_id: 13_death
+title: "XIII. Death"
+lead_suit: spades
+role: offense
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 1.55
+  per_res_dmg_mult: 0.55
+  base_sustain_mult: 0.35
+  per_res_sustain_mult: 0.10
+  control_weight: 0.50
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Enemies below 40% HP in the room take +12% damage from your attacks."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Consuming [Bleed] or [Burn] stacks grants +1 Resonance and deals 0.25x splash damage."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Final Severance"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: execute_bonus
+  tags_applied: ['[Bleed]', '[Burn]']
+  description: "High-execution strike (1.55x + 0.55x/Res; +50% below 35% HP) applying [Bleed] and [Burn]."

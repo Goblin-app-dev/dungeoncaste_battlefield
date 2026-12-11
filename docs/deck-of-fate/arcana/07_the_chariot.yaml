@@ -1,0 +1,33 @@
+arcana_id: 07_the_chariot
+title: "VII. The Chariot"
+lead_suit: spades
+role: offense
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 1.40
+  per_res_dmg_mult: 0.45
+  base_sustain_mult: 0.50
+  per_res_sustain_mult: 0.20
+  control_weight: 0.50
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Moving rooms or breaking guards grants +12% tempo and +8% damage for 2 ticks."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Applying [Bleed], [Burn], or [Sunder] grants +1 Resonance and advances Balance by 0.20s."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Relentless Charge"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: charge_room
+  tags_applied: ['[Prone]', '[Ward]']
+  description: "Deals 1.40x + 0.45x/Res physical/fire damage, inflicts [Prone] (1t), and grants a [Ward] (0.50x + 0.20x/Res)."

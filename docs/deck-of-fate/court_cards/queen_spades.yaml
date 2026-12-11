@@ -1,0 +1,69 @@
+card_id: queen_spades
+title: Queen of Spades
+suit: spades
+rank: queen
+world_perks:
+  - detect_hidden_traps
+  - sense_wind_trails
+skills:
+  - skill_id: queens_presence_spades
+    name: Queen's Presence
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: modify_stat_aura
+    coefficient: 0.15
+    aura_effect:
+      target: enemies_in_room
+      stat: balance_delay_seconds
+      value: 0.15
+    tags_applied: []
+  - skill_id: frost_lash
+    name: Frost Lash
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 1
+    priority_tier: 3
+    primitive: deal_elemental
+    element: air_frost
+    coefficient: 0.80
+    lone_card_bonus_mult: 1.15
+    tags_applied: ["[Chill]"]
+    conditional_tag:
+      if_target_has: "[Chill]"
+      apply: "[Silenced]"
+      duration_ticks: 1
+    aspect_a_mod: "Aspect of Stillness: Reduces target accuracy by 10% for 2 ticks."
+    aspect_b_mod: "Aspect of the Scythe: Target takes +15% [Bleed] tick damage while chilled."
+  - skill_id: rime_squall
+    name: Rime Squall
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 24
+    cooldown_ticks: 7
+    priority_tier: 2
+    primitive: spawn_room_hazard
+    hazard_id: rime_squall_storm
+    duration_ticks: 3
+    coefficient: 0.35
+    tags_applied: ["[Chill]"]
+    aspect_a_mod: "Aspect of Stillness: Inflicts [Blind] (1 tick) on all enemies in the room on tick 3."
+    aspect_b_mod: "Aspect of the Scythe: Deals +0.15x bonus damage per tick to targets with [Bleed]."
+    sovereign_evolution_name: Absolute Zero
+    sovereign_evolution_mod: "Rime Squall freezes any enemy reaching 3 [Chill] stacks for 1 tick, bypassing up to 2 ticks of [Control Immunity]."
+  - skill_id: shatter_counter
+    name: Shatter Counter
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 3
+    primitive: restore_spirit
+    trigger_condition:
+      room_enemy_gains_any_tag: ["[Silenced]", "[Stunned]"]
+    coefficient: 0.14
+    flat_spirit_restore: 14
+    tags_applied: []

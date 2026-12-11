@@ -1,0 +1,33 @@
+arcana_id: 15_the_devil
+title: "XV. The Devil"
+lead_suit: diamonds
+role: offense
+parity_budget:
+  baseline_at_3_resonance: 2.40
+  max_at_5_resonance: 3.20
+  base_dmg_mult: 1.40
+  per_res_dmg_mult: 0.45
+  base_sustain_mult: 0.45
+  per_res_sustain_mult: 0.15
+  control_weight: 0.55
+apex_1_aura:
+  unlock_level: 25
+  primitive: modify_stat_aura
+  description: "Enemies with [Sunder] or [Bleed] suffer -15% healing received and +12% crit damage taken."
+apex_2_catalyst:
+  unlock_level: 25
+  cooldown_ticks: 2
+  grants_resonance: 1
+  overcharge_spirit_at_lvl_46: 5
+  primitive: grant_resonance
+  description: "Hitting a [Rooted], [Marked], or [Bleed] target grants +1 Resonance and deals 0.30x bonus damage."
+apex_3_finisher:
+  unlock_level: 40
+  name: "Iron Shackles"
+  min_resonance: 3
+  max_resonance: 5
+  cooldown_ticks: 12
+  priority_tier: 4
+  primitive: drain_spirit
+  tags_applied: ['[Rooted]', '[Sunder]']
+  description: "Deals 1.40x + 0.45x/Res damage, inflicts [Rooted] (2t) + [Sunder], and drains 15 Spirit."

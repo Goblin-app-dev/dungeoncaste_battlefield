@@ -1,0 +1,117 @@
+import { addItem, inventoryQty, removeItem, spareQty } from '../models/character';
+import { COINS, buyPrice, money, sellPrice } from '../models/gear';
+import type { GameObject, GameState, ItemDefinition, World } from '../models/types';
+import { visibleObjects } from '../models/world';
+import { draughtPercent } from './combat';
+import { gearText, joinList } from './describe';
+import { resolveTarget } from './keywords';
+import { itemToTarget } from './targets';
+
+/** Buying and selling. Anyone in the world with a `shop` does it, and prices are in models/gear.ts. */
+export type TradeVerb = 'buy' | 'sell' | 'value';
+
+/** How far above the buyer's level the gear on show goes, and how many pieces for each slot. */
+const ABOVE = 2;
+const EACH = 3;
+const SORTS = ['light', 'medium', 'heavy', 'small', 'large'];
+/** The most of one thing in one go. */
+const MOST = 50;
+
+export const purse = (state: GameState) => inventoryQty(state.character, COINS);
+
+export function shopsHere(world: World, state: GameState): GameObject[] {
+  return visibleObjects(world, state, state.locationId).filter((object) => object.shop);
+}
+
+/** Plain gear around the buyer's level, so a shop grows with them and is never a wall of old swords. */
+export function shopStock(world: World, state: GameState, keeper: GameObject): ItemDefinition[] {
+  const { level } = state.character;
+  const goods = (keeper.shop?.goods ?? []).flatMap((id) => world.items[id] ?? []);
+  const strengths = goods
+    .filter((item) => item.level !== undefined && item.level <= level + ABOVE)
+    .sort((a, b) => a.level! - b.level!)
+    .slice(-2);
+  const gear = (keeper.shop?.slots ?? []).flatMap((slot) => {
+    const sold = Object.values(world.items)
+      .filter((item) => item.slot === slot && (item.source === 'shop' || item.source === 'both'))
+      .filter((item) => (item.level ?? 1) <= level + ABOVE)
+      .sort((a, b) => (a.level ?? 1) - (b.level ?? 1));
+    // Where there are kinds or sizes, the best of each; elsewhere the last few.
+    const sorts = [...new Set(sold.flatMap((item) => item.kind ?? item.size ?? []))];
+    const kinded = sorts.sort((a, b) => SORTS.indexOf(a) - SORTS.indexOf(b)).flatMap((sort) => sold.filter((item) => (item.kind ?? item.size) === sort).slice(-1));
+    return [...kinded, ...sold.filter((item) => !item.kind && !item.size).slice(-EACH)];
+  });
+  return [...strengths, ...goods.filter((item) => item.level === undefined), ...gear];
+}
+
+/** What a player could sell here: spare, and worth something. */
+export function sellable(world: World, state: GameState): ItemDefinition[] {
+  return state.character.inventory
+    .filter((entry) => !entry.outcasteBound)
+    .flatMap((entry) => world.items[entry.itemId] ?? [])
+    .filter((item) => sellPrice(item) > 0 && spareQty(state.character, item) > 0);
+}
+
+/** What something to eat or drink does, in a few words. Nothing for anything else. */
+export function goodsText(state: GameState, { food, draught, level }: ItemDefinition): string | undefined {
+  if (food) return `heal ${food.times} times as fast for ${food.beats} beats`;
+  if (!draught) return undefined;
+  return 'spirit' in draught ? `+${draught.spirit} spirit` : `+${draughtPercent(state, level)}% health`;
+}
+
+/** "3 loaves" is three of them, and "loaf" is one. */
+function counted(asked: string): [number, string] {
+  const [, number, words] = /^(\d+) (.+)$/.exec(asked) ?? [];
+  return words ? [Number(number), words] : [1, asked];
+}
+
+export function listGear(world: World, state: GameState, keeper: GameObject): string {
+  const stock = shopStock(world, state, keeper).map(
+    (item) => `${item.name} (${goodsText(state, item) ?? gearText(item)}), ${money(buyPrice(item))}`,
+  );
+  return `${keeper.name} has: ${stock.join('; ')}.`;
+}
+
+function named(words: string, items: ItemDefinition[]): ItemDefinition | string {
+  const found = resolveTarget(words, items.map(itemToTarget));
+  if (found.status === 'match') return items.find((item) => item.id === found.target.id)!;
+  return found.status === 'ambiguous'
+    ? `Which do you mean: ${joinList(found.candidates.map((each) => each.name))}?`
+    : '';
+}
+
+export function trade(world: World, state: GameState, verb: TradeVerb, asked: string): string {
+  const keepers = shopsHere(world, state);
+  if (keepers.length === 0) return 'There is no shop here.';
+  if (state.combat) return 'Not in the middle of a fight.';
+  const { character } = state;
+  const [count, words] = counted(asked);
+  if (count < 1 || count > MOST) return `From 1 to ${MOST} at a time.`;
+  const each = count > 1 ? `${count} of the` : 'the';
+
+  if (verb === 'buy') {
+    const item = named(words, keepers.flatMap((keeper) => shopStock(world, state, keeper)));
+    if (typeof item === 'string') return item || `Nobody here sells "${words}". Type list to see what there is.`;
+    const price = buyPrice(item) * count;
+    if (purse(state) < price) return `The price of ${each} ${item.shortName} is ${money(price)}, and you have ${money(purse(state))}.`;
+    removeItem(character, COINS, price);
+    addItem(character, item.id, count);
+    const use = item.food ? 'eat' : item.draught ? 'drink' : item.slot === 'weapon' ? 'wield' : 'wear';
+    return `You buy ${each} ${item.name} for ${money(price)}. Type ${use} ${item.shortName} to use it.`;
+  }
+
+  const carried = character.inventory.flatMap((entry) => world.items[entry.itemId] ?? []);
+  const item = named(words, carried);
+  if (typeof item === 'string') return item || `You are not carrying any "${words}".`;
+  if (verb === 'sell' && character.inventory.some((entry) => entry.itemId === item.id && entry.outcasteBound)) {
+    return 'Outcaste-bound items can only be kept in your personal vault or destroyed.';
+  }
+  const price = sellPrice(item) * count;
+  if (price === 0) return `Nobody here would give you anything for the ${item.shortName}.`;
+  if (verb === 'value') return `You would get ${money(price)} here for ${each} ${item.shortName}.`;
+  if (spareQty(character, item) < 1) return `You are using the ${item.shortName}. Remove it first.`;
+  if (spareQty(character, item) < count) return `You have only ${spareQty(character, item)} of the ${item.shortName} to sell.`;
+  removeItem(character, item.id, count);
+  addItem(character, COINS, price);
+  return `You sell ${each} ${item.name} for ${money(price)}.`;
+}

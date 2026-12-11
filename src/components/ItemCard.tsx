@@ -1,0 +1,100 @@
+import { gearText } from '../engine/describe';
+import { gearChanges } from '../engine/gearStats';
+import { goodsText } from '../engine/shop';
+import { buyPrice, sellPrice, wearTrouble } from '../models/gear';
+import type { GameState, ItemDefinition, World } from '../models/types';
+import { Coins } from './Coins';
+import { Dialog } from './Dialog';
+import { ItemIcon } from './Icons';
+
+interface ItemCardProps {
+  world: World;
+  state: GameState;
+  item: ItemDefinition;
+  /** Without it, the card only tells. */
+  onCommand?: (command: string) => void;
+  onClose: () => void;
+}
+
+/** Everything about one thing, and what putting it on or off would do to your numbers. */
+export function ItemCard({ world, state, item, onCommand, onClose }: ItemCardProps) {
+  const { character } = state;
+  const worn = item.slot !== undefined && character.equipment[item.slot] === item.id;
+  const inPlace = item.slot ? world.items[character.equipment[item.slot] ?? ''] : undefined;
+  const carried = character.inventory.some((entry) => entry.itemId === item.id);
+  const trouble = item.slot ? wearTrouble(character, item) : undefined;
+  const rows = item.slot && !trouble ? gearChanges(world, state, worn ? [item.slot] : [item]) : [];
+  const goods = goodsText(state, item);
+  const does = item.slot ? gearText(item) : goods;
+
+  return (
+    <Dialog className="item-card" labelledBy="item-card-title" onClose={onClose}>
+      <div className="item-card__head">
+        <ItemIcon item={item} size={44} className="item-card__icon" />
+        <h2 id="item-card-title">{item.name}</h2>
+      </div>
+      <p>{item.description}</p>
+      {does && (
+        <ul className="item-card__does">
+          {does.split(', ').map((each) => (
+            <li key={each}>{each}</li>
+          ))}
+        </ul>
+      )}
+      {sellPrice(item) > 0 && (
+        <p className="muted">
+          A shop gives <Coins amount={sellPrice(item)} />
+          {item.slot && (
+            <>
+              {' '}
+              and asks <Coins amount={buyPrice(item)} />
+            </>
+          )}
+          .
+        </p>
+      )}
+      {trouble && <p className="item-card__trouble">{trouble}</p>}
+      {item.slot && !trouble && (
+        <>
+          <h3>
+            {worn ? 'If you take it off' : inPlace ? `In place of ${inPlace.name}` : 'If you use it'}
+          </h3>
+          {rows.length === 0 ? (
+            <p className="muted">None of your numbers change.</p>
+          ) : (
+            <table className="changes">
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>
+                      {row.from} → {row.to}
+                    </td>
+                    <td className={row.better ? 'is-better' : 'is-worse'}>{row.by}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </>
+      )}
+      <div className="dialog__actions">
+        {onCommand && item.slot && carried && !trouble && (
+          <button
+            type="button"
+            className="is-primary"
+            onClick={() => {
+              onCommand(`${worn ? 'remove' : 'wear'} ${item.name.toLowerCase()}`);
+              onClose();
+            }}
+          >
+            {worn ? 'Take off' : item.slot === 'weapon' ? 'Wield' : 'Wear'}
+          </button>
+        )}
+        <button type="button" autoFocus onClick={onClose}>
+          Close
+        </button>
+      </div>
+    </Dialog>
+  );
+}

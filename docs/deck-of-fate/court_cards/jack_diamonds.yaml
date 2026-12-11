@@ -1,0 +1,63 @@
+card_id: jack_diamonds
+title: Jack of Diamonds
+suit: diamonds
+rank: jack
+world_perks:
+  - reduce_durability_wear_25pct
+  - bonus_salvage_yield_15pct
+skills:
+  - skill_id: jacks_gambit_diamonds
+    name: Jack's Gambit
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: modify_stat_aura
+    coefficient: 0.25
+    aura_effect:
+      target: self
+      stat: durability_loss_reduction
+      value: 0.25
+    tags_applied: []
+  - skill_id: shrapnel_snare
+    name: Shrapnel Snare
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 1
+    priority_tier: 2
+    primitive: deal_physical
+    coefficient: 0.80
+    lone_card_bonus_mult: 1.15
+    lone_card_cd_reduction: 1
+    balance_delay_seconds: 0.20
+    tags_applied: ["[Sunder]"]
+    aspect_a_mod: "Aspect of Sabotage: Interrupts 1-tick enemy finisher telegraphs on hit."
+    aspect_b_mod: "Aspect of the Broker: Restores 6 Spirit if target is already [Sunder] or [Marked]."
+    sovereign_evolution_name: Tectonic Minefield
+    sovereign_evolution_mod: "Shrapnel Snare leaves an active trap in the room that triggers a second time on the next enemy entry or strike."
+  - skill_id: brace_impact
+    name: Brace Impact
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 18
+    cooldown_ticks: 6
+    priority_tier: 1
+    primitive: reflect_damage_pct
+    coefficient: 0.50
+    duration_ticks: 1
+    grants_vengeance_per_hit: 1
+    tags_applied: ["[Vengeance]"]
+    aspect_a_mod: "Aspect of Sabotage: Applies 1 stack of [Sunder] to melee attackers while braced."
+    aspect_b_mod: "Aspect of the Broker: Converts stored [Vengeance] stacks into 5 Spirit/stack when Brace expires."
+  - skill_id: guardian_intercept
+    name: Guardian Intercept
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 1
+    primitive: intercept_ally_damage
+    coefficient: 0.25
+    tags_applied: ["[Marked]"]

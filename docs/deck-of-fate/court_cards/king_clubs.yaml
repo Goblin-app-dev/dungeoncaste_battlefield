@@ -1,0 +1,67 @@
+card_id: king_clubs
+title: King of Clubs
+suit: clubs
+rank: king
+world_perks:
+  - intimidate_npcs
+  - ignite_ancient_braziers
+skills:
+  - skill_id: kings_decree_clubs
+    name: King's Decree
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: modify_stat_aura
+    coefficient: 0.04
+    aura_effect:
+      target: self
+      stat: outgoing_damage_per_vengeance_stack
+      value: 0.04
+    tags_applied: []
+  - skill_id: cinder_smash
+    name: Cinder Smash
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 12
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: deal_elemental
+    element: fire
+    coefficient: 0.90
+    tags_applied: ["[Burn]"]
+    conditional_tag:
+      if_self_hp_below_pct: 0.70
+      apply_self: "[Vengeance]"
+    aspect_a_mod: "Aspect of the Pyre: Applies [Scorch] if target already has 3 stacks of [Burn]."
+    aspect_b_mod: "Aspect of the Berserker: Costs 0 Spirit while you have 4 or more stacks of [Vengeance]."
+  - skill_id: pyre_detonation
+    name: Pyre Detonation
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 22
+    cooldown_ticks: 6
+    priority_tier: 3
+    primitive: consume_tag_burst
+    consume_tag: "[Burn]"
+    coefficient: 0.45
+    aoe_room: true
+    tags_applied: []
+    aspect_a_mod: "Aspect of the Pyre: Applies 1 stack of [Scorch] to every enemy hit by the explosion."
+    aspect_b_mod: "Aspect of the Berserker: Grants +1 stack of [Vengeance] per target hit."
+    sovereign_evolution_name: Supernova Collapse
+    sovereign_evolution_mod: "Pyre Detonation leaves a 2-tick molten floor hazard applying 1 [Burn] to all enemies each heartbeat."
+  - skill_id: unyielding_will
+    name: Unyielding Will
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 3
+    primitive: on_tag_proc_trigger
+    trigger_condition:
+      self_gained_tag: "[Vengeance]"
+    coefficient: 0.08
+    flat_heal_per_stack: 8
+    tags_applied: []

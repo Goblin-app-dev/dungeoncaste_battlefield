@@ -1,0 +1,66 @@
+card_id: king_hearts
+title: King of Hearts
+suit: hearts
+rank: king
+world_perks:
+  - spirit_scaled_restoration
+  - royal_persuasion
+skills:
+  - skill_id: kings_decree_hearts
+    name: King's Decree
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: modify_stat_aura
+    coefficient: 0.15
+    aura_effect:
+      target: self
+      stat: heal_and_ward_spirit_ratio_bonus
+      value: 0.15
+    tags_applied: []
+  - skill_id: tide_surge
+    name: Tide Surge
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: deal_elemental
+    element: water
+    coefficient: 0.85
+    ally_cast_primitive: heal_target
+    ally_cast_coefficient: 0.90
+    tags_applied: ["[Bolstered]"]
+    aspect_a_mod: "Aspect of the Chalice: When cast on an ally, bounces to heal a second wounded ally for 50%."
+    aspect_b_mod: "Aspect of the Blood-Tide: Applies 1 stack of [Tethered] if target has no active link."
+  - skill_id: sympathetic_lance
+    name: Sympathetic Lance
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 22
+    cooldown_ticks: 6
+    priority_tier: 3
+    primitive: splash_tethered
+    coefficient: 1.10
+    non_propagating: true
+    bonus_condition:
+      target_has_tag: "[Tethered]"
+      damage_multiplier: 1.35
+      self_heal_pct: 0.40
+    tags_applied: []
+    aspect_a_mod: "Aspect of the Chalice: Converts 50% of self-healing from this skill into a party-wide pulse."
+    aspect_b_mod: "Aspect of the Blood-Tide: Splashes 30% non-propagating damage to all other [Tethered] enemies."
+    sovereign_evolution_name: Abyssal Deluge
+    sovereign_evolution_mod: "Sympathetic Lance strikes all [Tethered] enemies simultaneously at 85% effectiveness (non-propagating)."
+  - skill_id: overflow
+    name: Overflow
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 3
+    primitive: overheal_to_ward
+    coefficient: 0.50
+    tags_applied: ["[Ward]"]

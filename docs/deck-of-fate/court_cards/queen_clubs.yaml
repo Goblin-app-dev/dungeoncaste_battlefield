@@ -1,0 +1,66 @@
+card_id: queen_clubs
+title: Queen of Clubs
+suit: clubs
+rank: queen
+world_perks:
+  - clear_overgrown_passages
+  - ward_sanctuary_camps
+skills:
+  - skill_id: queens_presence_clubs
+    name: Queen's Presence
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: reflect_damage_pct
+    coefficient: 0.15
+    aura_effect:
+      target: allies_in_room
+      retaliatory_fire_coeff: 0.15
+    tags_applied: []
+  - skill_id: searing_brand
+    name: Searing Brand
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 1
+    priority_tier: 3
+    primitive: ward_shred_strike
+    element: fire
+    coefficient: 0.80
+    lone_card_bonus_mult: 1.15
+    ward_bonus_damage_pct: 0.50
+    tags_applied: ["[Scorch]"]
+    aspect_a_mod: "Aspect of the Hearth: Restores 8 Spirit when striking a [Scorch] target."
+    aspect_b_mod: "Aspect of Cinders: Applies 1 stack of [Burn] if the target had an active [Ward]."
+  - skill_id: blazing_ring
+    name: Blazing Ring
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 24
+    cooldown_ticks: 7
+    priority_tier: 2
+    primitive: spawn_room_hazard
+    hazard_id: blazing_ring_perimeter
+    duration_ticks: 3
+    coefficient: 0.35
+    flee_punish_coeff: 0.65
+    tags_applied: ["[Burn]"]
+    aspect_a_mod: "Aspect of the Hearth: Heals allies in the room for 0.20x per tick."
+    aspect_b_mod: "Aspect of Cinders: Breaking a [Ward] on a [Scorch] enemy spreads 1 [Burn] across the room."
+  - skill_id: hearth_ward
+    name: Hearth Ward
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 3
+    priority_tier: 1
+    primitive: on_low_hp_trigger
+    trigger_condition:
+      self_hp_below_pct: 0.35
+    consumes_tag: "[Vengeance]"
+    coefficient: 0.35
+    tags_applied: ["[Ward]"]
+    sovereign_evolution_name: Phoenix Pyre
+    sovereign_evolution_mod: "Hearth Ward no longer consumes your [Vengeance] stacks when granting its emergency [Ward]."

@@ -1,0 +1,62 @@
+card_id: king_diamonds
+title: King of Diamonds
+suit: diamonds
+rank: king
+world_perks:
+  - appraise_relics
+  - master_forging
+skills:
+  - skill_id: kings_decree_diamonds
+    name: King's Decree
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: modify_stat_aura
+    coefficient: 0.15
+    aura_effect:
+      target: self
+      stat: crit_chance_vs_sunder_or_marked
+      value: 0.15
+    tags_applied: []
+  - skill_id: crushing_blow
+    name: Crushing Blow
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 12
+    cooldown_ticks: 0
+    priority_tier: 3
+    primitive: deal_physical
+    coefficient: 0.90
+    tags_applied: ["[Sunder]"]
+    aspect_a_mod: "Aspect of the Anvil: Deals +35% bonus damage against [Prone] or [Rooted] targets."
+    aspect_b_mod: "Aspect of the Appraiser: Applies [Marked] if target already has 3 stacks of [Sunder]."
+  - skill_id: pinpoint_spike
+    name: Pinpoint Spike
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 22
+    cooldown_ticks: 6
+    priority_tier: 3
+    primitive: ward_shred_strike
+    coefficient: 1.05
+    pierces_ward: true
+    tags_applied: ["[Marked]"]
+    aspect_a_mod: "Aspect of the Anvil: Applies 1 additional stack of [Sunder]."
+    aspect_b_mod: "Aspect of the Appraiser: Refunds 15 Spirit if the target dies while [Marked]."
+    sovereign_evolution_name: Shatterpoint
+    sovereign_evolution_mod: "Pinpoint Spike detonates all [Sunder] stacks on critical hits for 0.30x armor-bypass damage per stack."
+  - skill_id: faultline_crit
+    name: Faultline Crit
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 3
+    priority_tier: 3
+    primitive: on_crit_trigger
+    trigger_condition:
+      target_has_tag: "[Sunder]"
+    coefficient: 0.50
+    tags_applied: ["[Prone]"]
+    cc_duration_ticks: 1

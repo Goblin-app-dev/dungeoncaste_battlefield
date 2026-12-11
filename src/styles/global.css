@@ -1,0 +1,164 @@
+/*
+ * The story is told in --font-page, a terminal's, buttons and lists are set in --font-ui, and what the
+ * system counts is in --font-machine. Colours are in themes.css, and only there.
+ */
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-700.woff2') format('woff2');
+}
+
+html {
+  font-size: var(--size);
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-page);
+  font-size: 1rem;
+  line-height: 1.55;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--chalk);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  font-family: var(--font-ui);
+  color: inherit;
+}
+
+/* What is pressed or chosen is the system's. What is typed to people is not. */
+button,
+select {
+  font-family: var(--font-machine);
+}
+
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea {
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--ink);
+  border: var(--edge) solid var(--rule-strong);
+  border-radius: calc(var(--radius) * 0.6);
+}
+
+button {
+  cursor: pointer;
+  background: var(--page-raised);
+  border: var(--edge) solid var(--rule-strong);
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 0.4rem 0.75rem;
+  transition: background 120ms, border-color 120ms;
+}
+
+button:hover:not(:disabled) {
+  background: var(--signal-wash);
+  border-color: var(--signal);
+}
+
+/* What is chosen, and the one thing most people came to press. */
+button.is-active,
+button.is-active:hover:not(:disabled),
+button.is-primary,
+button.is-primary:hover:not(:disabled) {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+}
+
+button.is-active *,
+button.is-primary * {
+  color: inherit;
+}
+
+button.is-primary {
+  font-weight: 600;
+}
+
+button.is-primary:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button:disabled {
+  background: transparent;
+  border-color: var(--rule);
+  border-style: dashed;
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.panel {
+  background: var(--page);
+  border: var(--edge) solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.muted {
+  color: var(--text-dim);
+}
+
+.faint {
+  color: var(--text-faint);
+}
+
+.tag {
+  font-family: var(--font-machine);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  border: 1px solid var(--rule);
+  padding: 0 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    /* Not a tiny duration: that would put a transition on every property. */
+    animation: none !important;
+    transition: none !important;
+  }
+}

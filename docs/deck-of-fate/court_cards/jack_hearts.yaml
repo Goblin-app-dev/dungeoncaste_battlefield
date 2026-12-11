@@ -1,0 +1,65 @@
+card_id: jack_hearts
+title: Jack of Hearts
+suit: hearts
+rank: jack
+world_perks:
+  - underwater_breathing
+  - npc_merchant_discounts
+skills:
+  - skill_id: jacks_gambit_hearts
+    name: Jack's Gambit
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: modify_stat_aura
+    coefficient: 0.15
+    aura_effect:
+      target: self
+      stat: tactical_spirit_cost_reduction
+      value: 0.15
+    tags_applied: []
+  - skill_id: riptide_ward
+    name: Riptide Ward
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 1
+    priority_tier: 3
+    primitive: grant_ward
+    coefficient: 0.75
+    ward_coefficient: 0.55
+    lone_card_bonus_mult: 1.15
+    lone_card_cd_reduction: 1
+    tags_applied: ["[Ward]"]
+    aspect_a_mod: "Aspect of Mist: Grants [Shrouded] (1 tick) when the ward is applied to an ally below 50% HP."
+    aspect_b_mod: "Aspect of Rebound: Increases strike damage by +0.15x and applies 1 stack of [Chill]."
+  - skill_id: undertow
+    name: Undertow
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 18
+    cooldown_ticks: 6
+    priority_tier: 2
+    primitive: pull_target
+    coefficient: 0.50
+    cleanses_on_ally: ["[Rooted]"]
+    tags_applied: ["[Shrouded]"]
+    aspect_a_mod: "Aspect of Mist: Grants 1 stack of [Bolstered] to pulled allies."
+    aspect_b_mod: "Aspect of Rebound: Deals 0.75x water damage and delays enemy Balance by 0.20s when pulling a foe."
+  - skill_id: mirror_pool
+    name: Mirror Pool
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 1
+    primitive: on_ward_break_trigger
+    coefficient: 0.45
+    flat_spirit_restore: 12
+    tags_applied: ["[Blind]"]
+    aspect_a_mod: null
+    aspect_b_mod: "Aspect of Rebound: Deals 0.45x water splash damage to the attacker when your [Ward] breaks."
+    sovereign_evolution_name: Tidal Reflection
+    sovereign_evolution_mod: "Mirror Pool immediately reforms 40% of the shattered [Ward] after splashing [Blind]."

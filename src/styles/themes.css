@@ -1,0 +1,177 @@
+/*
+ * Every colour in the game is here, and tests/themes.test.ts fails if one is written anywhere else.
+ * The same test works out the contrast of every pairing in every theme:
+ *   midnight, daylight   WCAG 2.2 AA: text 4.5 to 1, edges of controls 3 to 1
+ *   contrast             text 7 to 1, control edges 4.5 to 1
+ * Greys lean cool. None may be cream or brown.
+ */
+:root,
+:root[data-theme='midnight'] {
+  color-scheme: dark;
+
+  /* Grounds, from the back of the room forward (matte-obsidian Sci-Fi). */
+  --ink: #07090c;
+  --page: #0f1319;
+  --page-raised: #161c25;
+  --signal-wash: #152536;
+
+  /* Lines. `rule` only divides; `rule-strong` is the edge of something to press. */
+  --rule: #252f3d;
+  --rule-strong: #6f8096;
+
+  --chalk: #edf2f7;
+  --text: #dde4ee;
+  --text-dim: #a6b3c4;
+  --text-faint: #8e9cb0;
+
+  /* The system, the AI, speaking — calm muted CRT phosphor green, zero neon glow. */
+  --ai: #75cf94;
+  /* A monster in the room. */
+  --mob: #7f9ac4;
+
+  /* Whatever is chosen / SP & Focus azure. */
+  --signal: #58a6ff;
+  --signal-dim: #4f86b5;
+  --on-signal: #07111c;
+  --focus: #ffd75e;
+
+  /* 3-way HUD & combat separation: Green HP (>50%), Caution Yellow (25-50%), Soft Red (<25%), Gold XP, Copper-Bronze CR. */
+  --hit: #75cf94;
+  --caution: #f2df5c;
+  --blood: #ff7b7b;
+  --ally: #f0d26c;
+  --skill: #cdb7ff;
+  --crit: #ff9ed8;
+  --aid: #74e0da;
+  /* XP & Level (burnished gold) and Coins CR (metallic copper-bronze). */
+  --xp: #e8ad4a;
+  --copper: #d98254;
+  /* Money (legacy alias for gold highlights). */
+  --gold: #e8ad4a;
+
+  /* Glass, scrims, and subtle matte Sci-Fi accents. */
+  --glass: rgb(15 19 25 / 90%);
+  --glass-bar: rgb(11 14 19 / 92%);
+  --grid-dot: rgb(205 218 232 / 3.5%);
+  --ai-wash: rgb(117 207 148 / 12%);
+  --ai-edge: rgb(117 207 148 / 36%);
+
+  /* Over a picture. */
+  --vignette: rgb(4 8 14 / 70%);
+  --scrim: rgb(4 8 14 / 62%);
+  --veil: rgb(4 8 14 / 72%);
+  --shadow: 0 12px 36px rgb(0 0 0 / 55%);
+  /* On the black face of a playing card. */
+  --card-ground: #0b1018;
+  --card-mark: #e3ecf8;
+
+  --radius: 14px;
+  --edge: 1px;
+  --size: 17px;
+  --font-page: 'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', 'Roboto Mono', ui-monospace, monospace;
+  --font-ui: Tahoma, Verdana, Geneva, 'DejaVu Sans', system-ui, sans-serif;
+  --font-machine: var(--font-page);
+}
+
+:root[data-theme='daylight'] {
+  color-scheme: light;
+
+  --ink: #e9eef5;
+  --page: #ffffff;
+  --page-raised: #f2f6fb;
+  --signal-wash: #e6f0ff;
+
+  --rule: #cdd7e4;
+  --rule-strong: #64748b;
+
+  --chalk: #0c1626;
+  --text: #1c293b;
+  --text-dim: #425167;
+  --text-faint: #506078;
+
+  --ai: #12691f;
+  /* A monster in the room. */
+  --mob: #2e4a75;
+  --signal: #1d4fbf;
+  --signal-dim: #4d78c9;
+  --on-signal: #ffffff;
+  --focus: #b3126b;
+
+  --hit: #0f6638;
+  --caution: #8a6d00;
+  --blood: #ae1f1a;
+  --ally: #665600;
+  --skill: #6a2bc9;
+  --crit: #a3156a;
+  --aid: #0b6170;
+  --xp: #8a5d00;
+  --copper: #9a4a1e;
+  /* Money. */
+  --gold: #835d00;
+
+  --glass: rgb(255 255 255 / 92%);
+  --glass-bar: rgb(245 248 252 / 94%);
+  --grid-dot: rgb(12 22 38 / 5%);
+  --ai-wash: rgb(18 105 31 / 10%);
+  --ai-edge: rgb(18 105 31 / 32%);
+
+  --vignette: rgb(10 20 36 / 34%);
+  --scrim: rgb(10 20 36 / 45%);
+  --veil: rgb(10 20 36 / 50%);
+  --shadow: 0 8px 28px rgb(20 35 60 / 18%);
+}
+
+/* Built for reading with low vision: the strongest contrast, plain letters, larger type and heavy edges. */
+:root[data-theme='contrast'] {
+  color-scheme: dark;
+
+  --ink: #000000;
+  --page: #000000;
+  --page-raised: #141414;
+  --signal-wash: #001a2b;
+
+  --rule: #9a9a9a;
+  --rule-strong: #ffffff;
+
+  --chalk: #ffffff;
+  --text: #ffffff;
+  --text-dim: #ececec;
+  --text-faint: #d8d8d8;
+
+  --ai: #74ff8c;
+  /* A monster in the room. */
+  --mob: #a3bbe0;
+  --signal: #8adfff;
+  --signal-dim: #8adfff;
+  --on-signal: #000000;
+  --focus: #ffe600;
+
+  --hit: #7dff9d;
+  --caution: #ffe868;
+  --blood: #ffaaa3;
+  --ally: #ffe868;
+  --skill: #e0ccff;
+  --crit: #ffbfe6;
+  --aid: #86fff6;
+  --xp: #ffd84a;
+  --copper: #ffb07a;
+  /* Money. */
+  --gold: #ffd84a;
+
+  --glass: #000000;
+  --glass-bar: #000000;
+  --grid-dot: rgb(0 0 0 / 0%);
+  --ai-wash: #00240b;
+  --ai-edge: #74ff8c;
+
+  --vignette: rgb(0 0 0 / 0%);
+  --scrim: rgb(0 0 0 / 80%);
+  --veil: rgb(0 0 0 / 88%);
+  --shadow: none;
+
+  --radius: 4px;
+  --edge: 2px;
+  --size: 19px;
+  --font-page: var(--font-ui);
+  --font-machine: var(--font-ui);
+}

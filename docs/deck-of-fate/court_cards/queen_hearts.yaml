@@ -1,0 +1,68 @@
+card_id: queen_hearts
+title: Queen of Hearts
+suit: hearts
+rank: queen
+world_perks:
+  - double_potion_potency
+  - sanctify_fountains
+skills:
+  - skill_id: queens_presence_hearts
+    name: Queen's Presence
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: modify_stat_aura
+    coefficient: 0.10
+    aura_effect:
+      target: allies_in_room
+      stat: healing_received_pct
+      value: 0.10
+      flat_spirit_regen: 2
+    tags_applied: []
+  - skill_id: soul_tether
+    name: Soul Tether
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 1
+    priority_tier: 2
+    primitive: apply_tag
+    coefficient: 0.75
+    lone_card_bonus_mult: 1.15
+    tags_applied: ["[Tethered]"]
+    tether_duration_ticks: 3
+    shared_transfer_pct: 0.20
+    non_propagating: true
+    aspect_a_mod: "Aspect of Empathy: Allied [Tethered] links redirect 25% of incoming damage into your [Ward] first."
+    aspect_b_mod: "Aspect of Malice: Healing yourself deals 30% of heal value as non-propagating magic damage to hostile [Tethered] foes."
+    sovereign_evolution_name: Tri-Soul Web
+    sovereign_evolution_mod: "Soul Tether links up to 3 targets simultaneously instead of 2 (all shared damage marked non-propagating)."
+  - skill_id: spring_of_grace
+    name: Spring of Grace
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 24
+    cooldown_ticks: 7
+    priority_tier: 2
+    primitive: spawn_room_hazard
+    hazard_id: spring_of_grace_sanctuary
+    duration_ticks: 3
+    coefficient: 0.35
+    cleanse_per_tick: 1
+    tags_applied: []
+    aspect_a_mod: "Aspect of Empathy: Grants 1 stack of [Bolstered] to allies on tick 1."
+    aspect_b_mod: "Aspect of Malice: Deals 0.25x water damage per tick to hostile [Tethered] enemies in the room."
+  - skill_id: martyr_link
+    name: Martyr Link
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 1
+    primitive: on_low_hp_trigger
+    trigger_condition:
+      tethered_ally_hp_below_pct: 0.35
+    coefficient: 0.70
+    tags_applied: ["[Ward]"]

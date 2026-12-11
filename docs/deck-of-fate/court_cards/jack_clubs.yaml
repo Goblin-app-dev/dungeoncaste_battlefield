@@ -1,0 +1,65 @@
+card_id: jack_clubs
+title: Jack of Clubs
+suit: clubs
+rank: jack
+world_perks:
+  - campfire_rest_buff_20pct
+  - wilderness_pathfinding
+skills:
+  - skill_id: jacks_gambit_clubs
+    name: Jack's Gambit
+    slot_index: 1
+    unlock_level: 1
+    spirit_cost: 0
+    cooldown_ticks: 0
+    priority_tier: 2
+    primitive: restore_spirit
+    trigger_condition:
+      on_combat_start_or_kill: true
+    flat_spirit_restore: 15
+    coefficient: 0.15
+    tags_applied: ["[Vengeance]"]
+  - skill_id: meteor_charge
+    name: Meteor Charge
+    slot_index: 2
+    unlock_level: 1
+    spirit_cost: 14
+    cooldown_ticks: 2
+    priority_tier: 2
+    primitive: charge_room
+    coefficient: 0.80
+    lone_card_bonus_mult: 1.15
+    lone_card_cd_reduction: 1
+    tags_applied: ["[Prone]"]
+    cc_duration_ticks: 1
+    aspect_a_mod: "Aspect of the Vanguard: Leaves a trail of fire applying 1 [Burn] to room foes."
+    aspect_b_mod: "Aspect of the Lion: Grants +1 stack of [Vengeance] on impact."
+    sovereign_evolution_name: Cataclysmic Rush
+    sovereign_evolution_mod: "Meteor Charge resets its cooldown once per 4 ticks if the target has [Burn] or [Scorch], dealing +0.35x fire damage."
+  - skill_id: roar_of_defiance
+    name: Roar of Defiance
+    slot_index: 3
+    unlock_level: 5
+    spirit_cost: 18
+    cooldown_ticks: 6
+    priority_tier: 1
+    primitive: apply_tag
+    aoe_room: true
+    taunt_duration_ticks: 2
+    coefficient: 0.50
+    tags_applied: ["[Bolstered]", "[Vengeance]"]
+    aspect_a_mod: "Aspect of the Vanguard: Grants a 0.40x [Ward] when taunting 2 or more enemies."
+    aspect_b_mod: "Aspect of the Lion: Interrupts enemy telegraphs in the room if you have >= 3 [Vengeance] stacks."
+  - skill_id: flashpoint
+    name: Flashpoint
+    slot_index: 4
+    unlock_level: 32
+    spirit_cost: 0
+    cooldown_ticks: 2
+    priority_tier: 2
+    primitive: cleanse_tag
+    trigger_condition:
+      on_elemental_or_magic_hit: true
+    cleanse_tags: ["[Chill]", "[Rooted]"]
+    coefficient: 0.10
+    tags_applied: ["[Vengeance]"]

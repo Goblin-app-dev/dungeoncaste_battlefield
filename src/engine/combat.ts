@@ -1,0 +1,1116 @@
+import {
+  addItem,
+  attributeValue,
+  equippedItem,
+  hasItem,
+  skillModifier,
+} from '../models/character';
+import { suitTotal } from '../models/cards';
+import { CHECK_PERCENT, statPercent } from '../models/stats';
+import { CORPSE_ID, getLocation, insideKey } from '../models/world';
+import type {
+  ActionOutcome,
+  Aid,
+  AutoId,
+  GameState,
+  InventoryEntry,
+  ItemDefinition,
+  MobDefinition,
+  MobId,
+  MobSkill,
+  MobState,
+  World,
+} from '../models/types';
+import { LEVEL_PERCENT, attempt, between, chanceWith, drawAt, happens } from './chance';
+import { HIT_CHANCE, RANK_LABELS, SPIRIT, kindOf, miniatureId, scaled, spiritBack } from './foes';
+import { OWN_HEARTS, sharesOf, type ActiveSkill, type FoeTag } from '../data/skills';
+import { dropsCard } from './cards';
+import {
+  PROMOTE_AT,
+  SKILL_PREFIX,
+  SKILL_REST,
+  SKILL_SHARE,
+  STATE,
+  addTags,
+  beatNow,
+  bolster,
+  damageBonus,
+  endFight,
+  extraCritical,
+  fightOf,
+  gainSpirit,
+  gainVengeance,
+  gainWard,
+  giveAid,
+  harmTimes,
+  strength,
+  hasAspect,
+  hasRoyal,
+  hasTag,
+  healingTimes,
+  isSupport,
+  skillAim,
+  GUARD_ALONE,
+  hitPenalty,
+  skillCost,
+  skillNamed,
+  skillWait,
+  skillsReady,
+  slipAway,
+  stacksOf,
+  wardTimes,
+} from './royalFight';
+import { lockedCards } from '../models/royals';
+import { COINS, GEAR_AGAIN, gearEvasion, heldShield, money, moneyFrom, takeOnShield, weaponDamage } from '../models/gear';
+import { loreOf } from './notice';
+import { goHome, mobIdsIn, wanderStep } from './din';
+import { alertWords, temperWords, whyAttacks } from './temper';
+import { theirBlow, yourBlow } from './wording';
+import { tally } from './records';
+import { mendMob } from './recovery';
+import { log } from './state';
+
+/**
+ * Combat follows the classic MUD shape: one pulse drives every blow, each blow
+ * has a percent chance to land and then does its weapon's damage. Typing does
+ * not buy extra swings; it only changes what you are doing when the pulse lands.
+ */
+
+export const UNARMED_DAMAGE: [number, number] = [1, 3];
+/** Turns before a slain mob walks again, unless its definition says otherwise. */
+export const RESPAWN_TURNS = 60;
+
+export interface LiveMob {
+  id: MobId;
+  def: MobDefinition;
+  state: MobState;
+}
+
+/** Every mob still breathing in the player's room. */
+export function mobsHere(world: World, state: GameState): LiveMob[] {
+  return mobIdsIn(world, state, state.locationId)
+    .map((id) => {
+      const def = world.mobs[id];
+      return { id, def: def && scaled(def, state.mobs[id]?.players), state: state.mobs[id] };
+    })
+    .filter(
+      (mob): mob is LiveMob =>
+        Boolean(mob.def) && Boolean(mob.state?.alive) && !mob.state?.dormant,
+    );
+}
+
+/** Mobs that will swing this pulse: those that attack on sight and have seen the player, and anything roused. */
+export function hostileMobs(world: World, state: GameState): LiveMob[] {
+  return mobsHere(world, state).filter((mob) =>
+    Boolean(whyAttacks(mob.def, { engaged: mob.state.engaged, unseen: state.unseen === state.locationId })),
+  );
+}
+
+/**
+ * A fight, once begun, runs until the room is cleared or the player leaves it,
+ * so killing the one hostile mob does not drop the rest out of the frame.
+ */
+export function inCombat(world: World, state: GameState): boolean {
+  if (hostileMobs(world, state).length > 0) return true;
+  // Training foes never join in: each fights only if the player strikes it.
+  return Boolean(state.combat) && mobsHere(world, state).some((mob) => mob.def.rank !== 'training');
+}
+
+/** Aim the player's blows at one mob without spending a turn. */
+export function aimAt(world: World, state: GameState, mobId: MobId): boolean {
+  const target = mobsHere(world, state).find((mob) => mob.id === mobId);
+  if (!target) return false;
+  state.combatTarget = mobId;
+  return true;
+}
+
+/* --------------------------------------------------------------- numbers */
+
+/** Percent added to your chance to hit. */
+export function playerAttackBonus(world: World, state: GameState): number {
+  return skillModifier(world, state.character, 'combat');
+}
+
+/** However nimble, half of what would have hit still does. */
+const DEFENCE_MOST = 50;
+
+/** Percent a foe loses when swinging at you, before skills. */
+export function playerDefence(world: World, state: GameState): number {
+  return Math.min(
+    DEFENCE_MOST,
+    statPercent('agility', attributeValue(world, state.character, 'agility')) +
+      suitTotal(state.character, 'spades') +
+      gearEvasion(world, state.character),
+  );
+}
+
+export function playerDamage(world: World, state: GameState): [number, number] {
+  const weapon = equippedItem(world, state.character, 'weapon');
+  return weapon ? (weapon.damage ?? weaponDamage(weapon.level ?? 1)) : UNARMED_DAMAGE;
+}
+
+/** A blow at a thing that does not move or bleed: a lid, a wall. */
+export function objectBlow(world: World, state: GameState): number {
+  return Math.round(between(state, playerDamage(world, state)) * (1 + strength(world, state) / 100));
+}
+
+export function playerHitChance(world: World, state: GameState, def: MobDefinition): number {
+  return chanceWith(
+    HIT_CHANCE,
+    playerAttackBonus(world, state) -
+      statPercent('agility', def.attributes.agility) +
+      (state.character.level - def.level) * LEVEL_PERCENT,
+  );
+}
+
+export function mobHitChance(world: World, state: GameState, def: MobDefinition): number {
+  return chanceWith(
+    HIT_CHANCE,
+    statPercent('precision', def.attributes.precision) -
+      playerDefence(world, state) +
+      (def.level - state.character.level) * LEVEL_PERCENT -
+      hitPenalty(state, state.mobs[def.id]),
+  );
+}
+
+/** Percent chance of getting away from something of your own level, before stats. */
+const FLEE_BASE = 75;
+
+export function fleeChance(world: World, state: GameState): number {
+  const foes = hostileMobs(world, state);
+  const toughest = Math.max(1, ...foes.map((foe) => foe.def.level));
+  // The sharpest thing in the fight is the one that cuts you off.
+  const wits = Math.max(
+    0,
+    ...foes
+      .filter((foe) => !hasTag(state, foe.state, 'rooted'))
+      .map((foe) => foe.def.attributes.wits * CHECK_PERCENT),
+  );
+  return chanceWith(
+    FLEE_BASE,
+    attributeValue(world, state.character, 'agility') * CHECK_PERCENT -
+      wits +
+      suitTotal(state.character, 'spades') +
+      slipAway(state) +
+      Math.min(0, state.character.level - toughest) * LEVEL_PERCENT,
+  );
+}
+
+/* --------------------------------------------------------------- healing */
+
+export function playerSpirit(state: GameState): number {
+  return state.character.spirit ?? SPIRIT;
+}
+
+/** The best healing draught to drink automatically: least that mends everything, or else the strongest. */
+export function bestHealingDraught(world: World, state: GameState): ItemDefinition | undefined {
+  if (draughtWait(state) > 0) return undefined;
+  const { hp, inventory } = state.character;
+  const heal = (item: ItemDefinition) => Math.max(1, Math.round((hp.max * draughtPercent(state, item.level)) / 100));
+  const carried = inventory
+    .flatMap((entry) => world.items[entry.itemId] ?? [])
+    .filter((item) => item.draught && !('spirit' in item.draught))
+    .sort((a, b) => heal(a) - heal(b));
+  return carried.find((item) => heal(item) >= hp.max - hp.current) ?? carried.at(-1);
+}
+
+/** What the player has set to happen by itself at this much health, drinking a healing draught first. */
+export function autoChoice(world: World, state: GameState): AutoId | undefined {
+  const { hp } = state.character;
+  const due = (id: AutoId) => (100 * hp.current) / hp.max <= (state.auto?.[id] ?? 0);
+  if (state.healing) return undefined;
+  if (due('eat') && bestHealingDraught(world, state)) return 'eat';
+  return due('flee') ? 'flee' : undefined;
+}
+
+/** Beats before another draught will stay down. */
+export const DRAUGHT_REST = 10;
+
+/** Percent of health a draught gives back: 40 at the level it is made for, and never more than half. */
+export function draughtPercent(state: GameState, level = 1): number {
+  return Math.min(50, Math.round((80 * level) / (level + state.character.level)));
+}
+
+export function draughtWait(state: GameState): number {
+  return Math.max(0, (state.fight?.ready.draught ?? 0) - (state.fight?.beat ?? 0));
+}
+
+/** Why this draught would be wasted now, or nothing. */
+function draughtTrouble(state: GameState, item: ItemDefinition): string | undefined {
+  const { hp } = state.character;
+  if (item.draught && 'spirit' in item.draught) {
+    if (playerSpirit(state) >= SPIRIT) return 'You have all your spirit.';
+  } else if (hp.current >= hp.max) return 'You are not hurt.';
+  const wait = draughtWait(state);
+  return wait > 0 ? `Another would not stay down yet. Wait ${wait} more ${wait === 1 ? 'beat' : 'beats'}.` : undefined;
+}
+
+/** DRINK, in a fight: it takes the next beat. */
+export function planDrink(state: GameState, item: ItemDefinition): ActionOutcome {
+  const trouble = draughtTrouble(state, item);
+  if (trouble) return { tier: 'failure', text: trouble };
+  state.healing = item.id;
+  return { tier: 'neutral', text: `You reach for the ${item.shortName}.` };
+}
+
+export function drinkDraught(state: GameState, item: ItemDefinition): ActionOutcome {
+  const trouble = draughtTrouble(state, item);
+  if (trouble || !item.draught) return { tier: 'neutral', text: trouble ?? 'That is not for drinking.' };
+  if (state.fight) state.fight.ready.draught = state.fight.beat + DRAUGHT_REST;
+  const { character } = state;
+  const gone = { type: 'removeItem' as const, itemId: item.id };
+  if ('spirit' in item.draught) {
+    character.spirit = Math.min(SPIRIT, playerSpirit(state) + item.draught.spirit);
+    return {
+      tier: 'success',
+      tone: 'aid',
+      text: `You drink the ${item.shortName}, and your head clears. You have ${Math.floor(character.spirit)} spirit.`,
+      effects: [gone],
+    };
+  }
+  const { hp } = character;
+  const healed = Math.min(hp.max - hp.current, Math.max(1, Math.round((hp.max * draughtPercent(state, item.level)) / 100)));
+  return {
+    tier: 'success',
+    tone: 'aid',
+    text: `You drink the ${item.shortName}. It is warm all the way down. You recover ${healed} and have ${hp.current + healed} of ${hp.max}.`,
+    effects: [gone, { type: 'heal', amount: healed }],
+  };
+}
+
+/** Bread and the like: no use in a hurry, and a help after one. */
+export function eatFood(state: GameState, item: ItemDefinition): ActionOutcome {
+  const { food } = item;
+  if (!food) return { tier: 'failure', text: 'You have nothing like that to eat.' };
+  const { fed } = state.character;
+  if (fed && (fed.times > food.times || (fed.times === food.times && fed.beats >= food.beats))) {
+    return { tier: 'neutral', text: 'You have eaten as well as that already.' };
+  }
+  state.character.fed = { ...food };
+  return {
+    tier: 'success',
+    text: `You eat the ${item.shortName}. For a while your wounds will close ${food.times === 2 ? 'twice' : `${food.times} times`} as fast.`,
+    effects: [{ type: 'removeItem', itemId: item.id }],
+  };
+}
+
+function friendNamed(state: GameState, word: string): string | undefined {
+  const friends = state.friends ?? [];
+  const starts = friends.filter((name) => name.toLowerCase().startsWith(word));
+  return friends.find((name) => name.toLowerCase() === word) ?? (starts.length === 1 ? starts[0] : undefined);
+}
+
+/** A royal skill, asked for by name: it takes the next beat, as healing does. */
+export function planSkill(world: World, state: GameState, name: string, who?: string): string {
+  const skill = skillsReady(state).find((each) => each.name === name);
+  if (!skill) {
+    const known = skillNamed(name);
+    return known && known.level > state.character.level
+      ? `${known.name} needs level ${known.level}, and its card locked in a slot.`
+      : 'You need to slot and lock the card that has that skill.';
+  }
+  if (!inCombat(world, state)) return `${skill.name} is for a fight. Attack something first.`;
+  const wait = skillWait(state, skill);
+  if (wait > 0) return `${skill.name} is ready in ${wait} ${wait === 1 ? 'beat' : 'beats'}.`;
+  const cost = skillCost(state, skill);
+  if (playerSpirit(state) < cost) {
+    return `${skill.name} needs ${cost} spirit and you have ${Math.floor(playerSpirit(state))}.`;
+  }
+  let to: string | undefined;
+  const foe = who && !isSupport(skill)
+    ? mobsHere(world, state).find(({ def }) => def.shortName.toLowerCase() === who || def.keywords.includes(who))
+    : undefined;
+  if (foe) {
+    state.combatTarget = foe.id;
+  } else if (who) {
+    if (!isSupport(skill)) return skill.aids ? `${skill.name} already reaches your whole group here. Only hearts are used on one friend.` : `${skill.name} does nothing for a friend.`;
+    const own = state.character.name;
+    to = /^(?:me|myself|self)$/.test(who) || who === own.toLowerCase() ? own : friendNamed(state, who);
+    if (!to) return `Nobody called ${who} is in your group here.`;
+  }
+  state.healing = `${SKILL_PREFIX}${skill.name}`;
+  state.aidTo = to;
+  return `You ready ${skill.name}${to && to !== state.character.name ? ` for ${to}` : ''}.`;
+}
+
+/** The skills that could be used this very beat. */
+export function skillsNow(world: World, state: GameState): ActiveSkill[] {
+  if (state.healing || !inCombat(world, state)) return [];
+  return skillsReady(state).filter((skill) => skillWait(state, skill) === 0 && playerSpirit(state) >= skillCost(state, skill));
+}
+
+/** Who a skill can be pointed at: the ids of foes, or the names of the player and their friends here. */
+export function skillTargets(world: World, state: GameState, skill: ActiveSkill): string[] {
+  const aim = skillAim(skill);
+  if (aim === 'foe') return mobsHere(world, state).map((mob) => mob.id);
+  // Nobody takes their own pain.
+  if (aim === 'friend') return [...(skill.guard ? [] : [state.character.name]), ...(state.friends ?? [])];
+  return [];
+}
+
+/** The size of a plain blow, for what is measured against one. */
+function plainBlow(world: World, state: GameState): number {
+  const [low, high] = playerDamage(world, state);
+  return (low + high) / 2;
+}
+
+/** Small harms add up over the beats, so that none is rounded away, or up to a whole point. */
+function harm(foe: LiveMob, amount: number, spare = 0): number {
+  const owed = amount + (foe.state.carry ?? 0) + 1e-9;
+  foe.state.carry = owed - Math.floor(owed);
+  const done = Math.max(0, Math.min(foe.state.hp - spare, Math.floor(owed)));
+  foe.state.hp -= done;
+  return done;
+}
+
+function mend(world: World, state: GameState, amount: number): number {
+  const { hp } = state.character;
+  const healed = Math.min(
+    hp.max - hp.current,
+    Math.max(1, Math.round(amount * healingTimes(world, state))),
+  );
+  hp.current += healed;
+  return healed;
+}
+
+/** Harm that needs no aim: bleeding, burning, a storm. Returns what its death brings. */
+function wear(
+  world: World,
+  state: GameState,
+  foe: LiveMob,
+  amount: number,
+  from: string,
+): ActionOutcome[] {
+  const damage = harm(foe, amount);
+  if (damage === 0) return [];
+  log(state, 'success', `The ${foe.def.shortName} takes ${damage} from ${from}. It has ${foe.state.hp} left.`, 'skill');
+  return foe.state.hp === 0 ? [fell(world, state, foe.id, 'success')] : [];
+}
+
+function healWith(world: World, state: GameState, skill: ActiveSkill, amount: number): number {
+  const healed = mend(world, state, amount);
+  if (healed > 0) {
+    const { hp } = state.character;
+    log(state, 'success', `${skill.name} heals you for ${healed} HP (${hp.current}/${hp.max}).`, 'aid');
+  }
+  return healed;
+}
+
+/** What earlier skills still do, at the start of a beat. Returns any deaths. */
+function lingering(world: World, state: GameState): ActionOutcome[] {
+  const fight = fightOf(state);
+  const blow = plainBlow(world, state);
+  const deaths: ActionOutcome[] = [];
+  const left = fight.lingering ? fight.lingering.until - fight.beat : -1;
+  const skill =
+    left >= 0 ? skillsReady(state).find((own) => own.name === fight.lingering!.skill) : undefined;
+  const each = skill?.each;
+  if (skill?.lingers === 'heal') {
+    const to = aidFor(state, skill, fight.lingering!.to);
+    const heal = Math.max(1, blow * skill.power * healingTimes(world, state));
+    if (to === 'self' || to === 'others') healWith(world, state, skill, blow * skill.power * sharesOf(skill).own);
+    if (to !== 'self') giveAid(state, { heal, ...sharesOf(skill) }, to);
+  }
+  if (each?.ward) {
+    const ward = Math.max(1, Math.round(blow * each.ward * wardTimes(state)));
+    gainWard(state, ward);
+    log(state, 'success', `${skill!.name} grants a Ward of ${ward}.`, 'aid');
+    giveAid(state, { ward, ...sharesOf(skill!) });
+  }
+  if (each?.spirit) {
+    gainSpirit(state, each.spirit);
+    log(state, 'success', `${skill!.name} restores ${each.spirit} spirit.`, 'aid');
+    giveAid(state, { spirit: each.spirit, ...sharesOf(skill!) });
+  }
+  for (const foe of hostileMobs(world, state)) {
+    if (
+      hasTag(state, foe.state, 'rooted') &&
+      hasAspect(state, 'queen of diamonds', 'Aspect of the Quarry')
+    ) {
+      addTags(state, foe.state, { sunder: 3 }, blow);
+    }
+    const hurt = (['bleed', 'burn'] as const).filter((tag) => hasTag(state, foe.state, tag));
+    // Once a beat, however many are fighting it.
+    if (hurt.length > 0 && foe.state.worn !== beatNow(state)) {
+      foe.state.worn = beatNow(state);
+      const amount = hurt.reduce((sum, tag) => {
+        const { stacks, blow: size } = foe.state.tags![tag]!;
+        const worse = tag === 'bleed' && hasTag(state, foe.state, 'scythed') ? 1.15 : 1;
+        return sum + (stacks * size * worse * STATE.wound) / 100;
+      }, 0);
+      const words = hurt.map((tag) => (tag === 'bleed' ? 'bleeding' : 'burning')).join(' and ');
+      deaths.push(...wear(world, state, foe, amount, words));
+    }
+    if (!foe.state.alive || !skill) continue;
+    const touched = each && (!each.when || hasTag(state, foe.state, each.when));
+    const share = (skill.lingers === 'harm' ? skill.power : 0) + (touched ? (each.harm ?? 0) : 0);
+    if (share > 0) deaths.push(...wear(world, state, foe, blow * share, skill.name));
+    if (touched) addTags(state, foe.state, each.give, blow);
+    if (left === 0) addTags(state, foe.state, each?.last, blow);
+  }
+  return deaths;
+}
+
+function joined(outcomes: ActionOutcome[]): ActionOutcome {
+  return {
+    ...outcomes[0]!,
+    text: outcomes.map((outcome) => outcome.text).join(' '),
+    // A death is the news, whatever else the line says.
+    tone: outcomes.some((outcome) => outcome.tone === 'kill') ? 'kill' : outcomes[0]!.tone,
+    effects: outcomes.flatMap((outcome) => outcome.effects ?? []),
+  };
+}
+
+/** Where a skill's help goes: to the one named, else where the skill says, else to the player. */
+function aidFor(state: GameState, skill: ActiveSkill, to?: string): 'self' | Aid['to'] {
+  const friends = state.friends ?? [];
+  if (to && friends.includes(to)) return { name: to };
+  if (to || friends.length === 0 || !skill.aids) return 'self';
+  return skill.aids === 'group' ? 'others' : 'worst';
+}
+
+/** `to` is whom it should help: a friend, or the player by their own name. */
+function useSkill(world: World, state: GameState, skill: ActiveSkill, to?: string): ActionOutcome {
+  const fight = fightOf(state);
+  const blow = plainBlow(world, state);
+  const { hp } = state.character;
+  const shares = sharesOf(skill);
+  const { own } = shares;
+  const aid = aidFor(state, skill, to);
+  const mine = aid === 'self' || aid === 'others';
+  fight.ready[skill.name] = fight.beat + skill.wait + 1;
+  fight.rested = fight.beat + SKILL_REST + 1;
+  const buffs: string[] = [];
+  if (skill.lingers || skill.each) {
+    const beats = skill.each?.beats ?? 3;
+    fight.lingering = { skill: skill.name, until: fight.beat + beats, to };
+    if (skill.lingers === 'heal') buffs.push(`Healing spring (${beats} beats)`);
+  }
+  if (skill.dodge || (skill.shroudBelow && hp.current < hp.max * skill.shroudBelow)) {
+    fight.dodge = true;
+    fight.aside = skill.aside;
+    buffs.push('Shrouded');
+  }
+  if (skill.reflect) {
+    fight.reflect = skill.reflect;
+    fight.brace = skill.brace;
+    buffs.push(`Braced (${Math.round(skill.reflect * 100)}% reflect)`);
+  }
+  if (skill.slip) {
+    fight.slip = fight.beat + skill.slip;
+    buffs.push(`Slip away (${skill.slip} beats)`);
+  }
+  const foes = hostileMobs(world, state);
+  const shield = (skill.ward ?? 0) + (foes.length > 1 ? (skill.crowdWard ?? 0) : 0) + (skill.guard && aid === 'self' ? GUARD_ALONE : 0);
+  const ward = shield > 0 ? Math.max(1, Math.round(blow * shield * wardTimes(state))) : 0;
+  // An Aspect that says the group means all of it, whoever was named.
+  const everyone = skill.group || aid === 'others';
+  if (everyone || aid === 'self') {
+    if (ward > 0) {
+      const ownWard = Math.max(1, Math.round(ward * own));
+      gainWard(state, ownWard);
+      buffs.push(`Ward +${ownWard}`);
+    }
+    if (skill.bolster) {
+      bolster(state, skill.bolster, own);
+      buffs.push(`Bolstered (${skill.bolster} ${skill.bolster === 1 ? 'beat' : 'beats'})`);
+    }
+  }
+  if (ward > 0 || skill.bolster) {
+    const gift = { ward, bolster: skill.bolster ?? 0, ...shares };
+    if (everyone) giveAid(state, gift);
+    else if (aid !== 'self') giveAid(state, gift, aid);
+  }
+  if (skill.guard && aid !== 'self') giveAid(state, { guard: skill.guard }, aid);
+  const vBefore = fight.vengeance;
+  if (skill.vengeance) gainVengeance(state, skill.vengeance);
+  if (skill.name === 'Cinder Smash' && hp.current < hp.max * 0.7) gainVengeance(state, 1);
+  if (fight.vengeance > vBefore) buffs.push(`Vengeance +${fight.vengeance - vBefore} (${fight.vengeance})`);
+  if (skill.hush && fight.vengeance >= skill.hush) {
+    for (const foe of foes) addTags(state, foe.state, { silenced: 0 }, blow);
+  }
+  const healing = (share: number) => Math.max(1, blow * share * healingTimes(world, state));
+  const healed = skill.heal && mine ? mend(world, state, blow * skill.heal * own) : 0;
+  if (healed > 0) buffs.push(`Healed +${healed} HP (${hp.current}/${hp.max})`);
+  if (skill.heal && aid !== 'self') giveAid(state, { heal: healing(skill.heal), ...shares }, aid);
+  if (skill.heal && skill.share) giveAid(state, { heal: healing(skill.heal * skill.share) });
+  if (skill.worst) {
+    const single = aid === 'others' ? 'worst' : aid;
+    if (single === 'self') {
+      const worstHealed = healWith(world, state, skill, blow * skill.worst * own);
+      if (worstHealed > 0) buffs.push(`Healed +${worstHealed} HP (${hp.current}/${hp.max})`);
+      else buffs.push('Full HP');
+    } else {
+      giveAid(state, { heal: healing(skill.worst), ...shares }, single);
+    }
+  }
+
+  const target = strikeTarget(world, state);
+  const others = foes.filter((foe) => foe.id !== target?.id);
+  const health = target?.state.hp ?? 0;
+  const main = autoStrike(world, state, skill);
+  const dealt = health - (target?.state.hp ?? 0);
+  const { splash } = skill;
+  const buffText = buffs.length > 0 ? ` [${buffs.join(' · ')}]` : '';
+  return joined([
+    { ...main, tone: main.tone === 'kill' ? 'kill' : 'skill', text: `${skill.name}! ${main.text}${buffText}` },
+    ...(skill.all ? others.map((foe) => strikeMob(world, state, foe.id, skill, true)) : []),
+    ...(splash && dealt > 0
+      ? others
+          .filter((foe) => hasTag(state, foe.state, splash.tag))
+          .flatMap((foe) => wear(world, state, foe, dealt * splash.share, skill.name))
+      : []),
+  ]);
+}
+
+/** What the player does with this beat: what they asked for, or a blow. */
+export function playerBeat(world: World, state: GameState): ActionOutcome {
+  const { character } = state;
+  fightOf(state).beat += 1;
+  const planned = state.healing;
+  const to = state.aidTo;
+  state.healing = undefined;
+  state.aidTo = undefined;
+  const food = planned && hasItem(character, planned) ? world.items[planned] : undefined;
+  const skill = skillsReady(state).find((each) => planned === `${SKILL_PREFIX}${each.name}`);
+  const spent = skill ? skillCost(state, skill) : 0;
+  const regained = spiritBack(attributeValue(world, character, 'resolve')) + (hasRoyal(state, 'queen of hearts') ? 2 : 0);
+  character.spirit = Math.min(SPIRIT, playerSpirit(state) - spent + regained);
+
+  const deaths = lingering(world, state);
+  // What was burning may have been the last of them.
+  if (deaths.length > 0 && !inCombat(world, state)) return joined(deaths);
+
+  const act = (): ActionOutcome => {
+    if (food?.draught) return drinkDraught(state, food);
+    if (skill) return useSkill(world, state, skill, to);
+    return autoStrike(world, state);
+  };
+  const outcome = act();
+  return deaths.length > 0 ? joined([outcome, ...deaths]) : outcome;
+}
+
+/** Away from a fight, spirit is whole again and nothing is planned. */
+export function settleSpirit(state: GameState): void {
+  delete state.character.spirit;
+  delete state.healing;
+  delete state.aidTo;
+  delete state.joining;
+  endFight(state);
+}
+
+/** Damage in whole points. What is left over counts toward the next blow, or a small bonus would be rounded away. */
+function whole(state: GameState, side: 'done' | 'taken', amount: number): number {
+  const parts = (fightOf(state).parts ??= { done: 0.5, taken: 0.5 });
+  const owed = amount + parts[side] + 1e-9;
+  parts[side] = owed - Math.floor(owed);
+  return Math.max(1, Math.floor(owed));
+}
+
+function swing(state: GameState, chance: number): 'miss' | 'hit' | 'critical' {
+  const tier = attempt(state, chance);
+  if (tier === 'critical-success') return 'critical';
+  return tier === 'success' ? 'hit' : 'miss';
+}
+
+/* ----------------------------------------------------------------- blows */
+
+/** The player's blow for this pulse: the aimed mob, else the next one standing. */
+export function autoStrike(world: World, state: GameState, skill?: ActiveSkill): ActionOutcome {
+  const target = strikeTarget(world, state);
+  if (!target) return { tier: 'neutral', text: 'There is nothing left to fight.' };
+  return strikeMob(world, state, target.id, skill);
+}
+
+function strikeTarget(world: World, state: GameState): LiveMob | undefined {
+  const living = mobsHere(world, state);
+  return (
+    living.find((mob) => mob.id === state.combatTarget) ??
+    living.find((mob) => mob.state.engaged) ??
+    living.find((mob) => mob.def.hostility === 'hostile') ??
+    living[0]
+  );
+}
+
+/** Drop out of combat once the room holds nothing alive. */
+export function endCombatIfClear(world: World, state: GameState): void {
+  if (inCombat(world, state)) return;
+  state.combat = false;
+  state.combatTarget = undefined;
+}
+
+function engage(state: GameState, mob: MobState, mobId: MobId): void {
+  mob.engaged = true;
+  state.combat = true;
+  state.combatTarget = mobId;
+}
+
+/**
+ * ATTACK opens a fight with one blow. Once a fight is running the pulse does
+ * the hitting, so the command only picks the target. That goes for a fight others
+ * began too: a free blow for each who joins would be worth more the more there are.
+ */
+export function attackMob(world: World, state: GameState, mobId: MobId): ActionOutcome {
+  const def = world.mobs[mobId];
+  const mob = state.mobs[mobId];
+  if (def && mob?.alive && (mob.players || inCombat(world, state))) {
+    engage(state, mob, mobId);
+    return { tier: 'neutral', text: `You turn on the ${def.shortName}.` };
+  }
+  return strikeMob(world, state, mobId);
+}
+
+/**
+ * ATTACK <foe> WITH <skill>. The skill takes the place of the opening blow. In a fight already
+ * running it is readied for the next beat, as the skill's name alone would be.
+ */
+export function attackWith(world: World, state: GameState, mobId: MobId, skill: ActiveSkill): ActionOutcome {
+  const def = world.mobs[mobId];
+  const mob = state.mobs[mobId];
+  if (!def || !mob?.alive) return attackMob(world, state, mobId);
+  const held = skillsReady(state).find((each) => each.name === skill.name);
+  if (!held) return { tier: 'neutral', text: planSkill(world, state, skill.name) };
+  if (mob.players || inCombat(world, state)) {
+    engage(state, mob, mobId);
+    return { tier: 'neutral', text: `You turn on the ${def.shortName}. ${planSkill(world, state, held.name)}` };
+  }
+  const cost = skillCost(state, held);
+  if (playerSpirit(state) < cost) return { tier: 'neutral', text: `${held.name} needs ${cost} spirit.` };
+  engage(state, mob, mobId);
+  fightOf(state).beat += 1;
+  state.character.spirit = playerSpirit(state) - cost;
+  return useSkill(world, state, held);
+}
+
+/** How much a skill would do to this foe now, in plain blows. */
+export function skillWorth(world: World, state: GameState, mobId: MobId, skill: ActiveSkill): number {
+  const mob = state.mobs[mobId];
+  if (!mob) return 0;
+  const open = (1 + damageBonus(world, state, mob, skill) / 100) * (1 + extraCritical(world, state, mob, skill) / 100);
+  const foes = skill.all ? Math.max(1, hostileMobs(world, state).length) : 1;
+  const stays = skill.lingers === 'harm' ? skill.power * 3 : 0;
+  const each = skill.each && (!skill.each.when || hasTag(state, mob, skill.each.when)) ? (skill.each.harm ?? 0) * skill.each.beats : 0;
+  return skillTimes(state, mob, skill) * open * foes + stays + each;
+}
+
+/** The player's strongest attacks usable on this foe now, strongest first. Skills that add no harm are not attacks. */
+export function bestSkills(world: World, state: GameState, mobId: MobId, most = 3): ActiveSkill[] {
+  const mob = state.mobs[mobId];
+  if (!mob) return [];
+  const plain = (1 + damageBonus(world, state, mob) / 100) * (1 + extraCritical(world, state, mob) / 100);
+  return skillsReady(state)
+    .filter((skill) => skillWait(state, skill) === 0 && skillCost(state, skill) <= playerSpirit(state))
+    .map((skill) => ({ skill, worth: skillWorth(world, state, mobId, skill) }))
+    .filter(({ worth }) => worth > plain + 1e-9)
+    .sort((a, b) => b.worth - a.worth)
+    .slice(0, most)
+    .map(({ skill }) => skill);
+}
+
+/** What a skill multiplies a plain blow by. */
+function skillTimes(state: GameState, mob: MobState, skill: ActiveSkill): number {
+  const slots = lockedCards(state.character);
+  // A queen or jack on its own is a little stronger, so any card is a fair first one.
+  const alone = slots.length === 1 && !slots[0]!.startsWith('king') ? 1.15 : 1;
+  const burst = skill.detonate ? 1 + stacksOf(state, mob, 'burn') : 1;
+  const spent = skill.spend ? stacksOf(state, mob, skill.spend.tag) * skill.spend.each : 0;
+  return 1 + skill.power * SKILL_SHARE * burst * alone + (skill.extra ?? 0) + spent;
+}
+
+/** For what a kill leaves, worked out apart from the fight's draws. */
+const lootDraw = (state: GameState, place: number) => drawAt(state.seed, place + (state.tally.kills ?? 0));
+
+/** Loot is unique: a respawned mob does not drop what the world already holds. */
+function lootFrom(world: World, state: GameState, def: MobDefinition): string[] {
+  const onGround = new Set(
+    Object.entries(state.ground)
+      // On a server a blade someone else dropped must not cost you yours.
+      .filter(([key]) => !state.shared || key.startsWith(insideKey('')))
+      .flatMap(([, pile]) => pile)
+      .map((entry) => entry.itemId),
+  );
+  const known = (state.tally[`kill:${kindOf(def.id)}`] ?? 0) > 0;
+  return (def.loot ?? []).filter((itemId, index) => {
+    const item = world.items[itemId];
+    if (!item || hasItem(state.character, itemId) || onGround.has(itemId)) return false;
+    // Gear sells for far more than a kill pays, so the same monster does not hand it over every time.
+    return !item.slot || !known || lootDraw(state, 7_000_000 + index * 100_000) < GEAR_AGAIN[def.rank];
+  });
+}
+
+export function strikeMob(
+  world: World,
+  state: GameState,
+  mobId: MobId,
+  skill?: ActiveSkill,
+  /** Caught by a skill aimed at another, so it is not the new target. */
+  caught = false,
+): ActionOutcome {
+  const def = world.mobs[mobId];
+  const mob = state.mobs[mobId];
+  if (!def || !mob) return { tier: 'neutral', text: 'There is nothing there to fight.' };
+  if (!mob.alive) return { tier: 'neutral', text: `${def.name} is already down.` };
+
+  if (!caught) engage(state, mob, mobId);
+
+  const rolled = swing(state, playerHitChance(world, state, def));
+  const keen = extraCritical(world, state, mob, skill);
+  const result =
+    rolled === 'hit' && happens(state, keen) ? 'critical' : rolled;
+  if (result === 'miss') {
+    return { tier: 'failure', tone: 'miss', text: `You swing at the ${def.shortName} and miss.` };
+  }
+
+  const critical = result === 'critical';
+  const times = skill ? skillTimes(state, mob, skill) : 1;
+  const damage = whole(
+    state,
+    'done',
+    between(state, playerDamage(world, state)) *
+      (critical ? 2 : 1) *
+      times *
+      (1 + damageBonus(world, state, mob, skill) / 100),
+  );
+  // The tether heals by what the blow took, not by what it might have.
+  const taken = Math.min(mob.hp, damage);
+  mob.hp -= taken;
+  if (hasTag(state, mob, 'tethered')) {
+    const share = hasRoyal(state, 'king of hearts') ? OWN_HEARTS : 1;
+    const tetheredHeal = mend(world, state, (taken * STATE.tether * share) / 100);
+    if (tetheredHeal > 0) {
+      const { hp } = state.character;
+      log(state, 'success', `Tether heals you for ${tetheredHeal} HP (${hp.current}/${hp.max}).`, 'aid');
+    }
+  }
+  if (skill) leaveStates(world, state, mob, skill, caught);
+  if (critical && hasRoyal(state, 'king of spades')) {
+    addTags(state, mob, { bleed: 3 }, plainBlow(world, state));
+  }
+  const tier = critical ? 'critical-success' : 'success';
+
+  if (mob.hp > 0) {
+    return {
+      tier,
+      tone: critical ? 'crit' : 'you',
+      text: `You ${critical ? 'critically ' : ''}${yourBlow(equippedItem(world, state.character, 'weapon'), damage, scaled(def, mob.players).hp)} the ${def.shortName} for ${damage}. It has ${mob.hp} left.`,
+    };
+  }
+
+  return fell(world, state, mobId, tier);
+}
+
+/** What a skill that has hit does to the foe's states, and gains from them. */
+function leaveStates(
+  world: World,
+  state: GameState,
+  mob: MobState,
+  skill: ActiveSkill,
+  caught: boolean,
+): void {
+  const blow = plainBlow(world, state);
+  const give = (tags: ActiveSkill['foe']) => addTags(state, mob, tags, blow);
+  // These ask what the foe was in before the blow.
+  const had = (tag: FoeTag) => hasTag(state, mob, tag);
+  const silences = skill.name === 'Frost Lash' && had('chill');
+  const kindled = skill.kindle && had(skill.kindle.when) ? skill.kindle.give : undefined;
+  const promoted =
+    skill.promote && stacksOf(state, mob, skill.promote.from) >= PROMOTE_AT
+      ? skill.promote.to
+      : undefined;
+  if (skill.restore?.when.some(had)) {
+    gainSpirit(state, skill.restore.spirit);
+    log(state, 'success', `${skill.name} restores ${skill.restore.spirit} spirit.`, 'aid');
+  }
+
+  if (skill.detonate) delete mob.tags?.burn;
+  if (skill.spend) delete mob.tags?.[skill.spend.tag];
+  give(skill.foe);
+  for (const tag of skill.more ?? []) give({ [tag]: 0 });
+  if (silences) give({ silenced: 1 });
+  give(kindled);
+  give(promoted);
+  if (skill.perHit) {
+    const vBefore = fightOf(state).vengeance;
+    gainVengeance(state, skill.perHit);
+    if (fightOf(state).vengeance > vBefore) {
+      log(state, 'success', `${skill.name} grants +${fightOf(state).vengeance - vBefore} Vengeance (${fightOf(state).vengeance}).`, 'aid');
+    }
+  }
+  if (caught) return;
+  give(skill.target);
+  if (!skill.everyone) return;
+  for (const foe of hostileMobs(world, state)) addTags(state, foe.state, skill.everyone, blow);
+}
+
+/** A monster's death: what it leaves, and what its killer gains. */
+function fell(
+  world: World,
+  state: GameState,
+  mobId: MobId,
+  tier: ActionOutcome['tier'],
+): ActionOutcome {
+  const def = world.mobs[mobId]!;
+  const mob = state.mobs[mobId]!;
+  if (hasRoyal(state, 'jack of clubs')) gainSpirit(state, 15);
+  if (hasTag(state, mob, 'marked') && hasAspect(state, 'king of diamonds', 'Aspect of the Appraiser')) {
+    gainSpirit(state, 15);
+  }
+  mob.alive = false;
+  mob.diedTurn = state.turn;
+  delete mob.at;
+  delete mob.wandering;
+  const spoils = takeSpoils(world, state, def);
+  return { tier, tone: 'kill', ...spoils };
+}
+
+/** What a kill gives one character. Miniatures & CR stay personal; gear & consumables drop to the room floor once. */
+export function takeSpoils(
+  world: World,
+  state: GameState,
+  def: MobDefinition,
+  dropGround = true,
+): Pick<ActionOutcome, 'text' | 'effects'> {
+  const miniature = miniatureId(def.id);
+  const dropped = dropGround ? lootFrom(world, state, def) : [];
+  if (dropped.length > 0) {
+    const pile = (state.ground[state.locationId] ??= []);
+    for (const itemId of dropped) {
+      const existing = pile.find((entry) => entry.itemId === itemId);
+      if (existing) existing.qty += 1;
+      else pile.push({ itemId, qty: 1 });
+    }
+  }
+  const personal: string[] = [];
+  if (world.items[miniature]) {
+    addItem(state.character, miniature);
+    personal.push(world.items[miniature]!.name);
+  }
+  const coins = world.items[COINS] ? moneyFrom(def.rank, def.level, lootDraw(state, 5_000_000)) : 0;
+  if (coins > 0) {
+    addItem(state.character, COINS, coins);
+    personal.push(money(coins));
+  }
+  const dropText = dropped.map((itemId) => world.items[itemId]?.name ?? itemId).join(', ');
+  const personalText = personal.join(', ');
+
+  return {
+    text: `${def.deathText ?? `${def.name} falls and does not rise.`}${
+      personalText ? ` You take ${personalText}.` : ''
+    }${dropText ? ` It drops ${dropText} on the ground.` : ''}`,
+    // Experience comes from giving the miniature to the temple.
+    effects: dropsCard(state, def.rank) ? [{ type: 'findCard', rank: def.rank }] : [],
+  };
+}
+
+/** The skill that will fire on this mob's very next beat, or undefined if none (or silenced). */
+export function peekMobSkill(state: GameState, def: MobDefinition, mob: MobState): string | undefined {
+  if (!mob.alive || hasTag(state, mob, 'silenced') || def.skills.length === 0) return undefined;
+  const beats = (mob.beats ?? 0) + 1;
+  const spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
+  return def.skills.find((each) => beats % each.every === 0 && spirit >= each.cost)?.name;
+}
+
+/** The skill whose beat this is, if the mob has the spirit for it. */
+function nextSkill(def: MobDefinition, mob: MobState): MobSkill | undefined {
+  mob.beats = (mob.beats ?? 0) + 1;
+  mob.spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
+  const { beats, spirit } = mob;
+  const skill = def.skills.find((each) => beats % each.every === 0 && spirit >= each.cost);
+  if (skill) mob.spirit -= skill.cost;
+  return skill;
+}
+
+/** Every hostile mob takes its swing. A server passes only those aiming at this player. */
+export function mobSwings(
+  world: World,
+  state: GameState,
+  foes: LiveMob[] = hostileMobs(world, state),
+): void {
+  const { hp } = state.character;
+  if (foes.length === 0) return;
+  const fight = fightOf(state);
+  const reflect = (fight.reflect ?? 0) + (hasRoyal(state, 'queen of clubs') ? 0.1 : 0);
+  const { brace } = fight;
+  delete fight.reflect;
+  delete fight.brace;
+  if (brace?.cash && fight.vengeance > 0) {
+    gainSpirit(state, fight.vengeance * 8);
+    log(state, 'success', `Your Vengeance becomes ${fight.vengeance * 8} spirit.`, 'aid');
+    fight.vengeance = 0;
+  }
+  for (const foe of foes) {
+    const { def, state: mob } = foe;
+    if (hasTag(state, mob, 'prone')) {
+      delete mob.tags!.prone;
+      log(state, 'narrative', `${def.name} is still getting up.`, 'miss');
+      continue;
+    }
+    if (hasRoyal(state, 'queen of spades') && fight.beat % 10 === 5) {
+      log(state, 'narrative', `${def.name} falters and loses its swing.`, 'miss');
+      continue;
+    }
+    if (fight.dodge) {
+      delete fight.dodge;
+      log(state, 'narrative', `${def.name} swings where you were.`, 'miss');
+      const { aside } = fight;
+      delete fight.aside;
+      if (aside?.quick && fight.rested) fight.rested -= 1;
+      continue;
+    }
+    const skill = hasTag(state, mob, 'silenced') ? undefined : nextSkill(def, mob);
+    const using = skill ? ` uses ${skill.name} and` : '';
+    const chance = Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0));
+    const result = swing(state, chance);
+    if (result === 'miss') {
+      log(state, 'narrative', skill ? `${def.name}${using} misses.` : `${def.name} swings at you and misses.`, 'miss');
+      continue;
+    }
+    const full = whole(
+      state,
+      'taken',
+      between(state, def.damage) *
+        (skill?.power ?? 1) *
+        (result === 'critical' ? 2 : 1) *
+        harmTimes(world, state),
+    );
+    const soaked = Math.min(fight.ward, full);
+    fight.ward -= soaked;
+    if (soaked > 0) log(state, 'success', `Your ward takes ${soaked}.`, 'aid');
+    // Then the shield in your hand, which is another thing and goes by its own name.
+    const blocked = takeOnShield(world, state.character, full - soaked);
+    const landed = full - soaked - blocked;
+    const { guarded } = fight;
+    const spared = guarded && guarded.until >= fight.beat && state.friends?.includes(guarded.by) ? Math.round(landed * guarded.share) : 0;
+    const damage = landed - spared;
+    if (spared > 0) {
+      giveAid(state, { harm: spared }, { name: guarded!.by });
+      log(state, 'success', `${guarded!.by} takes ${spared} of it for you.`, 'aid');
+    }
+    if (blocked > 0) {
+      const shield = heldShield(world, state.character)!;
+      log(state, 'success', `Your ${shield.item.shortName} takes ${blocked}. It can take ${shield.left} more.`, 'aid');
+    }
+    const healed = Math.min(def.hp - mob.hp, hasTag(state, mob, 'scorch') ? 0 : Math.round(damage * (skill?.heals ?? 0)));
+    if (healed > 0) mob.hp += healed;
+    hp.current = Math.max(0, hp.current - damage);
+    log(
+      state,
+      'harm',
+      `${def.name}${using} ${result === 'critical' ? 'critically ' : ''}${theirBlow(damage, hp.max)} you for ${damage}. You have ${hp.current} of ${hp.max}.${healed > 0 ? ` It recovers ${healed}.` : ''}`,
+      result === 'critical' ? 'foecrit' : skill ? 'foeskill' : 'foe',
+    );
+    if (hp.current <= 0) {
+      downPlayer(world, state, `${def.name} puts you down.`);
+      return;
+    }
+    // Never the last of its health, so a death always comes on the player's own beat.
+    const back = reflect > 0 ? harm(foe, damage * reflect, 1) : 0;
+    if (brace?.sunder) addTags(state, mob, { sunder: 3 }, plainBlow(world, state));
+    if (back > 0) {
+      log(state, 'success', `${def.name} takes ${back} back. It has ${mob.hp} left.`, 'you');
+    }
+  }
+}
+
+/**
+ * The body keeps what was in the pack. What you were using stays on you, and so
+ * do keys, so that death can never lock you away from your own corpse. Dying
+ * again moves everything to the new body.
+ */
+function leaveCorpse(world: World, state: GameState): void {
+  if (!world.objects[CORPSE_ID]) return;
+  const { character } = state;
+  const pile = (state.ground[insideKey(CORPSE_ID)] ??= []);
+  const kept: InventoryEntry[] = [];
+  const wearing = new Set<string>();
+  for (const entry of character.inventory) {
+    const item = world.items[entry.itemId];
+    const worn = item?.slot !== undefined && character.equipment[item.slot] === item.id;
+    // Bound things stay too: taking them back off a corpse would lose the binding.
+    const stays = item?.keyFor || entry.outcasteBound ? entry.qty : worn && !wearing.has(entry.itemId) ? 1 : 0;
+    if (stays > 0 && worn) wearing.add(entry.itemId);
+    if (stays > 0) kept.push({ ...entry, qty: stays });
+    if (entry.qty === stays) continue;
+    const lying = pile.find((slot) => slot.itemId === entry.itemId);
+    if (lying) lying.qty += entry.qty - stays;
+    else pile.push({ ...entry, qty: entry.qty - stays });
+  }
+  character.inventory = kept;
+  state.corpse = state.locationId;
+}
+
+/** Death, however it comes, is a setback: wake at the start on one hit point. */
+export function downPlayer(world: World, state: GameState, cause: string): void {
+  for (const mob of Object.values(state.mobs)) mob.engaged = false;
+  state.combat = false;
+  state.combatTarget = undefined;
+  // Logged once the fight is over, so the story itself says how you fell.
+  log(state, 'harm', cause, 'death');
+  const fell = getLocation(world, state.locationId);
+  const fellIn = fell.name;
+  // A place for beginners wakes them nearby, and they keep what they carried.
+  const wake = fell.wakeAt ?? world.startLocation;
+  if (!fell.wakeAt) leaveCorpse(world, state);
+  tally(state, 'deaths');
+  state.character.hp.current = 1;
+  delete state.character.shieldUsed;
+  state.locationId = wake;
+  if (!state.visited.includes(wake)) state.visited.push(wake);
+  goHome(state);
+  const location = getLocation(world, wake);
+  log(state, 'location', location.name);
+  log(state, 'narrative', location.description);
+  log(state, 'narrative', 'You come to where you started, barely on your feet.');
+  if (state.corpse && !fell.wakeAt) {
+    log(state, 'system', `Your corpse lies in ${fellIn}, with everything you were not using.`);
+  }
+}
+
+/**
+ * The zone reset of older MUDs, cut down to one player: what you are not fighting
+ * mends, and rooms you are not in refill, in time, with what you killed.
+ */
+export function tickWorld(world: World, state: GameState): void {
+  if (state.shared) return;
+  const blocked = inCombat(world, state) ? new Set([state.locationId]) : new Set<string>();
+  wanderStep(world, state.mobs, state.turn, state.seed, blocked);
+  for (const location of Object.values(world.locations)) {
+    const here = location.id === state.locationId;
+    if (here && inCombat(world, state)) continue;
+    for (const mobId of location.mobs ?? []) {
+      const def = world.mobs[mobId];
+      const mob = state.mobs[mobId];
+      if (!def || !mob) continue;
+      if (mob.alive) {
+        if (def.rank === 'training' && !here) delete mob.engaged;
+        mendMob(def, mob);
+        continue;
+      }
+      if (here || def.respawn === false || mob.diedTurn === undefined) continue;
+      if (state.turn - mob.diedTurn >= (def.respawn ?? RESPAWN_TURNS)) {
+        state.mobs[mobId] = { hp: def.hp, alive: true };
+      }
+    }
+  }
+}
+
+/** CONSIDER: the odds before you commit to them. */
+export function considerMob(world: World, state: GameState, base: MobDefinition): string {
+  const def = scaled(base, state.mobs[base.id]?.players);
+  const rank = RANK_LABELS[def.rank];
+  return `${weigh(world, state, def)}${rank ? ` It is ${rank}.` : ''} ${temperWords(def, state.mobs[base.id]?.engaged)} ${alertWords(def)} You would land ${Math.round(playerHitChance(world, state, def))}% of your blows, and it would land ${Math.round(mobHitChance(world, state, def))}%. ${loreOf(world, state, def)}`;
+}
+
+/** How long you would last, next to how long it would. Wounds count. */
+function weigh(world: World, state: GameState, def: MobDefinition): string {
+  const mean = ([low, high]: [number, number]) => (low + high) / 2;
+  const yours = mean(playerDamage(world, state)) * (1 + strength(world, state) / 100) * playerHitChance(world, state, def);
+  const its = mean(def.damage) * harmTimes(world, state) * mobHitChance(world, state, def);
+  const health = state.mobs[def.id]?.hp ?? def.hp;
+  const odds = (state.character.hp.current * yours) / (health * its);
+  if (odds > 4) return `The ${def.shortName} would not slow you down.`;
+  if (odds > 1.5) return `You have the better of the ${def.shortName}.`;
+  if (odds > 0.75) return `You and the ${def.shortName} are evenly matched.`;
+  if (odds > 0.4) return `The ${def.shortName} could hurt you badly.`;
+  return `The ${def.shortName} would very likely kill you.`;
+}

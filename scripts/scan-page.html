@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DungeonCaste description scan</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #10151d; color: #dde4ee; font: 16px/1.45 Tahoma, Verdana, sans-serif; }
+  header { position: sticky; top: 0; background: #182130; border-bottom: 1px solid #3a4a63; padding: 10px 14px; z-index: 1; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 14px 60px; }
+  h1 { font-size: 1.1rem; margin: 0 0 6px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #5a7090; background: #22304a; color: inherit; }
+  summary { font-weight: bold; padding: 12px 0; cursor: pointer; }
+  .note { color: #a9b6c9; margin: 0 0 8px; }
+  .item { border: 1px solid #33415a; border-radius: 10px; padding: 10px; margin: 10px 0; }
+  .item.out { opacity: .5; }
+  .item label.skip { display: flex; gap: 10px; align-items: flex-start; }
+  .item input[type=checkbox] { width: 22px; height: 22px; flex: none; }
+  .told { margin: 8px 0 0; white-space: pre-line; color: #c3cedd; border-left: 3px solid #3a4a63; padding-left: 10px; font-size: .95rem; }
+  mark { background: #3d4f22; color: #eef7d8; border-radius: 3px; padding: 0 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .chips button { padding: 3px 9px; font-size: .9rem; }
+  .chips button[aria-pressed=true] { text-decoration: line-through; opacity: .55; }
+  textarea { box-sizing: border-box; width: 100%; margin-top: 8px; font: inherit; background: #0b1018; color: inherit; border: 1px solid #3a4a63; border-radius: 8px; padding: 6px; }
+  #out { display: none; height: 9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Description scan</h1>
+  <div>Tick = <b>leave it alone</b>. Tap a word to leave out just that word. <span id="count"></span></div>
+  <p style="margin:8px 0 0"><button id="copy">Copy my answers</button> <button id="save">Download them</button></p>
+  <textarea id="out" readonly></textarea>
+</header>
+<main></main>
+<script>
+const SECTIONS = /*DATA*/[];
+const KEY = 'dungeoncaste-scan';
+let kept = {};
+try { kept = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} tell(); };
+const of = (id) => (kept[id] ||= { skip: false, words: [], note: '' });
+const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
+const main = document.querySelector('main');
+/** The game's own words, with the ones in question picked out. */
+function quote(text, marks) {
+  const p = el('p', { className: 'told' });
+  if (!marks.length) { p.textContent = text; return p; }
+  const safe = marks.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  text.split(new RegExp(`(?<![A-Za-z])(${safe.join('|')})(?![A-Za-z])`, 'i')).forEach((part, at) => p.append(at % 2 ? el('mark', { textContent: part }) : part));
+  return p;
+}
+let total = 0;
+
+for (const section of SECTIONS) {
+  const box = el('details', {}, el('summary', { textContent: `${section.title} (${section.items.length})` }), el('p', { className: 'note', textContent: section.note }));
+  const all = el('button', { textContent: 'Tick or untick this whole section' });
+  box.append(all);
+  const ticks = [];
+  for (const item of section.items) {
+    total += 1;
+    const mine = of(item.id);
+    const tick = el('input', { type: 'checkbox', checked: mine.skip });
+    const card = el('div', { className: mine.skip ? 'item out' : 'item' },
+      el('label', { className: 'skip' }, tick, el('span', {}, el('b', { textContent: item.title }), item.detail ? ` — ${item.detail}` : '')));
+    tick.onchange = () => { mine.skip = tick.checked; card.classList.toggle('out', tick.checked); store(); };
+    ticks.push(tick);
+    if (item.text) card.append(quote(item.text, item.marks || []));
+    if (item.words) {
+      const chips = el('div', { className: 'chips' });
+      for (const word of item.words) {
+        const chip = el('button', { textContent: word });
+        chip.setAttribute('aria-pressed', mine.words.includes(word));
+        chip.onclick = () => {
+          mine.words = mine.words.includes(word) ? mine.words.filter((w) => w !== word) : [...mine.words, word];
+          chip.setAttribute('aria-pressed', mine.words.includes(word));
+          store();
+        };
+        chips.append(chip);
+      }
+      card.append(chips);
+    }
+    const note = el('textarea', { rows: 1, placeholder: 'Comment', value: mine.note });
+    note.oninput = () => { mine.note = note.value; store(); };
+    card.append(note);
+    box.append(card);
+  }
+  all.onclick = () => { const to = ticks.some((t) => !t.checked); for (const t of ticks) { t.checked = to; t.onchange(); } };
+  main.append(box);
+}
+
+function answers() {
+  const lines = ['SCAN ANSWERS'];
+  for (const section of SECTIONS) for (const item of section.items) {
+    const mine = kept[item.id];
+    if (!mine) continue;
+    const parts = [];
+    if (mine.skip) parts.push('EXCLUDE');
+    else if (mine.words.length) parts.push(`exclude words: ${mine.words.join(', ')}`);
+    if (mine.note.trim()) parts.push(`comment: ${mine.note.trim()}`);
+    if (parts.length) lines.push(`${item.id} | ${item.title} | ${parts.join(' | ')}`);
+  }
+  return lines.join('\n');
+}
+function tell() {
+  const done = answers().split('\n').length - 1;
+  document.getElementById('count').textContent = `${total} items, ${done} answered.`;
+}
+document.getElementById('copy').onclick = async () => {
+  const out = document.getElementById('out');
+  out.style.display = 'block';
+  out.value = answers();
+  out.select();
+  try { await navigator.clipboard.writeText(out.value); } catch { try { document.execCommand('copy'); } catch {} }
+};
+document.getElementById('save').onclick = () => {
+  const link = el('a', { href: URL.createObjectURL(new Blob([answers()], { type: 'text/plain' })), download: 'scan-answers.txt' });
+  link.click();
+};
+tell();
+</script>
+</body>
+</html>
