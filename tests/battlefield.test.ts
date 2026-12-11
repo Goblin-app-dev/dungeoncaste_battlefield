@@ -1,0 +1,713 @@
+import { describe, expect, it } from 'vitest';
+import { ACTIVE_SKILLS } from '@/data/skills';
+import { world as defaultWorld } from '@/data/world';
+import { mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
+import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
+import { skillWait, skillsReady } from '@/engine/royalFight';
+import {
+  BATTLEFIELD_COLS,
+  BATTLEFIELD_ROWS,
+  PLAYER_UNIT,
+  canReachTarget,
+  canStandOn,
+  canUseMonsterSkill,
+  canUseRoyalSkill,
+  chebyshev,
+  checkPlayerTargetReach,
+  classifyWeaponRange,
+  clearBattlefield,
+  distanceBetween,
+  ensureBattlefield,
+  getLegalMoveSquares,
+  getMonsterSkillSpec,
+  getRoyalSkillSpec,
+  inWeaponRange,
+  isUnitPlayerControlled,
+  mobMove,
+  moveUnit,
+  playerMove,
+  refreshBeatBattlefield,
+  removeBattlefieldUnit,
+  sameCoord,
+  stepUnitAway,
+  stepUnitCloser,
+  unitAt,
+  weaponRange,
+  type SkillRange,
+} from '@/engine/battlefield';
+import type { BattlefieldState, ItemDefinition, World } from '@/models/types';
+import { randomCharacter } from './fixtures/roster';
+
+const graveyard = (entryWorld: World = defaultWorld): Game =>
+  createGame({ world: entryWorld, startAt: 'graveyard-road' });
+
+const bow: ItemDefinition = {
+  id: 'test-bow',
+  name: 'A Test Bow',
+  shortName: 'bow',
+  description: 'A bow strung for the test range.',
+  keywords: ['bow'],
+  slot: 'weapon',
+  damage: [2, 4],
+  rangeType: 'missile',
+};
+
+const armed: World = { ...defaultWorld, items: { ...defaultWorld.items, [bow.id]: bow } };
+
+describe('the battlefield grid', () => {
+  it('measures distance as the larger of the two steps, so a diagonal is one', () => {
+    expect(chebyshev({ col: 0, row: 0 }, { col: 0, row: 0 })).toBe(0);
+    expect(chebyshev({ col: 0, row: 0 }, { col: 1, row: 1 })).toBe(1);
+    expect(chebyshev({ col: 0, row: 0 }, { col: 2, row: 1 })).toBe(2);
+    expect(chebyshev({ col: 2, row: 1 }, { col: 5, row: 4 })).toBe(3);
+    expect(chebyshev({ col: 5, row: 4 }, { col: 2, row: 1 })).toBe(3);
+  });
+
+  it('is eight columns by five rows', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    expect(battlefield.cols).toBe(8);
+    expect(battlefield.rows).toBe(5);
+    expect(BATTLEFIELD_COLS).toBe(8);
+    expect(BATTLEFIELD_ROWS).toBe(5);
+  });
+});
+
+describe('weapon range', () => {
+  it('melee touches only a neighbour', () => {
+    expect(inWeaponRange('melee', 1)).toBe(true);
+    expect(inWeaponRange('melee', 0)).toBe(false);
+    expect(inWeaponRange('melee', 2)).toBe(false);
+  });
+
+  it('reach touches a neighbour or one square beyond', () => {
+    expect(inWeaponRange('reach', 1)).toBe(true);
+    expect(inWeaponRange('reach', 2)).toBe(true);
+    expect(inWeaponRange('reach', 3)).toBe(false);
+  });
+
+  it('missile needs a gap and cannot strike a neighbour', () => {
+    expect(inWeaponRange('missile', 1)).toBe(false);
+    expect(inWeaponRange('missile', 2)).toBe(true);
+    expect(inWeaponRange('missile', 7)).toBe(true);
+  });
+
+  it('is melee for a fist or a plain blade, and what the weapon says otherwise', () => {
+    const game = graveyard();
+    expect(weaponRange(game.world, game.state)).toBe('melee');
+
+    const archer = createGame({ world: armed, startAt: 'graveyard-road' });
+    archer.state.character.equipment.weapon = bow.id;
+    expect(weaponRange(archer.world, archer.state)).toBe('missile');
+  });
+});
+
+describe('Move', () => {
+  it('gives the player 3 squares, and up to 3 more from Agility', () => {
+    const game = graveyard();
+    game.state.character.attributes.agility = 0;
+    expect(playerMove(game.world, game.state)).toBe(3);
+    game.state.character.attributes.agility = 25;
+    expect(playerMove(game.world, game.state)).toBe(5);
+    game.state.character.attributes.agility = 50;
+    expect(playerMove(game.world, game.state)).toBe(6);
+  });
+
+  it('takes a monster from its own word, its description, or the usual 2', () => {
+    const plain = { ...defaultWorld.mobs.skeleton!, description: 'Old bones in rotten mail.' };
+    expect(mobMove(plain)).toBe(2);
+    expect(mobMove(defaultWorld.mobs.zombie)).toBe(1);
+    expect(mobMove(defaultWorld.mobs.ghoul)).toBe(3);
+    expect(mobMove({ ...defaultWorld.mobs.skeleton!, move: 4 })).toBe(4);
+    expect(mobMove(undefined)).toBe(2);
+  });
+});
+
+describe('starting placement', () => {
+  it('puts the player on the west side and the monsters opposite, by default', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    expect(battlefield.entry).toBe('west');
+
+    const player = battlefield.units[PLAYER_UNIT]!;
+    expect(player.col).toBe(0);
+    expect(player.row).toBe(2);
+    expect(player.side).toBe('player');
+
+    expect(battlefield.units.skeleton?.col).toBe(7);
+    expect(battlefield.units.zombie?.col).toBe(7);
+    expect(battlefield.units.skeleton?.side).toBe('monster');
+  });
+
+  it('turns the two sides around for the way the player came in', () => {
+    const east = graveyard();
+    const fromEast = ensureBattlefield(east.world, east.state, 'east');
+    expect(fromEast.units[PLAYER_UNIT]?.col).toBe(7);
+    expect(fromEast.units.skeleton?.col).toBe(0);
+
+    const north = graveyard();
+    const fromNorth = ensureBattlefield(north.world, north.state, 'north');
+    expect(fromNorth.units[PLAYER_UNIT]?.row).toBe(0);
+    expect(fromNorth.units.skeleton?.row).toBe(4);
+  });
+
+  it('is plain data, so a save or a shared world carries it', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    expect(JSON.parse(JSON.stringify(battlefield))).toEqual(battlefield);
+  });
+});
+
+describe('moving on the grid', () => {
+  it('spends Move for the distance crossed', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+
+    expect(moveUnit(game.state, PLAYER_UNIT, 1, 1)).toBe(true);
+    expect(player.move).toBe(playerMove(game.world, game.state) - 1);
+    expect(moveUnit(game.state, PLAYER_UNIT, 2, 2)).toBe(true);
+    expect(player.move).toBe(playerMove(game.world, game.state) - 2);
+  });
+
+  it('refuses a step further than the Move left', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+    expect(player.move).toBe(3);
+    expect(moveUnit(game.state, PLAYER_UNIT, 4, 2)).toBe(false);
+    expect(player.col).toBe(0);
+  });
+
+  it('refuses a square another unit holds, and the edge of the grid', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+    player.col = 6;
+    player.row = 2;
+
+    expect(unitAt(battlefield, 7, 2)?.id).toBe('skeleton');
+    expect(moveUnit(game.state, PLAYER_UNIT, 7, 2)).toBe(false);
+    expect(moveUnit(game.state, PLAYER_UNIT, 8, 2)).toBe(false);
+    expect(moveUnit(game.state, PLAYER_UNIT, 6, 2)).toBe(false);
+  });
+});
+
+describe('the beat', () => {
+  it('gives every unit its Move back', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+    moveUnit(game.state, PLAYER_UNIT, 3, 2);
+    expect(player.move).toBe(0);
+
+    refreshBeatBattlefield(game.world, game.state);
+    expect(player.move).toBe(playerMove(game.world, game.state));
+    expect(battlefield.beat).toBe(1);
+  });
+
+  it('drops the fallen from the grid', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    game.state.mobs.zombie!.alive = false;
+
+    refreshBeatBattlefield(game.world, game.state);
+    expect(battlefield.units.zombie).toBeUndefined();
+    expect(removeBattlefieldUnit(game.state, 'skeleton'));
+    expect(battlefield.units.skeleton).toBeUndefined();
+  });
+
+  it('leaves nothing behind when the fight is over', () => {
+    const game = graveyard();
+    ensureBattlefield(game.world, game.state);
+    clearBattlefield(game.state);
+    expect(game.state.battlefield).toBeUndefined();
+  });
+});
+
+describe('reaching a target', () => {
+  it('says a melee blow cannot cross the room, and does not walk the grid for you', () => {
+    const game = graveyard();
+    ensureBattlefield(game.world, game.state);
+    expect(checkPlayerTargetReach(game.world, game.state, 'skeleton')).toEqual({
+      ok: false,
+      distance: 7,
+      range: 'melee',
+    });
+
+    const stood = { ...game.state.battlefield!.units[PLAYER_UNIT] };
+    const health = game.state.mobs.skeleton!.hp;
+    const outcome = strikeMob(game.world, game.state, 'skeleton');
+    expect(outcome.tier).toBe('failure');
+    expect(outcome.text).toMatch(/cannot reach/i);
+    expect(game.state.battlefield!.units[PLAYER_UNIT]).toMatchObject({ col: stood.col, row: stood.row });
+    expect(game.state.mobs.skeleton!.hp).toBe(health);
+  });
+
+  it('lets a missile weapon cross the room but not strike a neighbour', () => {
+    const game = createGame({ world: armed, startAt: 'graveyard-road' });
+    game.state.character.equipment.weapon = bow.id;
+    const battlefield = ensureBattlefield(game.world, game.state);
+
+    expect(checkPlayerTargetReach(game.world, game.state, 'skeleton')).toEqual({
+      ok: true,
+      distance: 7,
+      range: 'missile',
+    });
+    battlefield.units[PLAYER_UNIT]!.col = 6;
+    expect(checkPlayerTargetReach(game.world, game.state, 'skeleton').ok).toBe(false);
+  });
+});
+
+describe('a fight on the grid', () => {
+  it('opens the battlefield with the first blow, the foe in reach', () => {
+    const game = graveyard();
+    game.state.character.hp = { current: 500, max: 500 };
+    game.state.mobs.skeleton!.hp = 1000;
+
+    playTurn(game, 'attack skeleton');
+    const battlefield = game.state.battlefield!;
+    expect(battlefield.units[PLAYER_UNIT]).toBeDefined();
+    expect(battlefield.units.skeleton).toBeDefined();
+    expect(checkPlayerTargetReach(game.world, game.state, 'skeleton').ok).toBe(true);
+
+    // A neighbour costs nothing to strike, and every beat starts whole.
+    combatRound(game);
+    expect(battlefield.units[PLAYER_UNIT]!.move).toBe(playerMove(game.world, game.state));
+  });
+
+  it('takes the battlefield away once the room is cleared', () => {
+    const game = graveyard();
+    game.state.character.hp = { current: 500, max: 500 };
+    game.state.mobs.skeleton!.hp = 1;
+    game.state.mobs.zombie!.alive = false;
+
+    playTurn(game, 'attack skeleton');
+    expect(game.state.battlefield).toBeDefined();
+    for (let beat = 0; beat < 100 && game.state.battlefield; beat += 1) combatRound(game);
+    expect(game.state.battlefield).toBeUndefined();
+  });
+});
+
+/* ------------------------------------------------------- skill targeting */
+
+/** A grid with the player at (2,2) and foes a step, two, and five away. */
+function standoff(): BattlefieldState {
+  return {
+    cols: 8,
+    rows: 5,
+    entry: 'west',
+    beat: 0,
+    units: {
+      player: { id: PLAYER_UNIT, side: 'player', col: 2, row: 2, move: 3 },
+      near: { id: 'near', side: 'monster', col: 3, row: 2, move: 2 },
+      mid: { id: 'mid', side: 'monster', col: 4, row: 2, move: 2 },
+      far: { id: 'far', side: 'monster', col: 7, row: 2, move: 2 },
+    },
+  };
+}
+
+const ROYAL_RANGES: [string, SkillRange][] = [
+  ['Sever', 'melee1'],
+  ['Frost Lash', 'melee1'],
+  ['Shadow Lunge', 'melee2'],
+  ['Pinpoint Spike', 'melee1'],
+  ['Cinder Smash', 'melee1'],
+  ['Searing Brand', 'melee1'],
+  ['Spire Thrust', 'all-enemies'],
+  ['Shrapnel Snare', 'melee1'],
+  ['Meteor Charge', 'melee2'],
+  ['Sympathetic Lance', 'ranged'],
+  ['Gale Cleave', 'adjacent-all'],
+  ['Rime Squall', 'all-enemies'],
+  ['Riposte', 'melee1'],
+  ['Tide Surge', 'all-enemies'],
+  ['Soul Tether', 'support-one'],
+  ['Spring of Grace', 'support-all'],
+  ['Riptide Ward', 'melee1'],
+  ['Undertow', 'melee1'],
+  ['Mending Tide', 'support-one'],
+  ['Crushing Blow', 'melee1'],
+  ['Obsidian Sanctum', 'support-all'],
+  ['Brace Impact', 'melee1'],
+  ['Pyre Detonation', 'all-enemies'],
+  ['Blazing Ring', 'all-enemies'],
+  ['Roar of Defiance', 'support-all'],
+];
+
+const MONSTER_RANGES: [string, SkillRange][] = [
+  ['Swinging Arm', 'melee2'],
+  ['Wing Buffet', 'melee2'],
+  ['Vinegar Spray', 'ranged'],
+  ['Worrying Bite', 'melee1'],
+  ['Husking Jaws', 'melee1'],
+  ['Rusted Cleave', 'adjacent-all'],
+  ['Dead Weight', 'melee1'],
+  ['Carrion Bite', 'melee1'],
+  ['Starved Bite', 'melee1'],
+  ['Venom Bite', 'melee1'],
+  ['Crushing Legs', 'melee2'],
+  ['Drink Deep', 'melee1'],
+  ['Antler Charge', 'charge'],
+  ['Black Arrow', 'ranged'],
+  ['Marching Beat', 'melee1'],
+  ['Riding Cut', 'melee1'],
+  ['Piercing Gaze', 'ranged'],
+  ['Scalding Pipe', 'melee1'],
+  ['Hurled Rock', 'ranged'],
+  ['Heavy Bash', 'melee1'],
+  ['Savage Bite', 'melee1'],
+  ['Cinder Bolt', 'ranged'],
+  ['Venomous Strike', 'melee1'],
+  ['Gnaw', 'melee1'],
+  ['Pounce', 'charge'],
+  ['Ambush', 'melee1'],
+  ['Frenzy', 'adjacent-all'],
+];
+
+describe('Royal Skill reach', () => {
+  it('has a spec for every Royal Skill a card grants', () => {
+    for (const skill of ACTIVE_SKILLS) expect(getRoyalSkillSpec(skill.name), skill.name).toBeDefined();
+  });
+
+  it('knows each skill by its exact name and reach', () => {
+    for (const [name, range] of ROYAL_RANGES) {
+      expect(getRoyalSkillSpec(name)?.range, name).toBe(range);
+    }
+    expect(getRoyalSkillSpec('sever')).toBeUndefined();
+  });
+
+  it('lets a melee skill strike only a neighbour', () => {
+    const battlefield = standoff();
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Sever', 'near')).toBe(true);
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Sever', 'mid')).toBe(false);
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Sever', 'far')).toBe(false);
+  });
+
+  it('lets a lunge reach two squares and steps the player in', () => {
+    const battlefield = standoff();
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Shadow Lunge', 'mid')).toBe(true);
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Shadow Lunge', 'far')).toBe(false);
+    expect(getRoyalSkillSpec('Shadow Lunge')?.step).toBe(1);
+
+    // The near foe holds the straight line, so the step goes around it.
+    expect(stepUnitCloser(battlefield, PLAYER_UNIT, 'mid', 1)).toBe(1);
+    expect(battlefield.units[PLAYER_UNIT]).toMatchObject({ col: 3, row: 1 });
+    expect(battlefield.units[PLAYER_UNIT]!.move).toBe(3);
+    expect(chebyshev(battlefield.units[PLAYER_UNIT]!, battlefield.units.mid!)).toBe(1);
+  });
+
+  it('gives Meteor Charge the same two squares and step', () => {
+    const battlefield = standoff();
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Meteor Charge', 'mid')).toBe(true);
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Meteor Charge', 'far')).toBe(false);
+    expect(getRoyalSkillSpec('Meteor Charge')?.step).toBe(1);
+  });
+
+  it('needs a gap for a ranged skill', () => {
+    const battlefield = standoff();
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Sympathetic Lance', 'mid')).toBe(true);
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Sympathetic Lance', 'far')).toBe(true);
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Sympathetic Lance', 'near')).toBe(false);
+  });
+
+  it('sweeps only what is beside the player with Gale Cleave', () => {
+    const battlefield = standoff();
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Gale Cleave')).toBe(true);
+    battlefield.units.near!.col = 7;
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Gale Cleave')).toBe(false);
+  });
+
+  it('reaches every foe on the grid with a storm', () => {
+    const battlefield = standoff();
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Spire Thrust')).toBe(true);
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Rime Squall')).toBe(true);
+    for (const id of ['near', 'mid', 'far']) delete battlefield.units[id];
+    expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, 'Spire Thrust')).toBe(false);
+  });
+
+  it('asks no distance of a support skill', () => {
+    const battlefield = standoff();
+    for (const name of ['Soul Tether', 'Spring of Grace', 'Mending Tide', 'Obsidian Sanctum', 'Roar of Defiance']) {
+      expect(canUseRoyalSkill(battlefield, PLAYER_UNIT, name), name).toBe(true);
+    }
+  });
+
+  it('restricts nothing when there is no grid', () => {
+    expect(canUseRoyalSkill(undefined, PLAYER_UNIT, 'Sever', 'far')).toBe(true);
+  });
+});
+
+describe('Monster Skill reach', () => {
+  it('knows each skill by its exact name and reach', () => {
+    for (const [name, range] of MONSTER_RANGES) {
+      expect(getMonsterSkillSpec(name)?.range, name).toBe(range);
+    }
+    expect(getMonsterSkillSpec('Strike')).toBeUndefined();
+  });
+
+  it('lets Swinging Arm, Wing Buffet and Crushing Legs reach two squares', () => {
+    const battlefield = standoff();
+    for (const name of ['Swinging Arm', 'Wing Buffet', 'Crushing Legs']) {
+      expect(canUseMonsterSkill(battlefield, 'mid', name, PLAYER_UNIT), name).toBe(true);
+    }
+    expect(canUseMonsterSkill(battlefield, 'far', 'Wing Buffet', PLAYER_UNIT)).toBe(false);
+  });
+
+  it('will not loose an arrow at a neighbour', () => {
+    const battlefield = standoff();
+    for (const name of ['Vinegar Spray', 'Black Arrow', 'Piercing Gaze', 'Hurled Rock', 'Cinder Bolt']) {
+      expect(canUseMonsterSkill(battlefield, 'mid', name, PLAYER_UNIT), name).toBe(true);
+      expect(canUseMonsterSkill(battlefield, 'near', name, PLAYER_UNIT), name).toBe(false);
+    }
+  });
+
+  it('cleaves and frenzies only what is beside it', () => {
+    const battlefield = standoff();
+    expect(canUseMonsterSkill(battlefield, 'near', 'Rusted Cleave', PLAYER_UNIT)).toBe(true);
+    expect(canUseMonsterSkill(battlefield, 'mid', 'Frenzy', PLAYER_UNIT)).toBe(false);
+    expect(canUseMonsterSkill(battlefield, 'near', 'Frenzy', PLAYER_UNIT)).toBe(true);
+  });
+
+  it('charges and pounces by closing the ground first', () => {
+    const battlefield = standoff();
+    expect(getMonsterSkillSpec('Antler Charge')?.step).toBe('move');
+    expect(getMonsterSkillSpec('Pounce')?.step).toBe(1);
+
+    // Antler Charge: up to its Move, and no further.
+    battlefield.units.far!.move = 3;
+    expect(stepUnitCloser(battlefield, 'far', PLAYER_UNIT, battlefield.units.far!.move)).toBe(3);
+    expect(battlefield.units.far!.col).toBe(4);
+    expect(battlefield.units.far!.move).toBe(3);
+
+    // Pounce: one square, then only a neighbour is in reach.
+    const pounce = standoff();
+    pounce.units.mid!.move = 4;
+    expect(stepUnitCloser(pounce, 'mid', PLAYER_UNIT, 1)).toBe(1);
+    expect(chebyshev(pounce.units.mid!, pounce.units[PLAYER_UNIT]!)).toBe(1);
+  });
+
+  it('steps around a square another unit holds', () => {
+    const battlefield = standoff();
+    battlefield.units.blocker = { id: 'blocker', side: 'monster', col: 6, row: 2, move: 0 };
+    expect(stepUnitCloser(battlefield, 'far', PLAYER_UNIT, 1)).toBe(1);
+    expect(battlefield.units.far!.col).toBe(6);
+    expect(battlefield.units.far!.row).toBe(1);
+  });
+});
+
+describe('skill reach in a fight', () => {
+  it('refuses a Royal Skill out of reach, spending neither spirit nor its wait', () => {
+    const game = randomCharacter(5, 4);
+    const { state } = game;
+    state.locationId = 'graveyard-road';
+    state.mobs.zombie!.alive = false;
+    state.character.slots = state.character.locked = ['king of spades'];
+    state.character.spirit = 60;
+    playTurn(game, 'attack skeleton');
+
+    const battlefield = state.battlefield!;
+    battlefield.units[PLAYER_UNIT]!.col = 0;
+    battlefield.units.skeleton!.col = 7;
+
+    const sever = skillsReady(state).find((each) => each.name === 'Sever')!;
+    expect(playTurn(game, 'sever').entries.at(-1)!.text).toContain('cannot reach');
+    expect(state.healing).toBeUndefined();
+    expect(playerSpirit(state)).toBe(60);
+
+    // Queued anyway, the beat refuses it and the wait stays clear.
+    state.healing = 'skill:Sever';
+    const said = combatRound(game)!.entries.map((entry) => entry.text).join(' ');
+    expect(said).toContain('cannot reach');
+    expect(playerSpirit(state)).toBeGreaterThanOrEqual(60);
+    expect(skillWait(state, sever)).toBe(0);
+  });
+
+  it('sweeps only the foes beside the player with Gale Cleave', () => {
+    const game = randomCharacter(5, 4);
+    const { state } = game;
+    state.locationId = 'graveyard-road';
+    state.character.slots = state.character.locked = ['king of spades'];
+    state.character.spirit = 100;
+    state.character.hp = { current: 500, max: 500 };
+    playTurn(game, 'attack skeleton');
+
+    const battlefield = state.battlefield!;
+    battlefield.units[PLAYER_UNIT]!.col = 2;
+    battlefield.units[PLAYER_UNIT]!.row = 2;
+    Object.assign(battlefield.units.skeleton!, { col: 3, row: 2 });
+    Object.assign(battlefield.units.zombie!, { col: 7, row: 2 });
+    state.mobs.skeleton!.hp = 500;
+    state.mobs.zombie!.hp = 500;
+
+    playTurn(game, 'gale cleave');
+    combatRound(game);
+    expect(state.mobs.skeleton!.hp).toBeLessThan(500);
+    expect(state.mobs.zombie!.hp).toBe(500);
+  });
+
+  it('skips a monster skill it cannot reach, keeps its spirit, and closes in', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const def = game.world.mobs.skeleton!;
+    const mob = game.state.mobs.skeleton!;
+    mob.alive = true;
+    mob.beats = def.skills[0]!.every - 1;
+    mob.spirit = def.spirit;
+    battlefield.units.skeleton!.col = 7;
+    battlefield.units.skeleton!.row = 2;
+
+    mobSwings(game.world, game.state, [{ id: 'skeleton', def, state: mob }]);
+    expect(mob.spirit).toBe(def.spirit);
+    expect(battlefield.units.skeleton!.col).toBeLessThan(7);
+  });
+});
+
+/* --------------------------------------------- leading a group, and the grid */
+
+/** An open grid: the player west, one foe east, room between them. */
+function open(): BattlefieldState {
+  return {
+    cols: 8,
+    rows: 5,
+    entry: 'west',
+    beat: 1,
+    units: {
+      player: { id: PLAYER_UNIT, side: 'player', col: 0, row: 2, move: 3 },
+      far: { id: 'far', side: 'monster', col: 7, row: 2, move: 4 },
+    },
+  };
+}
+
+describe('Synthetic Anomaly leader control', () => {
+  const party = () => {
+    const game = graveyard();
+    game.state.battlefield = {
+      cols: 8,
+      rows: 5,
+      entry: 'west',
+      beat: 1,
+      units: {
+        player: { id: PLAYER_UNIT, side: 'player', col: 0, row: 2, move: 3 },
+        anomaly: { id: 'anomaly', side: 'player', col: 1, row: 1, move: 2 },
+        skeleton: { id: 'skeleton', side: 'monster', col: 7, row: 2, move: 1 },
+      },
+    };
+    return game;
+  };
+
+  it('takes orders for the group, and for nobody else', () => {
+    const battlefield = party().state.battlefield!;
+    expect(isUnitPlayerControlled(battlefield, PLAYER_UNIT)).toBe(true);
+    expect(isUnitPlayerControlled(battlefield, 'anomaly')).toBe(true);
+    expect(isUnitPlayerControlled(battlefield, 'skeleton')).toBe(false);
+  });
+
+  it('spends the anomaly’s own Move, and leaves the player standing', () => {
+    const game = party();
+    const battlefield = game.state.battlefield!;
+    expect(moveUnit(game.state, 'anomaly', 3, 1)).toBe(true);
+    expect(battlefield.units.anomaly!.move).toBe(0);
+    expect(battlefield.units[PLAYER_UNIT]!.move).toBe(3);
+    expect(moveUnit(game.state, 'anomaly', 4, 1)).toBe(false);
+  });
+
+  it('will not walk onto a square another unit holds', () => {
+    const game = party();
+    expect(moveUnit(game.state, PLAYER_UNIT, 1, 1)).toBe(false);
+    expect(moveUnit(game.state, PLAYER_UNIT, 7, 2)).toBe(false);
+    expect(moveUnit(game.state, PLAYER_UNIT, 2, 2)).toBe(true);
+  });
+
+  it('shows every square an anomaly may step to, and no more', () => {
+    const battlefield = party().state.battlefield!;
+    const cells = getLegalMoveSquares(battlefield, 'anomaly', ['player', 'anomaly', 'skeleton']);
+    expect(cells).toContainEqual({ col: 3, row: 1 });
+    expect(cells).not.toContainEqual({ col: 4, row: 1 });
+    expect(cells.some((cell) => sameCoord(cell, { col: 0, row: 2 }))).toBe(false);
+  });
+});
+
+describe('the grid through a fight', () => {
+  it('frees the square of a mob that falls', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state, 'west', 'skeleton');
+    const fallen = { col: battlefield.units.skeleton!.col, row: battlefield.units.skeleton!.row };
+    expect(canStandOn(battlefield, fallen.col, fallen.row)).toBe(false);
+
+    removeBattlefieldUnit(game.state, 'skeleton');
+    expect(unitAt(battlefield, fallen.col, fallen.row)).toBeUndefined();
+    expect(canStandOn(battlefield, fallen.col, fallen.row)).toBe(true);
+  });
+
+  it('gives a mob that joins mid-fight a square no one else holds', () => {
+    const game = graveyard();
+    game.state.mobs.zombie!.alive = false;
+    const battlefield = ensureBattlefield(game.world, game.state, 'west', 'skeleton');
+    expect(battlefield.units.zombie).toBeUndefined();
+
+    game.state.mobs.zombie!.alive = true;
+    game.state.mobs.zombie!.dormant = false;
+    refreshBeatBattlefield(game.world, game.state);
+
+    expect(battlefield.units.zombie).toBeDefined();
+    const squares = Object.values(battlefield.units).map((unit) => `${unit.col},${unit.row}`);
+    expect(new Set(squares).size).toBe(squares.length);
+  });
+
+  it('takes the whole grid away when the fight ends', () => {
+    const game = graveyard();
+    ensureBattlefield(game.world, game.state);
+    clearBattlefield(game.state);
+    expect(game.state.battlefield).toBeUndefined();
+  });
+});
+
+describe('what a weapon reaches', () => {
+  it('reads the weapon it is given, and calls a bare hand melee', () => {
+    expect(classifyWeaponRange(undefined)).toBe('melee');
+    expect(classifyWeaponRange({ rangeType: 'reach' })).toBe('reach');
+    expect(classifyWeaponRange({ rangeType: 'missile' })).toBe('missile');
+  });
+
+  it('has the item data say how far every weapon reaches', () => {
+    const missile = /\b(bow|crossbow|sling|javelin|dart|throwing)\b/i;
+    const reach = /\b(spear|pike|lance|halberd|glaive|polearm|harpoon|trident)\b/i;
+    for (const item of Object.values(defaultWorld.items)) {
+      if (item.slot !== 'weapon') continue;
+      const words = `${item.name} ${item.keywords.join(' ')}`;
+      if (missile.test(words)) expect(item.rangeType, item.id).toBe('missile');
+      else if (reach.test(words)) expect(item.rangeType, item.id).toBe('reach');
+    }
+  });
+
+  it('changes reach the moment the weapon changes', () => {
+    const battlefield = standoff();
+    expect(canReachTarget(battlefield, PLAYER_UNIT, 'far', 'melee')).toBe(false);
+    expect(canReachTarget(battlefield, PLAYER_UNIT, 'far', 'reach')).toBe(false);
+    expect(canReachTarget(battlefield, PLAYER_UNIT, 'far', 'missile')).toBe(true);
+    expect(canReachTarget(battlefield, PLAYER_UNIT, 'mid', 'reach')).toBe(true);
+    expect(canReachTarget(battlefield, PLAYER_UNIT, 'near', 'missile')).toBe(false);
+    expect(distanceBetween(battlefield, PLAYER_UNIT, 'far')).toBe(5);
+  });
+});
+
+describe('closing the ground', () => {
+  it('walks a lunge or a charge in until it is a neighbour', () => {
+    const battlefield = open();
+    expect(stepUnitCloser(battlefield, PLAYER_UNIT, 'far', 3)).toBe(3);
+    expect(chebyshev(battlefield.units[PLAYER_UNIT]!, battlefield.units.far!)).toBe(4);
+    expect(stepUnitCloser(battlefield, PLAYER_UNIT, 'far', 3)).toBe(3);
+    expect(chebyshev(battlefield.units[PLAYER_UNIT]!, battlefield.units.far!)).toBe(1);
+    expect(stepUnitCloser(battlefield, PLAYER_UNIT, 'far', 3)).toBe(0);
+  });
+
+  it('backs a bowman off a square when the player is on top of it', () => {
+    const battlefield = open();
+    Object.assign(battlefield.units.far!, { col: 1, row: 2 });
+    expect(chebyshev(battlefield.units.far!, battlefield.units[PLAYER_UNIT]!)).toBe(1);
+
+    expect(stepUnitAway(battlefield, 'far', PLAYER_UNIT, 1)).toBe(1);
+    expect(chebyshev(battlefield.units.far!, battlefield.units[PLAYER_UNIT]!)).toBe(2);
+  });
+});

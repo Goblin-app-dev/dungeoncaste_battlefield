@@ -19,6 +19,7 @@ import type {
   MobId,
   MobSkill,
   MobState,
+  RangeType,
   World,
 } from '../models/types';
 import { LEVEL_PERCENT, attempt, between, chanceWith, drawAt, happens } from './chance';
@@ -64,6 +65,21 @@ import { lockedCards } from '../models/royals';
 import { COINS, GEAR_AGAIN, gearEvasion, heldShield, money, moneyFrom, takeOnShield, weaponDamage } from '../models/gear';
 import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
+import {
+  PLAYER_UNIT,
+  canUseMonsterSkill,
+  canUseRoyalSkill,
+  checkPlayerTargetReach,
+  clearBattlefield,
+  distanceBetween,
+  ensureBattlefield,
+  getMonsterSkillSpec,
+  getRoyalSkillSpec,
+  refreshBeatBattlefield,
+  removeBattlefieldUnit,
+  stepUnitAway,
+  stepUnitCloser,
+} from './battlefield';
 import { alertWords, temperWords, whyAttacks } from './temper';
 import { theirBlow, yourBlow } from './wording';
 import { tally } from './records';
@@ -300,6 +316,22 @@ function friendNamed(state: GameState, word: string): string | undefined {
   return friends.find((name) => name.toLowerCase() === word) ?? (starts.length === 1 ? starts[0] : undefined);
 }
 
+/** Why a Royal Skill cannot be used from where the player stands, or nothing. */
+function royalSkillBlock(
+  world: World,
+  state: GameState,
+  skill: ActiveSkill,
+  targetId?: MobId,
+): string | undefined {
+  if (!state.battlefield) return undefined;
+  if (canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, targetId)) return undefined;
+  const range = getRoyalSkillSpec(skill.name)?.range;
+  const target = targetId ? world.mobs[targetId] : undefined;
+  if (range === 'adjacent-all') return `${skill.name} needs a foe beside you.`;
+  if (range === 'ranged') return `${skill.name} needs room between you and the ${target?.shortName ?? 'foe'}.`;
+  return `${skill.name} cannot reach the ${target?.shortName ?? 'foe'} from here.`;
+}
+
 /** A royal skill, asked for by name: it takes the next beat, as healing does. */
 export function planSkill(world: World, state: GameState, name: string, who?: string): string {
   const skill = skillsReady(state).find((each) => each.name === name);
@@ -328,6 +360,8 @@ export function planSkill(world: World, state: GameState, name: string, who?: st
     to = /^(?:me|myself|self)$/.test(who) || who === own.toLowerCase() ? own : friendNamed(state, who);
     if (!to) return `Nobody called ${who} is in your group here.`;
   }
+  const blocked = royalSkillBlock(world, state, skill, foe?.id ?? strikeTarget(world, state)?.id);
+  if (blocked) return blocked;
   state.healing = `${SKILL_PREFIX}${skill.name}`;
   state.aidTo = to;
   return `You ready ${skill.name}${to && to !== state.character.name ? ` for ${to}` : ''}.`;
@@ -339,10 +373,14 @@ export function skillsNow(world: World, state: GameState): ActiveSkill[] {
   return skillsReady(state).filter((skill) => skillWait(state, skill) === 0 && playerSpirit(state) >= skillCost(state, skill));
 }
 
-/** Who a skill can be pointed at: the ids of foes, or the names of the player and their friends here. */
+/** Who a skill can be pointed at: the ids of foes in reach, or the names of the player and their friends here. */
 export function skillTargets(world: World, state: GameState, skill: ActiveSkill): string[] {
   const aim = skillAim(skill);
-  if (aim === 'foe') return mobsHere(world, state).map((mob) => mob.id);
+  if (aim === 'foe') {
+    return mobsHere(world, state)
+      .map((mob) => mob.id)
+      .filter((id) => canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, id));
+  }
   // Nobody takes their own pain.
   if (aim === 'friend') return [...(skill.guard ? [] : [state.character.name]), ...(state.friends ?? [])];
   return [];
@@ -545,16 +583,41 @@ function useSkill(world: World, state: GameState, skill: ActiveSkill, to?: strin
     }
   }
 
-  const target = strikeTarget(world, state);
+  let target = strikeTarget(world, state);
+  // Shadow Lunge and Meteor Charge carry the player a square in before the blow.
+  const reach = getRoyalSkillSpec(skill.name);
+  if (target && state.battlefield && reach?.step !== undefined) {
+    const steps = reach.step === 'move' ? (state.battlefield.units[PLAYER_UNIT]?.move ?? 0) : reach.step;
+    stepUnitCloser(state.battlefield, PLAYER_UNIT, target.id, steps);
+  }
+  // Gale Cleave sweeps what is beside the player, never a foe picked out across the room.
+  if (skill.name === 'Gale Cleave' && state.battlefield) {
+    target = foes.find((foe) => distanceBetween(state.battlefield!, PLAYER_UNIT, foe.id) === 1);
+  }
   const others = foes.filter((foe) => foe.id !== target?.id);
+  // Gale Cleave is a sweep of the blade: only the foes beside the player are caught.
+  const spread =
+    skill.name === 'Gale Cleave'
+      ? others.filter((foe) => {
+          const distance = state.battlefield
+            ? distanceBetween(state.battlefield, PLAYER_UNIT, foe.id)
+            : undefined;
+          return distance === undefined || distance === 1;
+        })
+      : others;
   const health = target?.state.hp ?? 0;
-  const main = autoStrike(world, state, skill);
+  const main =
+    skill.name === 'Gale Cleave'
+      ? target
+        ? strikeMob(world, state, target.id, skill)
+        : ({ tier: 'failure', tone: 'miss', text: 'There is nothing beside you to sweep.' } as ActionOutcome)
+      : autoStrike(world, state, skill);
   const dealt = health - (target?.state.hp ?? 0);
   const { splash } = skill;
   const buffText = buffs.length > 0 ? ` [${buffs.join(' · ')}]` : '';
   return joined([
     { ...main, tone: main.tone === 'kill' ? 'kill' : 'skill', text: `${skill.name}! ${main.text}${buffText}` },
-    ...(skill.all ? others.map((foe) => strikeMob(world, state, foe.id, skill, true)) : []),
+    ...(skill.all ? spread.map((foe) => strikeMob(world, state, foe.id, skill, true)) : []),
     ...(splash && dealt > 0
       ? others
           .filter((foe) => hasTag(state, foe.state, splash.tag))
@@ -563,17 +626,26 @@ function useSkill(world: World, state: GameState, skill: ActiveSkill, to?: strin
   ]);
 }
 
+/** What a weapon's reach means when a blow falls short. */
+function reachWords(range: RangeType): string {
+  if (range === 'missile') return 'a missile weapon needs two squares between you';
+  if (range === 'reach') return 'a reach weapon needs it one or two squares away';
+  return 'a melee weapon needs it beside you';
+}
+
 /** What the player does with this beat: what they asked for, or a blow. */
 export function playerBeat(world: World, state: GameState): ActionOutcome {
   const { character } = state;
   fightOf(state).beat += 1;
+  refreshBeatBattlefield(world, state);
   const planned = state.healing;
   const to = state.aidTo;
   state.healing = undefined;
   state.aidTo = undefined;
   const food = planned && hasItem(character, planned) ? world.items[planned] : undefined;
   const skill = skillsReady(state).find((each) => planned === `${SKILL_PREFIX}${each.name}`);
-  const spent = skill ? skillCost(state, skill) : 0;
+  const blocked = skill ? royalSkillBlock(world, state, skill, strikeTarget(world, state)?.id) : undefined;
+  const spent = skill && !blocked ? skillCost(state, skill) : 0;
   const regained = spiritBack(attributeValue(world, character, 'resolve')) + (hasRoyal(state, 'queen of hearts') ? 2 : 0);
   character.spirit = Math.min(SPIRIT, playerSpirit(state) - spent + regained);
 
@@ -582,6 +654,7 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
   if (deaths.length > 0 && !inCombat(world, state)) return joined(deaths);
 
   const act = (): ActionOutcome => {
+    if (blocked) return { tier: 'failure', text: blocked };
     if (food?.draught) return drinkDraught(state, food);
     if (skill) return useSkill(world, state, skill, to);
     return autoStrike(world, state);
@@ -596,6 +669,7 @@ export function settleSpirit(state: GameState): void {
   delete state.healing;
   delete state.aidTo;
   delete state.joining;
+  clearBattlefield(state);
   endFight(state);
 }
 
@@ -637,12 +711,14 @@ export function endCombatIfClear(world: World, state: GameState): void {
   if (inCombat(world, state)) return;
   state.combat = false;
   state.combatTarget = undefined;
+  clearBattlefield(state);
 }
 
-function engage(state: GameState, mob: MobState, mobId: MobId): void {
+function engage(world: World, state: GameState, mob: MobState, mobId: MobId): void {
   mob.engaged = true;
   state.combat = true;
   state.combatTarget = mobId;
+  ensureBattlefield(world, state, 'west', mobId);
 }
 
 /**
@@ -654,7 +730,7 @@ export function attackMob(world: World, state: GameState, mobId: MobId): ActionO
   const def = world.mobs[mobId];
   const mob = state.mobs[mobId];
   if (def && mob?.alive && (mob.players || inCombat(world, state))) {
-    engage(state, mob, mobId);
+    engage(world, state, mob, mobId);
     return { tier: 'neutral', text: `You turn on the ${def.shortName}.` };
   }
   return strikeMob(world, state, mobId);
@@ -671,12 +747,14 @@ export function attackWith(world: World, state: GameState, mobId: MobId, skill: 
   const held = skillsReady(state).find((each) => each.name === skill.name);
   if (!held) return { tier: 'neutral', text: planSkill(world, state, skill.name) };
   if (mob.players || inCombat(world, state)) {
-    engage(state, mob, mobId);
+    engage(world, state, mob, mobId);
     return { tier: 'neutral', text: `You turn on the ${def.shortName}. ${planSkill(world, state, held.name)}` };
   }
   const cost = skillCost(state, held);
   if (playerSpirit(state) < cost) return { tier: 'neutral', text: `${held.name} needs ${cost} spirit.` };
-  engage(state, mob, mobId);
+  engage(world, state, mob, mobId);
+  const blocked = royalSkillBlock(world, state, held, mobId);
+  if (blocked) return { tier: 'failure', text: blocked };
   fightOf(state).beat += 1;
   state.character.spirit = playerSpirit(state) - cost;
   return useSkill(world, state, held);
@@ -751,7 +829,18 @@ export function strikeMob(
   if (!def || !mob) return { tier: 'neutral', text: 'There is nothing there to fight.' };
   if (!mob.alive) return { tier: 'neutral', text: `${def.name} is already down.` };
 
-  if (!caught) engage(state, mob, mobId);
+  if (!caught) engage(world, state, mob, mobId);
+  // A blow only lands on a foe the weapon actually reaches; the grid is not walked for you.
+  if (!caught) {
+    const reach = checkPlayerTargetReach(world, state, mobId);
+    if (!reach.ok) {
+      return {
+        tier: 'failure',
+        tone: 'miss',
+        text: `You cannot reach the ${def.shortName} from here: ${reachWords(reach.range)}.`,
+      };
+    }
+  }
 
   const rolled = swing(state, playerHitChance(world, state, def));
   const keen = extraCritical(world, state, mob, skill);
@@ -859,6 +948,7 @@ function fell(
   mob.diedTurn = state.turn;
   delete mob.at;
   delete mob.wandering;
+  removeBattlefieldUnit(state, mobId);
   const spoils = takeSpoils(world, state, def);
   return { tier, tone: 'kill', ...spoils };
 }
@@ -907,16 +997,44 @@ export function peekMobSkill(state: GameState, def: MobDefinition, mob: MobState
   if (!mob.alive || hasTag(state, mob, 'silenced') || def.skills.length === 0) return undefined;
   const beats = (mob.beats ?? 0) + 1;
   const spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
-  return def.skills.find((each) => beats % each.every === 0 && spirit >= each.cost)?.name;
+  const skill = def.skills.find((each) => beats % each.every === 0 && spirit >= each.cost);
+  if (!skill) return undefined;
+  // Do not promise a blow the monster cannot land from where it stands.
+  if (!canUseMonsterSkill(state.battlefield, def.id, skill.name, PLAYER_UNIT)) return undefined;
+  return skill.name;
 }
 
-/** The skill whose beat this is, if the mob has the spirit for it. */
-function nextSkill(def: MobDefinition, mob: MobState): MobSkill | undefined {
+/** The skill whose beat this is, if the mob has the spirit and the reach for it. */
+function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkill | undefined {
   mob.beats = (mob.beats ?? 0) + 1;
   mob.spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
   const { beats, spirit } = mob;
   const skill = def.skills.find((each) => beats % each.every === 0 && spirit >= each.cost);
-  if (skill) mob.spirit -= skill.cost;
+  if (!skill) return undefined;
+
+  const battlefield = state.battlefield;
+  const reach = getMonsterSkillSpec(skill.name);
+  if (battlefield && reach) {
+    // A bow or a thrown rock wants room: back off a square when the player is on top of it.
+    if (reach.range === 'ranged' && distanceBetween(battlefield, def.id, PLAYER_UNIT) === 1) {
+      stepUnitAway(battlefield, def.id, PLAYER_UNIT, 1);
+    }
+    const steps =
+      reach.step === 'move'
+        ? (battlefield.units[def.id]?.move ?? 0)
+        : (reach.step ?? 0);
+    if (steps > 0) stepUnitCloser(battlefield, def.id, PLAYER_UNIT, steps);
+    const usable =
+      reach.range === 'charge'
+        ? distanceBetween(battlefield, def.id, PLAYER_UNIT) === 1
+        : canUseMonsterSkill(battlefield, def.id, skill.name, PLAYER_UNIT);
+    if (!usable) {
+      // Out of reach: close what ground the beat allows and swing plainly instead.
+      if (steps === 0) stepUnitCloser(battlefield, def.id, PLAYER_UNIT, battlefield.units[def.id]?.move ?? 0);
+      return undefined;
+    }
+  }
+  mob.spirit -= skill.cost;
   return skill;
 }
 
@@ -957,7 +1075,19 @@ export function mobSwings(
       if (aside?.quick && fight.rested) fight.rested -= 1;
       continue;
     }
-    const skill = hasTag(state, mob, 'silenced') ? undefined : nextSkill(def, mob);
+    const skill = hasTag(state, mob, 'silenced') ? undefined : nextSkill(state, def, mob);
+    // A plain blow is a swing from where the monster stands: it walks in first, or it does not land.
+    if (!skill && state.battlefield) {
+      const unit = state.battlefield.units[def.id];
+      if (unit && (unit.move ?? 0) > 0) {
+        unit.move -= stepUnitCloser(state.battlefield, def.id, PLAYER_UNIT, unit.move);
+      }
+      const distance = distanceBetween(state.battlefield, def.id, PLAYER_UNIT);
+      if (distance !== undefined && distance !== 1) {
+        log(state, 'narrative', `${def.name} closes in.`, 'miss');
+        continue;
+      }
+    }
     const using = skill ? ` uses ${skill.name} and` : '';
     const chance = Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0));
     const result = swing(state, chance);
@@ -1044,6 +1174,7 @@ export function downPlayer(world: World, state: GameState, cause: string): void 
   for (const mob of Object.values(state.mobs)) mob.engaged = false;
   state.combat = false;
   state.combatTarget = undefined;
+  clearBattlefield(state);
   // Logged once the fight is over, so the story itself says how you fell.
   log(state, 'harm', cause, 'death');
   const fell = getLocation(world, state.locationId);

@@ -1,5 +1,6 @@
 import type { GameState, LocationId, MobId, World } from '../models/types';
 import { getLocation } from '../models/world';
+import { ensureBattlefield } from './battlefield';
 import { happens } from './chance';
 import { log } from './state';
 import { noseFor } from './temper';
@@ -90,6 +91,7 @@ export function din(world: World, state: GameState): void {
   mob.at = state.locationId;
   mob.engaged = true;
   state.combat = true;
+  ensureBattlefield(world, state);
   state.combatTarget ??= id;
   delete state.unseen;
   log(state, 'harm', `${world.mobs[id]!.name} comes to see what the noise is, and goes for you.`, 'foe');

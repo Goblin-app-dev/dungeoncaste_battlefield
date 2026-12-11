@@ -13,6 +13,7 @@ import { ContextMenu } from '../components/ContextMenu';
 import { Prologue } from '../components/Prologue';
 import { useMenuTrigger, type MenuPoint } from '../components/useMenuTrigger';
 import { useDragSize } from '../components/useDragSize';
+import { moveUnit } from '../engine/battlefield';
 import { menuFor, type MenuEntry, type MenuWho } from '../engine/menu';
 import { CardPopup } from '../components/CardPopup';
 import type { CombatSummary } from '../components/CombatEndBanner';
@@ -215,6 +216,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     if (fighting && radarOverlay) setRadarOverlay(false);
   }, [fighting, radarOverlay]);
   const mobs = mobsHere(world, state);
+  // `group leader <name>` is the only place leadership is set; the group roster carries it back.
+  const leadsGroup = Boolean(
+    online?.company.group.find((member) => member.name === character.name)?.leads,
+  );
   // The log array is mutated in place, so filter on every render rather than memoise.
   const combatLog = log.filter((entry) => entry.combat);
   const objects = useMemo(
@@ -1441,6 +1446,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   menu={menuTrigger}
                   aiming={aiming?.name}
                   onSkill={handleSkill}
+                  onMove={(unitId, dest) => {
+                    if (moveUnit(state, unitId, dest.col, dest.row)) refresh();
+                  }}
+                  onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
+                  leading={leadsGroup}
                   pickUp={itemDrag.pickUp}
                   wasDragged={itemDrag.wasDragged}
                   onHoverItem={setHoverItem}

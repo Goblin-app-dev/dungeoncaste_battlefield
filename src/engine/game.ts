@@ -40,6 +40,7 @@ import {
   type LiveMob,
 } from './combat';
 import { parseCommand, type MetaCommand, type ParseResult } from './interpreter';
+import { clearBattlefield, ensureBattlefield } from './battlefield';
 import { applyEffects, executeAction, exitGate, type ExecutionResult } from './rules';
 import { claimFirsts, deeds, noteFeats, recordKill, tally, type RecordBook } from './records';
 import { disturbs, joinIn, makeNoise, rouse, slipIn } from './notice';
@@ -282,6 +283,7 @@ function leave(game: Game, recallFirst: boolean, before: number): TurnResult {
   state.resting = undefined;
   state.combat = false;
   state.combatTarget = undefined;
+  clearBattlefield(state);
   log(state, 'system', 'Everything you have is kept, just as it is. Until next time.');
   return { ...since(state, before), meta: 'quit', moved };
 }
@@ -490,6 +492,7 @@ export function playTurn(game: Game, typed: string): TurnResult {
     // Walking out of a room leaves the fight behind.
     state.combat = false;
     state.combatTarget = undefined;
+    clearBattlefield(state);
     slipIn(game.world, state);
   } else if (disturbs(request.action.id, named?.ref.type === 'object') && (execution.ok || request.action.id === 'attack')) {
     rouse(game.world, state);
@@ -529,6 +532,7 @@ export function combatRound(game: Game): TurnResult | null {
   if (state.gameOver) return null;
   if (!inCombat(world, state)) return null;
 
+  ensureBattlefield(world, state, 'west', state.combatTarget);
   trimLog(state);
   const before = state.log.length;
   const done = deeds(game.world, state);

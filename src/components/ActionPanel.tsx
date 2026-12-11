@@ -9,6 +9,9 @@ import {
   playerSpirit,
 } from '../engine/combat';
 import type { MenuWho } from '../engine/menu';
+import type { GridCoord } from '../engine/battlefield';
+import { PLAYER_UNIT, canReachTarget, canUseRoyalSkill, classifyWeaponRange } from '../engine/battlefield';
+import { equippedItem } from '../models/character';
 import type { MenuTrigger } from './useMenuTrigger';
 import { ASPECT_LEVEL, SKILL_PREFIX, isSupport, skillCost, skillText, skillWait, skillsReady } from '../engine/royalFight';
 import { ROYAL_KITS } from '../data/skills';
@@ -17,6 +20,7 @@ import { SPIRIT } from '../engine/foes';
 import type { NextStep } from '../engine/suggest';
 import type { GameState, World } from '../models/types';
 import { AutoSettings } from './AutoSettings';
+import { BattlefieldOverlay } from './BattlefieldOverlay';
 import { skillIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
@@ -40,6 +44,12 @@ interface ActionPanelProps {
   aiming?: string;
   /** Uses a skill, aims it at a portrait, or cancels it. */
   onSkill: (name: string) => void;
+  /** Moves a unit on the tactical grid. */
+  onMove?: (unitId: string, dest: GridCoord) => void;
+  /** Aims the skill in hand at a foe on the grid. */
+  onSkillTarget?: (mobId: string) => void;
+  /** The player leads their group, so its other units take orders. */
+  leading?: boolean;
   /** Pointer drag starter for Room Loot icons. */
   pickUp?: (payload: DragPayload) => (event: React.PointerEvent<HTMLElement>) => void;
   wasDragged?: () => boolean;
@@ -85,6 +95,9 @@ export function ActionPanel({
   menu: _menu,
   aiming,
   onSkill,
+  onMove,
+  onSkillTarget,
+  leading = false,
   pickUp: _pickUp,
   wasDragged: _wasDragged,
   onHoverItem: _onHoverItem,
@@ -197,6 +210,11 @@ export function ActionPanel({
   };
 
   const [autoOpen, setAutoOpen] = useState(false);
+  // Which of the player's units takes the next order. A Synthetic Anomaly in the group can be led the same way.
+  const [selectedUnitId, setSelectedUnitId] = useState(PLAYER_UNIT);
+  const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
+  const selectedUnit = state.battlefield?.units[wanted] ? wanted : PLAYER_UNIT;
+  const weaponRange = classifyWeaponRange(equippedItem(world, state.character, 'weapon'));
 
   if (fighting) {
     const hpQueued = Boolean(bestHeal && state.healing === bestHeal.id);
@@ -236,21 +254,60 @@ export function ActionPanel({
           </p>
         )}
 
+        {selectedUnit !== PLAYER_UNIT && (
+          <p className="fight-panel__aiming" role="status">
+            Leading {selectedUnit}.
+            <button type="button" onClick={() => setSelectedUnitId(PLAYER_UNIT)}>
+              Back to me
+            </button>
+          </p>
+        )}
+
+        <BattlefieldOverlay
+          world={world}
+          state={state}
+          mobs={mobs}
+          selectedUnitId={selectedUnit}
+          aimingSkill={aiming}
+          onSelectUnit={(unitId) => {
+            if (unitId === PLAYER_UNIT || leading) setSelectedUnitId(unitId);
+          }}
+          onMoveUnit={onMove}
+          onSelectTarget={(mobId) => {
+            if (aiming) {
+              onSkillTarget?.(mobId);
+              return;
+            }
+            const foe = mobs.find((mob) => mob.id === mobId);
+            if (!foe) return;
+            const battlefield = state.battlefield;
+            // Out of reach: pick it out, and let the grid carry you in.
+            if (battlefield && !canReachTarget(battlefield, selectedUnit, mobId, weaponRange)) {
+              onCommand(`aim ${foe.def.shortName}`);
+              return;
+            }
+            onCommand(`attack ${foe.def.shortName}`);
+          }}
+        />
+
         {/* Row 1: Abilities 1-6 */}
         <div className="fight-panel__hotbar" aria-label="Combat abilities">
           {skills.map((skill, index) => {
             const skillCooldown = skillWait(state, skill);
             const cost = skillCost(state, skill);
             const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
-            const ready = !disabled && skillCooldown === 0 && spirit >= cost;
+            const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
+            const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
             const unready = !ready && !queued;
             const metaText = queued
               ? 'queued · click to cancel'
-              : skillCooldown > 0
-                ? `wait ${skillCooldown}b`
-                : spirit < cost
-                  ? `need ${cost} sp`
-                  : `${cost} sp`;
+              : !inRange
+                ? 'out of range'
+                : skillCooldown > 0
+                  ? `wait ${skillCooldown}b`
+                  : spirit < cost
+                    ? `need ${cost} sp`
+                    : `${cost} sp`;
             const iconSrc = skillIconSrc(skill.name);
             return (
               <button

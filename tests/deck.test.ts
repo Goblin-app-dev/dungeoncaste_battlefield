@@ -10,10 +10,14 @@ import { COMBINATIONS, ROYALS, arcanaOf, royalMatches, searchCombinations, unloc
 import { hasRoyal, skillsReady } from '@/engine/royalFight';
 import { inCompassOrder } from '@/models/world';
 import { fromSaveFile, toSaveFile } from '@/storage/save';
+import { stepPlayerTowardTarget } from './fixtures/grid';
 
 const last = (game: Game) => game.state.log.at(-1)!.text;
 const fight = (game: Game) => {
-  for (let i = 0; i < 100 && inCombat(world, game.state); i += 1) combatRound(game);
+  for (let i = 0; i < 100 && inCombat(world, game.state); i += 1) {
+    stepPlayerTowardTarget(world, game.state);
+    combatRound(game);
+  }
 };
 
 describe('the training yard', () => {

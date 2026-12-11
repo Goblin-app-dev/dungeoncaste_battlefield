@@ -11,6 +11,7 @@ import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
 import { inCombat, playerAttackBonus, playerDamage, playerDefence } from '@/engine/combat';
 import { harmTimes, insight, strength } from '@/engine/royalFight';
 import { makeMob, type Average } from '@/engine/foes';
+import { stepPlayerTowardTarget } from './grid';
 
 /** Percent chance that a place on the body has something in it, once past the first level. */
 const WORN = 60;
@@ -106,6 +107,7 @@ export function trial(mobId: string, level = world.mobs[mobId]!.level, count = 6
     playTurn(game, `attack ${world.mobs[mobId]!.shortName}`);
     let health = max;
     for (; inCombat(world, state); beats += 1) {
+      stepPlayerTowardTarget(world, state);
       combatRound(game);
       health = state.character.hp.current;
     }
@@ -140,6 +142,7 @@ export function statTrial(level: number, id: AttributeId | undefined, count = 60
     state.mobs[foe.id]!.hp = foe.hp;
     playTurn(game, `attack ${foe.shortName}`);
     while (inCombat(game.world, state)) {
+      stepPlayerTowardTarget(game.world, state);
       combatRound(game);
     }
     if (!state.mobs[foe.id]!.alive) wins += 1;
@@ -176,7 +179,10 @@ export function gearTrial(level: number, kind: ArmourKind, size: ShieldSize, cou
     state.locationId = room.id;
     for (const id of room.mobs!) if (id !== mob.id) state.mobs[id]!.alive = false;
     playTurn(game, `attack ${mob.shortName}`);
-    for (let beats = 0; inCombat(world, state) && beats < 200; beats += 1) combatRound(game);
+    for (let beats = 0; inCombat(world, state) && beats < 200; beats += 1) {
+      stepPlayerTowardTarget(world, state);
+      combatRound(game);
+    }
     fights += 1;
     if (!state.mobs[mob.id]!.alive) wins += 1;
   }

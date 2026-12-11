@@ -8,6 +8,7 @@ import { purse, sellable, shopStock, shopsHere } from '@/engine/shop';
 import { buyPrice, wearTrouble } from '@/models/gear';
 import { statsLeft } from '@/models/stats';
 import type { EquipSlot } from '@/models/types';
+import { stepPlayerTowardTarget } from './fixtures/grid';
 
 const START = 'temple-square';
 
@@ -22,7 +23,10 @@ function live(seed: number, until: number, most: number) {
   const type = (text: string) => {
     turns += 1;
     playTurn(game, text);
-    for (let beats = 0; beats < 600 && (inCombat(world, state) || state.sweep?.length || state.resting); beats += 1) beat(game);
+    for (let beats = 0; beats < 600 && (inCombat(world, state) || state.sweep?.length || state.resting); beats += 1) {
+      stepPlayerTowardTarget(world, state);
+      beat(game);
+    }
   };
   const walk = (room: string) => {
     for (let step = 0; step < 80 && state.locationId !== room; step += 1) {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ATTRIBUTES } from '@/models/stats';
 import { type FoeTag } from '@/data/skills';
 import { world } from '@/data/world';
+import { ensureBattlefield, getRoyalSkillSpec, PLAYER_UNIT } from '@/engine/battlefield';
 import { fleeChance, playerSpirit } from '@/engine/combat';
 import { combatRound, playTurn, type Game } from '@/engine/game';
 import {
@@ -67,11 +68,22 @@ function duel(card: string, aspect: number | undefined, seed: number, setup: Set
   return game;
 }
 
+/** Puts the aimed foe two squares off, where a ranged skill can reach it. */
+function spaceOut(state: GameState): void {
+  const battlefield = ensureBattlefield(world, state, 'west', AIMED);
+  const me = battlefield.units[PLAYER_UNIT];
+  const foe = battlefield.units[AIMED];
+  if (!me || !foe) return;
+  foe.col = Math.min(battlefield.cols - 1, me.col + 2);
+  foe.row = me.row;
+}
+
 /** Uses a skill for a few beats, on the first seed where it hits plainly both with the Aspect and without. */
 function both(name: string, aspect: string, setup: Setup = {}, beats = 1) {
   const { card, index } = aspectNamed(aspect)!;
   const run = (chosen: number | undefined, seed: number) => {
     const game = duel(card, chosen, seed, setup);
+    if (getRoyalSkillSpec(name)?.range === 'ranged') spaceOut(game.state);
     playTurn(game, name);
     const said: string[] = [];
     for (let beat = 0; beat < beats; beat += 1) {
@@ -340,6 +352,7 @@ describe('together', () => {
     tether.realm.beat();
     expect(tether.bob.said()).toContain('Ann gives you a Ward.');
     const lance = pair('king of hearts', 0);
+    spaceOut(lance.ann.player.state);
     lance.ann.does('sympathetic lance');
     lance.realm.beat();
     expect(lance.bob.said()).toMatch(/Ann gives you \d+ health/);

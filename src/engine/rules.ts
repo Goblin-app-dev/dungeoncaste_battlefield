@@ -40,6 +40,7 @@ import type { Difficulty } from '../models/difficulty';
 import { unspentText } from './train';
 import { log } from './state';
 import { mobsHere } from './combat';
+import { clearBattlefield, ensureBattlefield } from './battlefield';
 import { din, dinChance } from './din';
 import { template } from './text';
 
@@ -338,6 +339,7 @@ export function applyEffects(
       case 'move': {
         const destination = getLocation(world, effect.to);
         state.locationId = effect.to;
+        clearBattlefield(state);
         if (!state.visited.includes(effect.to)) state.visited.push(effect.to);
         report.movedTo = effect.to;
         report.messages.push(destination.name);
@@ -397,6 +399,7 @@ export function applyEffects(
         mob.engaged = true;
         state.combat = true;
         state.combatTarget = effect.mobId;
+        ensureBattlefield(world, state);
         report.messages.push(def.releaseText ?? def.roomText);
         break;
       }
