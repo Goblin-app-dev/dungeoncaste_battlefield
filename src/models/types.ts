@@ -144,6 +144,9 @@ export interface GameObject {
 export type ArmourKind = 'light' | 'medium' | 'heavy';
 export type ShieldSize = 'small' | 'medium' | 'large';
 
+/** How far a weapon reaches across the battlefield grid. */
+export type RangeType = 'melee' | 'reach' | 'missile';
+
 export interface ItemDefinition {
   id: ItemId;
   name: string;
@@ -161,6 +164,8 @@ export interface ItemDefinition {
   bonus?: Partial<Record<SkillId, number>>;
   /** Weapon damage, lowest and highest, before criticals. */
   damage?: [number, number];
+  /** How far it reaches on the battlefield grid. Weapons are melee unless they say otherwise. */
+  rangeType?: RangeType;
   /** Armour is light, medium or heavy, and that with its level and place says what a plain piece gives. */
   kind?: ArmourKind;
   /** A shield is a buckler, a heater or a tower. It takes blows itself. */
@@ -284,6 +289,37 @@ export interface MobDefinition {
   regrows?: number;
   /** Turns until it returns after death; `false` means never. */
   respawn?: number | false;
+  /** Squares it may cross in one beat of a fight. Derived from its description when missing. */
+  move?: number;
+}
+
+/** The side of the room a unit stands on, and the side the player came in from. */
+export type EntrySide = 'north' | 'south' | 'east' | 'west';
+
+export type BattlefieldSide = 'player' | 'monster';
+
+/** One combatant on the battlefield grid. `id` is `player`, or a mob id. */
+export interface BattlefieldUnit {
+  id: string;
+  side: BattlefieldSide;
+  col: number;
+  row: number;
+  /** Squares left to cross this beat. Reset by `refreshBeatBattlefield`. */
+  move: number;
+}
+
+/**
+ * The tactical grid a fight is fought on: 8 columns by 5 rows, with the player
+ * and the monsters on opposite sides of the room they came in by.
+ */
+export interface BattlefieldState {
+  cols: number;
+  rows: number;
+  /** The side of the room the player entered from. Monsters stand opposite. */
+  entry: EntrySide;
+  units: Record<string, BattlefieldUnit>;
+  /** The beat the movement was last reset for. */
+  beat: number;
 }
 
 export interface MobState {
@@ -661,6 +697,8 @@ export interface GameState {
   now?: number;
   /** What a skill gives the rest of the group, until the server hands it out. */
   aid?: Aid[];
+  /** The tactical grid this fight is fought on. Cleared when the fight ends. */
+  battlefield?: BattlefieldState;
   /** The first steps are shown unless they have been sent away. */
   guide?: 'off';
   /** A room search under way: what is still to be turned over. */

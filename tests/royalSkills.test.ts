@@ -1,14 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { ACTIVE_SKILLS, ROYAL_KITS } from '@/data/skills';
 import { world } from '@/data/world';
+import { canUseRoyalSkill, ensureBattlefield, getRoyalSkillSpec, PLAYER_UNIT } from '@/engine/battlefield';
 import { inCombat, playerSpirit } from '@/engine/combat';
 import { combatRound, playTurn, type Game } from '@/engine/game';
 import { SKILL_REST, skillCost, skillWait, skillsReady } from '@/engine/royalFight';
 import { ROYALS, ROYAL_IDS } from '@/models/royals';
 import { randomCharacter } from './fixtures/roster';
 
+/** Moves the foe `distance` squares off, where the skill can reach it. */
+function spaceOut(state: Game['state'], mobId: string, distance: number): void {
+  const battlefield = ensureBattlefield(world, state, 'west', mobId);
+  const me = battlefield.units[PLAYER_UNIT];
+  const foe = battlefield.units[mobId];
+  if (!me || !foe) return;
+  foe.col = Math.min(battlefield.cols - 1, me.col + distance);
+  foe.row = me.row;
+}
+
 /** A fight with one foe in its own room, the others already gone. */
-function facing(mobId: string, slots: string[], level: number, seed: number): Game {
+function facing(mobId: string, slots: string[], level: number, seed: number, distance = 1): Game {
   const game = randomCharacter(level, seed);
   const { state } = game;
   const room = Object.values(world.locations).find((place) => place.mobs?.includes(mobId))!;
@@ -16,6 +27,7 @@ function facing(mobId: string, slots: string[], level: number, seed: number): Ga
   for (const id of room.mobs!) if (id !== mobId) state.mobs[id]!.alive = false;
   state.character.slots = state.character.locked = slots;
   playTurn(game, `attack ${world.mobs[mobId]!.shortName}`);
+  if (distance !== 1) spaceOut(state, mobId, distance);
   return game;
 }
 
@@ -29,7 +41,12 @@ function wins(mobId: string, slots: string[], level = world.mobs[mobId]!.level, 
     for (let beat = 0; beat < 200 && inCombat(world, state); beat += 1) {
       const skill = [...skillsReady(state)]
         .reverse()
-        .find((each) => skillWait(state, each) === 0 && skillCost(state, each) <= playerSpirit(state));
+        .find(
+          (each) =>
+            skillWait(state, each) === 0 &&
+            skillCost(state, each) <= playerSpirit(state) &&
+            canUseRoyalSkill(state.battlefield, PLAYER_UNIT, each.name, state.combatTarget ?? mobId),
+        );
       if (skill) playTurn(game, skill.name);
       combatRound(game);
     }
@@ -52,7 +69,9 @@ describe('royal skills', () => {
 
   it.each(ACTIVE_SKILLS.map((skill) => skill.name))('%s takes the beat, costs spirit and has to be readied', (name) => {
     const card = ROYAL_IDS.find((id) => [...ROYAL_KITS[id]!.skills, ROYAL_KITS[id]!.third].some((skill) => skill?.name === name))!;
-    const game = facing('queen-spider', [card], 5, 4);
+    // A ranged skill needs a gap to strike across; the rest are used at arm's length.
+    const distance = getRoyalSkillSpec(name)?.range === 'ranged' ? 2 : 1;
+    const game = facing('queen-spider', [card], 5, 4, distance);
     const { state } = game;
     state.character.hp = { current: 500, max: 900 };
     state.mobs['queen-spider']!.hp = 5000;
@@ -109,7 +128,7 @@ describe('royal skills', () => {
 
     // Sympathetic Lance (king of hearts)
     {
-      const game = facing('queen-spider', ['king of hearts'], 5, 4);
+      const game = facing('queen-spider', ['king of hearts'], 5, 4, 2);
       game.state.character.hp = { current: 200, max: 900 };
       game.state.mobs['queen-spider']!.hp = 5000;
       playTurn(game, 'sympathetic lance');

@@ -1,0 +1,619 @@
+import { attributeValue, equippedItem } from '../models/character';
+import { STAT_MOST } from '../models/stats';
+import type {
+  BattlefieldState,
+  BattlefieldUnit,
+  EntrySide,
+  GameState,
+  MobDefinition,
+  MobId,
+  RangeType,
+  World,
+} from '../models/types';
+import { mobIdsIn } from './din';
+
+/**
+ * The tactical grid a fight is fought on. The player enters a room from one
+ * side and the monsters hold the other; distance is Chebyshev, so a diagonal
+ * step is one square like any other. Positions are plain records so a save and
+ * a shared world both carry them unchanged.
+ */
+
+export const BATTLEFIELD_COLS = 8;
+export const BATTLEFIELD_ROWS = 5;
+/** The player's unit id; monsters use their own mob id. */
+export const PLAYER_UNIT = 'player';
+export const PLAYER_MOVE_BASE = 3;
+/** Extra squares at the most Agility a character may have. */
+export const PLAYER_MOVE_MOST = 3;
+export const MOB_MOVE = 2;
+export const MOB_MOVE_FAST = 3;
+export const MOB_MOVE_FASTEST = 4;
+export const MOB_MOVE_SLOW = 1;
+
+const FAST = /\b(quick|quickly|fast|swift|fleet|darting|darts|flit|flits|sprints?)\b/i;
+const FASTEST = /\b(blur|streak|winged|wings|flies|flying|gallops?)\b/i;
+const SLOW = /\b(slow|slowly|heavy|heavily|lumbering|lumbers|sluggish|plodding|plods|crawls?|shambling|shambles)\b/i;
+
+export interface Cell {
+  col: number;
+  row: number;
+}
+
+/** How far apart two squares are, counting a diagonal as one. */
+export function chebyshev(a: Cell, b: Cell): number {
+  return Math.max(Math.abs(a.col - b.col), Math.abs(a.row - b.row));
+}
+
+/** The squares the player may cross in one beat: 3, and up to 3 more from Agility. */
+export function playerMove(world: World, state: GameState): number {
+  const agility = Math.min(STAT_MOST, attributeValue(world, state.character, 'agility'));
+  return PLAYER_MOVE_BASE + Math.round((agility / STAT_MOST) * PLAYER_MOVE_MOST);
+}
+
+/** What a monster says, or what its description suggests: quick is 3, slow is 1. */
+export function mobMove(def?: MobDefinition): number {
+  if (!def) return MOB_MOVE;
+  if (typeof def.move === 'number') return Math.max(0, Math.round(def.move));
+  if (FASTEST.test(def.description)) return MOB_MOVE_FASTEST;
+  if (FAST.test(def.description)) return MOB_MOVE_FAST;
+  if (SLOW.test(def.description)) return MOB_MOVE_SLOW;
+  return MOB_MOVE;
+}
+
+/** What the player's weapon reaches, or a fist when nothing is held. */
+export function weaponRange(world: World, state: GameState): RangeType {
+  return equippedItem(world, state.character, 'weapon')?.rangeType ?? 'melee';
+}
+
+/** Melee touches a neighbour, reach two squares, a missile anything but a neighbour. */
+export function inWeaponRange(range: RangeType, distance: number): boolean {
+  if (range === 'reach') return distance === 1 || distance === 2;
+  if (range === 'missile') return distance >= 2;
+  return distance === 1;
+}
+
+/** A square on the grid, by column and row. */
+export type GridCoord = Cell;
+/** How a weapon reaches: the same words the items use. */
+export type WeaponRangeType = RangeType;
+
+export function sameCoord(a: Cell, b: Cell): boolean {
+  return a.col === b.col && a.row === b.row;
+}
+
+/** The reach of a weapon; melee when the weapon says nothing. */
+export function classifyWeaponRange(item: { rangeType?: RangeType } | undefined): RangeType {
+  return item?.rangeType ?? 'melee';
+}
+
+/** Whether this unit is one the player gives orders to. */
+export function isUnitPlayerControlled(battlefield: BattlefieldState, unitId: string): boolean {
+  return battlefield.units[unitId]?.side === 'player';
+}
+
+/**
+ * Every free square this unit's Move can carry it to this beat. `livingIds`,
+ * when given, is who still blocks a square; the rest are treated as gone.
+ */
+export function getLegalMoveSquares(
+  battlefield: BattlefieldState,
+  unitId: string,
+  livingIds?: string[],
+): Cell[] {
+  const unit = battlefield.units[unitId];
+  if (!unit) return [];
+  const cells: Cell[] = [];
+  for (let row = 0; row < battlefield.rows; row += 1) {
+    for (let col = 0; col < battlefield.cols; col += 1) {
+      if (col === unit.col && row === unit.row) continue;
+      if (!insideGrid(battlefield, col, row)) continue;
+      const occupant = unitAt(battlefield, col, row);
+      if (occupant && (livingIds === undefined || livingIds.includes(occupant.id))) continue;
+      if (chebyshev(unit, { col, row }) > unit.move) continue;
+      cells.push({ col, row });
+    }
+  }
+  return cells;
+}
+
+/** Whether this unit's weapon can reach that one from where it stands. */
+export function canReachTarget(
+  battlefield: BattlefieldState,
+  unitId: string,
+  targetId: string,
+  range: RangeType,
+): boolean {
+  const distance = distanceBetween(battlefield, unitId, targetId);
+  return distance !== undefined && inWeaponRange(range, distance);
+}
+
+/* ------------------------------------------------------- skill targeting */
+
+/** How far a skill reaches, and whether it moves its caster first. */
+export type SkillRange =
+  | 'melee1'
+  | 'melee2'
+  | 'ranged'
+  | 'adjacent-all'
+  | 'all-enemies'
+  | 'support-one'
+  | 'support-all'
+  | 'charge';
+
+export interface SkillSpec {
+  range: SkillRange;
+  /** Squares the caster may step toward the target before the blow lands. */
+  step?: number | 'move';
+}
+
+const spec = (range: SkillRange, step?: number | 'move'): SkillSpec => (step === undefined ? { range } : { range, step });
+
+/** Every Royal Skill, by its exact name. */
+const ROYAL_SKILL_SPECS: Record<string, SkillSpec> = {
+  Sever: spec('melee1'),
+  'Frost Lash': spec('melee1'),
+  'Shadow Lunge': spec('melee2', 1),
+  'Pinpoint Spike': spec('melee1'),
+  'Cinder Smash': spec('melee1'),
+  'Searing Brand': spec('melee1'),
+  'Spire Thrust': spec('all-enemies'),
+  'Shrapnel Snare': spec('melee1'),
+  'Meteor Charge': spec('melee2', 1),
+  'Sympathetic Lance': spec('ranged'),
+  'Gale Cleave': spec('adjacent-all'),
+  'Rime Squall': spec('all-enemies'),
+  Riposte: spec('melee1'),
+  'Tide Surge': spec('all-enemies'),
+  'Soul Tether': spec('support-one'),
+  'Spring of Grace': spec('support-all'),
+  'Riptide Ward': spec('melee1'),
+  Undertow: spec('melee1'),
+  'Mending Tide': spec('support-one'),
+  'Crushing Blow': spec('melee1'),
+  'Obsidian Sanctum': spec('support-all'),
+  'Brace Impact': spec('melee1'),
+  'Pyre Detonation': spec('all-enemies'),
+  'Blazing Ring': spec('all-enemies'),
+  'Roar of Defiance': spec('support-all'),
+};
+
+/** Every Monster Skill, by its exact name. */
+const MONSTER_SKILL_SPECS: Record<string, SkillSpec> = {
+  'Swinging Arm': spec('melee2'),
+  'Wing Buffet': spec('melee2'),
+  'Vinegar Spray': spec('ranged'),
+  'Worrying Bite': spec('melee1'),
+  'Husking Jaws': spec('melee1'),
+  'Rusted Cleave': spec('adjacent-all'),
+  'Dead Weight': spec('melee1'),
+  'Carrion Bite': spec('melee1'),
+  'Starved Bite': spec('melee1'),
+  'Venom Bite': spec('melee1'),
+  'Crushing Legs': spec('melee2'),
+  'Drink Deep': spec('melee1'),
+  'Antler Charge': spec('charge', 'move'),
+  'Black Arrow': spec('ranged'),
+  'Marching Beat': spec('melee1'),
+  'Riding Cut': spec('melee1'),
+  'Piercing Gaze': spec('ranged'),
+  'Scalding Pipe': spec('melee1'),
+  'Hurled Rock': spec('ranged'),
+  'Heavy Bash': spec('melee1'),
+  'Savage Bite': spec('melee1'),
+  'Cinder Bolt': spec('ranged'),
+  'Venomous Strike': spec('melee1'),
+  Gnaw: spec('melee1'),
+  Pounce: spec('charge', 1),
+  Ambush: spec('melee1'),
+  Frenzy: spec('adjacent-all'),
+};
+
+export function getRoyalSkillSpec(skillName: string): SkillSpec | undefined {
+  return ROYAL_SKILL_SPECS[skillName];
+}
+
+export function getMonsterSkillSpec(skillName: string): SkillSpec | undefined {
+  return MONSTER_SKILL_SPECS[skillName];
+}
+
+/** Everyone on the other side of the fight from this unit. */
+function enemiesOf(battlefield: BattlefieldState, unit: BattlefieldUnit): BattlefieldUnit[] {
+  return Object.values(battlefield.units).filter((each) => each.side !== unit.side);
+}
+
+function distanceToTarget(
+  battlefield: BattlefieldState,
+  attacker: BattlefieldUnit,
+  targetId: string | undefined,
+): number | undefined {
+  const target = targetId ? battlefield.units[targetId] : undefined;
+  return target ? chebyshev(attacker, target) : undefined;
+}
+
+function satisfiesRange(
+  battlefield: BattlefieldState,
+  attacker: BattlefieldUnit,
+  spec: SkillSpec,
+  targetId: string | undefined,
+): boolean {
+  switch (spec.range) {
+    case 'support-one':
+    case 'support-all':
+      return true;
+    case 'all-enemies':
+      return enemiesOf(battlefield, attacker).length > 0;
+    case 'adjacent-all':
+      return enemiesOf(battlefield, attacker).some((each) => chebyshev(attacker, each) === 1);
+    case 'charge':
+      return enemiesOf(battlefield, attacker).length > 0;
+    case 'ranged': {
+      const distance = distanceToTarget(battlefield, attacker, targetId);
+      return distance !== undefined && distance >= 2;
+    }
+    case 'melee2': {
+      const distance = distanceToTarget(battlefield, attacker, targetId);
+      return distance !== undefined && distance >= 1 && distance <= 2;
+    }
+    default: {
+      return distanceToTarget(battlefield, attacker, targetId) === 1;
+    }
+  }
+}
+
+/**
+ * Whether a Royal Skill may be used from where its caster stands. Without a
+ * grid, or without the caster on it, nothing restricts it.
+ */
+export function canUseRoyalSkill(
+  battlefield: BattlefieldState | undefined,
+  attackerId: string,
+  skillName: string,
+  targetId?: string,
+): boolean {
+  const spec = getRoyalSkillSpec(skillName);
+  const attacker = battlefield?.units[attackerId];
+  if (!battlefield || !spec || !attacker) return true;
+  return satisfiesRange(battlefield, attacker, spec, targetId);
+}
+
+/** Whether a Monster Skill may be used from where the monster stands. */
+export function canUseMonsterSkill(
+  battlefield: BattlefieldState | undefined,
+  attackerId: string,
+  skillName: string,
+  targetId?: string,
+): boolean {
+  const spec = getMonsterSkillSpec(skillName);
+  const attacker = battlefield?.units[attackerId];
+  if (!battlefield || !spec || !attacker) return true;
+  return satisfiesRange(battlefield, attacker, spec, targetId);
+}
+
+/**
+ * Steps a unit toward another, one free square at a time, up to `maxSteps`.
+ * `livingUnitIds`, when given, is who still blocks a square; the rest are
+ * treated as gone. Returns how many squares were crossed.
+ */
+export function stepUnitCloser(
+  battlefield: BattlefieldState,
+  unitId: string,
+  targetId: string,
+  maxSteps: number,
+  livingUnitIds?: string[],
+): number {
+  const unit = battlefield.units[unitId];
+  const target = battlefield.units[targetId];
+  if (!unit || !target || maxSteps <= 0) return 0;
+
+  const steps: Cell[] = [
+    { col: -1, row: -1 },
+    { col: 0, row: -1 },
+    { col: 1, row: -1 },
+    { col: -1, row: 0 },
+    { col: 1, row: 0 },
+    { col: -1, row: 1 },
+    { col: 0, row: 1 },
+    { col: 1, row: 1 },
+  ];
+
+  let taken = 0;
+  while (taken < maxSteps) {
+    const distance = chebyshev(unit, target);
+    if (distance === 0) break;
+    const open: Cell[] = [];
+    for (const step of steps) {
+      const col = unit.col + step.col;
+      const row = unit.row + step.row;
+      if (!insideGrid(battlefield, col, row)) continue;
+      const occupant = unitAt(battlefield, col, row);
+      const blocks =
+        occupant !== undefined &&
+        occupant.id !== unitId &&
+        (livingUnitIds === undefined || livingUnitIds.includes(occupant.id));
+      if (blocks) continue;
+      const cell = { col, row };
+      if (chebyshev(cell, target) >= distance) continue;
+      open.push(cell);
+    }
+    const next = open.sort(
+      (a, b) => chebyshev(a, target) - chebyshev(b, target) || a.row - b.row || a.col - b.col,
+    )[0];
+    if (!next) break;
+    unit.col = next.col;
+    unit.row = next.row;
+    taken += 1;
+  }
+  return taken;
+}
+
+/**
+ * Steps a unit away from another, one free square at a time, up to `maxSteps`.
+ * A bow wants room; a monster boxed in gets none. Returns the squares crossed.
+ */
+export function stepUnitAway(
+  battlefield: BattlefieldState,
+  unitId: string,
+  fromId: string,
+  maxSteps: number,
+): number {
+  const unit = battlefield.units[unitId];
+  const from = battlefield.units[fromId];
+  if (!unit || !from || maxSteps <= 0) return 0;
+
+  const steps: Cell[] = [
+    { col: -1, row: -1 },
+    { col: 0, row: -1 },
+    { col: 1, row: -1 },
+    { col: -1, row: 0 },
+    { col: 1, row: 0 },
+    { col: -1, row: 1 },
+    { col: 0, row: 1 },
+    { col: 1, row: 1 },
+  ];
+
+  let taken = 0;
+  while (taken < maxSteps) {
+    const distance = chebyshev(unit, from);
+    const open: Cell[] = [];
+    for (const step of steps) {
+      const col = unit.col + step.col;
+      const row = unit.row + step.row;
+      if (!insideGrid(battlefield, col, row)) continue;
+      const occupant = unitAt(battlefield, col, row);
+      if (occupant && occupant.id !== unitId) continue;
+      const cell = { col, row };
+      if (chebyshev(cell, from) <= distance) continue;
+      open.push(cell);
+    }
+    const next = open.sort(
+      (a, b) => chebyshev(b, from) - chebyshev(a, from) || a.row - b.row || a.col - b.col,
+    )[0];
+    if (!next) break;
+    unit.col = next.col;
+    unit.row = next.row;
+    taken += 1;
+  }
+  return taken;
+}
+
+export function unitAt(
+  battlefield: BattlefieldState,
+  col: number,
+  row: number,
+): BattlefieldUnit | undefined {
+  return Object.values(battlefield.units).find((unit) => unit.col === col && unit.row === row);
+}
+
+export function insideGrid(battlefield: BattlefieldState, col: number, row: number): boolean {
+  return col >= 0 && col < battlefield.cols && row >= 0 && row < battlefield.rows;
+}
+
+/** A square nothing stands on. */
+export function canStandOn(battlefield: BattlefieldState, col: number, row: number): boolean {
+  return insideGrid(battlefield, col, row) && !unitAt(battlefield, col, row);
+}
+
+/** How far apart two units are, or undefined when either is not on the grid. */
+export function distanceBetween(
+  battlefield: BattlefieldState,
+  a: string,
+  b: string,
+): number | undefined {
+  const from = battlefield.units[a];
+  const to = battlefield.units[b];
+  return from && to ? chebyshev(from, to) : undefined;
+}
+
+export interface ReachCheck {
+  /** True when the grid cannot say otherwise, or the target is in range. */
+  ok: boolean;
+  distance: number;
+  range: RangeType;
+}
+
+/** Whether the player's weapon can touch this mob from where they stand. */
+export function checkPlayerTargetReach(world: World, state: GameState, mobId: MobId): ReachCheck {
+  const range = weaponRange(world, state);
+  const distance = state.battlefield ? distanceBetween(state.battlefield, PLAYER_UNIT, mobId) : undefined;
+  if (distance === undefined) return { ok: true, distance: 0, range };
+  return { ok: inWeaponRange(range, distance), distance, range };
+}
+
+/* ------------------------------------------------------------- placement */
+
+const opposite = (side: EntrySide): EntrySide =>
+  side === 'west' ? 'east' : side === 'east' ? 'west' : side === 'north' ? 'south' : 'north';
+
+/** Squares nearest the middle first, so units do not all line up along one wall. */
+function middleOut(length: number): number[] {
+  const centre = (length - 1) / 2;
+  return Array.from({ length }, (_, index) => index).sort(
+    (a, b) => Math.abs(a - centre) - Math.abs(b - centre) || a - b,
+  );
+}
+
+/** Every square, ordered from the given side inwards. */
+function edgeOrder(side: EntrySide, cols: number, rows: number): Cell[] {
+  const across = middleOut(cols);
+  const down = middleOut(rows);
+  const cells: Cell[] = [];
+  if (side === 'west' || side === 'east') {
+    const columns = Array.from({ length: cols }, (_, index) => (side === 'west' ? index : cols - 1 - index));
+    for (const col of columns) for (const row of down) cells.push({ col, row });
+  } else {
+    const lines = Array.from({ length: rows }, (_, index) => (side === 'north' ? index : rows - 1 - index));
+    for (const row of lines) for (const col of across) cells.push({ col, row });
+  }
+  return cells;
+}
+
+function freeCell(battlefield: BattlefieldState, cells: Cell[]): Cell | undefined {
+  return cells.find((cell) => canStandOn(battlefield, cell.col, cell.row));
+}
+
+function place(
+  battlefield: BattlefieldState,
+  id: string,
+  side: BattlefieldUnit['side'],
+  cell: Cell,
+  move: number,
+): void {
+  battlefield.units[id] = { id, side, col: cell.col, row: cell.row, move };
+}
+
+/** Every square next to one, in a stable order. */
+function adjacentCells(battlefield: BattlefieldState, from: Cell): Cell[] {
+  const cells: Cell[] = [];
+  for (let row = 0; row < battlefield.rows; row += 1) {
+    for (let col = 0; col < battlefield.cols; col += 1) {
+      if (chebyshev({ col, row }, from) === 1) cells.push({ col, row });
+    }
+  }
+  return cells;
+}
+
+/** Puts the player and every living mob in the room on the grid, and drops the rest. */
+function syncUnits(
+  world: World,
+  state: GameState,
+  battlefield: BattlefieldState,
+  focus?: MobId,
+): void {
+  if (!battlefield.units[PLAYER_UNIT]) {
+    const near = freeCell(battlefield, edgeOrder(battlefield.entry, battlefield.cols, battlefield.rows));
+    if (near) place(battlefield, PLAYER_UNIT, 'player', near, playerMove(world, state));
+  }
+
+  const live = mobIdsIn(world, state, state.locationId).filter(
+    (id) => state.mobs[id]?.alive && !state.mobs[id]?.dormant,
+  );
+  for (const id of Object.keys(battlefield.units)) {
+    if (id !== PLAYER_UNIT && !live.includes(id)) delete battlefield.units[id];
+  }
+
+  // The foe the fight opened on is already on top of the player; the rest hold the far side.
+  const player = battlefield.units[PLAYER_UNIT];
+  if (focus && player && live.includes(focus) && !battlefield.units[focus]) {
+    const beside = freeCell(battlefield, adjacentCells(battlefield, player));
+    if (beside) place(battlefield, focus, 'monster', beside, mobMove(world.mobs[focus]));
+  }
+
+  const far = edgeOrder(opposite(battlefield.entry), battlefield.cols, battlefield.rows);
+  for (const id of live) {
+    if (battlefield.units[id]) continue;
+    const cell = freeCell(battlefield, far);
+    if (!cell) break;
+    place(battlefield, id, 'monster', cell, mobMove(world.mobs[id]));
+  }
+}
+
+/**
+ * The grid for this fight, made on the first blow. `entry` is the side of the
+ * room the player came in by; monsters stand on the opposite side. `focus` is
+ * the foe the fight opened on, which starts in reach of the player.
+ */
+export function ensureBattlefield(
+  world: World,
+  state: GameState,
+  entry: EntrySide = 'west',
+  focus?: MobId,
+): BattlefieldState {
+  const created = !state.battlefield;
+  const battlefield = (state.battlefield ??= {
+    cols: BATTLEFIELD_COLS,
+    rows: BATTLEFIELD_ROWS,
+    entry,
+    units: {},
+    beat: 0,
+  });
+  syncUnits(world, state, battlefield, created ? focus : undefined);
+  return battlefield;
+}
+
+/** One beat of a fight: new units arrive, the fallen go, and every Move is whole again. */
+export function refreshBeatBattlefield(world: World, state: GameState): BattlefieldState | undefined {
+  const battlefield = state.battlefield;
+  if (!battlefield) return undefined;
+  battlefield.beat += 1;
+  syncUnits(world, state, battlefield);
+  for (const unit of Object.values(battlefield.units)) {
+    unit.move = unit.side === 'player' ? playerMove(world, state) : mobMove(world.mobs[unit.id]);
+  }
+  return battlefield;
+}
+
+export function removeBattlefieldUnit(state: GameState, id: string): void {
+  if (state.battlefield) delete state.battlefield.units[id];
+}
+
+/** The fight is over: the grid goes with it. */
+export function clearBattlefield(state: GameState): void {
+  delete state.battlefield;
+}
+
+/** Cross the grid, spending Move for the distance. Blocked by walls, the edge and other units. */
+export function moveUnit(state: GameState, id: string, col: number, row: number): boolean {
+  const battlefield = state.battlefield;
+  const unit = battlefield?.units[id];
+  if (!battlefield || !unit) return false;
+  if (unit.col === col && unit.row === row) return false;
+  if (!canStandOn(battlefield, col, row)) return false;
+  const cost = chebyshev(unit, { col, row });
+  if (cost > unit.move) return false;
+  unit.col = col;
+  unit.row = row;
+  unit.move -= cost;
+  return true;
+}
+
+/**
+ * Steps the player into reach of a mob. Until movement is the player's to
+ * spend, a blow carries them in, so a fight never stalls on an empty grid.
+ */
+export function approachTarget(world: World, state: GameState, mobId: MobId): boolean {
+  const battlefield = state.battlefield;
+  const player = battlefield?.units[PLAYER_UNIT];
+  const target = battlefield?.units[mobId];
+  if (!battlefield || !player || !target) return false;
+  const range = weaponRange(world, state);
+  if (inWeaponRange(range, chebyshev(player, target))) return true;
+
+  const squares: Cell[] = [];
+  for (let col = 0; col < battlefield.cols; col += 1) {
+    for (let row = 0; row < battlefield.rows; row += 1) {
+      const cell = { col, row };
+      if (!canStandOn(battlefield, col, row)) continue;
+      if (inWeaponRange(range, chebyshev(cell, target))) squares.push(cell);
+    }
+  }
+  const nearest = squares.sort(
+    (a, b) => chebyshev(player, a) - chebyshev(player, b) || a.row - b.row || a.col - b.col,
+  )[0];
+  if (!nearest) return false;
+
+  player.move = Math.max(0, player.move - chebyshev(player, nearest));
+  player.col = nearest.col;
+  player.row = nearest.row;
+  return true;
+}
