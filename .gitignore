@@ -1,11 +1,5 @@
-node_modules
-dist
-dist-ssr
-*.local
+﻿node_modules/
+dist/
+build/
+.env
 .DS_Store
-coverage
-.vite
-dev-dist
-.agent_tmp
-*.log
-server-data
