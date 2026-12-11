@@ -20,7 +20,18 @@ npm test             # vitest
 npm run build        # tsc --noEmit && vite build
 npm run preview      # serve the built app, to play alone
 npm run server       # serve the built app and the shared world: http://localhost:12001
+npm start            # production: the shared world, for whoever hosts it (same server, after npm run build)
 ```
+
+> **Hosting it? Provision with `npm ci` — never `npm ci --omit=dev`.**
+> `server/start.mjs` transpiles the server's TypeScript through Vite at runtime, so the
+> devDependencies (`vite`, `typescript`) are **required at runtime**, not just for building.
+> A production install that omits them will not start.
+>
+> On ARM64 (e.g. Oracle Always Free A1): `sharp` is a devDependency with native binaries, but
+> prebuilt ones (`@img/sharp-linux-arm64`) are in the lockfile, so `npm ci` downloads them —
+> no compiler needed. `sharp` is only used by the art script (`scripts/generate-art.mjs`),
+> which a game server never runs.
 
 Developed on Node 26. No environment variables are needed to play; the room art
 is already committed under `public/images/`. Regenerating art needs a Cloudflare Workers AI
