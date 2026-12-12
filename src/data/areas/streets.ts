@@ -9,7 +9,7 @@ import type { Area } from '../../models/types';
  * doors to them are gone, and the people in the shops are in data/people.ts.
  */
 export const streets: Area = {
-  title: 'the streets of Midgaard',
+  title: 'the streets of Midgaard', terrain: 'street',
   levels: [1, 1],
   way: 'east and west of the market',
   sheltered: true, noWander: true,

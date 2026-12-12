@@ -229,4 +229,4 @@ const objects: GameObject[] = [
     'Two carved braziers beside the gate, cold and unlit.'),
 ];
 
-export const calibration: Area = { title: 'Calibration Wing 10023', levels: [1, 1], way: 'where new characters wake, and which cannot be gone back to', sheltered: true, noWander: true, level: 1, rooms, objects };
+export const calibration: Area = { title: 'Calibration Wing 10023', terrain: 'dungeon', levels: [1, 1], way: 'where new characters wake, and which cannot be gone back to', sheltered: true, noWander: true, level: 1, rooms, objects };

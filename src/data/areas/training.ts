@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * rank, waits to be struck first, and comes back quickly.
  */
 export const training: Area = {
-  title: 'the training yard',
+  title: 'the training yard', terrain: 'street',
   levels: [1, 1],
   way: 'south of the market',
   sheltered: true, noWander: true,

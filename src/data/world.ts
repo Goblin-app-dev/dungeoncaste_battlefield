@@ -45,8 +45,10 @@ export const worldInput: WorldInput = {
   startLocation: 'temple-square',
   arrival: 'calib-cell',
   startingItems: ['dagger', 'traveler-cloak', 'tinderbox'],
-  locations: areas.flatMap(({ level, levels, title, sheltered, noWander, rooms }) =>
-    rooms.map((room) => mannered({ level, levels, area: title, ...(sheltered ? { sheltered } : {}), ...(noWander ? { noWander } : {}), ...room })),
+  locations: areas.flatMap(({ level, levels, title, sheltered, noWander, terrain, rooms }) =>
+    rooms.map((room) =>
+      mannered({ level, levels, area: title, ...(sheltered ? { sheltered } : {}), ...(noWander ? { noWander } : {}), ...(terrain ? { terrain } : {}), ...room }),
+    ),
   ),
   objects: [...people, ...areas.flatMap(({ level, objects }) => objects.map((object) => ({ level, ...object })))].map(handled),
   items: [...equipment, ...items, ...mobs.filter((mob) => kindOf(mob.id) === mob.id).map(miniatureOf)],

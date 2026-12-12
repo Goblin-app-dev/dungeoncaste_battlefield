@@ -11,7 +11,7 @@ import type { Area } from '../../models/types';
  * built yet (the reception, the countryside) are scenery that says why it is closed. The common square is the training yard (training.ts).
  */
 export const midgaard: Area = {
-  title: 'Midgaard',
+  title: 'Midgaard', terrain: 'street',
   levels: [1, 1],
   way: 'the city, around the fountain',
   sheltered: true, noWander: true,

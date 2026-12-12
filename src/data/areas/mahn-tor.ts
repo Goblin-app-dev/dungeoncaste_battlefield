@@ -3,6 +3,7 @@ import type { Area } from '../../models/types';
 /** Keep of Mahn-Tor. */
 export const mahnTor: Area = {
   "title": "Keep of Mahn-Tor",
+  "terrain": "forest",
   "way": "above the dwarven gate",
   "levels": [
     17,

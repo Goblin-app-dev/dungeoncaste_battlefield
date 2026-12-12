@@ -5,7 +5,7 @@ import type { Area } from '../../models/types';
  * spiders that farm it, ruled by the Queen in the hollow at the far end.
  */
 export const arachnos: Area = {
-  title: 'the web-forest',
+  title: 'the web-forest', terrain: 'forest',
   levels: [1, 5],
   way: 'east, past the graveyard',
   level: 4,

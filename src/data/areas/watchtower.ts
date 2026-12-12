@@ -3,7 +3,7 @@ import { CORPSE_ID } from '../../models/world';
 
 /** The ruined watchtower, west of Midgaard: the gatehouse, the hall, the upper floor and the cellar. */
 export const watchtower: Area = {
-  title: 'the watchtower',
+  title: 'the watchtower', terrain: 'hall',
   levels: [1, 5],
   way: 'west of the temple square',
   level: 1,

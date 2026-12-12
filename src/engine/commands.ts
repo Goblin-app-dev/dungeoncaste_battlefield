@@ -6,6 +6,7 @@ import type { AttributeId, GameObject, GameState, ItemDefinition, SkillId, World
 import { exitGate } from './rules';
 import { findExit } from './way';
 import { getLocation, visibleExits, visibleObjects } from '../models/world';
+import { TERRAIN_LABELS } from '../data/battlefield-terrain';
 import { PLAYER_UNIT, insideGrid, moveUnit } from './battlefield';
 import { draughtWait, hostileMobs, inCombat, mobsHere } from './combat';
 import { gearText, joinList } from './describe';
@@ -406,7 +407,8 @@ function gridLines(world: World, state: GameState): string[] {
     return (world.mobs[unit.id]?.shortName ?? unit.id).slice(0, 1).toUpperCase();
   };
   const letters = Array.from({ length: battlefield.cols }, (_, col) => String.fromCharCode(65 + col));
-  const lines = [`The field: ${battlefield.cols} wide, ${battlefield.rows} deep. Columns ${letters[0]} to ${letters.at(-1)}, rows 1 to ${battlefield.rows}.`];
+  const ground = TERRAIN_LABELS[battlefield.terrain ?? 'hall'];
+  const lines = [`The field: ${battlefield.cols} wide, ${battlefield.rows} deep, on ${ground}. Columns ${letters[0]} to ${letters.at(-1)}, rows 1 to ${battlefield.rows}.`];
   for (let row = 0; row < battlefield.rows; row += 1) {
     const cells: string[] = [];
     for (let col = 0; col < battlefield.cols; col += 1) cells.push(mark(col, row));

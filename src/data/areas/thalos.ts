@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * Room text is from CircleMUD, zones 50 (the Great Eastern Desert) and 52 (the City of Thalos), shortened.
  */
 export const thalos: Area = {
-  title: 'Thalos',
+  title: 'Thalos', terrain: 'ruins',
   levels: [15, 18],
   way: 'east over the desert',
   level: 16,

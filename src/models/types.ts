@@ -227,6 +227,8 @@ export interface Area {
   way?: string;
   /** A town or a place for beginners: nothing comes to a noise. */
   sheltered?: boolean;
+  /** The ground its fights are fought on. Its rooms may say otherwise. */
+  terrain?: TerrainId;
   /** Tutorial and safe zones where mobs never wander in or out. */
   noWander?: boolean;
   /** For its rooms' tasks: locks, climbs, traps. Its monsters have their own. */
@@ -296,6 +298,19 @@ export interface MobDefinition {
 /** The side of the room a unit stands on, and the side the player came in from. */
 export type EntrySide = 'north' | 'south' | 'east' | 'west';
 
+/** The ground under a fight, from the ten battlemap plates. */
+export type TerrainId =
+  | 'hall'
+  | 'dungeon'
+  | 'cave'
+  | 'street'
+  | 'forest'
+  | 'ruins'
+  | 'canyon'
+  | 'desert'
+  | 'snow'
+  | 'water';
+
 export type BattlefieldSide = 'player' | 'monster';
 
 /** One combatant on the battlefield grid. `id` is `player`, or a mob id. */
@@ -317,6 +332,8 @@ export interface BattlefieldState {
   rows: number;
   /** The side of the room the player entered from. Monsters stand opposite. */
   entry: EntrySide;
+  /** The ground here, which decides the plate the field is drawn on. */
+  terrain?: TerrainId;
   units: Record<string, BattlefieldUnit>;
   /** The beat the movement was last reset for. */
   beat: number;
@@ -387,6 +404,8 @@ export interface GameLocation {
   levels?: [number, number];
   /** Fog-of-war coordinates for the map. */
   map?: { x: number; y: number };
+  /** The ground a fight here is fought on. Falls back to its area's. */
+  terrain?: TerrainId;
 }
 
 export type RequirementKind =
@@ -610,6 +629,8 @@ export interface GameState {
   turn: number;
   character: Character;
   locationId: LocationId;
+  /** The side of the room the player last walked in from, which a fight starts from. */
+  arrivedFrom?: EntrySide;
   /** Mutable object state keyed by object id. */
   objectStates: Record<ObjectId, ObjectState>;
   /** Mutable mob state keyed by mob id. */
