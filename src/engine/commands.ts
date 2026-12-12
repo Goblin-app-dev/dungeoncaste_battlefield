@@ -6,6 +6,7 @@ import type { AttributeId, GameObject, GameState, ItemDefinition, SkillId, World
 import { exitGate } from './rules';
 import { findExit } from './way';
 import { getLocation, visibleExits, visibleObjects } from '../models/world';
+import { PLAYER_UNIT, insideGrid, moveUnit } from './battlefield';
 import { draughtWait, hostileMobs, inCombat, mobsHere } from './combat';
 import { gearText, joinList } from './describe';
 import { rouse, slipIn } from './notice';
@@ -20,6 +21,7 @@ import { log } from './state';
 
 export const WORD_VERBS = [
   'peek', 'scan', 'dig', 'compare', 'areas', 'affects', 'stand', 'kneel', 'pray', 'light', 'extinguish', 'rescue', 'split', 'jokerbind', 'handle', 'stealth', 'cancel',
+  'grid', 'step',
 ] as const;
 export type WordVerb = (typeof WORD_VERBS)[number];
 
@@ -369,7 +371,81 @@ function cancelAction(state: GameState): string {
   return 'Nothing is queued to cancel.';
 }
 
+/** The squares of the field, named the way they are read: column letter, then row number. */
+function cellName(col: number, row: number): string {
+  return `${String.fromCharCode(65 + col)}${row + 1}`;
+}
+
+const SIDEWAYS: Record<string, { col: number; row: number }> = {
+  north: { col: 0, row: -1 },
+  south: { col: 0, row: 1 },
+  east: { col: 1, row: 0 },
+  west: { col: -1, row: 0 },
+  northeast: { col: 1, row: -1 },
+  northwest: { col: -1, row: -1 },
+  southeast: { col: 1, row: 1 },
+  southwest: { col: -1, row: 1 },
+  n: { col: 0, row: -1 },
+  s: { col: 0, row: 1 },
+  e: { col: 1, row: 0 },
+  w: { col: -1, row: 0 },
+  ne: { col: 1, row: -1 },
+  nw: { col: -1, row: -1 },
+  se: { col: 1, row: 1 },
+  sw: { col: -1, row: 1 },
+};
+
+/** GRID: the field as text, so a fight can be fought without a picture of it. */
+function gridLines(world: World, state: GameState): string[] {
+  const battlefield = state.battlefield;
+  if (!battlefield) return ['You are not fighting on a grid. There is no field to show.'];
+  const mark = (col: number, row: number): string => {
+    const unit = Object.values(battlefield.units).find((each) => each.col === col && each.row === row);
+    if (!unit) return '.';
+    if (unit.side === 'player') return unit.id === PLAYER_UNIT ? '@' : '+';
+    return (world.mobs[unit.id]?.shortName ?? unit.id).slice(0, 1).toUpperCase();
+  };
+  const letters = Array.from({ length: battlefield.cols }, (_, col) => String.fromCharCode(65 + col));
+  const lines = [`The field: ${battlefield.cols} wide, ${battlefield.rows} deep. Columns ${letters[0]} to ${letters.at(-1)}, rows 1 to ${battlefield.rows}.`];
+  for (let row = 0; row < battlefield.rows; row += 1) {
+    const cells: string[] = [];
+    for (let col = 0; col < battlefield.cols; col += 1) cells.push(mark(col, row));
+    lines.push(`${row + 1} ${cells.join(' ')}`);
+  }
+  const you = battlefield.units[PLAYER_UNIT];
+  if (you) lines.push(`@ is you at ${cellName(you.col, you.row)}, with ${you.move ?? 0} Move left this beat.`);
+  const foes = Object.values(battlefield.units).filter((unit) => unit.side === 'monster');
+  for (const foe of foes) {
+    const def = world.mobs[foe.id];
+    const mob = state.mobs[foe.id];
+    lines.push(`${mark(foe.col, foe.row)} is ${def?.name ?? foe.id} at ${cellName(foe.col, foe.row)}${mob ? ` (${mob.hp} of ${def?.hp ?? mob.hp} hp)` : ''}.`);
+  }
+  lines.push('step <direction> walks one square.');
+  return lines;
+}
+
+/** STEP: one square across the field, for a fight fought by typing. It costs Move, not a turn. */
+function stepField(state: GameState, rest: string): string {
+  const battlefield = state.battlefield;
+  if (!battlefield) return 'You are not fighting on a grid.';
+  const unit = battlefield.units[PLAYER_UNIT];
+  if (!unit) return 'You are not on the field.';
+  const way = rest.trim().toLowerCase();
+  const side = SIDEWAYS[way];
+  if (!side) return 'Step which way? north, south, east or west, and the corners between.';
+  if ((unit.move ?? 0) < 1) return 'You have no Move left this beat.';
+  const col = unit.col + side.col;
+  const row = unit.row + side.row;
+  if (!insideGrid(battlefield, col, row)) return 'That is the edge of the field.';
+  if (!moveUnit(state, PLAYER_UNIT, col, row)) return 'Something is standing there.';
+  return `You step ${way} to ${cellName(col, row)}. ${unit.move} Move left this beat.`;
+}
+
 export function runWord(world: World, state: GameState, verb: WordVerb, rest: string): void {
+  if (verb === 'grid') {
+    for (const line of gridLines(world, state)) log(state, 'system', line);
+    return;
+  }
   const said = (): string => {
     switch (verb) {
       case 'peek':
@@ -404,6 +480,8 @@ export function runWord(world: World, state: GameState, verb: WordVerb, rest: st
         return toggleStealth(world, state, rest);
       case 'cancel':
         return cancelAction(state);
+      case 'step':
+        return stepField(state, rest);
     }
   };
   log(state, verb === 'peek' || verb === 'dig' || verb === 'handle' ? 'narrative' : 'system', said());

@@ -225,6 +225,89 @@ describe('the beat', () => {
   });
 });
 
+describe('fighting by typing', () => {
+  const field = () => {
+    const game = graveyard();
+    ensureBattlefield(game.world, game.state);
+    return game;
+  };
+  const said = (game: Game, from: number) => game.state.log.slice(from).map((entry) => entry.text);
+
+  it('draws the field, with the player and the foes on it', () => {
+    const game = field();
+    const from = game.state.log.length;
+    playTurn(game, 'grid');
+    const lines = said(game, from);
+    expect(lines.join('\n')).toContain('Columns A to H');
+    expect(lines.join('\n')).toMatch(/@ is you at A\d, with 3 Move left this beat/);
+    expect(lines.join('\n')).toMatch(/S is A Skeleton at H\d/);
+    expect(lines.filter((line) => /^\d [.A-Za-z@ ]+$/.test(line))).toHaveLength(5);
+  });
+
+  it('steps a square for Move, and not for a turn', () => {
+    const game = field();
+    const player = game.state.battlefield!.units[PLAYER_UNIT]!;
+    const started = { col: player.col, row: player.row, move: player.move };
+    const from = game.state.log.length;
+    playTurn(game, 'step east');
+    expect(player.col).toBe(started.col + 1);
+    expect(player.row).toBe(started.row);
+    expect(player.move).toBe(started.move - 1);
+    // A turn would bring blows; a step brings only the step.
+    expect(said(game, from)).toEqual([
+      'step east',
+      `You step east to ${String.fromCharCode(65 + player.col)}${player.row + 1}. ${player.move} Move left this beat.`,
+    ]);
+  });
+
+  it('walks the corners too, and stops at the edge and at a foe', () => {
+    const game = field();
+    const player = game.state.battlefield!.units[PLAYER_UNIT]!;
+    player.col = 0;
+    player.row = 0;
+    player.move = 9;
+    const from = game.state.log.length;
+    playTurn(game, 'step northwest');
+    expect(said(game, from).at(-1)).toBe('That is the edge of the field.');
+
+    const foe = Object.values(game.state.battlefield!.units).find((unit) => unit.side === 'monster')!;
+    foe.col = 1;
+    foe.row = 0;
+    const before = game.state.log.length;
+    playTurn(game, 'step east');
+    expect(said(game, before).at(-1)).toBe('Something is standing there.');
+    expect(player.col).toBe(0);
+  });
+
+  it('refuses a step with no Move left, and a step that names no direction', () => {
+    const game = field();
+    const player = game.state.battlefield!.units[PLAYER_UNIT]!;
+    player.move = 0;
+    const from = game.state.log.length;
+    playTurn(game, 'step east');
+    expect(said(game, from).at(-1)).toBe('You have no Move left this beat.');
+
+    player.move = 3;
+    const next = game.state.log.length;
+    playTurn(game, 'step');
+    expect(said(game, next).at(-1)).toMatch(/Step which way/);
+  });
+
+  it('has no field to draw or walk when nobody is fighting', () => {
+    const game = graveyard();
+    expect(game.state.battlefield).toBeUndefined();
+    const from = game.state.log.length;
+    playTurn(game, 'grid');
+    playTurn(game, 'step north');
+    expect(said(game, from)).toEqual([
+      'grid',
+      'You are not fighting on a grid. There is no field to show.',
+      'step north',
+      'You are not fighting on a grid.',
+    ]);
+  });
+});
+
 describe('reaching a target', () => {
   it('says a melee blow cannot cross the room, and does not walk the grid for you', () => {
     const game = graveyard();

@@ -31,10 +31,11 @@ export const HELP: HelpTopic[] = [
   },
   {
     name: 'moving',
-    keywords: ['move', 'go', 'walk', 'north', 'east', 'south', 'west', 'up', 'down', 'climb', 'descend', 'exits', 'scan', 'map', 'where', 'recall', 'enter', 'follow', 'track'],
+    keywords: ['move', 'go', 'walk', 'north', 'east', 'south', 'west', 'up', 'down', 'climb', 'descend', 'exits', 'scan', 'map', 'where', 'recall', 'enter', 'follow', 'track', 'grid', 'step'],
     text: [
       'Type a direction or its first letter: north, n, up, u. exits lists the ways out, and scan shows what is waiting down each.',
       'map shows the rooms you know. recall takes you back to the fountain, free, except in a fight. follow <tracks> follows a trail.',
+      'A fight is fought on a field eight squares wide and five deep, named by column letter and row: A1 to H5. grid draws it, @ being you. step <direction> walks you one square, and spends Move rather than a turn.',
     ],
   },
   {
