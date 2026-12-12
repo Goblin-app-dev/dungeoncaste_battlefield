@@ -72,6 +72,35 @@ daily backups so nothing is ever more than a day old. **No fake load, ever.**
 5. `deploy/smoke.sh` + the manual browser checks.
 6. Optional rehearsal: quick tunnel from a home machine first.
 
+## Battlefield feature — code survey (2026-12-11)
+
+Implemented and tested (31 tests in `tests/battlefield.test.ts`, all green):
+8×5 grid, Chebyshev distance, Move points per beat (player 3 + up to 3 from Agility; mobs 1–4 from
+their `move` field or description keywords), weapon range (melee/reach/missile from item `rangeType`),
+range specs for every Royal and Monster skill, entry-side placement, beat refresh, fallen-unit
+removal, and combat integration (`combat.ts`, `rules.ts`, `game.ts`, `din.ts`, `notice.ts`).
+UI: `BattlefieldOverlay.tsx` in `ActionPanel`, click-to-move wired in `App.tsx`.
+
+Remaining gaps, in priority order:
+
+1. **Grid movement is not networked.** `App.tsx` `onMove` calls `moveUnit(state, …)` on the client
+   and refreshes locally. The wire protocol (`src/net/protocol.ts`) has only `{type:'play', input}` —
+   no move message — and no server code references the battlefield. In the shared world a click-move
+   is local-only: not sent, not saved, not visible to others, and overwritten by the next server
+   update. Needs a protocol message (or text command), server-side application, and broadcast.
+2. **No text command for grid movement.** `commands.ts` has no battlefield verbs; keyboard players
+   cannot move on the grid at all. A `move <col> <row>` / `step <direction>` command would also give
+   the shared world a path that works through the existing `play` message.
+3. **Per-location entry sides are not wired.** `battlefield_map_assignments (1).txt` lists entry sides
+   per location, but nothing reads it; callers hardcode `'west'`/default. The engine supports any
+   entry side (tested) — the data-to-engine link is missing.
+4. **Move-economy spec divergence — needs a decision.** The cloud plan references
+   `docs/battlefield-move-economy-prompt.md` (walk 2 / run 4 / disengage 6 AP). That doc does not
+   exist here, and the merged code uses Move-points-per-beat instead of AP. Confirm with the cloud
+   session / owner which economy is intended before building on top of it.
+5. **Group combat on one grid — verify design.** Battlefield state is per-player `GameState`; whether
+   group members fighting the same mob should share one grid is unresolved in code.
+
 ## Deferred / optional
 
 - Fix the 7 baseline test failures (explicitly out of scope today) — then add vitest to the CI matrix.
