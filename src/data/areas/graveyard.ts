@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * that walk it are ours, since the original zone places none.
  */
 export const graveyard: Area = {
-  title: 'the graveyard',
+  title: 'the graveyard', terrain: 'ruins',
   levels: [1, 5],
   way: 'south of the old watchtower',
   level: 3,

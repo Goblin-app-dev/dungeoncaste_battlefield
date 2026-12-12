@@ -7,7 +7,7 @@ import type { Area } from '../../models/types';
  * this game's own.
  */
 export const dwarves: Area = {
-  title: 'the dwarves',
+  title: 'the dwarves', terrain: 'hall',
   levels: [13, 16],
   way: 'at the end of the mines',
   level: 14,

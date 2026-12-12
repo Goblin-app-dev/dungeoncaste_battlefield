@@ -3,6 +3,7 @@ import type { Area } from '../../models/types';
 /** Gnome Village. */
 export const gnomeVillage: Area = {
   "title": "Gnome Village",
+  "terrain": "forest",
   "way": "from the crossroads on the plains",
   "levels": [
     5,

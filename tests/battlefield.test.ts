@@ -23,6 +23,7 @@ import {
   getRoyalSkillSpec,
   inWeaponRange,
   isUnitPlayerControlled,
+  terrainOf,
   mobMove,
   moveUnit,
   playerMove,
@@ -305,6 +306,38 @@ describe('fighting by typing', () => {
       'step north',
       'You are not fighting on a grid.',
     ]);
+  });
+});
+
+describe('the ground a fight is fought on', () => {
+  it('takes its plate from the area each room belongs to', () => {
+    const game = graveyard();
+    const plate = (areaTitle: string) =>
+      Object.values(game.world.locations).find((room) => room.area === areaTitle)!.terrain;
+    expect(plate('the graveyard')).toBe('ruins');
+    expect(plate('Midgaard')).toBe('street');
+    expect(plate('Calibration Wing 10023')).toBe('dungeon');
+    expect(plate('the sewers')).toBe('dungeon');
+    expect(plate('Saltreach')).toBe('water');
+    expect(terrainOf(game.world, game.state)).toBe('ruins');
+  });
+
+  it('lets one room say otherwise, and draws the field on that', () => {
+    const game = graveyard();
+    const room = game.world.locations['graveyard-road']!;
+    const before = room.terrain;
+    room.terrain = 'snow';
+    expect(terrainOf(game.world, game.state)).toBe('snow');
+    expect(ensureBattlefield(game.world, game.state).terrain).toBe('snow');
+    room.terrain = before;
+  });
+
+  it('names the ground when it draws the field', () => {
+    const game = graveyard();
+    ensureBattlefield(game.world, game.state);
+    const from = game.state.log.length;
+    playTurn(game, 'grid');
+    expect(game.state.log.slice(from).map((entry) => entry.text).join(' ')).toContain('on broken stone');
   });
 });
 

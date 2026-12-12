@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * Room text is from DikuMUD, zone 70 (the first level of the sewer), by way of CircleMUD.
  */
 export const sewers: Area = {
-  title: 'the sewers',
+  title: 'the sewers', terrain: 'dungeon',
   levels: [7, 10],
   way: 'under the dump',
   level: 8,

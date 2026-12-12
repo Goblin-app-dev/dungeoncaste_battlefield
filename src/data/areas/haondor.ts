@@ -7,7 +7,7 @@ import type { Area } from '../../models/types';
  * is not built yet.
  */
 export const haondor: Area = {
-  title: 'Haon-Dor',
+  title: 'Haon-Dor', terrain: 'forest',
   levels: [3, 6],
   way: 'out of the west gate',
   level: 4,

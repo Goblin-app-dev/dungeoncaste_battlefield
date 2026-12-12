@@ -3,6 +3,7 @@ import type { Area } from '../../models/types';
 /** Redferne's Residence. */
 export const redfernesResidence: Area = {
   "title": "Redferne's Residence",
+  "terrain": "hall",
   "way": "at the end of the mine path",
   "levels": [
     13,

@@ -3,6 +3,7 @@ import type { Area } from '../../models/types';
 /** Elemental Canyon. */
 export const elementalCanyon: Area = {
   "title": "Elemental Canyon",
+  "terrain": "canyon",
   "way": "by the orc barrier",
   "levels": [
     11,

@@ -8,8 +8,10 @@ import type {
   MobDefinition,
   MobId,
   RangeType,
+  TerrainId,
   World,
 } from '../models/types';
+import { getLocation } from '../models/world';
 import { mobIdsIn } from './din';
 
 /**
@@ -89,6 +91,11 @@ export function sameCoord(a: Cell, b: Cell): boolean {
  */
 export function classifyWeaponRange(item: { rangeType?: RangeType } | undefined): RangeType {
   return item?.rangeType ?? 'melee';
+}
+
+/** The ground here: the room's own plate, or its area's, or plain hall. */
+export function terrainOf(world: World, state: GameState): TerrainId {
+  return getLocation(world, state.locationId).terrain ?? 'hall';
 }
 
 /** Whether this unit is one the player gives orders to. */
@@ -550,6 +557,7 @@ export function ensureBattlefield(
     cols: BATTLEFIELD_COLS,
     rows: BATTLEFIELD_ROWS,
     entry,
+    terrain: terrainOf(world, state),
     units: {},
     beat: 0,
   });

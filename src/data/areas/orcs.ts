@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * Room text is from CircleMUD, zone 62 (the Orc Enclave), shortened.
  */
 export const orcs: Area = {
-  title: 'the orcs',
+  title: 'the orcs', terrain: 'cave',
   levels: [9, 12],
   way: 'beyond the goblins',
   level: 10,

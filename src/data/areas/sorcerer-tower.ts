@@ -3,6 +3,7 @@ import type { Area } from '../../models/types';
 /** Tower of the Sorcerer. */
 export const sorcererTower: Area = {
   "title": "Tower of the Sorcerer",
+  "terrain": "hall",
   "way": "by the dwarven gate",
   "levels": [
     15,

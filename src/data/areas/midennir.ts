@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * Room text is from CircleMUD, zone 35 (Miden'Nir). The crossroads is this game's own, and leads to three other areas.
  */
 export const midennir: Area = {
-  title: 'the plains and Miden’Nir',
+  title: 'the plains and Miden’Nir', terrain: 'forest',
   levels: [5, 8],
   way: 'out of the east gate',
   level: 6,

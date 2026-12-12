@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * Room text is from DikuMUD, zone 40 (Moria), shortened and with its ways cut down to the ones here.
  */
 export const mines: Area = {
-  title: 'the old mines',
+  title: 'the old mines', terrain: 'cave',
   levels: [11, 14],
   way: 'north of the crossroads on the plains',
   level: 12,

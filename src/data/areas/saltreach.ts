@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * creeping up from the breaker reef and sunken sea-arch.
  */
 export const saltreach: Area = {
-  title: 'Saltreach',
+  title: 'Saltreach', terrain: 'water',
   levels: [5, 8],
   way: 'west through Haon-Dor',
   level: 6,

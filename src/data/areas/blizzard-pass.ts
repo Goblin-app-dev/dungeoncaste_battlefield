@@ -3,6 +3,7 @@ import type { Area } from '../../models/types';
 /** Blizzard Pass. */
 export const blizzardPass: Area = {
   "title": "Blizzard Pass",
+  "terrain": "snow",
   "way": "from the crossroads on the plains",
   "levels": [
     9,

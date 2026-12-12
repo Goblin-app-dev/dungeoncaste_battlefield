@@ -74,7 +74,7 @@ daily backups so nothing is ever more than a day old. **No fake load, ever.**
 
 ## Battlefield feature — code survey (2026-12-11)
 
-Implemented and tested (31 tests in `tests/battlefield.test.ts`, all green):
+Implemented and tested (64 tests in `tests/battlefield.test.ts`, all green):
 8×5 grid, Chebyshev distance, Move points per beat (player 3 + up to 3 from Agility; mobs 1–4 from
 their `move` field or description keywords), weapon range (melee/reach/missile from item `rangeType`),
 range specs for every Royal and Monster skill, entry-side placement, beat refresh, fallen-unit
@@ -89,11 +89,26 @@ Remaining gaps, in priority order:
    is saved and sent; `useOnline` sends it, `useGame` applies-and-persists locally. Covered by
    `tests/realm.test.ts` (server logic + save round-trip + end-to-end socket, malformed moves ignored).
    Note: each player still has their own grid — see gap 5.
-2. ~~**No text command for grid movement.**~~ **Won't do** — the owner requires drag-and-drop, not a
-   typed command. Keyboard-only grid movement is therefore not available by design.
-3. **Per-location entry sides are not wired.** `battlefield_map_assignments (1).txt` lists entry sides
-   per location, but nothing reads it; callers hardcode `'west'`/default. The engine supports any
-   entry side (tested) — the data-to-engine link is missing.
+2. ~~**No text command for grid movement.**~~ **Done 2026-12-11** — the owner reversed the earlier
+   "drag only" call. `grid` draws the field as text and `step <direction>` walks the player one square
+   for one Move, costing no turn (PR #2). Group members still move by dragging.
+3. **Terrain plates are wired; entry sides are not.** The premise of this gap was wrong:
+   `battlefield_map_assignments (1).txt` lists no entry sides — it names the ten battlemap plates
+   (hall, dungeon, cave, street, forest, ruins, canyon, desert, snow, water) and which areas belong
+   to each.
+   - **Terrain. Done 2026-12-11.** `Area.terrain` (one plate per area, judged from that list) is
+     copied onto every room by the world builder, so a single room may say otherwise; a fight
+     records its room's ground and `grid` names it. Behaviour-neutral: with the entry side held at
+     the west edge, the full suite and the journey bot match `main` exactly.
+   - **Entry side. Built, not landed — needs the owner's call.** A branch (`battlefield-entry-side`)
+     derives the side from the way walked (north leaves you at the south door) and starts the fight
+     there. It works and every fixed side passes the journey gate, but the mixed run moves the
+     balance bot: seed 3 reaches level 19 in 12,000 commands where `main` reaches exactly 20 (no
+     margin), seed 6 drops from 20 to 17, and deaths rise 1.3–2× over six seeds. On an 8×5 grid a
+     north or south entry starts the fight four squares away instead of seven, which is a real
+     difficulty change and the owner's decision.
+   Still open: nothing draws the plate yet — `BattlefieldOverlay` could use `battlefield.terrain`
+   for its background once the art exists.
 4. **Move-economy spec divergence — needs a decision.** The cloud plan references
    `docs/battlefield-move-economy-prompt.md` (walk 2 / run 4 / disengage 6 AP). That doc does not
    exist here, and the merged code uses Move-points-per-beat instead of AP. Confirm with the cloud

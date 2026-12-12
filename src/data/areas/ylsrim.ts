@@ -3,6 +3,7 @@ import type { Area } from '../../models/types';
 /** Ylsrim. */
 export const ylsrim: Area = {
   "title": "Ylsrim",
+  "terrain": "desert",
   "way": "from the crossroads on the plains",
   "levels": [
     7,

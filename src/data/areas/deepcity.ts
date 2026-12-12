@@ -6,7 +6,7 @@ import type { Area } from '../../models/types';
  * Room text is from CircleMUD, zone 51 (the Drow City), shortened. The goddess and her servants are this game's own.
  */
 export const deepcity: Area = {
-  title: 'the city below',
+  title: 'the city below', terrain: 'dungeon',
   levels: [17, 20],
   level: 18,
   rooms: [
