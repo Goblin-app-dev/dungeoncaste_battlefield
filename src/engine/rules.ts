@@ -40,7 +40,7 @@ import type { Difficulty } from '../models/difficulty';
 import { unspentText } from './train';
 import { log } from './state';
 import { mobsHere } from './combat';
-import { clearBattlefield, ensureBattlefield } from './battlefield';
+import { arrivalSide, clearBattlefield, ensureBattlefield } from './battlefield';
 import { din, dinChance } from './din';
 import { template } from './text';
 
@@ -340,6 +340,9 @@ export function applyEffects(
         const destination = getLocation(world, effect.to);
         state.locationId = effect.to;
         clearBattlefield(state);
+        // A move with no way told (a recall, a journey, a portal) leaves the
+        // player's side of the room unknown until a walk says otherwise.
+        delete state.arrivedFrom;
         if (!state.visited.includes(effect.to)) state.visited.push(effect.to);
         report.movedTo = effect.to;
         report.messages.push(destination.name);
@@ -556,6 +559,14 @@ export function executeAction(
   const outcome = outcomeFor(action, ctx, check?.tier ?? 'neutral');
 
   const report = applyEffects(outcome.effects, world, state);
+  if (report.movedTo) {
+    // The way walked says which side of the new room the player stands on, so a
+    // fight that starts here puts them at the door they came in by.
+    const way = request.direction ?? (request.target?.ref.type === 'exit' ? request.target.ref.id : undefined);
+    const side = arrivalSide(way);
+    if (side) state.arrivedFrom = side;
+    else delete state.arrivedFrom;
+  }
   const text = template(outcome.text, ctx);
 
   log(state, logKindForTier(outcome.tier), text, outcome.tone);

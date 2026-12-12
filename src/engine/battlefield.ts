@@ -98,6 +98,25 @@ export function terrainOf(world: World, state: GameState): TerrainId {
   return getLocation(world, state.locationId).terrain ?? 'hall';
 }
 
+const ARRIVAL: Record<string, EntrySide | undefined> = {
+  north: 'south',
+  south: 'north',
+  east: 'west',
+  west: 'east',
+  // Walking a diagonal or a stair says nothing about which side of the room
+  // you come in by, so the field falls back to where the last step left you.
+  northeast: undefined,
+  northwest: undefined,
+  southeast: undefined,
+  southwest: undefined,
+};
+
+/** The side of the room you come in from, walking this way: north leaves you at the south. */
+export function arrivalSide(way?: string): EntrySide | undefined {
+  const word = /^\s*(north|south|east|west|northeast|northwest|southeast|southwest)\b/.exec((way ?? '').toLowerCase())?.[1];
+  return word ? ARRIVAL[word] : undefined;
+}
+
 /** Whether this unit is one the player gives orders to. */
 export function isUnitPlayerControlled(battlefield: BattlefieldState, unitId: string): boolean {
   return battlefield.units[unitId]?.side === 'player';
@@ -549,14 +568,14 @@ function syncUnits(
 export function ensureBattlefield(
   world: World,
   state: GameState,
-  entry: EntrySide = 'west',
+  entry?: EntrySide,
   focus?: MobId,
 ): BattlefieldState {
   const created = !state.battlefield;
   const battlefield = (state.battlefield ??= {
     cols: BATTLEFIELD_COLS,
     rows: BATTLEFIELD_ROWS,
-    entry,
+    entry: entry ?? state.arrivedFrom ?? 'west',
     terrain: terrainOf(world, state),
     units: {},
     beat: 0,

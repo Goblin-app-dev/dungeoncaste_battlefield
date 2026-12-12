@@ -100,13 +100,16 @@ Remaining gaps, in priority order:
      copied onto every room by the world builder, so a single room may say otherwise; a fight
      records its room's ground and `grid` names it. Behaviour-neutral: with the entry side held at
      the west edge, the full suite and the journey bot match `main` exactly.
-   - **Entry side. Built, not landed — needs the owner's call.** A branch (`battlefield-entry-side`)
-     derives the side from the way walked (north leaves you at the south door) and starts the fight
-     there. It works and every fixed side passes the journey gate, but the mixed run moves the
-     balance bot: seed 3 reaches level 19 in 12,000 commands where `main` reaches exactly 20 (no
-     margin), seed 6 drops from 20 to 17, and deaths rise 1.3–2× over six seeds. On an 8×5 grid a
-     north or south entry starts the fight four squares away instead of seven, which is a real
-     difficulty change and the owner's decision.
+   - **Entry side. Built on `battlefield-entry-side`, not landed — needs the owner's call.** The
+     side is not data, it is where the player walked in from: `arrivalSide` reads the way used
+     (north leaves you at the south door), `arrivedFrom` keeps it on the state, and
+     `ensureBattlefield` starts the fight there. 269 of the 316 exits are plain compass labels;
+     stairs, diagonals, portals, recalls, journeys and waking after death clear the side and fall
+     back to the west edge rather than carry a stale one. It works, and each fixed side passes the
+     journey gate — but the mixed run moves the balance bot: seed 3 reaches level 19 in 12,000
+     commands where `main` reaches exactly 20 (zero margin), seed 6 drops from 20 to 17, and deaths
+     rise 1.3–2× over six seeds. On an 8×5 grid a north or south entry starts the fight four squares
+     away instead of seven, which is a real difficulty change and the owner's decision.
    Still open: nothing draws the plate yet — `BattlefieldOverlay` could use `battlefield.terrain`
    for its background once the art exists.
 4. **Move-economy spec divergence — needs a decision.** The cloud plan references

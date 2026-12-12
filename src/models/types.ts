@@ -629,6 +629,8 @@ export interface GameState {
   turn: number;
   character: Character;
   locationId: LocationId;
+  /** The side of the room the player last walked in from, which a fight starts from. */
+  arrivedFrom?: EntrySide;
   /** Mutable object state keyed by object id. */
   objectStates: Record<ObjectId, ObjectState>;
   /** Mutable mob state keyed by mob id. */

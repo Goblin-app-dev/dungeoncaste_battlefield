@@ -718,7 +718,7 @@ function engage(world: World, state: GameState, mob: MobState, mobId: MobId): vo
   mob.engaged = true;
   state.combat = true;
   state.combatTarget = mobId;
-  ensureBattlefield(world, state, 'west', mobId);
+  ensureBattlefield(world, state, undefined, mobId);
 }
 
 /**
@@ -1186,6 +1186,8 @@ export function downPlayer(world: World, state: GameState, cause: string): void 
   state.character.hp.current = 1;
   delete state.character.shieldUsed;
   state.locationId = wake;
+  // Waking is no walk: the side of the room the player came in by is not known.
+  delete state.arrivedFrom;
   if (!state.visited.includes(wake)) state.visited.push(wake);
   goHome(state);
   const location = getLocation(world, wake);

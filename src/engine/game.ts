@@ -532,7 +532,7 @@ export function combatRound(game: Game): TurnResult | null {
   if (state.gameOver) return null;
   if (!inCombat(world, state)) return null;
 
-  ensureBattlefield(world, state, 'west', state.combatTarget);
+  ensureBattlefield(world, state, undefined, state.combatTarget);
   trimLog(state);
   const before = state.log.length;
   const done = deeds(game.world, state);
