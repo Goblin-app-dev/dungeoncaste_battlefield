@@ -1,0 +1,28 @@
+[Unit]
+Description=DungeonCaste shared world
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dungeoncaste
+Group=dungeoncaste
+WorkingDirectory=/opt/dungeoncaste
+EnvironmentFile=/opt/dungeoncaste/deploy/dungeoncaste.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server/start.mjs
+Restart=always
+RestartSec=3
+
+# Hardening: the service reads the whole checkout but may write only the realm data
+# and Vite's caches. The '-' prefixes tolerate the cache dirs not existing yet.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/dungeoncaste/server-data
+ReadWritePaths=-/opt/dungeoncaste/node_modules/.vite
+ReadWritePaths=-/opt/dungeoncaste/node_modules/.vite-temp
+
+[Install]
+WantedBy=multi-user.target
