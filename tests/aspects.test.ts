@@ -70,7 +70,7 @@ function duel(card: string, aspect: number | undefined, seed: number, setup: Set
 
 /** Puts the aimed foe two squares off, where a ranged skill can reach it. */
 function spaceOut(state: GameState): void {
-  const battlefield = ensureBattlefield(world, state, 'west', AIMED);
+  const battlefield = ensureBattlefield(world, state, AIMED);
   const me = battlefield.units[PLAYER_UNIT];
   const foe = battlefield.units[AIMED];
   if (!me || !foe) return;
@@ -265,7 +265,7 @@ describe('the numbers', () => {
   it('let one skill build on the last, though each has to be waited for', () => {
     const game = duel('king of clubs', undefined, 5);
     let most = 0;
-    for (let beat = 0; beat < 40; beat += 1) {
+    for (let beat = 0; beat < 80; beat += 1) {
       game.state.character.spirit = 100;
       playTurn(game, 'cinder smash');
       combatRound(game);

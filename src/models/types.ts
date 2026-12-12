@@ -325,13 +325,11 @@ export interface BattlefieldUnit {
 
 /**
  * The tactical grid a fight is fought on: 8 columns by 5 rows, with the player
- * and the monsters on opposite sides of the room they came in by.
+ * the player against the left wall and the monsters against the right.
  */
 export interface BattlefieldState {
   cols: number;
   rows: number;
-  /** The side of the room the player entered from. Monsters stand opposite. */
-  entry: EntrySide;
   /** The ground here, which decides the plate the field is drawn on. */
   terrain?: TerrainId;
   units: Record<string, BattlefieldUnit>;

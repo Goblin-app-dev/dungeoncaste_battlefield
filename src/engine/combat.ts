@@ -718,7 +718,7 @@ function engage(world: World, state: GameState, mob: MobState, mobId: MobId): vo
   mob.engaged = true;
   state.combat = true;
   state.combatTarget = mobId;
-  ensureBattlefield(world, state, 'west', mobId);
+  ensureBattlefield(world, state, mobId);
 }
 
 /**

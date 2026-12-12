@@ -409,10 +409,12 @@ function gridLines(world: World, state: GameState): string[] {
   const letters = Array.from({ length: battlefield.cols }, (_, col) => String.fromCharCode(65 + col));
   const ground = TERRAIN_LABELS[battlefield.terrain ?? 'hall'];
   const lines = [`The field: ${battlefield.cols} wide, ${battlefield.rows} deep, on ${ground}. Columns ${letters[0]} to ${letters.at(-1)}, rows 1 to ${battlefield.rows}.`];
+  // Two-digit rows must keep the map square in a monospace log.
+  const gutter = String(battlefield.rows).length;
   for (let row = 0; row < battlefield.rows; row += 1) {
     const cells: string[] = [];
     for (let col = 0; col < battlefield.cols; col += 1) cells.push(mark(col, row));
-    lines.push(`${row + 1} ${cells.join(' ')}`);
+    lines.push(`${String(row + 1).padStart(gutter)} ${cells.join(' ')}`);
   }
   const you = battlefield.units[PLAYER_UNIT];
   if (you) lines.push(`@ is you at ${cellName(you.col, you.row)}, with ${you.move ?? 0} Move left this beat.`);

@@ -9849,7 +9849,7 @@ button.item-name {
   color: var(--accent);
 }
 
-/* Tactical battlefield: eight columns by five rows, units on the squares. */
+/* Tactical battlefield: ten columns by twelve rows, units on the squares. */
 .battlefield {
   display: flex;
   flex-direction: column;
@@ -9864,7 +9864,7 @@ button.item-name {
   justify-content: space-between;
   gap: 0.5rem;
   width: 100%;
-  max-width: 26rem;
+  max-width: 30rem;
   font-family: var(--font-machine);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
@@ -9875,7 +9875,7 @@ button.item-name {
   display: grid;
   gap: 2px;
   width: 100%;
-  max-width: 26rem;
+  max-width: 30rem;
   touch-action: none;
 }
 

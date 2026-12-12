@@ -45,7 +45,7 @@ const DRAG_SLACK_PX = 6;
 const TOUCH_HOLD_MS = 150;
 
 /**
- * The 8x5 tactical grid, shown while a fight runs. Pointer events carry the
+ * The 10x12 tactical grid, shown while a fight runs. Pointer events carry the
  * drag, so a finger works as well as a mouse: drag a unit onto a lit square to
  * move it, or tap a foe to aim at it.
  */

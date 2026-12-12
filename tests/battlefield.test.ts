@@ -64,13 +64,13 @@ describe('the battlefield grid', () => {
     expect(chebyshev({ col: 5, row: 4 }, { col: 2, row: 1 })).toBe(3);
   });
 
-  it('is eight columns by five rows', () => {
+  it('is ten columns by twelve rows', () => {
     const game = graveyard();
     const battlefield = ensureBattlefield(game.world, game.state);
-    expect(battlefield.cols).toBe(8);
-    expect(battlefield.rows).toBe(5);
-    expect(BATTLEFIELD_COLS).toBe(8);
-    expect(BATTLEFIELD_ROWS).toBe(5);
+    expect(battlefield.cols).toBe(10);
+    expect(battlefield.rows).toBe(12);
+    expect(BATTLEFIELD_COLS).toBe(10);
+    expect(BATTLEFIELD_ROWS).toBe(12);
   });
 });
 
@@ -125,31 +125,26 @@ describe('Move', () => {
 });
 
 describe('starting placement', () => {
-  it('puts the player on the west side and the monsters opposite, by default', () => {
+  it('puts the player against the left wall and the monsters against the right', () => {
     const game = graveyard();
     const battlefield = ensureBattlefield(game.world, game.state);
-    expect(battlefield.entry).toBe('west');
 
     const player = battlefield.units[PLAYER_UNIT]!;
     expect(player.col).toBe(0);
-    expect(player.row).toBe(2);
+    expect(player.row).toBe(5);
     expect(player.side).toBe('player');
 
-    expect(battlefield.units.skeleton?.col).toBe(7);
-    expect(battlefield.units.zombie?.col).toBe(7);
+    expect(battlefield.units.skeleton?.col).toBe(9);
+    expect(battlefield.units.zombie?.col).toBe(9);
     expect(battlefield.units.skeleton?.side).toBe('monster');
   });
 
-  it('turns the two sides around for the way the player came in', () => {
-    const east = graveyard();
-    const fromEast = ensureBattlefield(east.world, east.state, 'east');
-    expect(fromEast.units[PLAYER_UNIT]?.col).toBe(7);
-    expect(fromEast.units.skeleton?.col).toBe(0);
-
-    const north = graveyard();
-    const fromNorth = ensureBattlefield(north.world, north.state, 'north');
-    expect(fromNorth.units[PLAYER_UNIT]?.row).toBe(0);
-    expect(fromNorth.units.skeleton?.row).toBe(4);
+  it('keeps the two sides left and right whichever door the room has', () => {
+    const fromSouth = graveyard();
+    fromSouth.state.locationId = 'graveyard-north';
+    const battlefield = ensureBattlefield(fromSouth.world, fromSouth.state);
+    expect(battlefield.units[PLAYER_UNIT]?.col).toBe(0);
+    expect(battlefield.units[PLAYER_UNIT]?.row).toBe(5);
   });
 
   it('is plain data, so a save or a shared world carries it', () => {
@@ -165,9 +160,9 @@ describe('moving on the grid', () => {
     const battlefield = ensureBattlefield(game.world, game.state);
     const player = battlefield.units[PLAYER_UNIT]!;
 
-    expect(moveUnit(game.state, PLAYER_UNIT, 1, 1)).toBe(true);
+    expect(moveUnit(game.state, PLAYER_UNIT, player.col + 1, player.row + 1)).toBe(true);
     expect(player.move).toBe(playerMove(game.world, game.state) - 1);
-    expect(moveUnit(game.state, PLAYER_UNIT, 2, 2)).toBe(true);
+    expect(moveUnit(game.state, PLAYER_UNIT, player.col + 1, player.row + 1)).toBe(true);
     expect(player.move).toBe(playerMove(game.world, game.state) - 2);
   });
 
@@ -176,7 +171,7 @@ describe('moving on the grid', () => {
     const battlefield = ensureBattlefield(game.world, game.state);
     const player = battlefield.units[PLAYER_UNIT]!;
     expect(player.move).toBe(3);
-    expect(moveUnit(game.state, PLAYER_UNIT, 4, 2)).toBe(false);
+    expect(moveUnit(game.state, PLAYER_UNIT, player.col + 4, player.row)).toBe(false);
     expect(player.col).toBe(0);
   });
 
@@ -184,13 +179,14 @@ describe('moving on the grid', () => {
     const game = graveyard();
     const battlefield = ensureBattlefield(game.world, game.state);
     const player = battlefield.units[PLAYER_UNIT]!;
-    player.col = 6;
-    player.row = 2;
+    const skeleton = battlefield.units.skeleton!;
+    player.col = skeleton.col - 1;
+    player.row = skeleton.row;
 
-    expect(unitAt(battlefield, 7, 2)?.id).toBe('skeleton');
-    expect(moveUnit(game.state, PLAYER_UNIT, 7, 2)).toBe(false);
-    expect(moveUnit(game.state, PLAYER_UNIT, 8, 2)).toBe(false);
-    expect(moveUnit(game.state, PLAYER_UNIT, 6, 2)).toBe(false);
+    expect(unitAt(battlefield, skeleton.col, skeleton.row)?.id).toBe('skeleton');
+    expect(moveUnit(game.state, PLAYER_UNIT, skeleton.col, skeleton.row)).toBe(false);
+    expect(moveUnit(game.state, PLAYER_UNIT, BATTLEFIELD_COLS, skeleton.row)).toBe(false);
+    expect(moveUnit(game.state, PLAYER_UNIT, player.col, player.row)).toBe(false);
   });
 });
 
@@ -239,10 +235,11 @@ describe('fighting by typing', () => {
     const from = game.state.log.length;
     playTurn(game, 'grid');
     const lines = said(game, from);
-    expect(lines.join('\n')).toContain('Columns A to H');
+    const last = String.fromCharCode(65 + BATTLEFIELD_COLS - 1);
+    expect(lines.join('\n')).toContain(`Columns A to ${last}`);
     expect(lines.join('\n')).toMatch(/@ is you at A\d, with 3 Move left this beat/);
-    expect(lines.join('\n')).toMatch(/S is A Skeleton at H\d/);
-    expect(lines.filter((line) => /^\d [.A-Za-z@ ]+$/.test(line))).toHaveLength(5);
+    expect(lines.join('\n')).toContain(`S is A Skeleton at ${last}`);
+    expect(lines.filter((line) => /^\s*\d+ [.A-Za-z@ ]+$/.test(line))).toHaveLength(BATTLEFIELD_ROWS);
   });
 
   it('steps a square for Move, and not for a turn', () => {
@@ -347,7 +344,7 @@ describe('reaching a target', () => {
     ensureBattlefield(game.world, game.state);
     expect(checkPlayerTargetReach(game.world, game.state, 'skeleton')).toEqual({
       ok: false,
-      distance: 7,
+      distance: BATTLEFIELD_COLS - 1,
       range: 'melee',
     });
 
@@ -367,10 +364,10 @@ describe('reaching a target', () => {
 
     expect(checkPlayerTargetReach(game.world, game.state, 'skeleton')).toEqual({
       ok: true,
-      distance: 7,
+      distance: BATTLEFIELD_COLS - 1,
       range: 'missile',
     });
-    battlefield.units[PLAYER_UNIT]!.col = 6;
+    battlefield.units[PLAYER_UNIT]!.col = battlefield.units.skeleton!.col - 1;
     expect(checkPlayerTargetReach(game.world, game.state, 'skeleton').ok).toBe(false);
   });
 });
@@ -412,7 +409,6 @@ function standoff(): BattlefieldState {
   return {
     cols: 8,
     rows: 5,
-    entry: 'west',
     beat: 0,
     units: {
       player: { id: PLAYER_UNIT, side: 'player', col: 2, row: 2, move: 3 },
@@ -686,7 +682,6 @@ function open(): BattlefieldState {
   return {
     cols: 8,
     rows: 5,
-    entry: 'west',
     beat: 1,
     units: {
       player: { id: PLAYER_UNIT, side: 'player', col: 0, row: 2, move: 3 },
@@ -701,7 +696,6 @@ describe('Synthetic Anomaly leader control', () => {
     game.state.battlefield = {
       cols: 8,
       rows: 5,
-      entry: 'west',
       beat: 1,
       units: {
         player: { id: PLAYER_UNIT, side: 'player', col: 0, row: 2, move: 3 },
@@ -747,7 +741,7 @@ describe('Synthetic Anomaly leader control', () => {
 describe('the grid through a fight', () => {
   it('frees the square of a mob that falls', () => {
     const game = graveyard();
-    const battlefield = ensureBattlefield(game.world, game.state, 'west', 'skeleton');
+    const battlefield = ensureBattlefield(game.world, game.state, 'skeleton');
     const fallen = { col: battlefield.units.skeleton!.col, row: battlefield.units.skeleton!.row };
     expect(canStandOn(battlefield, fallen.col, fallen.row)).toBe(false);
 
@@ -759,7 +753,7 @@ describe('the grid through a fight', () => {
   it('gives a mob that joins mid-fight a square no one else holds', () => {
     const game = graveyard();
     game.state.mobs.zombie!.alive = false;
-    const battlefield = ensureBattlefield(game.world, game.state, 'west', 'skeleton');
+    const battlefield = ensureBattlefield(game.world, game.state, 'skeleton');
     expect(battlefield.units.zombie).toBeUndefined();
 
     game.state.mobs.zombie!.alive = true;

@@ -74,8 +74,8 @@ daily backups so nothing is ever more than a day old. **No fake load, ever.**
 
 ## Battlefield feature — code survey (2026-12-11)
 
-Implemented and tested (64 tests in `tests/battlefield.test.ts`, all green):
-8×5 grid, Chebyshev distance, Move points per beat (player 3 + up to 3 from Agility; mobs 1–4 from
+Implemented and tested (60 tests in `tests/battlefield.test.ts`, all green):
+10×12 grid, Chebyshev distance, Move points per beat (player 3 + up to 3 from Agility; mobs 1–4 from
 their `move` field or description keywords), weapon range (melee/reach/missile from item `rangeType`),
 range specs for every Royal and Monster skill, entry-side placement, beat refresh, fallen-unit
 removal, and combat integration (`combat.ts`, `rules.ts`, `game.ts`, `din.ts`, `notice.ts`).
@@ -100,16 +100,29 @@ Remaining gaps, in priority order:
      copied onto every room by the world builder, so a single room may say otherwise; a fight
      records its room's ground and `grid` names it. Behaviour-neutral: with the entry side held at
      the west edge, the full suite and the journey bot match `main` exactly.
-   - **Entry side. Built, not landed — needs the owner's call.** A branch (`battlefield-entry-side`)
-     derives the side from the way walked (north leaves you at the south door) and starts the fight
-     there. It works and every fixed side passes the journey gate, but the mixed run moves the
-     balance bot: seed 3 reaches level 19 in 12,000 commands where `main` reaches exactly 20 (no
-     margin), seed 6 drops from 20 to 17, and deaths rise 1.3–2× over six seeds. On an 8×5 grid a
-     north or south entry starts the fight four squares away instead of seven, which is a real
-     difficulty change and the owner's decision.
+   - **Entry side. Won't do — the owner's call, 2026-12-12.** The field is a stage, not a map of the
+     room: the player always holds the **left** wall and the monsters the **right**, whatever doors
+     the room has. `BattlefieldState.entry` and the `entry` argument of `ensureBattlefield` are gone;
+     `PLAYER_WALL`/`MONSTER_WALL` are constants in `src/engine/battlefield.ts`. Deriving the side from
+     the way walked is on `battlefield-entry-side` (PR #4, closed) if it is ever wanted again.
    Still open: nothing draws the plate yet — `BattlefieldOverlay` could use `battlefield.terrain`
    for its background once the art exists.
-4. **Move-economy spec divergence — needs a decision.** The cloud plan references
+4. **Field size is 10×12 — width costs the player, depth does not.** Measured with the journey bot
+   (level 20 in 12,000 commands, seeds 1–3):
+
+   | field | levels | deaths |
+   | --- | --- | --- |
+   | 8×5 | 20, 20, 20 | 350–415 |
+   | 10×5 | **18**, 20, 20 | 611–833 |
+   | 8×12 | 20, 20, **21** | 124–363 |
+   | 10×12 | 20, **18**, 20 | 204–841 |
+
+   Each extra column is a square the player must cross while monsters close and hit; extra rows cost
+   nothing and give room to manoeuvre, so depth is the cheap way to make the field look bigger. If
+   10×12 proves too hard in play, drop to 8×12 before touching any formula. Two of nine seeds stall
+   at level 18 in 12,000 commands (seeds 2 and 8); the rest reach 20.
+
+5. **Move-economy spec divergence — needs a decision.** The cloud plan references
    `docs/battlefield-move-economy-prompt.md` (walk 2 / run 4 / disengage 6 AP). That doc does not
    exist here, and the merged code uses Move-points-per-beat instead of AP. Confirm with the cloud
    session / owner which economy is intended before building on top of it.

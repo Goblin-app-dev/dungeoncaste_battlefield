@@ -30,6 +30,9 @@ describe('the training yard', () => {
     expect(game.state.combat).toBe(false);
 
     const both = createGame({ seed: 3, startAt: 'training-pen' });
+    // Two foes and nine squares of ground: a level-one character dies on the way, which is
+    // not what this test is about.
+    both.state.character.hp = { current: 200, max: 200 };
     playTurn(both, 'attack goose');
     playTurn(both, 'attack dog');
     fight(both);

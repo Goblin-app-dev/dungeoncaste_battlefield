@@ -10,7 +10,7 @@ import { randomCharacter } from './fixtures/roster';
 
 /** Moves the foe `distance` squares off, where the skill can reach it. */
 function spaceOut(state: Game['state'], mobId: string, distance: number): void {
-  const battlefield = ensureBattlefield(world, state, 'west', mobId);
+  const battlefield = ensureBattlefield(world, state, mobId);
   const me = battlefield.units[PLAYER_UNIT];
   const foe = battlefield.units[mobId];
   if (!me || !foe) return;

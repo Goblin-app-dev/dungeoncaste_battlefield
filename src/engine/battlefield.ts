@@ -21,8 +21,11 @@ import { mobIdsIn } from './din';
  * a shared world both carry them unchanged.
  */
 
-export const BATTLEFIELD_COLS = 8;
-export const BATTLEFIELD_ROWS = 5;
+export const BATTLEFIELD_COLS = 10;
+export const BATTLEFIELD_ROWS = 12;
+/** The player holds the left wall and the monsters the right, whatever the room's doors say. */
+const PLAYER_WALL: EntrySide = 'west';
+const MONSTER_WALL: EntrySide = 'east';
 /** The player's unit id; monsters use their own mob id. */
 export const PLAYER_UNIT = 'player';
 export const PLAYER_MOVE_BASE = 3;
@@ -453,9 +456,6 @@ export function checkPlayerTargetReach(world: World, state: GameState, mobId: Mo
 
 /* ------------------------------------------------------------- placement */
 
-const opposite = (side: EntrySide): EntrySide =>
-  side === 'west' ? 'east' : side === 'east' ? 'west' : side === 'north' ? 'south' : 'north';
-
 /** Squares nearest the middle first, so units do not all line up along one wall. */
 function middleOut(length: number): number[] {
   const centre = (length - 1) / 2;
@@ -513,7 +513,7 @@ function syncUnits(
   focus?: MobId,
 ): void {
   if (!battlefield.units[PLAYER_UNIT]) {
-    const near = freeCell(battlefield, edgeOrder(battlefield.entry, battlefield.cols, battlefield.rows));
+    const near = freeCell(battlefield, edgeOrder(PLAYER_WALL, battlefield.cols, battlefield.rows));
     if (near) place(battlefield, PLAYER_UNIT, 'player', near, playerMove(world, state));
   }
 
@@ -532,7 +532,7 @@ function syncUnits(
     if (beside) place(battlefield, focus, 'monster', beside, mobMove(world.mobs[focus]));
   }
 
-  const far = edgeOrder(opposite(battlefield.entry), battlefield.cols, battlefield.rows);
+  const far = edgeOrder(MONSTER_WALL, battlefield.cols, battlefield.rows);
   for (const id of live) {
     if (battlefield.units[id]) continue;
     const cell = freeCell(battlefield, far);
@@ -542,21 +542,15 @@ function syncUnits(
 }
 
 /**
- * The grid for this fight, made on the first blow. `entry` is the side of the
- * room the player came in by; monsters stand on the opposite side. `focus` is
+ * The grid for this fight, made on the first blow: the player against the left
+ * wall, the monsters against the right, whatever door the room has. `focus` is
  * the foe the fight opened on, which starts in reach of the player.
  */
-export function ensureBattlefield(
-  world: World,
-  state: GameState,
-  entry: EntrySide = 'west',
-  focus?: MobId,
-): BattlefieldState {
+export function ensureBattlefield(world: World, state: GameState, focus?: MobId): BattlefieldState {
   const created = !state.battlefield;
   const battlefield = (state.battlefield ??= {
     cols: BATTLEFIELD_COLS,
     rows: BATTLEFIELD_ROWS,
-    entry,
     terrain: terrainOf(world, state),
     units: {},
     beat: 0,
