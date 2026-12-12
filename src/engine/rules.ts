@@ -340,6 +340,9 @@ export function applyEffects(
         const destination = getLocation(world, effect.to);
         state.locationId = effect.to;
         clearBattlefield(state);
+        // A move with no way told (a recall, a journey, a portal) leaves the
+        // player's side of the room unknown until a walk says otherwise.
+        delete state.arrivedFrom;
         if (!state.visited.includes(effect.to)) state.visited.push(effect.to);
         report.movedTo = effect.to;
         report.messages.push(destination.name);

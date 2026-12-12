@@ -3,6 +3,7 @@ import { ACTIVE_SKILLS } from '@/data/skills';
 import { world as defaultWorld } from '@/data/world';
 import { mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
 import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
+import { applyEffects } from '@/engine/rules';
 import { skillWait, skillsReady } from '@/engine/royalFight';
 import {
   BATTLEFIELD_COLS,
@@ -350,6 +351,26 @@ describe('the ground a fight is fought on', () => {
     const battlefield = ensureBattlefield(game.world, game.state);
     expect(battlefield.entry).toBe('south');
     expect(battlefield.units[PLAYER_UNIT]!.row).toBe(BATTLEFIELD_ROWS - 1);
+  });
+
+  it('starts an attack from that side too, not from the west every time', () => {
+    const game = graveyard();
+    game.state.arrivedFrom = 'north';
+    const outcome = strikeMob(game.world, game.state, 'skeleton');
+    expect(outcome.tier).toBe('failure');
+    const battlefield = game.state.battlefield!;
+    expect(battlefield.entry).toBe('north');
+    expect(battlefield.units[PLAYER_UNIT]!.row).toBe(0);
+    // The foe the fight opened on starts in reach, and the player came in from the north.
+    expect(chebyshev(battlefield.units[PLAYER_UNIT]!, battlefield.units.skeleton!)).toBe(1);
+  });
+
+  it('forgets the side when a move names no way, as a recall or a journey does', () => {
+    const game = graveyard();
+    game.state.arrivedFrom = 'north';
+    applyEffects([{ type: 'move', to: 'temple-square' }], game.world, game.state);
+    expect(game.state.locationId).toBe('temple-square');
+    expect(game.state.arrivedFrom).toBeUndefined();
   });
 
   it('names the ground when it draws the field', () => {

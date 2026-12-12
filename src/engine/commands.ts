@@ -1,4 +1,5 @@
 import { areaLines } from '../data/areas/list';
+import { TERRAIN_LABELS } from '../data/battlefield-terrain';
 import { addItem, EQUIP_SLOTS, inventoryQty, removeItem, SKILL_LABELS } from '../models/character';
 import { COINS, equipSlotFor, guards, money, shieldHolds, stealthCost, tooHeavy, weaponDamage } from '../models/gear';
 import { ATTRIBUTE_LABELS } from '../models/stats';
@@ -6,7 +7,6 @@ import type { AttributeId, GameObject, GameState, ItemDefinition, SkillId, World
 import { exitGate } from './rules';
 import { findExit } from './way';
 import { getLocation, visibleExits, visibleObjects } from '../models/world';
-import { TERRAIN_LABELS } from '../data/battlefield-terrain';
 import { PLAYER_UNIT, insideGrid, moveUnit } from './battlefield';
 import { draughtWait, hostileMobs, inCombat, mobsHere } from './combat';
 import { gearText, joinList } from './describe';
