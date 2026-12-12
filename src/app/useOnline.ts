@@ -171,6 +171,7 @@ export function useOnline(
     game: game.current,
     log: game.current.state.log,
     play,
+    moveUnit: (unitId, col, row) => send({ type: 'move', unitId, col, row }),
     tick: () => null,
     reset: () => undefined,
     saveNow: async () => undefined,

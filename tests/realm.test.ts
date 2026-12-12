@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';
 import { world } from '@/data/world';
+import { PLAYER_UNIT, getLegalMoveSquares } from '@/engine/battlefield';
 import type { ServerMessage } from '@/net/protocol';
 import { enter } from './fixtures/realm';
 import { Accounts } from '../server/accounts';
@@ -223,6 +224,36 @@ describe('keeping', () => {
     realm.worldBeat();
     expect(ann.player.state.character.hp.current).toBeGreaterThan(1);
   });
+
+  it('applies a grid drag on the server, refuses what the grid forbids, and keeps it in the save', () => {
+    const realm = new Realm();
+    const ann = enter(realm, 'Ann', 'graveyard-road');
+    tough(ann.player);
+    ann.does('kill skeleton');
+    const bf = ann.player.state.battlefield!;
+    expect(bf).toBeDefined();
+    const dest = getLegalMoveSquares(bf, PLAYER_UNIT)[0]!;
+    realm.moveUnit(ann.player, PLAYER_UNIT, dest.col, dest.row);
+    expect(bf.units[PLAYER_UNIT]).toMatchObject(dest);
+    realm.flush();
+    const update = ann.got.filter((m) => m.type === 'update').at(-1) as Update;
+    expect(update.state.battlefield?.units[PLAYER_UNIT]).toMatchObject(dest);
+
+    // A square a foe holds is refused, and said so.
+    const foe = Object.values(bf.units).find((unit) => unit.side === 'monster')!;
+    realm.moveUnit(ann.player, PLAYER_UNIT, foe.col, foe.row);
+    expect(bf.units[PLAYER_UNIT]).toMatchObject(dest);
+    expect(ann.said()).toContain('You cannot move there.');
+    // Nobody drags a monster about.
+    const was = { col: foe.col, row: foe.row };
+    const free = getLegalMoveSquares(bf, foe.id)[0]!;
+    realm.moveUnit(ann.player, foe.id, free.col, free.row);
+    expect(bf.units[foe.id]).toMatchObject(was);
+
+    const again = new Realm(world, JSON.parse(JSON.stringify(realm.toFile())));
+    const back = enter(again, 'Ann');
+    expect(back.player.state.battlefield?.units[PLAYER_UNIT]).toMatchObject(dest);
+  });
 });
 
 describe('the server', () => {
@@ -323,5 +354,45 @@ describe('the server', () => {
       .toContain('Bob drops');
     bob.socket.close();
     await expect.poll(() => ann.updates.at(-1)!.company.online, { timeout: 4000 }).toEqual(['Ann']);
+  });
+
+  it('carries a grid drag over the socket, and ignores a malformed one', async () => {
+    const realm = new Realm();
+    const ann = enter(realm, 'Ann', 'graveyard-road');
+    tough(ann.player);
+    for (const mob of Object.values(ann.player.state.mobs)) mob.hp = 5000;
+    ann.does('kill skeleton');
+    const bf = ann.player.state.battlefield!;
+    const dest = getLegalMoveSquares(bf, PLAYER_UNIT)[0]!;
+    // The account must own the character the fixture already put in the world.
+    const accounts = new Accounts();
+    await accounts.signIn('Ann', { how: 'new', password: 'Ann test pass' });
+    accounts.addCharacter('Ann', 'Ann');
+    // Default pacing: the first combat beat is seconds away, so the grid holds still for the drag.
+    open = await listen(realm, accounts, 0);
+    const socket = new WebSocket(`ws://127.0.0.1:${open.port}`);
+    const updates: Update[] = [];
+    socket.on('message', (data) => {
+      const message = JSON.parse(String(data)) as ServerMessage;
+      if (message.type === 'update') updates.push(message);
+    });
+    await new Promise((ready) => socket.once('open', ready));
+    socket.send(JSON.stringify({ type: 'join', name: 'Ann', how: 'password', password: 'Ann test pass' }));
+    await new Promise((welcomed) => socket.once('message', welcomed));
+    socket.send(JSON.stringify({ type: 'enter', name: 'Ann' }));
+    await expect.poll(() => updates.length).toBeGreaterThan(0);
+
+    socket.send(JSON.stringify({ type: 'move', unitId: PLAYER_UNIT, col: dest.col, row: dest.row }));
+    await expect
+      .poll(() => updates.at(-1)?.state.battlefield?.units[PLAYER_UNIT])
+      .toMatchObject(dest);
+
+    // A fractional square is nobody's move; the next real command still works.
+    const count = updates.length;
+    socket.send(JSON.stringify({ type: 'move', unitId: PLAYER_UNIT, col: 1.5, row: 0 }));
+    socket.send(JSON.stringify({ type: 'play', input: 'look' }));
+    await expect.poll(() => updates.length).toBeGreaterThan(count);
+    expect(updates.at(-1)?.state.battlefield?.units[PLAYER_UNIT]).toMatchObject(dest);
+    socket.close();
   });
 });

@@ -78,6 +78,14 @@ function readMessage(data: string): ClientMessage | undefined {
     if (message?.type === 'play' && typeof message.input === 'string') {
       return { type: 'play', input: message.input };
     }
+    if (
+      message?.type === 'move' &&
+      typeof message.unitId === 'string' &&
+      Number.isInteger(message.col) &&
+      Number.isInteger(message.row)
+    ) {
+      return { type: 'move', unitId: message.unitId, col: message.col as number, row: message.row as number };
+    }
     const order = ORDERS.find((each) => each === message?.order);
     if (message?.type === 'records' && order) return { type: 'records', order };
   } catch {
@@ -197,6 +205,8 @@ function serve(realm: Realm, accounts: Accounts, pages: Set<Page>, socket: WebSo
       }
     } else if (message?.type === 'play' && player?.send === send) {
       realm.command(player, message.input);
+    } else if (message?.type === 'move' && player?.send === send) {
+      realm.moveUnit(player, message.unitId, message.col, message.row);
     } else if (message?.type === 'records' && player?.send === send) {
       if (account && accounts.isAdmin(account)) realm.orderRecords(message.order);
       else realm.tell(player, 'Only whoever looks after this realm can change its records.', 'system');

@@ -83,14 +83,14 @@ UI: `BattlefieldOverlay.tsx` in `ActionPanel`, click-to-move wired in `App.tsx`.
 
 Remaining gaps, in priority order:
 
-1. **Grid movement is not networked.** `App.tsx` `onMove` calls `moveUnit(state, …)` on the client
-   and refreshes locally. The wire protocol (`src/net/protocol.ts`) has only `{type:'play', input}` —
-   no move message — and no server code references the battlefield. In the shared world a click-move
-   is local-only: not sent, not saved, not visible to others, and overwritten by the next server
-   update. Needs a protocol message (or text command), server-side application, and broadcast.
-2. **No text command for grid movement.** `commands.ts` has no battlefield verbs; keyboard players
-   cannot move on the grid at all. A `move <col> <row>` / `step <direction>` command would also give
-   the shared world a path that works through the existing `play` message.
+1. ~~**Grid movement is not networked.**~~ **Done 2026-12-11.** Drag-and-drop stays the interaction
+   (owner's decision — no text command). New `{type:'move', unitId, col, row}` protocol message;
+   `Realm.moveUnit` validates ownership and legality server-side, applies, marks dirty so the move
+   is saved and sent; `useOnline` sends it, `useGame` applies-and-persists locally. Covered by
+   `tests/realm.test.ts` (server logic + save round-trip + end-to-end socket, malformed moves ignored).
+   Note: each player still has their own grid — see gap 5.
+2. ~~**No text command for grid movement.**~~ **Won't do** — the owner requires drag-and-drop, not a
+   typed command. Keyboard-only grid movement is therefore not available by design.
 3. **Per-location entry sides are not wired.** `battlefield_map_assignments (1).txt` lists entry sides
    per location, but nothing reads it; callers hardcode `'west'`/default. The engine supports any
    entry side (tested) — the data-to-engine link is missing.

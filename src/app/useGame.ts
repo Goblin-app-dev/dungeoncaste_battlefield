@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { world } from '../data/world';
 import { beat, createGame, playTurn, type CreateGameOptions, type Game, type TurnResult } from '../engine/game';
+import { moveUnit as applyGridMove } from '../engine/battlefield';
 import type { CharacterOptions } from '../models/character';
 import type { LogEntry } from '../models/types';
 import { createStorage, type StorageAdapter } from '../storage/adapters';
@@ -12,6 +13,8 @@ export interface UseGame {
   game: Game;
   log: LogEntry[];
   play: (input: string) => TurnResult;
+  /** A drag on the tactical grid. Alone it applies here; shared it goes to the server. */
+  moveUnit: (unitId: string, col: number, row: number) => void;
   /** One beat of whatever runs on the clock: a fight, or else a search. */
   tick: () => TurnResult | null;
   reset: (options?: { seed?: number; character?: CharacterOptions }) => void;
@@ -112,6 +115,15 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
     [persist, records],
   );
 
+  const moveUnit = useCallback(
+    (unitId: string, col: number, row: number) => {
+      if (!applyGridMove(gameRef.current!.state, unitId, col, row)) return;
+      bump();
+      void persist(gameRef.current!);
+    },
+    [persist],
+  );
+
   const tick = useCallback((): TurnResult | null => {
     gameRef.current!.records = records.paused ? undefined : records.book;
     const result = beat(gameRef.current!);
@@ -162,6 +174,7 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
     game,
     log,
     play,
+    moveUnit,
     tick,
     reset,
     saveNow,

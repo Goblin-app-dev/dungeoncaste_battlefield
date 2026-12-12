@@ -6,6 +6,7 @@ import { slipIn } from '../src/engine/notice';
 import { hostileMobs, inCombat, mobsHere, RESPAWN_TURNS } from '../src/engine/combat';
 import { mendMob, mendPlayer } from '../src/engine/recovery';
 import { mobIdsIn, wanderStep } from '../src/engine/din';
+import { isUnitPlayerControlled, moveUnit as applyGridMove } from '../src/engine/battlefield';
 import { SyntheticManager } from './synthetics';
 import { joinList } from '../src/engine/describe';
 import {
@@ -370,6 +371,17 @@ export class Realm {
     if (social(this, player, meant)) return;
     player.state.log.splice(player.state.log.indexOf(typedLine), 1);
     this.engine(player, meant);
+  }
+
+  /** A drag on the tactical grid: the server owns the square it lands on, so the move is saved and sent. */
+  moveUnit(player: Player, unitId: string, col: number, row: number): void {
+    const { state } = player;
+    if (!state.battlefield || !isUnitPlayerControlled(state.battlefield, unitId)) return;
+    if (!applyGridMove(state, unitId, col, row)) {
+      this.tell(player, 'You cannot move there.', 'system');
+      return;
+    }
+    player.dirty = true;
   }
 
   private engine(player: Player, input: string): void {

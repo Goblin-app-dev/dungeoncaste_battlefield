@@ -53,6 +53,8 @@ export type ClientMessage =
   | { type: 'password'; old: string; password: string }
   | { type: 'erase'; name: string }
   | { type: 'play'; input: string }
+  /** A drag on the tactical grid: the server decides whether the square is legal. */
+  | { type: 'move'; unitId: string; col: number; row: number }
   /** From the inspector, for whoever looks after the game. */
   | { type: 'records'; order: RecordsOrder };
 

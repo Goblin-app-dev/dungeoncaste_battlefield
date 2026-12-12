@@ -13,7 +13,6 @@ import { ContextMenu } from '../components/ContextMenu';
 import { Prologue } from '../components/Prologue';
 import { useMenuTrigger, type MenuPoint } from '../components/useMenuTrigger';
 import { useDragSize } from '../components/useDragSize';
-import { moveUnit } from '../engine/battlefield';
 import { menuFor, type MenuEntry, type MenuWho } from '../engine/menu';
 import { CardPopup } from '../components/CardPopup';
 import type { CombatSummary } from '../components/CombatEndBanner';
@@ -101,6 +100,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     game,
     log,
     play,
+    moveUnit,
     tick,
     reset,
     refresh,
@@ -1446,9 +1446,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   menu={menuTrigger}
                   aiming={aiming?.name}
                   onSkill={handleSkill}
-                  onMove={(unitId, dest) => {
-                    if (moveUnit(state, unitId, dest.col, dest.row)) refresh();
-                  }}
+                  onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
                   onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
                   leading={leadsGroup}
                   pickUp={itemDrag.pickUp}
