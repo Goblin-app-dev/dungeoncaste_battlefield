@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit --pretty",
     "art": "node scripts/generate-art.mjs",
-    "import-area": "node scripts/import-area.mjs"
+    "import-area": "node scripts/import-area.mjs",
+    "link": "node scripts/preview-link.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
