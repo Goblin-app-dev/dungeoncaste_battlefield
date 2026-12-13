@@ -219,7 +219,11 @@ export function CharacterPanel({
   const activeRect: WindowRect = isMapPopup ? mapRect : floatRect;
   const setActiveRect = isMapPopup ? setMapRect : setFloatRect;
   const activeRectKey = isMapPopup ? 'watchtower-map-rect' : 'watchtower-char-rect';
-  const isFloating = undocked || isMapPopup;
+  // A phone has no room for a loose window: there the panel always fills its place.
+  const narrow =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(max-width: 780px), (orientation: landscape) and (max-height: 560px)').matches;
+  const isFloating = !narrow && (undocked || isMapPopup);
 
   const commitRect = (rect: WindowRect) => {
     const next = clampWindowRect(rect, 460, 340);

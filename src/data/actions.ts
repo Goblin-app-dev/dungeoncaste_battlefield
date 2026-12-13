@@ -746,7 +746,7 @@ const move: ActionDefinition = {
 
     return {
       tier: 'success',
-      text: /^(north|south|east|west)$/.test(exit.label)
+      text: /^(north|south|east|west|up|down)$/.test(exit.label)
         ? `You go ${exit.label}.`
         : `You head for the ${exit.label}.`,
       effects: [{ type: 'move', to: exit.to }],

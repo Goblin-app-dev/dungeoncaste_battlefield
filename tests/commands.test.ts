@@ -162,7 +162,7 @@ describe('commands shared by most MUDs', () => {
     expect(say(game, 'score')).toContain('level 1');
     expect(say(game, 'skills')).toContain('%');
     expect(say(game, 'exits')).toContain('Exits:');
-    expect(say(game, 'scan')).toContain('a zombie');
+    expect(say(game, 'scan')).toContain('A Zombie');
     expect(game.state.turn).toBe(0);
   });
 

@@ -74,13 +74,19 @@ describe('the Temple Square', () => {
 
   it.each([
     ['temple-altar', 'n', 'bricked up'],
-    ['inn-hall', 'u', 'reception is closed'],
-    ['inn-hall', 'climb staircase', 'reception is closed'],
     ['street-east-end', 's', 'nailed shut'],
   ])('says why %s goes no further with "%s"', (startAt, input, text) => {
     const game = createGame({ startAt });
     expect(say(game, input)).toContain(text);
     expect(game.state.locationId).toBe(startAt);
+  });
+
+  it.each(['u', 'climb staircase'])('takes you up to the inn reception with "%s", and back', (input) => {
+    const game = createGame({ startAt: 'inn-hall' });
+    say(game, input);
+    expect(game.state.locationId).toBe('inn-reception');
+    expect(say(game, 'd')).toContain('You go down.');
+    expect(game.state.locationId).toBe('inn-hall');
   });
 
   it.each(['fountain', 'steps', 'inn', 'market'])('lets you look at the %s from the square', (noun) => {

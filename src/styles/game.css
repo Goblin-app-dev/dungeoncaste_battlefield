@@ -2969,6 +2969,8 @@ button.item-name {
 
   .app-header__actions {
     flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
     justify-content: flex-end;
     gap: 0.25rem;
   }
@@ -9990,7 +9992,7 @@ button.item-name {
   background: var(--page);
   border: 1px solid var(--rule);
   border-radius: 10px;
-  box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
+  box-shadow: 0 24px 60px var(--drop);
 }
 
 .battlefield--maximized .battlefield__frame {
@@ -10154,7 +10156,7 @@ button.item-name {
   aspect-ratio: auto;
   border-radius: 6px;
   font-size: 0.72rem;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 45%);
+  box-shadow: 0 3px 8px var(--drop);
   transition: box-shadow 160ms ease-out, filter 160ms ease-out;
 }
 
@@ -10171,7 +10173,7 @@ button.item-name {
 .battlefield__token.is-player .portrait {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--signal) 60%, transparent),
-    0 4px 10px rgb(0 0 0 / 50%);
+    0 4px 10px var(--drop);
 }
 
 .battlefield__token.is-selected .portrait {
@@ -10184,7 +10186,7 @@ button.item-name {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--mob) 85%, transparent),
     0 0 10px color-mix(in srgb, var(--mob) 35%, transparent),
-    0 4px 10px rgb(0 0 0 / 50%);
+    0 4px 10px var(--drop);
 }
 
 /* A foe out of the weapon's reach; its title says why. */
@@ -10200,7 +10202,7 @@ button.item-name {
 .battlefield__token.is-marked .portrait {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent),
-    0 4px 10px rgb(0 0 0 / 50%);
+    0 4px 10px var(--drop);
 }
 
 /* Health left, as a sliver under the feet. */
@@ -10254,7 +10256,7 @@ button.item-name {
   border: 1px solid var(--rule-strong);
   border-radius: 10px;
   background: var(--glass-bar);
-  box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
+  box-shadow: 0 12px 30px var(--drop);
   animation: battlefield-menu-in 140ms ease-out;
 }
 
@@ -10364,4 +10366,15 @@ button.item-name {
   .battlefield__menu {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Narrow panels: the tabs and window buttons drop to a second line instead of spilling out. */
+.character__header-bar {
+  flex-wrap: wrap;
+}
+
+.character__header-bar .character__tabs {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
