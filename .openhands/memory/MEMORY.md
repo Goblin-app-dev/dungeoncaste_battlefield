@@ -1,8 +1,20 @@
 # Project Memory
 
 ## DungeonCaste repo (this workspace)
-- `Goblin-app-dev/dungeoncaste_battlefield` (private, created 2026-12-11) is **docs-only**: one commit "Add files via upload" with 13 files — `HANDOFF.md`, `README.md`, `CLAUDE.md`, `THIRD_PARTY_NOTICES.md`, `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `.gitignore`, `.gitattributes`, and `deck_of_fate_yaml_bundle.zip`.
-- The game source described by the docs (`src/`, `server/`, `scripts/`, `tests/`, `public/`, `docs/`) is **not in the repo**, so `npm run dev/build/test` cannot work and `index.html` points at a missing `/src/main.tsx`. Do not try to install/build expecting a game; ask the owner for the source or confirm this is an intentional design-only repo.
+- Full React 19 + TS + Vite app (src/, server/, tests/, dist/); the "docs-only" note from the first
+  session is stale. `npm run build` = `tsc --noEmit && vite build`; `npm start` = `node server/start.mjs`
+  serving `dist/`. ~1290 tests, 68 files.
+- **Test baseline: 10 failures are permanent** in `commands` (1), `faults` (1), `journey` (1),
+  `midgaard` (2), `suggest` (4), `themes` (1). Verified identical on every branch — never treat them
+  as regressions.
+- Branch topology (all merged into local `main` at 6901473, not pushed): `battlefield-grid-commands`,
+  `battlefield-terrain`, `tactical-battlefield-grid` were already ancestors of `battlefield-left-right`;
+  only `battlefield-entry-side` + tag `keep-full-entry` needed real merges, conflicting solely on the
+  `ensureBattlefield` signature and `BattlefieldState.entry`.
+- **Entry-side placement is superseded**: `docs/remaining-work-plan.md` records the owner's 2026-12-12
+  "won't do" (player always holds the left wall, `PLAYER_WALL`/`MONSTER_WALL` in `engine/battlefield.ts`)
+  and PR #4 is closed; making it a rule again regresses the balance bot. `arrivalSide`/`arrivedFrom`
+  survive as inert bookkeeping that `grid` prints.
 - `deck_of_fate_yaml_bundle.zip` = 29 YAML files: 12 court cards (jack/queen/king × 4 suits), 16 of 22 Arcana (missing 9 Hermit, 10 Wheel, 12 Hanged Man, 17 Star, 18 Moon, 22 Fool), and 1 Joker. Schema per court card: `card_id/title/suit/rank`, `world_perks[]`, `skills[]` (slot 1 aura, 2/3 at unlock_level 1 and 5, 4 at 32) each with `primitive`, `coefficient`, `tags_applied[]`, `aspect_a_mod`/`aspect_b_mod`, `sovereign_evolution_*`.
 - Doc drift already present in `HANDOFF.md` itself: "139 rooms in 15 areas" vs "world.test.ts pins the location count (21)", and "931 tests across 53 files" vs "tests/ 504 tests". Treat counts as stale.
 
@@ -33,5 +45,8 @@
   longer-lived board needs a tougher foe further in.
 
 ## Environment quirks
+- The realm is usually already running on 12002 (a restart fails with EADDRINUSE); it serves `dist/`
+  live, so `npm run build` is enough to publish a change. Check `curl 127.0.0.1:12001/` for the asset
+  hash to confirm the served build matches HEAD.
 - Large `cat > file <<'EOF'` heredocs sometimes silently do not write (exit 0, no file). Use the file editor for long scripts.
 - Today's clock reads 2026; live job data in this environment is dated 2026.
