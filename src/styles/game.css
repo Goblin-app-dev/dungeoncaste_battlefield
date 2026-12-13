@@ -4520,16 +4520,17 @@ button.item-name {
   gap: 0.3rem;
   font-family: var(--font-machine);
   font-size: 0.72rem;
-  color: var(--ink-dim);
+  color: var(--text-dim);
   white-space: nowrap;
 }
 
 .fight-panel__pace select {
+  min-height: 0;
   padding: 0.05rem 0.25rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--rule);
   border-radius: 4px;
-  background: var(--wash);
-  color: var(--ink);
+  background: var(--page-raised);
+  color: var(--text);
   font: inherit;
   cursor: pointer;
 }
