@@ -1,0 +1,37 @@
+# Project Memory
+
+## DungeonCaste repo (this workspace)
+- `Goblin-app-dev/dungeoncaste_battlefield` (private, created 2026-12-11) is **docs-only**: one commit "Add files via upload" with 13 files — `HANDOFF.md`, `README.md`, `CLAUDE.md`, `THIRD_PARTY_NOTICES.md`, `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `.gitignore`, `.gitattributes`, and `deck_of_fate_yaml_bundle.zip`.
+- The game source described by the docs (`src/`, `server/`, `scripts/`, `tests/`, `public/`, `docs/`) is **not in the repo**, so `npm run dev/build/test` cannot work and `index.html` points at a missing `/src/main.tsx`. Do not try to install/build expecting a game; ask the owner for the source or confirm this is an intentional design-only repo.
+- `deck_of_fate_yaml_bundle.zip` = 29 YAML files: 12 court cards (jack/queen/king × 4 suits), 16 of 22 Arcana (missing 9 Hermit, 10 Wheel, 12 Hanged Man, 17 Star, 18 Moon, 22 Fool), and 1 Joker. Schema per court card: `card_id/title/suit/rank`, `world_perks[]`, `skills[]` (slot 1 aura, 2/3 at unlock_level 1 and 5, 4 at 32) each with `primitive`, `coefficient`, `tags_applied[]`, `aspect_a_mod`/`aspect_b_mod`, `sovereign_evolution_*`.
+- Doc drift already present in `HANDOFF.md` itself: "139 rooms in 15 areas" vs "world.test.ts pins the location count (21)", and "931 tests across 53 files" vs "tests/ 504 tests". Treat counts as stale.
+
+## Cultural resources job search (recurring, every 2 days)
+- Report files: `JOBS_<YYYY-MM-DD>.md` + `.html` in repo root; date is America/New_York.
+- **ACRA**: use the WP REST API for dates and full bodies — `https://acra-crm.org/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_fields=id,date,link,title,content`. It returns the last ~100 posts (≈4 months) newest-first, which is enough to date-filter the whole 3-day window without fetching individual pages. The `/jobs/` listing is a Divi blog module with 6 pages (~259 posts) and no dates.
+- **SWCA** careers are on iCIMS: `https://careers-swca.icims.com/jobs/search?ss=1&searchKeyword=<term>&in_iframe=1` returns server-rendered HTML. Without `in_iframe=1` it is an empty JS shell. Job detail pages embed JSON-LD with `datePosted`, `jobLocation`, `employmentType` — the only way to date-filter. Keywordless search returns all open reqs (~20).
+- **TRC** careers: JSON at `https://careers.trccompanies.com/api/jobs?keywords=<term>&limit=100` (`jobs[].data` has title/city/state/posted_date/apply_url). Newest cultural req can be months stale; vary keywords (archaeologist, cultural resources, principal investigator, senior, historian).
+- **groups.io ShovelBums message links redirect to an anti-bot `/probe` page for non-members**, so a message URL is not a verifiable 200 posting link — cite it only with a caveat, and check whether the employer's own careers site is reachable as a fallback (Harris Environmental's was not).
+- **ICF** (Phenom) API returns HTTP 500 `"Tenant not identified"`; **Chronicle Heritage** openings sit in a Paycor/Newton iframe (`newton.newtonsoftware.com/career/iframe.action?clientId=…`) that is a JS shell; **Terracon** results are client-side; **Stantec** returns 403. All four are effectively unfetchable.
+- **USAJOBS** must be skipped when `USAJOBS_API_KEY` is unset — do not scrape usajobs.gov as a substitute.
+- Remotive / Jobicy / Himalayas never return cultural-resources roles; cheap but zero yield (Jobicy matches on the word "cultural" in descriptions are false positives).
+- December runs are thin: a 3-day window can legitimately produce 1 match or zero across all sources.
+
+## Playing the game in the browser (public check)
+- A browser check needs page and socket on **one origin**. `allowedOrigin` only accepts
+  `localhost`, `*.trycloudflare.com`, or hosts listed in `WATCHTOWER_ORIGINS`; otherwise the
+  upgrade socket is destroyed and the client sits on "The game server is not answering"
+  (a `wss://` probe from node returns 502). Dev vite on :12000 cannot reach the realm on
+  :12001 because the runtime exposes each port under a different host name.
+- Working recipe: `WATCHTOWER_PORT=12002 WATCHTOWER_ORIGINS=<public host> node server/start.mjs`
+  (serves `dist/`), a raw TCP forwarder `12001 -> 12002`, then open the **work-2** host.
+  Rebuild first (`npm run build`) — the realm serves whatever is in `dist/`.
+- Throwaway login: `preview` / `previewpass`. Combat beats are 3.0s (2.5s/3.0s in Admin),
+  so a tutorial fight is over in ~9s: screenshot immediately after clicking attack.
+  Tutorial mobs are all weak (pillbug 15, roach 12, centipede 11 HP).
+- Admin (operator) has beat pacing, announce, kick/ban, backups — no mob spawning, so a
+  longer-lived board needs a tougher foe further in.
+
+## Environment quirks
+- Large `cat > file <<'EOF'` heredocs sometimes silently do not write (exit 0, no file). Use the file editor for long scripts.
+- Today's clock reads 2026; live job data in this environment is dated 2026.
