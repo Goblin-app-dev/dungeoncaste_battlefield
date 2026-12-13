@@ -63,6 +63,8 @@ export default defineConfig({
   },
   server: {
     proxy,
+    // The runtime hands the page out under its own name, which is not localhost.
+    allowedHosts: ['.prod-runtime.all-hands.dev'],
     // Other copies of the project: a build in one locks files, which would stop this server.
     watch: { ignored: ['**/.claude/worktrees/*/dist/**'] },
     host: 'localhost',

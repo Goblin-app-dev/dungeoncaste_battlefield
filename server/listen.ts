@@ -261,6 +261,8 @@ export async function listen(
         server.listen(bound, host, resolve);
       });
     } catch (error) {
+      // A computer with no IPv6 loopback still has the other spelling of itself.
+      if ((error as NodeJS.ErrnoException).code === 'EADDRNOTAVAIL') continue;
       // Half open is worse than shut.
       for (const open of servers) open.close();
       throw error;
@@ -268,6 +270,7 @@ export async function listen(
     bound = (server.address() as AddressInfo).port;
     servers.push(server);
   }
+  if (servers.length === 0) throw new Error(`No host to listen on for port ${port}.`);
 
   const timer = setInterval(() => {
     realm.worldBeat();
