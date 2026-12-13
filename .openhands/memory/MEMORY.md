@@ -59,5 +59,10 @@
 - The realm is usually already running on 12002 (a restart fails with EADDRINUSE); it serves `dist/`
   live, so `npm run build` is enough to publish a change. Check `curl 127.0.0.1:12001/` for the asset
   hash to confirm the served build matches HEAD.
+- After a container restart nothing is running: `npm run link -- --public 12001 --realm 12002
+  --origins work-1-…,work-2-…` (nohup) starts the realm **and** the forwarder in one process, and
+  `npm run dev` brings 12000 back locally. The playable link is always the **work-2** host; work-1
+  stays 502 because vite binds loopback. Badge = `Build vNNN · <commit>` is the quick proof of what
+  is live.
 - Large `cat > file <<'EOF'` heredocs sometimes silently do not write (exit 0, no file). Use the file editor for long scripts.
 - Today's clock reads 2026; live job data in this environment is dated 2026.
