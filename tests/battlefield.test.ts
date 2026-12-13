@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ACTIVE_SKILLS } from '@/data/skills';
 import { world as defaultWorld } from '@/data/world';
-import { mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
+import { closeAndStrike, mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
 import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
 import { skillWait, skillsReady } from '@/engine/royalFight';
 import {
@@ -187,6 +187,86 @@ describe('moving on the grid', () => {
     expect(moveUnit(game.state, PLAYER_UNIT, skeleton.col, skeleton.row)).toBe(false);
     expect(moveUnit(game.state, PLAYER_UNIT, BATTLEFIELD_COLS, skeleton.row)).toBe(false);
     expect(moveUnit(game.state, PLAYER_UNIT, player.col, player.row)).toBe(false);
+  });
+});
+
+describe('closing the distance', () => {
+  it('walks into reach and swings, in the one command', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const skeleton = battlefield.units.skeleton!;
+    const player = battlefield.units[PLAYER_UNIT]!;
+    player.col = skeleton.col - 3;
+    player.row = skeleton.row;
+
+    const outcome = closeAndStrike(game.world, game.state, 'skeleton');
+
+    expect(distanceBetween(battlefield, PLAYER_UNIT, 'skeleton')).toBe(1);
+    expect(outcome.tier).not.toBe('neutral');
+    expect(outcome.text).not.toMatch(/cannot reach/i);
+    expect(player.move).toBe(playerMove(game.world, game.state) - 2);
+    expect(skeleton.col).toBe(BATTLEFIELD_COLS - 1);
+  });
+
+  it('backs a bow off to two squares and fires', () => {
+    const game = createGame({ world: armed, startAt: 'graveyard-road' });
+    game.state.character.equipment.weapon = bow.id;
+    const battlefield = ensureBattlefield(game.world, game.state);
+    battlefield.units[PLAYER_UNIT]!.col = battlefield.units.skeleton!.col - 1;
+    battlefield.units[PLAYER_UNIT]!.row = battlefield.units.skeleton!.row;
+    expect(distanceBetween(battlefield, PLAYER_UNIT, 'skeleton')).toBe(1);
+
+    const outcome = closeAndStrike(game.world, game.state, 'skeleton');
+
+    expect(distanceBetween(battlefield, PLAYER_UNIT, 'skeleton')).toBe(2);
+    expect(outcome.tier).not.toBe('neutral');
+    expect(outcome.text).not.toMatch(/cannot reach|too close/i);
+  });
+
+  it('closes as far as the Move allows, and strikes nothing', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    battlefield.units[PLAYER_UNIT]!.move = 1;
+    const hp = game.state.mobs.skeleton!.hp;
+
+    const outcome = closeAndStrike(game.world, game.state, 'skeleton');
+
+    expect(distanceBetween(battlefield, PLAYER_UNIT, 'skeleton')).toBe(BATTLEFIELD_COLS - 2);
+    expect(game.state.mobs.skeleton!.hp).toBe(hp);
+    expect(outcome.text).toMatch(/close on/i);
+  });
+
+  it('walks straight in rather than drifting sideways', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+    const skeleton = battlefield.units.skeleton!;
+    player.col = 0;
+    player.row = 5;
+    player.move = 3;
+    skeleton.col = BATTLEFIELD_COLS - 1;
+    skeleton.row = 5;
+
+    closeAndStrike(game.world, game.state, 'skeleton');
+
+    expect(player.row).toBe(5);
+    expect(player.col).toBe(3);
+    expect(player.move).toBe(0);
+  });
+
+  it('strikes where it stands when the foe is already in reach', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+    player.col = battlefield.units.skeleton!.col - 1;
+    player.row = battlefield.units.skeleton!.row;
+    const move = player.move;
+
+    const outcome = closeAndStrike(game.world, game.state, 'skeleton');
+
+    expect(player.col).toBe(battlefield.units.skeleton!.col - 1);
+    expect(player.move).toBe(move);
+    expect(outcome.tier).not.toBe('neutral');
   });
 });
 

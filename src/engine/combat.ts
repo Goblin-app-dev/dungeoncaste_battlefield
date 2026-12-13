@@ -73,6 +73,11 @@ import {
   clearBattlefield,
   distanceBetween,
   ensureBattlefield,
+  getLegalMoveSquares,
+  inWeaponRange,
+  moveUnit,
+  chebyshev,
+  type GridCoord,
   getMonsterSkillSpec,
   getRoyalSkillSpec,
   refreshBeatBattlefield,
@@ -886,6 +891,55 @@ export function strikeMob(
   }
 
   return fell(world, state, mobId, tier);
+}
+
+/**
+ * Walk to the nearest square the weapon reaches the foe from, then swing. A foe
+ * already in reach is struck where you stand; one the Move cannot bring into
+ * range is closed on as far as the beat allows, and the blow waits for the next.
+ */
+export function closeAndStrike(world: World, state: GameState, mobId: MobId): ActionOutcome {
+  const def = world.mobs[mobId];
+  const mob = state.mobs[mobId];
+  if (!def || !mob) return { tier: 'neutral', text: 'There is nothing there to fight.' };
+  if (!mob.alive) return { tier: 'neutral', text: `${def.name} is already down.` };
+
+  engage(world, state, mob, mobId);
+  const before = checkPlayerTargetReach(world, state, mobId);
+  if (before.ok || before.distance === undefined) return strikeMob(world, state, mobId);
+
+  const battlefield = state.battlefield;
+  const target = battlefield?.units[mobId];
+  const player = battlefield?.units[PLAYER_UNIT];
+  if (!battlefield || !target || !player) return strikeMob(world, state, mobId);
+
+  const living = Object.values(battlefield.units)
+    .filter((unit) => (unit.side === 'player' ? state.character.hp.current > 0 : state.mobs[unit.id]?.alive))
+    .map((unit) => unit.id);
+  const free = getLegalMoveSquares(battlefield, PLAYER_UNIT, living);
+  // A firing square is worth a longer walk than a nearer one that cannot shoot.
+  const firing = free.filter((cell) => inWeaponRange(before.range, chebyshev(cell, target)));
+  const closing = free.filter((cell) => chebyshev(cell, target) < before.distance!);
+  const order = (cell: GridCoord) => [
+    chebyshev(cell, target),
+    chebyshev(player, cell),
+    Math.abs(cell.row - player.row),
+    Math.abs(cell.col - player.col),
+  ];
+  const pick = (firing.length > 0 ? firing : closing)
+    .sort((one, other) => {
+      const [a, b] = [order(one), order(other)];
+      return a[0]! - b[0]! || a[1]! - b[1]! || a[2]! - b[2]! || a[3]! - b[3]!;
+    })[0];
+  if (!pick) return { tier: 'neutral', text: `You have no room to close on the ${def.shortName}.` };
+
+  moveUnit(state, PLAYER_UNIT, pick.col, pick.row);
+  const after = checkPlayerTargetReach(world, state, mobId);
+  if (after.ok) return strikeMob(world, state, mobId);
+  return {
+    tier: 'neutral',
+    text: `You close on the ${def.shortName}, ${after.distance} squares off. ${player.move} Move left this beat.`,
+  };
 }
 
 /** What a skill that has hit does to the foe's states, and gains from them. */

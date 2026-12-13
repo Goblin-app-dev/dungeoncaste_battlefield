@@ -10,8 +10,7 @@ import {
 } from '../engine/combat';
 import type { MenuWho } from '../engine/menu';
 import type { GridCoord } from '../engine/battlefield';
-import { PLAYER_UNIT, canReachTarget, canUseRoyalSkill, classifyWeaponRange } from '../engine/battlefield';
-import { equippedItem } from '../models/character';
+import { PLAYER_UNIT, canUseRoyalSkill } from '../engine/battlefield';
 import type { MenuTrigger } from './useMenuTrigger';
 import { ASPECT_LEVEL, SKILL_PREFIX, isSupport, skillCost, skillText, skillWait, skillsReady } from '../engine/royalFight';
 import { ROYAL_KITS } from '../data/skills';
@@ -214,7 +213,6 @@ export function ActionPanel({
   const [selectedUnitId, setSelectedUnitId] = useState(PLAYER_UNIT);
   const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
   const selectedUnit = state.battlefield?.units[wanted] ? wanted : PLAYER_UNIT;
-  const weaponRange = classifyWeaponRange(equippedItem(world, state.character, 'weapon'));
 
   if (fighting) {
     const hpQueued = Boolean(bestHeal && state.healing === bestHeal.id);
@@ -273,21 +271,8 @@ export function ActionPanel({
             if (unitId === PLAYER_UNIT || leading) setSelectedUnitId(unitId);
           }}
           onMoveUnit={onMove}
-          onSelectTarget={(mobId) => {
-            if (aiming) {
-              onSkillTarget?.(mobId);
-              return;
-            }
-            const foe = mobs.find((mob) => mob.id === mobId);
-            if (!foe) return;
-            const battlefield = state.battlefield;
-            // Out of reach: pick it out, and let the grid carry you in.
-            if (battlefield && !canReachTarget(battlefield, selectedUnit, mobId, weaponRange)) {
-              onCommand(`aim ${foe.def.shortName}`);
-              return;
-            }
-            onCommand(`attack ${foe.def.shortName}`);
-          }}
+          onSelectTarget={onSkillTarget}
+          onCommand={onCommand}
         />
 
         {/* Row 1: Abilities 1-6 */}

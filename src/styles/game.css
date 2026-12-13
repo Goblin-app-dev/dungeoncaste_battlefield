@@ -9849,134 +9849,389 @@ button.item-name {
   color: var(--accent);
 }
 
-/* Tactical battlefield: ten columns by twelve rows, units on the squares. */
+/* Tactical battlefield: ten columns by twelve rows, the player on the left wall.
+   Units sit on their own layer over the squares so a step can slide. */
 .battlefield {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
+  gap: 0.4rem;
   width: 100%;
   padding: 0.25rem 0;
 }
 
 .battlefield__head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  width: 100%;
-  max-width: 30rem;
+  gap: 0.6rem;
   font-family: var(--font-machine);
   font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-dim);
+}
+
+.battlefield__move {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.battlefield__move-label {
+  margin-right: 0.15rem;
+  color: var(--text-faint);
+}
+
+/* One pip per square the beat still allows. */
+.battlefield__move-pip {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 2px;
+  background: var(--signal);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 30%, transparent);
+}
+
+.battlefield__move-none {
+  color: var(--blood);
+  letter-spacing: 0.14em;
+}
+
+.battlefield__reach {
+  color: var(--text-faint);
+}
+
+.battlefield__frame {
+  position: relative;
+  width: 100%;
 }
 
 .battlefield__grid {
   display: grid;
-  gap: 2px;
   width: 100%;
-  max-width: 30rem;
-  touch-action: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ink) 88%, var(--page-raised));
+  overflow: hidden;
 }
 
 .battlefield__cell {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
   aspect-ratio: 1;
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: calc(var(--radius) * 0.5);
-  background: color-mix(in srgb, var(--page-raised) 70%, var(--ink));
-  color: var(--chalk);
-  font-family: var(--font-machine);
-  font-size: 0.8rem;
-  font-weight: 700;
+  border: 0;
+  background: color-mix(in srgb, var(--page-raised) 45%, var(--ink));
+  /* Drawn inside the cell so the ten columns keep exact tenths of the width. */
+  box-shadow:
+    inset -1px 0 0 var(--rule),
+    inset 0 -1px 0 var(--rule);
   cursor: default;
-  transition: border-color 120ms ease, background 120ms ease, opacity 120ms ease;
-}
-
-.battlefield__cell--held {
-  cursor: grab;
-  touch-action: none;
-}
-
-.battlefield__cell--player {
-  color: var(--signal);
-  border-color: color-mix(in srgb, var(--signal) 55%, var(--rule));
-}
-
-.battlefield__cell--monster {
-  border-color: color-mix(in srgb, var(--mob) 45%, var(--rule));
 }
 
 /* Where the unit in hand may step this beat. */
 .battlefield__cell.is-legal-move {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--signal) 55%, var(--rule));
-  background: color-mix(in srgb, var(--signal-wash) 45%, var(--ink));
+  background: color-mix(in srgb, var(--signal-wash) 60%, var(--ink));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent);
   cursor: pointer;
 }
 
 .battlefield__dot {
-  width: 0.35rem;
-  height: 0.35rem;
+  width: 0.3rem;
+  height: 0.3rem;
   border-radius: 50%;
-  background: var(--signal-dim);
-}
-
-/* A foe the weapon in hand can reach from here. */
-.battlefield__cell.is-reachable {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mob) 70%, transparent);
-}
-
-/* Aiming a skill: what it can touch, and what it cannot. */
-.battlefield__cell.is-target-legal {
-  border-color: var(--signal);
-  background: color-mix(in srgb, var(--signal) 26%, var(--ink));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 60%, transparent);
-  cursor: pointer;
-}
-
-.battlefield__cell.is-target-illegal {
-  opacity: 0.35;
-  filter: grayscale(1);
-}
-
-/* A foe the weapon in hand cannot touch from here; its title says why. */
-.battlefield__cell.is-out-of-range {
-  opacity: 0.55;
-  filter: saturate(0.55);
-}
-
-.battlefield__cell.is-selected {
-  outline: 2px solid var(--signal);
-  outline-offset: -2px;
+  background: color-mix(in srgb, var(--signal) 75%, transparent);
 }
 
 .battlefield__cell.is-drop {
-  border-color: var(--signal);
-  background: color-mix(in srgb, var(--signal) 35%, var(--ink));
+  background: color-mix(in srgb, var(--signal) 32%, var(--ink));
+  box-shadow: inset 0 0 0 2px var(--signal);
 }
 
-.battlefield__cell .portrait {
+/* The foe the log is aimed at keeps a quiet corner mark. */
+.battlefield__cell.is-marked {
+  box-shadow:
+    inset -1px 0 0 var(--rule),
+    inset 0 -1px 0 var(--rule),
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+/* The unit layer: same tenths as the cells, so a token covers its square exactly. */
+.battlefield__tokens {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.battlefield__token {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  z-index: 2;
+  /* A step is a slide, not a jump. */
+  transition:
+    left 180ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    top 180ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    opacity 160ms ease-out;
+}
+
+.battlefield__token .portrait {
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
-  border-radius: inherit;
-  font-size: 0.7rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 45%);
+  transition: box-shadow 160ms ease-out, filter 160ms ease-out;
 }
 
-/* A narrow phone: tighter gaps, smaller marks, still eight across. */
-@media (max-width: 420px) {
-  .battlefield__grid {
-    gap: 1px;
+.battlefield__token.is-player {
+  z-index: 3;
+}
+
+.battlefield__token.is-player .portrait {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--signal) 60%, transparent),
+    0 4px 10px rgb(0 0 0 / 50%);
+}
+
+.battlefield__token.is-selected .portrait {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+}
+
+/* A foe the weapon in hand reaches from where the player stands. */
+.battlefield__token.is-reachable .portrait {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mob) 85%, transparent),
+    0 0 10px color-mix(in srgb, var(--mob) 35%, transparent),
+    0 4px 10px rgb(0 0 0 / 50%);
+}
+
+/* A foe out of the weapon's reach; its title says why. */
+.battlefield__token.is-out-of-range .portrait {
+  filter: saturate(0.55) brightness(0.8);
+}
+
+.battlefield__token.is-open .portrait {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.battlefield__token.is-marked .portrait {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent),
+    0 4px 10px rgb(0 0 0 / 50%);
+}
+
+/* Health left, as a sliver under the feet. */
+.battlefield__pip {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 75%, transparent);
+  overflow: hidden;
+}
+
+.battlefield__pip::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--share, 1) * 100%);
+  background: var(--hit);
+  transition: width 220ms ease-out;
+}
+
+/* A blow's worth of damage, rising off the one that took it. */
+.battlefield__float {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  font-family: var(--font-machine);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--blood);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
+  pointer-events: none;
+  animation: battlefield-float 950ms ease-out forwards;
+}
+
+.battlefield__token.is-hit {
+  animation: battlefield-hit 420ms ease-out;
+}
+
+.battlefield__token.is-hit .portrait {
+  animation: battlefield-flash 420ms ease-out;
+}
+
+@keyframes battlefield-hit {
+  0%,
+  100% {
+    transform: translateX(0);
   }
 
-  .battlefield__cell {
-    font-size: 0.7rem;
+  22% {
+    transform: translateX(-3px);
+  }
+
+  46% {
+    transform: translateX(3px);
+  }
+
+  70% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes battlefield-flash {
+  0% {
+    filter: brightness(2.1) saturate(0.4);
+  }
+
+  100% {
+    filter: none;
+  }
+}
+
+@keyframes battlefield-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.7);
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1.06);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -24px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(0.95);
+  }
+}
+
+/* What a tap on a foe offers: the words that can be said about it. */
+.battlefield__menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--glass-bar);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
+  animation: battlefield-menu-in 140ms ease-out;
+}
+
+.battlefield__menu-name {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-machine);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.battlefield__menu-name span {
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.battlefield__menu-item {
+  display: grid;
+  gap: 1px;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--page-raised) 70%, transparent);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+
+.battlefield__menu-item b {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.battlefield__menu-item span {
+  font-size: 0.68rem;
+  color: var(--text-faint);
+}
+
+.battlefield__menu-item:hover,
+.battlefield__menu-item:focus-visible {
+  border-color: color-mix(in srgb, var(--signal) 45%, transparent);
+  background: var(--signal-wash);
+}
+
+/* The one most taps are for. */
+.battlefield__menu-item.is-lead {
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+.battlefield__menu-item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@keyframes battlefield-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battlefield__token,
+  .battlefield__pip::after,
+  .battlefield__menu {
+    transition: none;
+    animation: none;
+  }
+
+  .battlefield__token.is-hit,
+  .battlefield__token.is-hit .portrait,
+  .battlefield__float {
+    animation: none;
+  }
+}
+
+/* A narrow phone: a smaller token, still ten across. */
+@media (max-width: 420px) {
+  .battlefield__token {
+    padding: 2px;
+  }
+
+  .battlefield__token .portrait {
+    font-size: 0.6rem;
+  }
+
+  .battlefield__menu {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

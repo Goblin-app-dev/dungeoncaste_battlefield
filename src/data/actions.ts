@@ -39,6 +39,7 @@ import { stepsFor } from '../engine/suggest';
 import {
   attackMob,
   attackWith,
+  closeAndStrike,
   considerMob,
   drinkDraught,
   eatFood,
@@ -1355,6 +1356,18 @@ const cut: ActionDefinition = {
   },
 };
 
+const charge: ActionDefinition = {
+  id: 'charge',
+  label: 'Charge',
+  verbs: ['charge', 'close on', 'close in on', 'rush'],
+  needsTarget: true,
+  outcomes: { neutral: { tier: 'neutral', text: '' } },
+  resolve: (ctx) => {
+    if (ctx.target?.ref.type !== 'mob') return { tier: 'failure', text: 'Charge what?' };
+    return closeAndStrike(ctx.world, ctx.state, ctx.target.ref.id);
+  },
+};
+
 const attack: ActionDefinition = {
   id: 'attack',
   label: 'Attack',
@@ -1622,6 +1635,7 @@ export const actionLibrary: ActionDefinition[] = [
   climbLike('descend', 'Descend', ['descend', 'clamber down']),
   follow,
   attack,
+  charge,
   cut,
   knock,
   consider,

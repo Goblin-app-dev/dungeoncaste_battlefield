@@ -473,7 +473,9 @@ function allowedActionsFor(target: Target, world: World): string[] {
     return [...new Set([...universal, ...verbsOf(world.objects[target.ref.id])])];
   }
   if (target.ref.type === 'exit') return [...new Set([...universal, 'move', 'flee'])];
-  if (target.ref.type === 'mob') return [...new Set([...universal, 'attack', 'consider', 'examine', 'listen'])];
+  if (target.ref.type === 'mob') {
+    return [...new Set([...universal, 'attack', 'charge', 'consider', 'examine', 'listen'])];
+  }
   if (target.ref.type === 'location') {
     return [...new Set([...universal, 'look', 'search', 'listen', 'take'])];
   }
