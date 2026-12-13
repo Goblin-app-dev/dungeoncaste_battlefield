@@ -72,7 +72,6 @@ import {
   checkPlayerTargetReach,
   clearBattlefield,
   distanceBetween,
-  ensureBattlefield,
   getLegalMoveSquares,
   inWeaponRange,
   moveUnit,
@@ -82,6 +81,7 @@ import {
   getRoyalSkillSpec,
   refreshBeatBattlefield,
   removeBattlefieldUnit,
+  beginBattlefield,
   stepUnitAway,
   stepUnitCloser,
 } from './battlefield';
@@ -668,14 +668,19 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
   return deaths.length > 0 ? joined([outcome, ...deaths]) : outcome;
 }
 
-/** Away from a fight, spirit is whole again and nothing is planned. */
+/**
+ * Away from a fight, spirit is whole again and nothing is planned. The grid is
+ * left standing: the player closes it, so the last square of a fight does not
+ * vanish the moment the last blow lands.
+ */
 export function settleSpirit(state: GameState): void {
   delete state.character.spirit;
   delete state.healing;
   delete state.aidTo;
   delete state.joining;
-  clearBattlefield(state);
   endFight(state);
+  // The grid stays up for the player to close; the next fight squares it.
+  if (state.battlefield) state.battlefield.spent = true;
 }
 
 /** Damage in whole points. What is left over counts toward the next blow, or a small bonus would be rounded away. */
@@ -711,19 +716,22 @@ function strikeTarget(world: World, state: GameState): LiveMob | undefined {
   );
 }
 
-/** Drop out of combat once the room holds nothing alive. */
+/**
+ * Drop out of combat once the room holds nothing alive. The grid stays while
+ * anything stands in the room, however far off, and stays after the last of
+ * them falls: only the player closes it, or a room change does.
+ */
 export function endCombatIfClear(world: World, state: GameState): void {
   if (inCombat(world, state)) return;
   state.combat = false;
   state.combatTarget = undefined;
-  clearBattlefield(state);
 }
 
 function engage(world: World, state: GameState, mob: MobState, mobId: MobId): void {
   mob.engaged = true;
   state.combat = true;
   state.combatTarget = mobId;
-  ensureBattlefield(world, state, mobId);
+  beginBattlefield(world, state, mobId);
 }
 
 /**
@@ -1068,6 +1076,12 @@ function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkil
 
   const battlefield = state.battlefield;
   const reach = getMonsterSkillSpec(skill.name);
+  // A skill with no reach of its own is a blow like any other: it needs a neighbour, so the
+  // monster walks in first rather than striking across the board.
+  if (battlefield && !reach && distanceBetween(battlefield, def.id, PLAYER_UNIT) !== 1) {
+    stepUnitCloser(battlefield, def.id, PLAYER_UNIT, battlefield.units[def.id]?.move ?? 0);
+    return undefined;
+  }
   if (battlefield && reach) {
     // A bow or a thrown rock wants room: back off a square when the player is on top of it.
     if (reach.range === 'ranged' && distanceBetween(battlefield, def.id, PLAYER_UNIT) === 1) {

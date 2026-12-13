@@ -44,6 +44,10 @@ export interface BattlefieldOverlayProps {
   onUseSkillOn?: (skill: string, unitId: string) => void;
   /** What a word chosen in a token's menu is sent as, exactly as if it were typed. */
   onCommand?: (command: string) => void;
+  /** A fight is running here, so blows still land and sound. */
+  active?: boolean;
+  /** The player shut the grid. It stays shut until a fight opens it again. */
+  onClose?: () => void;
 }
 
 interface DragState {
@@ -84,6 +88,8 @@ export function BattlefieldOverlay({
   onSelectTarget,
   onUseSkillOn,
   onCommand,
+  active = true,
+  onClose,
 }: BattlefieldOverlayProps) {
   const bf = state.battlefield;
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -93,12 +99,16 @@ export function BattlefieldOverlay({
   /** A drag ends with a click on the same token, which must not also open its menu. */
   const swallowClick = useRef(false);
 
+  const [minimized, setMinimized] = useState(false);
+  const [maximized, setMaximized] = useState(false);
+
   const blows = useCombatFx({
     mobs: fxMobs ?? [],
     party,
     lastHeal,
     beatMs: combatBeatMs,
     soundEnabled,
+    active,
   });
 
   const holdDrag = (next: DragState | null) => {
@@ -330,14 +340,23 @@ export function BattlefieldOverlay({
     );
   };
 
+  /** A foe whose last blow is still being drawn keeps its square until the drawing is done. */
+  const stillDrawing = (id: string) =>
+    blows.fx.some((item) => item.key === id) || blows.pops.some((pop) => pop.key === id);
+
   const tokens = Object.values(bf.units)
-    .filter((unit) => unit.side === 'player' || Boolean(mobs.find((mob) => mob.id === unit.id)?.state.alive))
+    .filter(
+      (unit) =>
+        unit.side === 'player' ||
+        Boolean(mobs.find((mob) => mob.id === unit.id)?.state.alive) ||
+        stillDrawing(unit.id),
+    )
     .map((unit) => {
       const isPlayer = unit.id === PLAYER_UNIT;
       const isFriend = unit.side === 'player';
       const mob = isFriend ? undefined : mobs.find((each) => each.id === unit.id);
       const name = isPlayer ? state.character.name : (mob?.def.name ?? unit.id);
-      const share = mob ? Math.max(0, Math.min(1, mob.state.hp / Math.max(1, mob.def.hp))) : 1;
+      const share = mob ? Math.max(0, Math.min(1, mob.state.hp / Math.max(1, mob.def.hp))) : isFriend ? 1 : 0;
       const note = isFriend ? undefined : rangeNote(unit.id);
       const isActive = unit.id === activeUnitId;
       const reachableHere = !isFriend && reachable.includes(unit.id);
@@ -351,6 +370,7 @@ export function BattlefieldOverlay({
             isActive ? 'is-selected' : '',
             reachableHere ? 'is-reachable' : '',
             note ? 'is-out-of-range' : '',
+            unit.dying ? 'is-fallen' : '',
             open ? 'is-open' : '',
             unit.id === state.combatTarget ? 'is-marked' : '',
             fxClasses(unit.id),
@@ -414,8 +434,19 @@ export function BattlefieldOverlay({
   const move = activePos?.move ?? 0;
 
   return (
-    <div className="battlefield" role="group" aria-label="Tactical battlefield">
+    <div
+      className={[
+        'battlefield',
+        minimized ? 'battlefield--minimized' : '',
+        maximized ? 'battlefield--maximized' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      role="group"
+      aria-label="Tactical battlefield"
+    >
       <div className="battlefield__head">
+        <span className="battlefield__title">Battlefield</span>
         <span className="battlefield__move" aria-label={`${move} Move left this beat`}>
           <span className="battlefield__move-label">Move</span>
           {Array.from({ length: Math.max(move, 0) }, (_, pip) => (
@@ -424,7 +455,42 @@ export function BattlefieldOverlay({
           {move === 0 && <span className="battlefield__move-none">spent</span>}
         </span>
         <span className="battlefield__reach">{aimingSkill ? `Aiming ${aimingSkill}` : `Reach ${weaponRange}`}</span>
+        <div className="win-controls battlefield__controls" role="group" aria-label="Battlefield window controls">
+          <button
+            type="button"
+            className="win-btn"
+            title={minimized ? 'Restore the board' : 'Minimize the board'}
+            aria-label={minimized ? 'Restore the battlefield board' : 'Minimize the battlefield board'}
+            aria-pressed={minimized}
+            onClick={() => setMinimized((prev) => !prev)}
+          >
+            ─
+          </button>
+          <button
+            type="button"
+            className="win-btn"
+            title={maximized ? 'Restore Down' : 'Maximize'}
+            aria-label={maximized ? 'Restore the battlefield size' : 'Maximize the battlefield'}
+            aria-pressed={maximized}
+            onClick={() => {
+              setMinimized(false);
+              setMaximized((prev) => !prev);
+            }}
+          >
+            {maximized ? '❐' : '□'}
+          </button>
+          <button
+            type="button"
+            className="win-btn win-btn--close"
+            title="Close the battlefield"
+            aria-label="Close the battlefield"
+            onClick={() => onClose?.()}
+          >
+            ×
+          </button>
+        </div>
       </div>
+      {!minimized && (
       <div className="battlefield__frame">
         <div
           className="battlefield__board"
@@ -456,7 +522,8 @@ export function BattlefieldOverlay({
           <div className="battlefield__tokens">{tokens}</div>
         </div>
       </div>
-      {menu && chosen && (
+      )}
+      {menu && chosen && !minimized && (
         <div
           className="battlefield__menu"
           role="menu"

@@ -442,7 +442,9 @@ export function unitAt(
   col: number,
   row: number,
 ): BattlefieldUnit | undefined {
-  return Object.values(battlefield.units).find((unit) => unit.col === col && unit.row === row);
+  return Object.values(battlefield.units).find(
+    (unit) => !unit.dying && unit.col === col && unit.row === row,
+  );
 }
 
 export function insideGrid(battlefield: BattlefieldState, col: number, row: number): boolean {
@@ -547,7 +549,10 @@ function syncUnits(
     (id) => state.mobs[id]?.alive && !state.mobs[id]?.dormant,
   );
   for (const id of Object.keys(battlefield.units)) {
-    if (id !== PLAYER_UNIT && !live.includes(id)) delete battlefield.units[id];
+    const unit = battlefield.units[id];
+    if (id === PLAYER_UNIT) continue;
+    // A fallen unit held its square for one beat so the blow that felled it could be seen.
+    if (!live.includes(id) || unit?.dying) delete battlefield.units[id];
   }
 
   // The foe the fight opened on starts within reach of the weapon in hand; the rest hold the far side.
@@ -571,6 +576,9 @@ function syncUnits(
  * The grid for this fight, made on the first blow: the player against the left
  * wall, the monsters against the right, whatever door the room has. `focus` is
  * the foe the fight opened on, which starts in reach of the player.
+ *
+ * The grid is left standing when a fight ends, so it may already be here; `resetBattlefield`
+ * squares it when a new fight opens, or the new one would begin wherever the last one stopped.
  */
 export function ensureBattlefield(world: World, state: GameState, focus?: MobId): BattlefieldState {
   // A save made under an older grid would otherwise keep drawing its own shape.
@@ -578,7 +586,6 @@ export function ensureBattlefield(world: World, state: GameState, focus?: MobId)
   if (stored && (stored.cols !== BATTLEFIELD_COLS || stored.rows !== BATTLEFIELD_ROWS)) {
     state.battlefield = undefined;
   }
-  const created = !state.battlefield;
   const battlefield = (state.battlefield ??= {
     cols: BATTLEFIELD_COLS,
     rows: BATTLEFIELD_ROWS,
@@ -586,8 +593,28 @@ export function ensureBattlefield(world: World, state: GameState, focus?: MobId)
     units: {},
     beat: 0,
   });
-  syncUnits(world, state, battlefield, created ? focus : undefined);
+  // A grid standing empty has been squared for a new fight, so its opening foe starts in reach.
+  const squared = Object.keys(battlefield.units).length === 0;
+  syncUnits(world, state, battlefield, squared ? focus : undefined);
   return battlefield;
+}
+
+/** Squares a grid left standing from the last fight, so the next one opens on clean ground. */
+export function resetBattlefield(state: GameState): void {
+  const battlefield = state.battlefield;
+  if (!battlefield) return;
+  battlefield.units = {};
+  battlefield.beat = 0;
+  delete battlefield.spent;
+}
+
+/**
+ * Opens a fight on the grid. A board still up from a fight that is over is squared first, so
+ * the new fight starts with the player on their wall and the foe in reach of the weapon in hand.
+ */
+export function beginBattlefield(world: World, state: GameState, focus?: MobId): BattlefieldState {
+  if (state.battlefield?.spent) resetBattlefield(state);
+  return ensureBattlefield(world, state, focus);
 }
 
 /** One beat of a fight: new units arrive, the fallen go, and every Move is whole again. */
@@ -602,8 +629,13 @@ export function refreshBeatBattlefield(world: World, state: GameState): Battlefi
   return battlefield;
 }
 
+/**
+ * A fallen unit gives up its square at once, so nothing has to walk around a body, but its
+ * token stays on the board until the next beat so the blow that felled it can be drawn.
+ */
 export function removeBattlefieldUnit(state: GameState, id: string): void {
-  if (state.battlefield) delete state.battlefield.units[id];
+  const unit = state.battlefield?.units[id];
+  if (unit) unit.dying = true;
 }
 
 /** The fight is over: the grid goes with it. */

@@ -4511,6 +4511,32 @@ button.item-name {
   gap: 0.35rem 0.65rem;
 }
 
+/* How long a round lasts: the one control that gives a fight room to be thought about. */
+.fight-panel__pace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-machine);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.fight-panel__pace select {
+  padding: 0.05rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--wash);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.fight-panel__pace select:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .fight-panel__shield {
   padding: 0.1rem 0.45rem;
   border: 1px solid var(--signal);
@@ -9921,16 +9947,54 @@ button.item-name {
   padding: 0.25rem 0;
 }
 
+/* The same window bar the dockable panels wear, so the grid can be shut like any other window. */
 .battlefield__head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.6rem;
+  padding: 0.18rem 0.35rem 0.18rem 0.55rem;
+  background: var(--glass-bar);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
   font-family: var(--font-machine);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-dim);
+}
+
+.battlefield__title {
+  font-weight: 700;
+  color: var(--chalk);
+  letter-spacing: 0.04em;
+  margin-right: auto;
+}
+
+.battlefield__controls {
+  margin-left: 0.15rem;
+}
+
+/* Minimized: the bar stays, the board goes, and the panel keeps its room. */
+.battlefield--minimized {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+/* Maximized: the grid takes the screen until it is restored or closed. */
+.battlefield--maximized {
+  position: fixed;
+  inset: 3.35rem 0.5rem 0.5rem 0.5rem;
+  z-index: 54;
+  width: auto;
+  padding: 0.4rem;
+  background: var(--page);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
+}
+
+.battlefield--maximized .battlefield__frame {
+  flex: 1 1 0;
 }
 
 .battlefield__move {
@@ -10092,6 +10156,12 @@ button.item-name {
   font-size: 0.72rem;
   box-shadow: 0 3px 8px rgb(0 0 0 / 45%);
   transition: box-shadow 160ms ease-out, filter 160ms ease-out;
+}
+
+.battlefield__token.is-fallen {
+  opacity: 0.55;
+  filter: grayscale(0.7);
+  pointer-events: none;
 }
 
 .battlefield__token.is-player {

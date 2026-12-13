@@ -40,7 +40,7 @@ import type { Difficulty } from '../models/difficulty';
 import { unspentText } from './train';
 import { log } from './state';
 import { mobsHere } from './combat';
-import { arrivalSide, clearBattlefield, ensureBattlefield } from './battlefield';
+import { arrivalSide, beginBattlefield, clearBattlefield } from './battlefield';
 import { din, dinChance } from './din';
 import { template } from './text';
 
@@ -402,7 +402,7 @@ export function applyEffects(
         mob.engaged = true;
         state.combat = true;
         state.combatTarget = effect.mobId;
-        ensureBattlefield(world, state);
+        beginBattlefield(world, state, effect.mobId);
         report.messages.push(def.releaseText ?? def.roomText);
         break;
       }

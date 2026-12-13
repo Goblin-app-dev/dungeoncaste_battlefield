@@ -78,7 +78,14 @@ import { nextSteps } from '../engine/suggest';
 import { asPercent } from '../engine/chance';
 import { peopleHere } from '../engine/talk';
 import { playerRecovery } from '../engine/recovery';
-import { DEFAULT_COMBAT_BEAT_MS, TICK_MS, type Company, type Neighbour } from '../net/protocol';
+import {
+  COMBAT_BEAT_CHOICES,
+  DEFAULT_COMBAT_BEAT_MS,
+  TICK_MS,
+  type CombatBeatMs,
+  type Company,
+  type Neighbour,
+} from '../net/protocol';
 import '../styles/game.css';
 
 type MobileTab = 'play' | 'log';
@@ -95,12 +102,23 @@ interface AppProps {
   onQuit?: () => void;
 }
 
+const PACE_KEY = 'watchtower-combat-beat';
+
+/** The pace this browser last chose; the realm's own beat wins whenever a server runs the game. */
+function savedPace(): CombatBeatMs {
+  const raw = Number(localStorage.getItem(PACE_KEY));
+  return COMBAT_BEAT_CHOICES.includes(raw as CombatBeatMs)
+    ? (raw as CombatBeatMs)
+    : DEFAULT_COMBAT_BEAT_MS;
+}
+
 export function App({ session, online, onSignIn, onQuit, startNew = false }: AppProps) {
   const {
     game,
     log,
     play,
     moveUnit,
+    closeBattlefield,
     tick,
     reset,
     refresh,
@@ -296,8 +314,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       ].filter((command) => !offered.has(command));
 
   const busy = fighting || searching > 0 || state.resting === true || Boolean(state.travel);
-  const combatBeatMs = online?.company.combatBeatMs ?? DEFAULT_COMBAT_BEAT_MS;
-  const [soloNextCombatAt, setSoloNextCombatAt] = useState<number>(() => Date.now() + DEFAULT_COMBAT_BEAT_MS);
+  const [paceMs, setPaceMs] = useState<CombatBeatMs>(savedPace);
+  // A shared realm runs one clock: the server's beat, whatever this browser would prefer.
+  const combatBeatMs = online?.company.combatBeatMs ?? paceMs;
+  const [soloNextCombatAt, setSoloNextCombatAt] = useState<number>(() => Date.now() + paceMs);
   const nextCombatAt = online?.company.nextCombatAt ?? soloNextCombatAt;
   const searchTotalRef = useRef(0);
   useEffect(() => {
@@ -356,6 +376,16 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     if (result.meta === 'save') void saveNow();
     // Together, the server decides, and says when the character has gone.
     if (result.meta === 'quit' && !online) void saveNow().then(onQuit);
+  };
+
+  /**
+   * How long a combat round lasts. Alone, this browser keeps the clock; in a shared realm the
+   * server does, so the choice is sent on and every page's rounds change together.
+   */
+  const setPace = (ms: CombatBeatMs) => {
+    setPaceMs(ms);
+    localStorage.setItem(PACE_KEY, String(ms));
+    if (online) handleCommand(`combatbeat ${ms / 1000}`);
   };
 
   /** Taps show the odds before they commit; typed commands go straight through. */
@@ -1464,12 +1494,14 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   aiming={aiming?.name}
                   onSkill={handleSkill}
                   onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
+                  onCloseBattlefield={closeBattlefield}
                   onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
                   leading={leadsGroup}
                   pickUp={itemDrag.pickUp}
                   wasDragged={itemDrag.wasDragged}
                   onHoverItem={setHoverItem}
                   combatBeatMs={combatBeatMs}
+                  onPace={setPace}
                   nextCombatAt={nextCombatAt}
                   fxMobs={artMobs}
                   party={party}

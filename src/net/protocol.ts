@@ -8,8 +8,11 @@ import type { StoredRecords } from '../storage/records';
 export const SERVER_PORT = 12001;
 /** One world tick: resting, searching, traveling, wandering. */
 export const TICK_MS = 1500;
-/** Allowed combat beat pacing options (in ms), toggleable live by the keeper. */
-export const COMBAT_BEAT_CHOICES = [2500, 3000] as const;
+/**
+ * Allowed combat beat pacing (ms). The realm runs one clock, so a pace chosen by a player is
+ * sent to the server and everyone's rounds lengthen together; a browser never keeps its own.
+ */
+export const COMBAT_BEAT_CHOICES = [2500, 3000, 4000, 5000, 6000] as const;
 export type CombatBeatMs = (typeof COMBAT_BEAT_CHOICES)[number];
 /** Default tactical combat round duration (ms). */
 export const DEFAULT_COMBAT_BEAT_MS: CombatBeatMs = 3000;
@@ -55,6 +58,8 @@ export type ClientMessage =
   | { type: 'play'; input: string }
   /** A drag on the tactical grid: the server decides whether the square is legal. */
   | { type: 'move'; unitId: string; col: number; row: number }
+  /** The player closed the tactical grid; the server forgets the squares for them. */
+  | { type: 'dismiss' }
   /** From the inspector, for whoever looks after the game. */
   | { type: 'records'; order: RecordsOrder };
 

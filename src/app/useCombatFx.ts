@@ -47,13 +47,22 @@ interface CombatFxOptions {
   /** Synced combat beat duration in ms (2500 or 3000) for evenly pacing the blows across the pulse. */
   beatMs?: number;
   soundEnabled?: boolean;
+  /** A fight is running. Once it is not, nothing pending is allowed to land or sound. */
+  active?: boolean;
 }
 
 /**
  * Watches health and statuses across a beat and turns each change into a splat, a slash and a
  * callout on the unit it happened to. Keys are board unit ids, so the tokens can draw their own.
  */
-export function useCombatFx({ mobs, party, lastHeal, beatMs = 3000, soundEnabled = true }: CombatFxOptions): CombatFx {
+export function useCombatFx({
+  mobs,
+  party,
+  lastHeal,
+  beatMs = 3000,
+  soundEnabled = true,
+  active = true,
+}: CombatFxOptions): CombatFx {
   const [pops, setPops] = useState<FloatPop[]>([]);
   const [fx, setFx] = useState<HitFx[]>([]);
   const prevHp = useRef<Map<string, number>>(new Map());
@@ -70,7 +79,17 @@ export function useCombatFx({ mobs, party, lastHeal, beatMs = 3000, soundEnabled
     };
   }, []);
 
+  // A wave still waiting on its moment must not land after the fight is over, or sound after it.
   useEffect(() => {
+    if (active) return;
+    for (const id of activeTimers.current) window.clearTimeout(id);
+    activeTimers.current.clear();
+    setPops([]);
+    setFx([]);
+  }, [active]);
+
+  useEffect(() => {
+    if (!active) return;
     const nextHp = new Map<string, number>();
     const nextStatuses = new Map<string, Set<string>>();
     const phase1Pops: FloatPop[] = [];
@@ -244,7 +263,7 @@ export function useCombatFx({ mobs, party, lastHeal, beatMs = 3000, soundEnabled
     waves.forEach((wave, index) => {
       scheduleWave(wave.pops, wave.fx, index * stepMs);
     });
-  }, [party, mobs, lastHeal, beatMs, soundEnabled]);
+  }, [party, mobs, lastHeal, beatMs, soundEnabled, active]);
 
   return { pops, fx };
 }

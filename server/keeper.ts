@@ -1,3 +1,4 @@
+import { COMBAT_BEAT_CHOICES, type CombatBeatMs } from '../src/net/protocol';
 import type { Accounts } from './accounts';
 import type { Realm } from './realm';
 
@@ -86,16 +87,14 @@ const ORDERS: Record<string, Order> = {
       : 'Nobody can make a new account. To allow it: newcomers on.';
   },
   combatbeat: ({ realm }, setting) => {
-    const clean = setting.replace(/s$/i, '');
-    if (clean === '2.5' || clean === '2500') {
-      realm.setCombatBeatMs(2500);
-      return 'Combat beat set to 2.5s for everyone.';
+    const clean = Number(setting.replace(/s$/i, ''));
+    const ms = Math.round(clean * 1000);
+    if (COMBAT_BEAT_CHOICES.includes(ms as CombatBeatMs)) {
+      realm.setCombatBeatMs(ms as CombatBeatMs);
+      return `Combat beat set to ${(ms / 1000).toFixed(1)}s for everyone.`;
     }
-    if (clean === '3' || clean === '3.0' || clean === '3000') {
-      realm.setCombatBeatMs(3000);
-      return 'Combat beat set to 3.0s for everyone.';
-    }
-    return `Combat beat is ${(realm.combatBeatMs / 1000).toFixed(1)}s. Use combatbeat 2.5 or combatbeat 3.0 to switch.`;
+    const offered = COMBAT_BEAT_CHOICES.map((choice) => (choice / 1000).toFixed(1)).join(', ');
+    return `Combat beat is ${(realm.combatBeatMs / 1000).toFixed(1)}s. Use combatbeat with one of ${offered}.`;
   },
   backup: ({ backup }) => {
     try {

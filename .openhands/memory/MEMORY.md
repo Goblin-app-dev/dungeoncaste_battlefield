@@ -15,6 +15,13 @@
   "won't do" (player always holds the left wall, `PLAYER_WALL`/`MONSTER_WALL` in `engine/battlefield.ts`)
   and PR #4 is closed; making it a rule again regresses the balance bot. `arrivalSide`/`arrivedFrom`
   survive as inert bookkeeping that `grid` prints.
+- **Grid outlives a fight** (T1): `settleSpirit` marks `state.battlefield.spent`; every path that
+  opens a fight must call `beginBattlefield(world, state, focus)` (squares a spent board) and never
+  `ensureBattlefield` — `combatRound` is the one exception, it re-syncs per beat and must not reset.
+- **The opening foe starts in reach** of the weapon in hand and the whole suite depends on it
+  (royalSkills/combat/groups/battlefield). Moving it a square out = ~50 failures and readied skills
+  whiffing on the opening beat. Fallen tokens stay via `unit.dying` (removed next beat); `unitAt`
+  skips them so the square frees at once.
 - `deck_of_fate_yaml_bundle.zip` = 29 YAML files: 12 court cards (jack/queen/king × 4 suits), 16 of 22 Arcana (missing 9 Hermit, 10 Wheel, 12 Hanged Man, 17 Star, 18 Moon, 22 Fool), and 1 Joker. Schema per court card: `card_id/title/suit/rank`, `world_perks[]`, `skills[]` (slot 1 aura, 2/3 at unlock_level 1 and 5, 4 at 32) each with `primitive`, `coefficient`, `tags_applied[]`, `aspect_a_mod`/`aspect_b_mod`, `sovereign_evolution_*`.
 - Doc drift already present in `HANDOFF.md` itself: "139 rooms in 15 areas" vs "world.test.ts pins the location count (21)", and "931 tests across 53 files" vs "tests/ 504 tests". Treat counts as stale.
 

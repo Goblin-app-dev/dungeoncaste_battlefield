@@ -321,6 +321,8 @@ export interface BattlefieldUnit {
   row: number;
   /** Squares left to cross this beat. Reset by `refreshBeatBattlefield`. */
   move: number;
+  /** Struck down this beat: the square is free, but the token stays to draw the last blow. */
+  dying?: boolean;
 }
 
 /**
@@ -335,6 +337,8 @@ export interface BattlefieldState {
   units: Record<string, BattlefieldUnit>;
   /** The beat the movement was last reset for. */
   beat: number;
+  /** The fight this board was drawn for is over; it stays up until it is closed or squared. */
+  spent?: boolean;
 }
 
 export interface MobState {

@@ -6,7 +6,7 @@ import { slipIn } from '../src/engine/notice';
 import { hostileMobs, inCombat, mobsHere, RESPAWN_TURNS } from '../src/engine/combat';
 import { mendMob, mendPlayer } from '../src/engine/recovery';
 import { mobIdsIn, wanderStep } from '../src/engine/din';
-import { isUnitPlayerControlled, moveUnit as applyGridMove } from '../src/engine/battlefield';
+import { clearBattlefield, isUnitPlayerControlled, moveUnit as applyGridMove } from '../src/engine/battlefield';
 import { SyntheticManager } from './synthetics';
 import { joinList } from '../src/engine/describe';
 import {
@@ -381,6 +381,16 @@ export class Realm {
       this.tell(player, 'You cannot move there.', 'system');
       return;
     }
+    player.dirty = true;
+  }
+
+  /**
+   * The player closed the tactical grid. It stays closed until a fight puts it
+   * back, so the last square of a fight does not vanish on the killing blow.
+   */
+  dismissField(player: Player): void {
+    if (!player.state.battlefield) return;
+    clearBattlefield(player.state);
     player.dirty = true;
   }
 

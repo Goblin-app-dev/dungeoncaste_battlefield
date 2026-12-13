@@ -4,13 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { TERRAIN_PLATES, plateFor } from '@/data/battlefield-terrain';
 import { ACTIVE_SKILLS } from '@/data/skills';
 import { world as defaultWorld } from '@/data/world';
-import { closeAndStrike, mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
+import { closeAndStrike, inCombat, mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
 import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
 import { applyEffects } from '@/engine/rules';
 import { skillWait, skillsReady } from '@/engine/royalFight';
 import {
   BATTLEFIELD_COLS,
   BATTLEFIELD_ROWS,
+  beginBattlefield,
   PLAYER_UNIT,
   canReachTarget,
   canStandOn,
@@ -307,8 +308,30 @@ describe('the beat', () => {
 
     refreshBeatBattlefield(game.world, game.state);
     expect(battlefield.units.zombie).toBeUndefined();
-    expect(removeBattlefieldUnit(game.state, 'skeleton'));
+    game.state.mobs.skeleton!.alive = false;
+    removeBattlefieldUnit(game.state, 'skeleton');
+    // The square is free at once, but the token stays to draw the blow that felled it.
+    const fallen = battlefield.units.skeleton!;
+    expect(fallen.dying).toBe(true);
+    expect(canStandOn(battlefield, fallen.col, fallen.row)).toBe(true);
+    refreshBeatBattlefield(game.world, game.state);
     expect(battlefield.units.skeleton).toBeUndefined();
+  });
+
+  it('squares a grid left standing from the last fight', () => {
+    const game = graveyard();
+    const battlefield = ensureBattlefield(game.world, game.state, 'skeleton');
+    const player = battlefield.units[PLAYER_UNIT]!;
+    player.col = 6;
+    player.row = 4;
+    battlefield.spent = true;
+
+    beginBattlefield(game.world, game.state, 'zombie');
+
+    // The player is back on their wall and the foe that opened the new fight is in reach.
+    expect(battlefield.units[PLAYER_UNIT]!.col).toBe(0);
+    expect(checkPlayerTargetReach(game.world, game.state, 'zombie').ok).toBe(true);
+    expect(battlefield.spent).toBeUndefined();
   });
 
   it('leaves nothing behind when the fight is over', () => {
@@ -523,7 +546,7 @@ describe('a fight on the grid', () => {
     expect(battlefield.units[PLAYER_UNIT]!.move).toBe(playerMove(game.world, game.state));
   });
 
-  it('takes the battlefield away once the room is cleared', () => {
+  it('leaves the battlefield standing once the room is cleared, until the player closes it', () => {
     const game = graveyard();
     game.state.character.hp = { current: 500, max: 500 };
     game.state.mobs.skeleton!.hp = 1;
@@ -531,7 +554,11 @@ describe('a fight on the grid', () => {
 
     playTurn(game, 'attack skeleton');
     expect(game.state.battlefield).toBeDefined();
-    for (let beat = 0; beat < 100 && game.state.battlefield; beat += 1) combatRound(game);
+    for (let beat = 0; beat < 100 && inCombat(game.world, game.state); beat += 1) combatRound(game);
+    // The last blow does not take the grid away: the player shuts it.
+    expect(game.state.mobs.skeleton!.alive).toBe(false);
+    expect(game.state.battlefield).toBeDefined();
+    clearBattlefield(game.state);
     expect(game.state.battlefield).toBeUndefined();
   });
 });

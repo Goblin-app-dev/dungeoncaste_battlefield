@@ -9,6 +9,7 @@ import {
   playerSpirit,
 } from '../engine/combat';
 import type { MenuWho } from '../engine/menu';
+import { COMBAT_BEAT_CHOICES, DEFAULT_COMBAT_BEAT_MS, type CombatBeatMs } from '../net/protocol';
 import type { GridCoord } from '../engine/battlefield';
 import { PLAYER_UNIT, canUseRoyalSkill } from '../engine/battlefield';
 import type { MenuTrigger } from './useMenuTrigger';
@@ -72,8 +73,12 @@ interface ActionPanelProps {
   pickUp?: (payload: DragPayload) => (event: React.PointerEvent<HTMLElement>) => void;
   wasDragged?: () => boolean;
   onHoverItem?: (hover: HoverItem | null) => void;
-  /** Synced tactical combat beat length (2500 or 3000 ms). */
+  /** The player closed the tactical grid, which then stays closed until a fight opens it again. */
+  onCloseBattlefield?: () => void;
+  /** The combat beat length the realm runs (ms). */
   combatBeatMs?: number;
+  /** Sets how long every combat round lasts. */
+  onPace?: (ms: CombatBeatMs) => void;
   /** Epoch ms when the next combat beat fires. */
   nextCombatAt?: number;
   disabled?: boolean;
@@ -124,7 +129,9 @@ export function ActionPanel({
   pickUp: _pickUp,
   wasDragged: _wasDragged,
   onHoverItem: _onHoverItem,
-  combatBeatMs = 3000,
+  onCloseBattlefield,
+  combatBeatMs = DEFAULT_COMBAT_BEAT_MS,
+  onPace,
   nextCombatAt,
   disabled,
 }: ActionPanelProps) {
@@ -241,6 +248,35 @@ export function ActionPanel({
   const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
   const selectedUnit = state.battlefield?.units[wanted] ? wanted : PLAYER_UNIT;
 
+  /**
+   * The grid outlives the fight: it stays while anything stands in the room and
+   * after the last of them falls, until the player closes it.
+   */
+  const battlefield = state.battlefield ? (
+    <BattlefieldOverlay
+      world={world}
+      state={state}
+      mobs={mobs}
+      selectedUnitId={selectedUnit}
+      aimingSkill={aiming}
+      onSelectUnit={(unitId) => {
+        if (unitId === PLAYER_UNIT || leading) setSelectedUnitId(unitId);
+      }}
+      onMoveUnit={onMove}
+      onSelectTarget={onSkillTarget}
+      onUseSkillOn={onUseSkillOn}
+      supportSkills={friendSkills}
+      fxMobs={fxMobs}
+      party={party}
+      lastHeal={lastHeal}
+      active={fighting}
+      combatBeatMs={combatBeatMs}
+      soundEnabled={soundEnabled}
+      onClose={onCloseBattlefield}
+      onCommand={onCommand}
+    />
+  ) : null;
+
   if (fighting) {
     const hpQueued = Boolean(bestHeal && state.healing === bestHeal.id);
     const hpReady = Boolean(bestHeal && !disabled && hurt && wait === 0);
@@ -252,6 +288,25 @@ export function ActionPanel({
         {/* Row 1: Next Beat countdown + Shield + Active Aspects + Queued/Aiming status */}
         <div className="fight-panel__header">
           <BeatTimer beatMs={combatBeatMs} nextAt={nextCombatAt} />
+          {onPace && (
+            <label
+              className="fight-panel__pace"
+              title="How long each combat round lasts. Longer rounds give you more time to plan; everyone in a shared realm beats together."
+            >
+              <span>Round</span>
+              <select
+                value={combatBeatMs}
+                disabled={disabled}
+                onChange={(event) => onPace(Number(event.target.value) as CombatBeatMs)}
+              >
+                {COMBAT_BEAT_CHOICES.map((ms) => (
+                  <option key={ms} value={ms}>
+                    {(ms / 1000).toFixed(1)}s
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {shield && (
             <span className="fight-panel__shield" title={`${shield.item.name}: ${shield.left}/${shield.of}`}>
               Shield {shield.left}/{shield.of}
@@ -288,26 +343,7 @@ export function ActionPanel({
           </p>
         )}
 
-        <BattlefieldOverlay
-          world={world}
-          state={state}
-          mobs={mobs}
-          selectedUnitId={selectedUnit}
-          aimingSkill={aiming}
-          onSelectUnit={(unitId) => {
-            if (unitId === PLAYER_UNIT || leading) setSelectedUnitId(unitId);
-          }}
-          onMoveUnit={onMove}
-          onSelectTarget={onSkillTarget}
-          onUseSkillOn={onUseSkillOn}
-          supportSkills={friendSkills}
-          fxMobs={fxMobs}
-          party={party}
-          lastHeal={lastHeal}
-          combatBeatMs={combatBeatMs}
-          soundEnabled={soundEnabled}
-          onCommand={onCommand}
-        />
+        {battlefield}
 
         {/* Row 1: Abilities 1-6 */}
         <div className="fight-panel__hotbar" aria-label="Combat abilities">
@@ -514,6 +550,7 @@ export function ActionPanel({
 
   return (
     <section className="action-panel action-panel--explore" aria-label="Exploration command panel">
+      {battlefield}
       {aiming && (
         <p className="fight-panel__aiming" role="status">
           {aiming}: choose a lit foe portrait to open the fight.
