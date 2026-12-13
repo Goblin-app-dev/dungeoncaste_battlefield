@@ -109,6 +109,29 @@ function modernChimeNote(
   }
 }
 
+/**
+ * One small pool per clip. A fresh `Audio` per blow has to fetch and decode before it
+ * makes a sound, which lands the hit a beat late; a warmed element plays at once.
+ */
+const pools = new Map<string, HTMLAudioElement[]>();
+const POOL_SIZE = 3;
+
+/** Fetches and decodes every combat clip, so the first blow of a fight is not the quiet one. */
+export function warmSoundClips(): void {
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
+  for (const src of CLIP_URLS) {
+    if (pools.has(src)) continue;
+    try {
+      const el = new Audio(src);
+      el.preload = 'auto';
+      el.load();
+      pools.set(src, [el]);
+    } catch {
+      // A browser that will not preload simply plays cold.
+    }
+  }
+}
+
 /** Plays a bundled MP3 sound effect from `public/audio/`, falling back to Web Audio if blocked. */
 function playAudioFile(src: string, volume = 0.72, fallback?: () => void): void {
   if (typeof window === 'undefined' || typeof Audio === 'undefined') {
@@ -116,8 +139,21 @@ function playAudioFile(src: string, volume = 0.72, fallback?: () => void): void 
     return;
   }
   try {
-    const el = new Audio(src);
+    const pool = pools.get(src) ?? [];
+    let el = pool.find((each) => each.paused || each.ended);
+    if (!el && pool.length < POOL_SIZE) {
+      el = new Audio(src);
+      el.preload = 'auto';
+      pool.push(el);
+    }
+    el ??= pool[0];
+    if (!el) {
+      fallback?.();
+      return;
+    }
+    pools.set(src, pool);
     el.volume = volume;
+    el.currentTime = 0;
     const p = el.play();
     if (p && typeof p.catch === 'function') {
       p.catch(() => fallback?.());
@@ -159,6 +195,9 @@ const ATTACK_CLIPS = [
 ];
 const HURT_CLIPS = ['/audio/hurt-1.mp3', '/audio/hurt-2.mp3'];
 const DEATH_CLIPS = ['/audio/death-1.mp3', '/audio/death-2.mp3'];
+
+/** Every clip a fight can ask for, warmed together so none of them starts cold. */
+const CLIP_URLS = [...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
 
 function pickClip(clips: string[]): string {
   return clips[Math.floor(Math.random() * clips.length)] ?? clips[0]!;

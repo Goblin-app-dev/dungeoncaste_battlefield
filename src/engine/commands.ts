@@ -418,6 +418,7 @@ function gridLines(world: World, state: GameState): string[] {
   }
   const you = battlefield.units[PLAYER_UNIT];
   if (you) lines.push(`@ is you at ${cellName(you.col, you.row)}, with ${you.move ?? 0} Move left this beat.`);
+  if (state.arrivedFrom) lines.push(`You came in from the ${state.arrivedFrom}; the field keeps you on the west wall either way.`);
   const foes = Object.values(battlefield.units).filter((unit) => unit.side === 'monster');
   for (const foe of foes) {
     const def = world.mobs[foe.id];

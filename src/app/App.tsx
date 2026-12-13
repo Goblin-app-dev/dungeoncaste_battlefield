@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
-import { playDeathChord, playSound, savedSound, setSoundEnabled } from './sound';
+import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
 import { NarrativeLog, type InlineKeyword } from '../components/NarrativeLog';
 import { ActionPanel } from '../components/ActionPanel';
@@ -596,6 +596,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
   const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
+  useEffect(() => {
+    if (soundOn) warmSoundClips();
+  }, [soundOn]);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const toastIdRef = useRef(0);
 
@@ -1180,7 +1183,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               const next = !soundOn;
               setSoundOn(next);
               setSoundEnabled(next);
-              if (next) playSound('ui', true);
+              if (next) {
+                warmSoundClips();
+                playSound('ui', true);
+              }
             }}
           >
             {soundOn ? 'SFX: On' : 'SFX: Off'}
