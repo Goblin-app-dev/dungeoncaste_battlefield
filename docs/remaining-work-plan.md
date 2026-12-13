@@ -100,7 +100,7 @@ Remaining gaps, in priority order:
      copied onto every room by the world builder, so a single room may say otherwise; a fight
      records its room's ground and `grid` names it. Behaviour-neutral: with the entry side held at
      the west edge, the full suite and the journey bot match `main` exactly.
-   - **Entry side. Won't do — the owner's call, 2026-12-12.** The field is a stage, not a map of the
+   - **Entry side. Won't do — the owner's call, 2026-12-12, reaffirmed 2026-12-13: always left, for now.** The field is a stage, not a map of the
      room: the player always holds the **left** wall and the monsters the **right**, whatever doors
      the room has. `BattlefieldState.entry` and the `entry` argument of `ensureBattlefield` are gone;
      `PLAYER_WALL`/`MONSTER_WALL` are constants in `src/engine/battlefield.ts`. Deriving the side from
