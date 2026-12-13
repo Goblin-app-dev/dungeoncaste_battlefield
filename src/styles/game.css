@@ -9986,13 +9986,33 @@ button.item-name {
   margin: 0 auto;
 }
 
+/* The plate: the ground this fight is fought on, laid under the squares. The art is
+   pencil on white paper, so it is inverted — the paper becomes the dark ground and
+   the line work stays. It is scenery, not the tactical grid: the plates are drawn
+   with their own floor tiles at roughly sixteen across, so the art is held faint and
+   the squares above it are what a player reads. `fill` rather than `cover` because
+   the plates are 16:10 and the board is 10:6 — a 4% stretch keeps the drawn wall band
+   that runs round the rim, which cropping would cut off the top and bottom. */
+.battlefield__plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: var(--radius);
+  filter: invert(1) grayscale(1) brightness(1.05) contrast(0.95);
+  opacity: 0.34;
+  pointer-events: none;
+  user-select: none;
+}
+
 .battlefield__grid {
   position: absolute;
   inset: 0;
   display: grid;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--ink) 88%, var(--page-raised));
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
   overflow: hidden;
 }
 
@@ -10002,7 +10022,8 @@ button.item-name {
   place-items: center;
   padding: 0;
   border: 0;
-  background: color-mix(in srgb, var(--page-raised) 45%, var(--ink));
+  /* A wash of its own per square, so the plate's floor tiles never read as cells. */
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
   /* Drawn inside the cell so the ten columns keep exact tenths of the width. */
   box-shadow:
     inset -1px 0 0 var(--rule),

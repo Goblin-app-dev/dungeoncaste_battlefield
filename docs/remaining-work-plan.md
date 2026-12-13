@@ -77,6 +77,23 @@ daily backups so nothing is ever more than a day old. **No fake load, ever.**
 Implemented and tested (60 tests in `tests/battlefield.test.ts`, all green):
 10×6 grid, Chebyshev distance, Move points per beat (player 3 + up to 3 from Agility; mobs 1–4 from
 their `move` field or description keywords), weapon range (melee/reach/missile from item `rangeType`),
+### The plates under the grid
+
+`battlefield_map_assignments` names ten battlemap plates, one per ground: hall, dungeon, cave,
+street, forest, ruins, canyon, desert, snow, water. They live in `public/images/battlefield/` and
+`TERRAIN_PLATES` in `src/data/battlefield-terrain.ts` maps each ground to its file. An area sets its
+ground with `terrain:`, a room may override it, and a field saved before plates existed falls back
+to the hall.
+
+The art is scenery, not the tactical grid. The plates are pencil on white paper and are inverted so
+the paper becomes the dark ground; they are drawn at 34% over a wash per square, because the plates
+carry their own floor tiles at roughly sixteen across (the dungeon plate's flagstones measure an 80px
+pitch at 1280 wide) and those tiles are not cells. The squares a player can step on are the ones the
+overlay draws. `object-fit: fill` rather than `cover`: the plates are 16:10 and the board is 10:6, so
+a 4% stretch keeps the drawn wall band that runs round each rim, which cropping would cut off the top
+and bottom. On the framed plates that rim is the wall the edge squares stand against, which is why the
+player's token reads as holding the left wall.
+
 range specs for every Royal and Monster skill, entry-side placement, beat refresh, fallen-unit
 removal, and combat integration (`combat.ts`, `rules.ts`, `game.ts`, `din.ts`, `notice.ts`).
 UI: `BattlefieldOverlay.tsx` in `ActionPanel`, click-to-move wired in `App.tsx`.

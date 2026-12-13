@@ -324,7 +324,7 @@ export interface BattlefieldUnit {
 }
 
 /**
- * The tactical grid a fight is fought on: 10 columns by 12 rows, with the player
+ * The tactical grid a fight is fought on: 10 columns by 6 rows, with the player
  * against the left wall and the monsters against the right.
  */
 export interface BattlefieldState {

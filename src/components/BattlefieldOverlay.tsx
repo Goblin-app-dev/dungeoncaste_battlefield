@@ -15,6 +15,7 @@ import {
 } from '../engine/battlefield';
 import type { LiveMob } from '../engine/combat';
 import { equippedItem } from '../models/character';
+import { plateFor } from '../data/battlefield-terrain';
 import type { GameState, World } from '../models/types';
 import { useCombatFx, type FxFriend, type FxMob, type HitFx } from '../app/useCombatFx';
 import { Portrait } from './Portrait';
@@ -435,6 +436,13 @@ export function BattlefieldOverlay({
             } as CSSProperties
           }
         >
+          <img
+            className="battlefield__plate"
+            src={plateFor(bf.terrain)}
+            alt=""
+            draggable={false}
+            decoding="async"
+          />
           <div
             className="battlefield__grid"
             ref={gridRef}

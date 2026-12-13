@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { TERRAIN_PLATES, plateFor } from '@/data/battlefield-terrain';
 import { ACTIVE_SKILLS } from '@/data/skills';
 import { world as defaultWorld } from '@/data/world';
 import { closeAndStrike, mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
@@ -950,5 +953,49 @@ describe('closing the ground', () => {
 
     expect(stepUnitAway(battlefield, 'far', PLAYER_UNIT, 1)).toBe(1);
     expect(chebyshev(battlefield.units.far!, battlefield.units[PLAYER_UNIT]!)).toBe(2);
+  });
+});
+
+describe('the plates the field is drawn on', () => {
+  const grounds = Object.keys(TERRAIN_PLATES) as (keyof typeof TERRAIN_PLATES)[];
+
+  it('has a plate for each of the ten grounds, and the file is really there', () => {
+    expect(grounds.sort()).toEqual(['canyon', 'cave', 'desert', 'dungeon', 'forest', 'hall', 'ruins', 'snow', 'street', 'water']);
+    for (const ground of grounds) {
+      const file = fileURLToPath(new URL(`../public${TERRAIN_PLATES[ground]}`, import.meta.url));
+      expect(existsSync(file), `${ground} plate missing at ${TERRAIN_PLATES[ground]}`).toBe(true);
+    }
+  });
+
+  it('draws an old field, saved before plates existed, on the hall', () => {
+    expect(plateFor(undefined)).toBe(TERRAIN_PLATES.hall);
+    expect(plateFor('snow')).toBe(TERRAIN_PLATES.snow);
+  });
+
+  it('is reached by some room in the world, so no plate is dead art', () => {
+    const { world: own, state } = createGame({ seed: 1 });
+    const seen = new Set<string>();
+    for (const id of Object.keys(own.locations)) {
+      state.locationId = id;
+      seen.add(terrainOf(own, state));
+    }
+    expect([...seen].sort()).toEqual(['canyon', 'cave', 'desert', 'dungeon', 'forest', 'hall', 'ruins', 'snow', 'street', 'water']);
+  });
+
+  it('follows the assignments: each kind of place gets the ground it is drawn as', () => {
+    const { world: own, state } = createGame({ seed: 1 });
+    const groundAt = (room: string) => {
+      state.locationId = room;
+      return terrainOf(own, state);
+    };
+    // One room per ground, from `battlefield_map_assignments`.
+    expect(groundAt('calib-cell')).toBe('dungeon'); // Calibration Wing 10023
+    expect(groundAt('temple-square')).toBe('street'); // Midgaard's square
+    expect(groundAt('graveyard-north')).toBe('ruins'); // the graveyard
+    expect(groundAt('blizzard-pass-pass')).toBe('snow'); // Blizzard Pass
+    expect(groundAt('ylsrim-bazaar')).toBe('desert'); // Ylsrim's bazaar
+    expect(groundAt('elemental-canyon-9201')).toBe('canyon'); // the canyon floor
+    expect(groundAt('saltreach-jetty')).toBe('water'); // the shore
+    expect(groundAt('mine-end')).toBe('cave'); // the mines
   });
 });
