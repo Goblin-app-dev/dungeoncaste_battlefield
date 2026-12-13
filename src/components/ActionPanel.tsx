@@ -12,7 +12,16 @@ import type { MenuWho } from '../engine/menu';
 import type { GridCoord } from '../engine/battlefield';
 import { PLAYER_UNIT, canUseRoyalSkill } from '../engine/battlefield';
 import type { MenuTrigger } from './useMenuTrigger';
-import { ASPECT_LEVEL, SKILL_PREFIX, isSupport, skillCost, skillText, skillWait, skillsReady } from '../engine/royalFight';
+import {
+  ASPECT_LEVEL,
+  SKILL_PREFIX,
+  isSupport,
+  skillAim,
+  skillCost,
+  skillText,
+  skillWait,
+  skillsReady,
+} from '../engine/royalFight';
 import { ROYAL_KITS } from '../data/skills';
 import { lockedCards } from '../models/royals';
 import { SPIRIT } from '../engine/foes';
@@ -20,6 +29,7 @@ import type { NextStep } from '../engine/suggest';
 import type { GameState, World } from '../models/types';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
+import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { skillIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
@@ -47,6 +57,15 @@ interface ActionPanelProps {
   onMove?: (unitId: string, dest: GridCoord) => void;
   /** Aims the skill in hand at a foe on the grid. */
   onSkillTarget?: (mobId: string) => void;
+  /** Uses a skill on a friend on the grid, without aiming it first. */
+  onUseSkillOn?: (skill: string, unitId: string) => void;
+  /** The room's foes as the picture reads them, so the board can draw the blows. */
+  fxMobs?: FxMob[];
+  /** The player and their group, the player first. */
+  party?: FxFriend[];
+  /** The latest heal on the player. */
+  lastHeal?: { id: string; amount: number } | null;
+  soundEnabled?: boolean;
   /** The player leads their group, so its other units take orders. */
   leading?: boolean;
   /** Pointer drag starter for Room Loot icons. */
@@ -96,6 +115,11 @@ export function ActionPanel({
   onSkill,
   onMove,
   onSkillTarget,
+  onUseSkillOn,
+  fxMobs,
+  party,
+  lastHeal,
+  soundEnabled,
   leading = false,
   pickUp: _pickUp,
   wasDragged: _wasDragged,
@@ -109,8 +133,11 @@ export function ActionPanel({
   const spirit = Math.floor(playerSpirit(state));
   const shield = heldShield(world, character);
   const skills = skillsReady(state);
+  /** Skills that must be pointed at one friend, for the menu on an ally's token. */
+  const friendSkills = skills.filter((skill) => skillAim(skill) === 'friend').map((skill) => skill.name);
   const mobs = mobsHere(world, state);
   const chance = Math.round(fleeChance(world, state));
+  const target = mobs.find((mob) => mob.id === state.combatTarget);
   const hurt = hp.current < hp.max;
   const wait = draughtWait(state);
   const hasRestStep = steps.some((step) => step.command === 'rest');
@@ -272,6 +299,13 @@ export function ActionPanel({
           }}
           onMoveUnit={onMove}
           onSelectTarget={onSkillTarget}
+          onUseSkillOn={onUseSkillOn}
+          supportSkills={friendSkills}
+          fxMobs={fxMobs}
+          party={party}
+          lastHeal={lastHeal}
+          combatBeatMs={combatBeatMs}
+          soundEnabled={soundEnabled}
           onCommand={onCommand}
         />
 
@@ -403,6 +437,34 @@ export function ActionPanel({
               </span>
             </button>
           )}
+
+          <button
+            type="button"
+            className="hotbar__btn hotbar__btn--attack"
+            disabled={disabled || !target}
+            title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
+            onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
+          >
+            <span className="hotbar__key" aria-hidden="true">
+              A
+            </span>
+            <span className="hotbar__name">Attack</span>
+            <span className="hotbar__meta">{target ? target.def.shortName : 'no target'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="hotbar__btn hotbar__btn--consider"
+            disabled={disabled || !target}
+            title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
+            onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
+          >
+            <span className="hotbar__key" aria-hidden="true">
+              C
+            </span>
+            <span className="hotbar__name">Consider</span>
+            <span className="hotbar__meta">size it up</span>
+          </button>
 
           {ways.length > 0 && (
             <button

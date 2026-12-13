@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { playSound } from '../app/sound';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { healthState } from '../engine/describe';
 import type { MenuWho } from '../engine/menu';
 import type { Neighbour } from '../net/protocol';
@@ -50,21 +49,6 @@ export interface ArtFriend {
   badge?: string;
 }
 
-interface FloatPop {
-  id: number;
-  key: string;
-  kind: 'harm' | 'heal' | 'buff' | 'debuff';
-  text: string;
-  heavy?: boolean;
-  offset: number;
-}
-
-interface HitFx {
-  id: number;
-  key: string;
-  kind: 'slash-player' | 'slash-foe' | 'attacker' | 'heal' | 'buff' | 'debuff';
-}
-
 interface LocationArtProps {
   locationId: string;
   locationName: string;
@@ -96,10 +80,6 @@ interface LocationArtProps {
   pickUp?: (payload: DragPayload) => (event: React.PointerEvent<HTMLElement>) => void;
   wasDragged?: () => boolean;
   onHoverItem?: (hover: HoverItem | null) => void;
-  /** Optional latest heal event on the player (so heals still pop even when offset by mob damage on the same beat). */
-  lastHeal?: { id: string; amount: number } | null;
-  /** Synced combat beat duration in ms (2500 or 3000) for evenly pacing attacks across the pulse. */
-  combatBeatMs?: number;
   /** Optional Victory / Escaped banner centered inside the room picture frame. */
   combatSummary?: CombatSummary | null;
   soundEnabled?: boolean;
@@ -137,8 +117,6 @@ export function LocationArt({
   pickUp,
   wasDragged,
   onHoverItem,
-  lastHeal,
-  combatBeatMs = 3000,
   combatSummary,
   soundEnabled = true,
   onDismissCombatSummary,
@@ -147,230 +125,11 @@ export function LocationArt({
   const [photoReady, setPhotoReady] = useState(false);
   /** Its own picture is still to be drawn, so one of a place like it is shown. */
   const [likeness, setLikeness] = useState(false);
-  const [pops, setPops] = useState<FloatPop[]>([]);
-  const [fx, setFx] = useState<HitFx[]>([]);
-  const prevHp = useRef<Map<string, number>>(new Map());
-  const prevStatuses = useRef<Map<string, Set<string>>>(new Map());
-  const lastHealIdRef = useRef<string | undefined>(undefined);
-  const popSeq = useRef(0);
-  const activeTimers = useRef<Set<number>>(new Set());
-
-  // Clear any pending combat FX timers on unmount or when leaving combat.
-  useEffect(() => {
-    if (!combat) {
-      for (const id of activeTimers.current) window.clearTimeout(id);
-      activeTimers.current.clear();
-    }
-  }, [combat]);
-
-  useEffect(() => {
-    const timers = activeTimers.current;
-    return () => {
-      for (const id of timers) window.clearTimeout(id);
-      timers.clear();
-    };
-  }, []);
 
   useEffect(() => {
     setPhotoReady(false);
     setLikeness(false);
   }, [locationId]);
-
-  // Track HP & status changes on portraits to spawn Eye-of-the-Beholder-style damage splats, staggered 1-2 slash FX, and effect callouts during combat.
-  useEffect(() => {
-    const nextHp = new Map<string, number>();
-    const nextStatuses = new Map<string, Set<string>>();
-    const phase1Pops: FloatPop[] = [];
-    const phase1Fx: HitFx[] = [];
-    const phase2Pops: FloatPop[] = [];
-    const phase2Fx: HitFx[] = [];
-    const perKeyCount = new Map<string, number>();
-    const nextOffset = (key: string) => {
-      const n = perKeyCount.get(key) ?? 0;
-      perKeyCount.set(key, n + 1);
-      return n;
-    };
-    const pushPop = (list: FloatPop[], key: string, kind: FloatPop['kind'], text: string, heavy = false) => {
-      popSeq.current += 1;
-      list.push({ id: popSeq.current, key, kind, text, heavy, offset: nextOffset(key) });
-    };
-    const pushFx = (list: HitFx[], key: string, kind: HitFx['kind']) => {
-      popSeq.current += 1;
-      list.push({ id: popSeq.current, key, kind });
-    };
-
-    const selfKey = party[0] ? `p:${party[0].name}` : undefined;
-    const explicitHeal =
-      combat && lastHeal && lastHeal.id !== lastHealIdRef.current && lastHeal.amount > 0 ? lastHeal.amount : 0;
-    if (lastHeal) lastHealIdRef.current = lastHeal.id;
-
-    // 1) Check mob HP & debuffs (Phase 1: Player's attack).
-    let mobWasHurt = false;
-    for (const mob of mobs) {
-      const key = `m:${mob.id}`;
-      nextHp.set(key, mob.hp);
-      if (combat) {
-        const before = prevHp.current.get(key);
-        if (before !== undefined && mob.hp < before) {
-          mobWasHurt = true;
-          const delta = mob.hp - before;
-          const heavy = mob.maxHp > 0 && Math.abs(delta) / mob.maxHp >= 0.18;
-          pushPop(phase1Pops, key, 'harm', `${delta}`, heavy);
-          pushFx(phase1Fx, key, 'slash-player');
-        }
-      }
-      const labels = new Set((mob.statuses ?? []).map((s) => s.label));
-      nextStatuses.set(key, labels);
-      if (combat) {
-        const beforeS = prevStatuses.current.get(key);
-        if (beforeS) {
-          let added = false;
-          for (const label of labels) {
-            if (!beforeS.has(label)) {
-              pushPop(phase1Pops, key, 'debuff', label.toUpperCase());
-              added = true;
-            }
-          }
-          if (added) pushFx(phase1Fx, key, 'debuff');
-        }
-      }
-    }
-    if (mobWasHurt && selfKey) {
-      pushFx(phase1Fx, selfKey, 'attacker');
-    }
-
-    // 2) Check player/party healing & buffs (Phase 1) and incoming damage (Phase 2 if staggered).
-    const hurtFriends: string[] = [];
-    for (const friend of party) {
-      const key = `p:${friend.name}`;
-      const isSelf = key === selfKey;
-      nextHp.set(key, friend.hp.current);
-      if (combat) {
-        const before = prevHp.current.get(key);
-        const netDelta = before !== undefined ? friend.hp.current - before : 0;
-        if (isSelf && explicitHeal > 0) {
-          // Always show the explicit heal pop in Phase 1; if net HP dropped below (before + heal), show the real mob hit in Phase 2!
-          pushPop(phase1Pops, key, 'heal', `+${explicitHeal}`);
-          pushFx(phase1Fx, key, 'heal');
-          const mobDamage = before !== undefined ? before + explicitHeal - friend.hp.current : 0;
-          if (mobDamage > 0) {
-            hurtFriends.push(friend.name);
-            const heavy = friend.hp.max > 0 && mobDamage / friend.hp.max >= 0.18;
-            pushPop(phase2Pops, key, 'harm', `-${mobDamage}`, heavy);
-            pushFx(phase2Fx, key, 'slash-foe');
-          }
-        } else if (netDelta > 0) {
-          pushPop(phase1Pops, key, 'heal', `+${netDelta}`);
-          pushFx(phase1Fx, key, 'heal');
-        } else if (netDelta < 0) {
-          hurtFriends.push(friend.name);
-          const heavy = friend.hp.max > 0 && Math.abs(netDelta) / friend.hp.max >= 0.18;
-          pushPop(phase2Pops, key, 'harm', `${netDelta}`, heavy);
-          pushFx(phase2Fx, key, 'slash-foe');
-        }
-      }
-      const labels = new Set((friend.statuses ?? []).map((s) => s.label));
-      nextStatuses.set(key, labels);
-      if (combat) {
-        const beforeS = prevStatuses.current.get(key);
-        if (beforeS) {
-          let added = false;
-          for (const label of labels) {
-            if (!beforeS.has(label) && !/^Stealth$|^Unseen$|^Fed /.test(label)) {
-              pushPop(phase1Pops, key, 'buff', label.toUpperCase());
-              added = true;
-            }
-          }
-          if (added) pushFx(phase1Fx, key, 'buff');
-        }
-      }
-    }
-    if (hurtFriends.length > 0) {
-      const attackers = mobs.filter((m) => (m.target ? hurtFriends.includes(m.target) : true));
-      for (const attacker of attackers.length > 0 ? attackers : mobs.slice(0, 1)) {
-        pushFx(phase2Fx, `m:${attacker.id}`, 'attacker');
-      }
-    }
-
-    prevHp.current = nextHp;
-    prevStatuses.current = nextStatuses;
-    if (!combat) {
-      setPops([]);
-      setFx([]);
-      return;
-    }
-
-    const hasPhase1 = phase1Pops.length > 0 || phase1Fx.length > 0;
-    const hasPhase2 = phase2Pops.length > 0 || phase2Fx.length > 0;
-    if (!hasPhase1 && !hasPhase2) return;
-
-    // Build an ordered list of attack waves so every actor gets its own crisp moment spread evenly across the beat pulse.
-    const waves: { pops: FloatPop[]; fx: HitFx[] }[] = [];
-    if (hasPhase1) waves.push({ pops: phase1Pops, fx: phase1Fx });
-
-    if (hasPhase2) {
-      const mobAttackers = phase2Fx.filter((f) => f.kind === 'attacker' && f.key.startsWith('m:'));
-      if (mobAttackers.length > 1) {
-        // Split incoming mob swings into separate evenly-spaced beats (one mob lunging & slashing at a time).
-        const harmPop = phase2Pops.find((p) => p.kind === 'harm');
-        const slashFx = phase2Fx.find((f) => f.kind === 'slash-foe');
-        const totalDmg = harmPop ? Math.abs(Number(harmPop.text)) : 0;
-        const perMob = totalDmg > 0 ? Math.max(1, Math.floor(totalDmg / mobAttackers.length)) : 0;
-        let remainder = totalDmg - perMob * mobAttackers.length;
-        for (const attacker of mobAttackers) {
-          const hitAmt = perMob + (remainder > 0 ? (remainder -= 1, 1) : 0);
-          const wavePops: FloatPop[] = [];
-          const waveFx: HitFx[] = [attacker];
-          if (harmPop && hitAmt > 0) {
-            popSeq.current += 1;
-            wavePops.push({ ...harmPop, id: popSeq.current, text: `-${hitAmt}` });
-          }
-          if (slashFx) {
-            popSeq.current += 1;
-            waveFx.push({ ...slashFx, id: popSeq.current });
-          }
-          waves.push({ pops: wavePops, fx: waveFx });
-        }
-      } else {
-        waves.push({ pops: phase2Pops, fx: phase2Fx });
-      }
-    }
-
-    const scheduleTimer = (fn: () => void, ms: number) => {
-      const id = window.setTimeout(() => {
-        activeTimers.current.delete(id);
-        fn();
-      }, ms);
-      activeTimers.current.add(id);
-    };
-
-    const scheduleWave = (wavePops: FloatPop[], waveFx: HitFx[], delayMs: number) => {
-      if (wavePops.length === 0 && waveFx.length === 0) return;
-      const run = () => {
-        if (wavePops.length > 0) setPops((current) => [...current.slice(-18), ...wavePops]);
-        if (waveFx.length > 0) setFx((current) => [...current.slice(-18), ...waveFx]);
-        if (soundEnabled && selfKey && waveFx.some((f) => f.key === selfKey && f.kind === 'slash-foe')) {
-          playSound('hurt', true);
-        }
-        const popIds = new Set(wavePops.map((p) => p.id));
-        const fxIds = new Set(waveFx.map((f) => f.id));
-        scheduleTimer(() => setPops((cur) => cur.filter((p) => !popIds.has(p.id))), 1050);
-        scheduleTimer(() => setFx((cur) => cur.filter((f) => !fxIds.has(f.id))), 480);
-      };
-      if (delayMs === 0) run();
-      else scheduleTimer(run, delayMs);
-    };
-
-    // Spread waves evenly across ~78% of the combat beat so each attack has a clean visual pause after it.
-    const stepMs =
-      waves.length <= 1
-        ? 0
-        : Math.max(420, Math.min(1150, Math.round((combatBeatMs * 0.78) / waves.length)));
-
-    waves.forEach((wave, index) => {
-      scheduleWave(wave.pops, wave.fx, index * stepMs);
-    });
-  }, [party, mobs, combat, lastHeal, combatBeatMs]);
 
   // Whoever stands in the party's cluster is not shown twice.
   const others = players.filter((player) => !party.some((each) => each.name === player.name));
@@ -384,76 +143,6 @@ export function LocationArt({
   // Whoever you are fighting keeps their size, name and health, however many are watching.
   const size = crowdSize(combat ? mobs.length : mobs.length + people);
   const peopleSize = combat && mobs.length > 0 ? (people > 8 ? 'tiny' : 'small') : crowdSize(mobs.length + people);
-
-  const fxClasses = (key: string) => {
-    const mine = fx.filter((item) => item.key === key);
-    if (mine.length === 0) return '';
-    return [
-      mine.some((item) => item.kind === 'attacker') ? ' being--attacking' : '',
-      mine.some((item) => item.kind === 'slash-player' || item.kind === 'slash-foe') ? ' being--hit' : '',
-      mine.some((item) => item.kind === 'heal') ? ' being--healed' : '',
-      mine.some((item) => item.kind === 'buff') ? ' being--buffed' : '',
-      mine.some((item) => item.kind === 'debuff') ? ' being--debuffed' : '',
-    ].join('');
-  };
-
-  const renderSlash = (key: string) => {
-    const slashes = fx.filter((item) => item.key === key && (item.kind === 'slash-player' || item.kind === 'slash-foe'));
-    if (slashes.length === 0) return null;
-    const latest = slashes[slashes.length - 1]!;
-    return (
-      <span
-        key={latest.id}
-        className={`being__slash ${latest.kind === 'slash-foe' ? 'being__slash--foe' : 'being__slash--player'}`}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path
-            className="being__slash-arc"
-            d="M 14 84 Q 48 46 86 14"
-            fill="none"
-            strokeWidth="7"
-            strokeLinecap="round"
-          />
-          <path
-            className="being__slash-core"
-            d="M 16 82 Q 49 47 84 16"
-            fill="none"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      </span>
-    );
-  };
-
-  const renderPops = (key: string) => {
-    const mine = pops.filter((pop) => pop.key === key);
-    if (mine.length === 0) return null;
-    return (
-      <span className="being__pops" aria-hidden="true">
-        {mine.map((pop) => (
-          <span
-            key={pop.id}
-            className={`being__pop being__pop--${pop.kind}${pop.heavy ? ' being__pop--heavy' : ''}`}
-            style={{ top: `${18 + pop.offset * 18}%` }}
-          >
-            {pop.kind === 'harm' && (
-              <svg className="being__splat" viewBox="0 0 64 64" aria-hidden="true">
-                <polygon points="32,2 39,17 56,10 47,25 62,32 47,39 56,54 39,47 32,62 25,47 8,54 17,39 2,32 17,25 8,10 25,17" />
-              </svg>
-            )}
-            {pop.kind === 'heal' && (
-              <svg className="being__heart" viewBox="0 0 64 64" aria-hidden="true">
-                <path d="M32 58 C29 55 6 40 6 22 C6 12 14 6 22 6 C27 6 30.5 8.8 32 12 C33.5 8.8 37 6 42 6 C50 6 58 12 58 22 C58 40 35 55 32 58 Z" />
-              </svg>
-            )}
-            <span className="being__pop-text">{pop.text}</span>
-          </span>
-        ))}
-      </span>
-    );
-  };
 
   const renderStatuses = (statuses?: StatusPill[], side: 'right' | 'left' = 'right') => {
     if (!statuses || statuses.length === 0) return null;
@@ -481,7 +170,7 @@ export function LocationArt({
             <button
               type="button"
               data-drop={isSelf ? 'portrait:self' : `portrait:player:${friend.name}`}
-              className={`being being--person${isSelf ? ' being--self' : ''}${lowHp ? ' being--low-hp' : ''}${lit(friend.name)}${fxClasses(`p:${friend.name}`)}`}
+              className={`being being--person${isSelf ? ' being--self' : ''}${lowHp ? ' being--low-hp' : ''}${lit(friend.name)}`}
               aria-disabled={Boolean(aims && !aims.includes(friend.name))}
               aria-label={label}
               title={
@@ -519,8 +208,6 @@ export function LocationArt({
                 <Gauge value={friend.hp.current} max={friend.hp.max} />
               </span>
               {renderStatuses(friend.statuses, 'right')}
-              {renderSlash(`p:${friend.name}`)}
-              {renderPops(`p:${friend.name}`)}
             </button>
           </li>
         );
@@ -624,7 +311,7 @@ export function LocationArt({
                   <li key={mob.id}>
                     <button
                       type="button"
-                      className={`being${mob.id === targetId ? ' being--targeted' : ''}${mob.telegraph ? ' being--telegraphing' : ''}${lit(mob.id)}${fxClasses(`m:${mob.id}`)}`}
+                      className={`being${mob.id === targetId ? ' being--targeted' : ''}${mob.telegraph ? ' being--telegraphing' : ''}${lit(mob.id)}`}
                       aria-disabled={Boolean(aims && !aims.includes(mob.id))}
                       aria-label={`${combat ? '' : 'Attack '}${mob.name}, ${mob.hp} of ${mob.maxHp} health${mob.id === targetId ? ', your target' : ''}${mob.telegraph ? `, preparing ${mob.telegraph}` : ''}`}
                       title={`${combat ? '' : 'Attack '}${mob.name} (${healthState(mob.hp, mob.maxHp)})${mob.telegraph ? ` — Preparing: ${mob.telegraph}` : ''}`}
@@ -653,8 +340,6 @@ export function LocationArt({
                         <Gauge value={mob.hp} max={mob.maxHp} />
                       </span>
                       {renderStatuses(mob.statuses, 'left')}
-                      {renderSlash(`m:${mob.id}`)}
-                      {renderPops(`m:${mob.id}`)}
                     </button>
                   </li>
                 ))}

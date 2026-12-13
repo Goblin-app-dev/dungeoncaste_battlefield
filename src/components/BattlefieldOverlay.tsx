@@ -6,6 +6,7 @@ import {
   classifyWeaponRange,
   distanceBetween,
   getLegalMoveSquares,
+  getRoyalSkillSpec,
   isUnitPlayerControlled,
   sameCoord,
   unitAt,
@@ -14,20 +15,33 @@ import {
 } from '../engine/battlefield';
 import type { LiveMob } from '../engine/combat';
 import { equippedItem } from '../models/character';
-import type { GameState, MobId, World } from '../models/types';
+import type { GameState, World } from '../models/types';
+import { useCombatFx, type FxFriend, type FxMob, type HitFx } from '../app/useCombatFx';
 import { Portrait } from './Portrait';
 
 export interface BattlefieldOverlayProps {
   world: World;
   state: GameState;
   mobs: LiveMob[];
+  /** The same foes as the room shows them, for the blows drawn on their tokens. */
+  fxMobs?: FxMob[];
+  /** The player and their group, the player first. */
+  party?: FxFriend[];
+  /** The latest heal on the player, so it still pops when a mob hits on the same beat. */
+  lastHeal?: { id: string; amount: number } | null;
+  combatBeatMs?: number;
+  soundEnabled?: boolean;
+  /** Royal skills that mend or shield a friend. */
+  supportSkills?: string[];
   selectedUnitId?: string;
   /** The skill in hand: its legal targets are lit, the rest greyed. */
   aimingSkill?: string;
   onSelectUnit?: (unitId: string) => void;
   onMoveUnit?: (unitId: string, dest: GridCoord) => void;
-  onSelectTarget?: (mobId: MobId) => void;
-  /** What a word chosen in a foe's menu is sent as, exactly as if it were typed. */
+  onSelectTarget?: (mobId: string) => void;
+  /** Uses a skill on a friend without aiming it first. */
+  onUseSkillOn?: (skill: string, unitId: string) => void;
+  /** What a word chosen in a token's menu is sent as, exactly as if it were typed. */
   onCommand?: (command: string) => void;
 }
 
@@ -45,42 +59,46 @@ interface DragState {
 const DRAG_SLACK_PX = 6;
 /** A touch held this long is a drag, not a scroll. */
 const TOUCH_HOLD_MS = 150;
-/** How long a blow's number stays in the air. */
-const FLOAT_MS = 950;
-
-interface Float {
-  id: string;
-  amount: number;
-  key: number;
-}
 
 /**
  * The 10x12 tactical grid, shown while a fight runs. Units sit on a token layer
  * above the squares, so a step slides instead of jumping; a tap on a foe opens
- * the words you can use on it, and a drag still carries a unit to a lit square.
+ * the words you can use on it, a tap on a friend opens what you can do for them,
+ * and a drag carries a unit to a square it can reach.
  */
 export function BattlefieldOverlay({
   world,
   state,
   mobs,
+  fxMobs,
+  party = [],
+  lastHeal,
+  combatBeatMs,
+  soundEnabled,
+  supportSkills = [],
   selectedUnitId = PLAYER_UNIT,
   aimingSkill,
   onSelectUnit,
   onMoveUnit,
   onSelectTarget,
+  onUseSkillOn,
   onCommand,
 }: BattlefieldOverlayProps) {
   const bf = state.battlefield;
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
-  const [menu, setMenu] = useState<{ mobId: MobId; col: number; row: number } | null>(null);
-  const [hits, setHits] = useState<Record<string, number>>({});
-  const [floats, setFloats] = useState<Float[]>([]);
-  const seenHp = useRef<Record<string, number>>({});
-  const seq = useRef(0);
+  const [menu, setMenu] = useState<{ unitId: string; col: number; row: number } | null>(null);
   /** A drag ends with a click on the same token, which must not also open its menu. */
   const swallowClick = useRef(false);
+
+  const blows = useCombatFx({
+    mobs: fxMobs ?? [],
+    party,
+    lastHeal,
+    beatMs: combatBeatMs,
+    soundEnabled,
+  });
 
   const holdDrag = (next: DragState | null) => {
     dragRef.current = next;
@@ -98,10 +116,10 @@ export function BattlefieldOverlay({
   const canControlActive = Boolean(bf && isUnitPlayerControlled(bf, activeUnitId));
 
   // Read afresh every render: a new weapon, a step or a beat all change what is legal.
-  const weaponRange: WeaponRangeType = classifyWeaponRange(
-    equippedItem(world, state.character, 'weapon'),
-  );
+  const weaponRange: WeaponRangeType = classifyWeaponRange(equippedItem(world, state.character, 'weapon'));
   const legalMoves = bf && canControlActive ? getLegalMoveSquares(bf, activeUnitId, livingIds) : [];
+  // Squares light only while a unit is lifted; the board stays quiet the rest of the time.
+  const showMoves = Boolean(drag);
   const reachable: string[] = [];
   if (bf && activePos) {
     for (const mob of mobs) {
@@ -109,34 +127,6 @@ export function BattlefieldOverlay({
       if (canReachTarget(bf, activeUnitId, mob.id, weaponRange)) reachable.push(mob.id);
     }
   }
-
-  // Every blow that lands leaves a number in the air and a shake on the one that took it.
-  useEffect(() => {
-    const now: Record<string, number> = { [PLAYER_UNIT]: state.character.hp.current };
-    for (const mob of mobs) now[mob.id] = mob.state.hp;
-    const fresh: Float[] = [];
-    for (const [id, hp] of Object.entries(now)) {
-      const before = seenHp.current[id];
-      if (before !== undefined && hp < before) fresh.push({ id, amount: before - hp, key: ++seq.current });
-    }
-    seenHp.current = now;
-    if (fresh.length === 0) return;
-    setFloats((held) => [...held, ...fresh]);
-    setHits((held) => {
-      const next = { ...held };
-      for (const each of fresh) next[each.id] = each.key;
-      return next;
-    });
-    const timer = setTimeout(() => {
-      setFloats((held) => held.filter((each) => !fresh.some((gone) => gone.key === each.key)));
-      setHits((held) => {
-        const next = { ...held };
-        for (const each of fresh) if (next[each.id] === each.key) delete next[each.id];
-        return next;
-      });
-    }, FLOAT_MS);
-    return () => clearTimeout(timer);
-  }, [state, mobs]);
 
   useEffect(() => {
     if (!menu) return;
@@ -228,7 +218,7 @@ export function BattlefieldOverlay({
       if (canUseRoyalSkill(bf, PLAYER_UNIT, aimingSkill, current.unitId)) onSelectTarget?.(current.unitId);
       return;
     }
-    setMenu({ mobId: current.unitId, col: unit.col, row: unit.row });
+    setMenu({ unitId: current.unitId, col: unit.col, row: unit.row });
   };
 
   const cancelDrag = () => holdDrag(null);
@@ -263,43 +253,106 @@ export function BattlefieldOverlay({
           className={[
             'battlefield__cell',
             legalMove ? 'is-legal-move' : '',
+            legalMove && showMoves ? 'is-lit' : '',
             dropHere ? 'is-drop' : '',
             marked ? 'is-marked' : '',
           ]
             .filter(Boolean)
             .join(' ')}
-          onClick={legalMove ? () => tapCell(coord) : undefined}
+          onClick={legalMove && showMoves ? () => tapCell(coord) : undefined}
         >
-          {legalMove ? <span className="battlefield__dot" aria-hidden="true" /> : null}
+          {legalMove && showMoves ? <span className="battlefield__dot" aria-hidden="true" /> : null}
         </button>,
       );
     }
   }
 
+  const fxClasses = (key: string): string => {
+    const mine = blows.fx.filter((item) => item.key === key);
+    if (mine.length === 0) return '';
+    return [
+      mine.some((item) => item.kind === 'attacker') ? 'being--attacking' : '',
+      mine.some((item) => item.kind === 'slash-player' || item.kind === 'slash-foe') ? 'being--hit' : '',
+      mine.some((item) => item.kind === 'heal') ? 'being--healed' : '',
+      mine.some((item) => item.kind === 'buff') ? 'being--buffed' : '',
+      mine.some((item) => item.kind === 'debuff') ? 'being--debuffed' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+  };
+
+  const renderSlash = (key: string) => {
+    const slashes = blows.fx.filter(
+      (item) => item.key === key && (item.kind === 'slash-player' || item.kind === 'slash-foe'),
+    );
+    if (slashes.length === 0) return null;
+    const latest = slashes[slashes.length - 1] as HitFx;
+    return (
+      <span
+        key={latest.id}
+        className={`being__slash ${latest.kind === 'slash-foe' ? 'being__slash--foe' : 'being__slash--player'}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path className="being__slash-arc" d="M 14 84 Q 48 46 86 14" fill="none" strokeWidth="7" strokeLinecap="round" />
+          <path className="being__slash-core" d="M 16 82 Q 49 47 84 16" fill="none" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      </span>
+    );
+  };
+
+  const renderPops = (key: string) => {
+    const mine = blows.pops.filter((pop) => pop.key === key);
+    if (mine.length === 0) return null;
+    return (
+      <span className="being__pops" aria-hidden="true">
+        {mine.map((pop) => (
+          <span
+            key={pop.id}
+            className={`being__pop being__pop--${pop.kind}${pop.heavy ? ' being__pop--heavy' : ''}`}
+            style={{ top: `${18 + pop.offset * 18}%` }}
+          >
+            {pop.kind === 'harm' && (
+              <svg className="being__splat" viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,2 39,17 56,10 47,25 62,32 47,39 56,54 39,47 32,62 25,47 8,54 17,39 2,32 17,25 8,10 25,17" />
+              </svg>
+            )}
+            {pop.kind === 'heal' && (
+              <svg className="being__heart" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 58 C29 55 6 40 6 22 C6 12 14 6 22 6 C27 6 30.5 8.8 32 12 C33.5 8.8 37 6 42 6 C50 6 58 12 58 22 C58 40 35 55 32 58 Z" />
+              </svg>
+            )}
+            <span className="being__pop-text">{pop.text}</span>
+          </span>
+        ))}
+      </span>
+    );
+  };
+
   const tokens = Object.values(bf.units)
     .filter((unit) => unit.side === 'player' || Boolean(mobs.find((mob) => mob.id === unit.id)?.state.alive))
     .map((unit) => {
-      const isPlayer = unit.side === 'player';
-      const mob = isPlayer ? undefined : mobs.find((each) => each.id === unit.id);
+      const isPlayer = unit.id === PLAYER_UNIT;
+      const isFriend = unit.side === 'player';
+      const mob = isFriend ? undefined : mobs.find((each) => each.id === unit.id);
       const name = isPlayer ? state.character.name : (mob?.def.name ?? unit.id);
       const share = mob ? Math.max(0, Math.min(1, mob.state.hp / Math.max(1, mob.def.hp))) : 1;
-      const note = isPlayer ? undefined : rangeNote(unit.id);
+      const note = isFriend ? undefined : rangeNote(unit.id);
       const isActive = unit.id === activeUnitId;
-      const reachableHere = !isPlayer && reachable.includes(unit.id);
-      const hit = hits[unit.id];
-      const open = menu?.mobId === unit.id;
+      const reachableHere = !isFriend && reachable.includes(unit.id);
+      const open = menu?.unitId === unit.id;
       return (
         <div
           key={unit.id}
           className={[
             'battlefield__token',
-            isPlayer ? 'is-player' : 'is-foe',
+            isFriend ? 'is-player' : 'is-foe',
             isActive ? 'is-selected' : '',
             reachableHere ? 'is-reachable' : '',
             note ? 'is-out-of-range' : '',
-            hit ? 'is-hit' : '',
             open ? 'is-open' : '',
             unit.id === state.combatTarget ? 'is-marked' : '',
+            fxClasses(unit.id),
           ]
             .filter(Boolean)
             .join(' ')}
@@ -321,7 +374,7 @@ export function BattlefieldOverlay({
             if (event.key !== 'Enter' && event.key !== ' ') return;
             event.preventDefault();
             if (isPlayer) onSelectUnit?.(unit.id);
-            else setMenu({ mobId: unit.id, col: unit.col, row: unit.row });
+            else setMenu({ unitId: unit.id, col: unit.col, row: unit.row });
           }}
           onClick={(event) => {
             event.stopPropagation();
@@ -330,34 +383,33 @@ export function BattlefieldOverlay({
               return;
             }
             if (isPlayer) return;
-            setMenu({ mobId: unit.id, col: unit.col, row: unit.row });
+            setMenu({ unitId: unit.id, col: unit.col, row: unit.row });
           }}
           onContextMenu={(event) => {
             event.preventDefault();
             if (isPlayer) return;
-            setMenu({ mobId: unit.id, col: unit.col, row: unit.row });
+            setMenu({ unitId: unit.id, col: unit.col, row: unit.row });
           }}
         >
           <Portrait
-            of={isPlayer ? 'people' : 'mobs'}
-            id={isPlayer ? state.character.portrait || state.character.name : unit.id}
+            of={isFriend ? 'people' : 'mobs'}
+            id={isFriend ? (isPlayer ? state.character.portrait || state.character.name : unit.id) : unit.id}
             name={name}
           />
-          {!isPlayer && <span className="battlefield__pip" style={{ '--share': share } as CSSProperties} />}
-          {floats
-            .filter((each) => each.id === unit.id)
-            .map((each) => (
-              <span key={each.key} className="battlefield__float">
-                −{each.amount}
-              </span>
-            ))}
+          {mob && <span className="battlefield__pip" style={{ '--share': share } as CSSProperties} />}
+          {renderSlash(unit.id)}
+          {renderPops(unit.id)}
         </div>
       );
     });
 
-  const chosen = menu ? mobs.find((mob) => mob.id === menu.mobId) : undefined;
+  const chosen = menu ? mobs.find((mob) => mob.id === menu.unitId) : undefined;
+  const chosenFriend = menu ? bf.units[menu.unitId] : undefined;
   const chosenNote = chosen ? rangeNote(chosen.id) : undefined;
   const canStrike = Boolean(chosen && !chosenNote);
+  const friendSkills = chosenFriend
+    ? supportSkills.filter((skill) => canUseRoyalSkill(bf, PLAYER_UNIT, skill, chosenFriend.id))
+    : [];
   const move = activePos?.move ?? 0;
 
   return (
@@ -370,22 +422,22 @@ export function BattlefieldOverlay({
           ))}
           {move === 0 && <span className="battlefield__move-none">spent</span>}
         </span>
-        <span className="battlefield__reach">
-          {aimingSkill ? `Aiming ${aimingSkill}` : `Reach ${weaponRange}`}
-        </span>
+        <span className="battlefield__reach">{aimingSkill ? `Aiming ${aimingSkill}` : `Reach ${weaponRange}`}</span>
       </div>
       <div className="battlefield__frame">
-        <div
-          className="battlefield__grid"
-          ref={gridRef}
-          style={{
-            gridTemplateColumns: `repeat(${bf.cols}, 1fr)`,
-            gridTemplateRows: `repeat(${bf.rows}, 1fr)`,
-          }}
-        >
-          {cells}
+        <div className="battlefield__board" style={{ aspectRatio: `${bf.cols} / ${bf.rows}` }}>
+          <div
+            className="battlefield__grid"
+            ref={gridRef}
+            style={{
+              gridTemplateColumns: `repeat(${bf.cols}, 1fr)`,
+              gridTemplateRows: `repeat(${bf.rows}, 1fr)`,
+            }}
+          >
+            {cells}
+          </div>
+          <div className="battlefield__tokens">{tokens}</div>
         </div>
-        <div className="battlefield__tokens">{tokens}</div>
       </div>
       {menu && chosen && (
         <div
@@ -438,6 +490,50 @@ export function BattlefieldOverlay({
             <b>Consider</b>
             <span>size it up</span>
           </button>
+        </div>
+      )}
+      {menu && chosenFriend && (
+        <div
+          className="battlefield__menu"
+          role="menu"
+          aria-label={`What to do for ${chosenFriend.id}`}
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <p className="battlefield__menu-name">
+            {chosenFriend.id}
+            <span>on your side</span>
+          </p>
+          {friendSkills.length === 0 && <p className="battlefield__menu-empty">No support skill reaches them.</p>}
+          {friendSkills.map((skill) => (
+            <button
+              key={skill}
+              type="button"
+              role="menuitem"
+              className="battlefield__menu-item is-lead"
+              onClick={() => {
+                setMenu(null);
+                onUseSkillOn?.(skill, chosenFriend.id);
+              }}
+            >
+              <b>{skill}</b>
+              <span>{getRoyalSkillSpec(skill)?.range === 'support-all' ? 'the whole group' : 'them'}</span>
+            </button>
+          ))}
+          {chosenFriend.id !== activeUnitId && (
+            <button
+              type="button"
+              role="menuitem"
+              className="battlefield__menu-item"
+              onClick={() => {
+                setMenu(null);
+                onSelectUnit?.(chosenFriend.id);
+              }}
+            >
+              <b>Take the lead</b>
+              <span>give them the next order</span>
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -211,6 +211,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const spirit = Math.floor(playerSpirit(state));
   const location = getLocation(world, state.locationId);
   const fighting = inCombat(world, state);
+  // A foe can still be listed for a beat after the board is cleared, so the picture
+  // only gives way to the grid while there is a grid to show.
+  const boardUp = fighting && Boolean(state.battlefield);
   // Auto-minimize the translucent overlay map back into the sidebar when combat starts.
   useEffect(() => {
     if (fighting && radarOverlay) setRadarOverlay(false);
@@ -222,6 +225,43 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   );
   // The log array is mutated in place, so filter on every render rather than memoise.
   const combatLog = log.filter((entry) => entry.combat);
+
+  /** The room's foes, as the picture and the blows drawn on the board both read them. */
+  const artMobs = mobs.map((mob) => {
+    const nowBeat = beatNow(state);
+    const mobStatuses: StatusPill[] = Object.entries(mob.state.tags ?? {})
+      .filter(([name, tag]) => name !== 'scythed' && tag.until >= nowBeat)
+      .map(([name, tag]) => ({
+        label: `${name[0]!.toUpperCase()}${name.slice(1)}${tag.stacks > 1 ? ` \u00d7${tag.stacks}` : ''}`,
+        tone: 'bad' as const,
+        title: `${name}${tag.stacks > 1 ? ` \u00d7${tag.stacks}` : ''} (${tag.until - nowBeat + 1}b left)`,
+      }));
+    return {
+      id: mob.id,
+      name: mob.def.name,
+      shortName: mob.def.shortName,
+      hp: mob.state.hp,
+      maxHp: scaled(mob.def, mob.state.players).hp,
+      rank: mob.def.rank,
+      telegraph: fighting ? peekMobSkill(state, mob.def, mob.state) : undefined,
+      target: fighting ? (mob.state.target ?? character.name) : undefined,
+      statuses: mobStatuses,
+    };
+  });
+
+  /** The latest heal on the player, so it still pops when a mob hits on the same beat. */
+  const lastHeal = (() => {
+    if (!fighting) return null;
+    for (let i = combatLog.length - 1; i >= Math.max(0, combatLog.length - 6); i -= 1) {
+      const entry = combatLog[i]!;
+      const m = /(?:heals you for (\d+)|gives you (\d+) health|You recover (\d+)|Healed \+(\d+) HP)/i.exec(entry.text);
+      const amount = m ? Number(m[1] ?? m[2] ?? m[3] ?? m[4]) : 0;
+      if (amount > 0 && (entry.tone === 'aid' || entry.tone === 'skill')) {
+        return { id: entry.id, amount };
+      }
+    }
+    return null;
+  })();
   const objects = useMemo(
     () => visibleObjects(world, state, state.locationId),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1261,6 +1301,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           className="game__story"
           style={artHeight !== null ? ({ '--art-height': `${artHeight}px` } as CSSProperties) : undefined}
         >
+          {!boardUp && (
+            <>
           <DockablePanel
             id="room"
             title="Room Scene"
@@ -1272,27 +1314,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             <LocationArt
               locationId={state.locationId}
               locationName={location.name}
-              mobs={mobs.map((mob) => {
-                const nowBeat = beatNow(state);
-                const mobStatuses: StatusPill[] = Object.entries(mob.state.tags ?? {})
-                  .filter(([name, tag]) => name !== 'scythed' && tag.until >= nowBeat)
-                  .map(([name, tag]) => ({
-                    label: `${name[0]!.toUpperCase()}${name.slice(1)}${tag.stacks > 1 ? ` ×${tag.stacks}` : ''}`,
-                    tone: 'bad' as const,
-                    title: `${name}${tag.stacks > 1 ? ` ×${tag.stacks}` : ''} (${tag.until - nowBeat + 1}b left)`,
-                  }));
-                return {
-                  id: mob.id,
-                  name: mob.def.name,
-                  shortName: mob.def.shortName,
-                  hp: mob.state.hp,
-                  maxHp: scaled(mob.def, mob.state.players).hp,
-                  rank: mob.def.rank,
-                  telegraph: fighting ? peekMobSkill(state, mob.def, mob.state) : undefined,
-                  target: fighting ? (mob.state.target ?? character.name) : undefined,
-                  statuses: mobStatuses,
-                };
-              })}
+              mobs={artMobs}
               combat={fighting}
               targetId={state.combatTarget}
               onMob={handleMobClick}
@@ -1316,20 +1338,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               pickUp={itemDrag.pickUp}
               wasDragged={itemDrag.wasDragged}
               onHoverItem={setHoverItem}
-              lastHeal={(() => {
-                if (!fighting) return null;
-                for (let i = combatLog.length - 1; i >= Math.max(0, combatLog.length - 6); i -= 1) {
-                  const entry = combatLog[i]!;
-                  const m =
-                    /(?:heals you for (\d+)|gives you (\d+) health|You recover (\d+)|Healed \+(\d+) HP)/i.exec(entry.text);
-                  const amount = m ? Number(m[1] ?? m[2] ?? m[3] ?? m[4]) : 0;
-                  if (amount > 0 && (entry.tone === 'aid' || entry.tone === 'skill')) {
-                    return { id: entry.id, amount };
-                  }
-                }
-                return null;
-              })()}
-              combatBeatMs={combatBeatMs}
               combatSummary={!fighting && !deathNotice ? combatSummary : null}
               soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
               onDismissCombatSummary={() => setCombatSummary(null)}
@@ -1385,8 +1393,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             }}
           />
 
+            </>
+          )}
+
           {/* Navigation exits bar + Altar Offer All + Corpse compass right between the room picture and command panel */}
-          {!fighting && (
+          {!boardUp && (
             <div className="game__exits-strip">
               <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />
               <div className="game__exits-extras">
@@ -1454,6 +1465,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   onHoverItem={setHoverItem}
                   combatBeatMs={combatBeatMs}
                   nextCombatAt={nextCombatAt}
+                  fxMobs={artMobs}
+                  party={party}
+                  lastHeal={lastHeal}
+                  soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
+                  onUseSkillOn={(skill, unitId) => useSkillOn(skill, unitId)}
                   disabled={state.gameOver}
                 />
               </div>

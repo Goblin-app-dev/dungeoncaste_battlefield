@@ -1157,14 +1157,15 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   gap: 0.45rem;
+  min-height: 0;
   padding: 0.55rem 0.75rem;
   background: var(--page);
   border: var(--edge) solid var(--rule);
   border-radius: var(--radius);
   max-width: 100%;
-  overflow: visible;
+  overflow-y: auto;
 }
 
 .action-panel--explore {
@@ -9852,10 +9853,13 @@ button.item-name {
 /* Tactical battlefield: ten columns by twelve rows, the player on the left wall.
    Units sit on their own layer over the squares so a step can slide. */
 .battlefield {
+  position: relative;
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 0.4rem;
   width: 100%;
+  min-height: 9rem;
   padding: 0.25rem 0;
 }
 
@@ -9902,12 +9906,28 @@ button.item-name {
 
 .battlefield__frame {
   position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
   width: 100%;
+  min-height: 0;
+}
+
+/* The board keeps its ten-by-twelve shape and takes its size from the height on offer,
+   so a wide screen widens the squares rather than pushing the bars out of sight. */
+.battlefield__board {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
 }
 
 .battlefield__grid {
+  position: absolute;
+  inset: 0;
   display: grid;
-  width: 100%;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--ink) 88%, var(--page-raised));
@@ -9918,7 +9938,6 @@ button.item-name {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
   padding: 0;
   border: 0;
   background: color-mix(in srgb, var(--page-raised) 45%, var(--ink));
@@ -9929,12 +9948,14 @@ button.item-name {
   cursor: default;
 }
 
-/* Where the unit in hand may step this beat. */
+/* Where the unit in hand may step this beat: lit only while it is lifted. */
 .battlefield__cell.is-legal-move {
-  background: color-mix(in srgb, var(--signal-wash) 60%, var(--ink));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent);
   cursor: pointer;
+}
+
+.battlefield__cell.is-lit {
+  background: color-mix(in srgb, var(--signal-wash) 60%, var(--ink));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent);
 }
 
 .battlefield__dot {
@@ -10050,81 +10071,29 @@ button.item-name {
   transition: width 220ms ease-out;
 }
 
-/* A blow's worth of damage, rising off the one that took it. */
-.battlefield__float {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  font-family: var(--font-machine);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--blood);
-  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
-  pointer-events: none;
-  animation: battlefield-float 950ms ease-out forwards;
+/* A foe that swings lunges west, at the player who stands on that wall. */
+.battlefield__token.is-foe.being--attacking {
+  animation: being-lunge-left 420ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
-.battlefield__token.is-hit {
-  animation: battlefield-hit 420ms ease-out;
+.battlefield__token.being--attacking .portrait {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--gold) 65%, transparent),
+    0 0 18px color-mix(in srgb, var(--gold) 55%, transparent);
 }
 
-.battlefield__token.is-hit .portrait {
-  animation: battlefield-flash 420ms ease-out;
-}
 
-@keyframes battlefield-hit {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
 
-  22% {
-    transform: translateX(-3px);
-  }
-
-  46% {
-    transform: translateX(3px);
-  }
-
-  70% {
-    transform: translateX(-2px);
-  }
-}
-
-@keyframes battlefield-flash {
-  0% {
-    filter: brightness(2.1) saturate(0.4);
-  }
-
-  100% {
-    filter: none;
-  }
-}
-
-@keyframes battlefield-float {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 0) scale(0.7);
-  }
-
-  18% {
-    opacity: 1;
-    transform: translate(-50%, -12px) scale(1.06);
-  }
-
-  70% {
-    opacity: 1;
-    transform: translate(-50%, -24px) scale(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -34px) scale(0.95);
-  }
-}
 
 /* What a tap on a foe offers: the words that can be said about it. */
+/* The menu floats over the board's lower edge, so opening it never moves a square. */
 .battlefield__menu {
+  position: absolute;
+  left: 50%;
+  bottom: 0.4rem;
+  z-index: 20;
+  width: min(24rem, 94%);
+  transform: translateX(-50%);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.35rem;
@@ -10134,6 +10103,14 @@ button.item-name {
   background: var(--glass-bar);
   box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
   animation: battlefield-menu-in 140ms ease-out;
+}
+
+.battlefield__menu-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.74rem;
+  color: var(--text-faint);
 }
 
 .battlefield__menu-name {
