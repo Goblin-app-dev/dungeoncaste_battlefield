@@ -105,6 +105,18 @@ Remaining gaps, in priority order:
      the room has. `BattlefieldState.entry` and the `entry` argument of `ensureBattlefield` are gone;
      `PLAYER_WALL`/`MONSTER_WALL` are constants in `src/engine/battlefield.ts`. Deriving the side from
      the way walked is on `battlefield-entry-side` (PR #4, closed) if it is ever wanted again.
+   - **What that branch would have cost, kept for the record.** The
+     side is not data, it is where the player walked in from: `arrivalSide` reads the way used
+     (north leaves you at the south door), `arrivedFrom` keeps it on the state, and
+     `ensureBattlefield` starts the fight there. 269 of the 316 exits are plain compass labels;
+     stairs, diagonals, portals, recalls, journeys and waking after death clear the side and fall
+     back to the west edge rather than carry a stale one. It works, and each fixed side passes the
+     journey gate — but the mixed run moves the balance bot: seed 3 reaches level 19 in 12,000
+     commands where `main` reaches exactly 20 (zero margin), seed 6 drops from 20 to 17, and deaths
+     rise 1.3–2× over six seeds. On an 8×5 grid a north or south entry starts the fight four squares
+     away instead of seven, which is a real difficulty change and the owner's decision. Its
+     arrival bookkeeping (`arrivalSide`, `arrivedFrom`) is merged and inert: no placement reads
+     it, and `grid` only names the door the player came in by.
    Still open: nothing draws the plate yet — `BattlefieldOverlay` could use `battlefield.terrain`
    for its background once the art exists.
 4. **Field size is 10×12 — width costs the player, depth does not.** Measured with the journey bot

@@ -324,8 +324,8 @@ export interface BattlefieldUnit {
 }
 
 /**
- * The tactical grid a fight is fought on: 8 columns by 5 rows, with the player
- * the player against the left wall and the monsters against the right.
+ * The tactical grid a fight is fought on: 10 columns by 12 rows, with the player
+ * against the left wall and the monsters against the right.
  */
 export interface BattlefieldState {
   cols: number;
@@ -627,6 +627,8 @@ export interface GameState {
   turn: number;
   character: Character;
   locationId: LocationId;
+  /** The side of the room the player last walked in from, which a fight starts from. */
+  arrivedFrom?: EntrySide;
   /** Mutable object state keyed by object id. */
   objectStates: Record<ObjectId, ObjectState>;
   /** Mutable mob state keyed by mob id. */
