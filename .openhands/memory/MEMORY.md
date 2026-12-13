@@ -44,6 +44,10 @@
 - Admin (operator) has beat pacing, announce, kick/ban, backups — no mob spawning, so a
   longer-lived board needs a tougher foe further in.
 
+- **Field is 10x6** (cut from 10x12 on 2026-12-13 so a landscape phone gets 32px squares instead of 10px). Width stays 10 because width costs the player; the journey bot gives identical levels/deaths at 6 and 8 rows.
+- **`server/start.mjs` runs the engine**: after editing src/engine, restart the realm process or the browser keeps showing old behaviour. The PWA also caches the bundle — bypass the service worker in any CDP harness.
+- Board sizing uses `container-type: size` + `min(100cqw, 100cqh*cols/rows)` so cells stay square.
+
 ## Environment quirks
 - The realm is usually already running on 12002 (a restart fails with EADDRINUSE); it serves `dist/`
   live, so `npm run build` is enough to publish a change. Check `curl 127.0.0.1:12001/` for the asset
