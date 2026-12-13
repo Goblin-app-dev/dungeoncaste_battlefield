@@ -6,7 +6,9 @@ import { slipIn } from '../src/engine/notice';
 import { hostileMobs, inCombat, mobsHere, RESPAWN_TURNS } from '../src/engine/combat';
 import { mendMob, mendPlayer } from '../src/engine/recovery';
 import { mobIdsIn, wanderStep } from '../src/engine/din';
-import { clearBattlefield, isUnitPlayerControlled, moveUnit as applyGridMove } from '../src/engine/battlefield';
+import { Fields } from './field';
+import { PLAYER_UNIT } from '../src/engine/battlefield';
+import { closeBoard, isUnitPlayerControlled, moveUnit as applyGridMove } from '../src/engine/battlefield';
 import { SyntheticManager } from './synthetics';
 import { joinList } from '../src/engine/describe';
 import {
@@ -203,6 +205,7 @@ export class Realm {
   private readonly away = new Map<string, PlayerFile>();
   private mobs: Record<MobId, MobState>;
   private ground: Record<LocationId, InventoryEntry[]> = {};
+  private fields = new Fields();
   private readonly doors: Record<ObjectId, Door> = {};
   /** The rooms on either side of each door, and how long since anyone was in one. */
   private readonly doorways: Record<ObjectId, { rooms: Set<LocationId>; empty: number }> = {};
@@ -377,10 +380,18 @@ export class Realm {
   moveUnit(player: Player, unitId: string, col: number, row: number): void {
     const { state } = player;
     if (!state.battlefield || !isUnitPlayerControlled(state.battlefield, unitId)) return;
+    const others = this.fightersWith(player, state.locationId);
+    // Another player walks for themselves; only a recruited helper takes your lead.
+    const helper = unitId === PLAYER_UNIT ? undefined : others.find((other) => other.name === unitId && other.bot);
+    if (unitId !== PLAYER_UNIT && !helper) return;
+    this.fields.seat(player, others);
     if (!applyGridMove(state, unitId, col, row)) {
       this.tell(player, 'You cannot move there.', 'system');
       return;
     }
+    const theirs = helper?.state.battlefield?.units[PLAYER_UNIT];
+    if (theirs) Object.assign(theirs, { col, row });
+    this.shareField(player, state.locationId, true);
     player.dirty = true;
   }
 
@@ -389,8 +400,9 @@ export class Realm {
    * back, so the last square of a fight does not vanish on the killing blow.
    */
   dismissField(player: Player): void {
-    if (!player.state.battlefield) return;
-    clearBattlefield(player.state);
+    const { closed, taken } = this.act(player, (game) => closeBoard(game.world, game.state));
+    if (!closed) return;
+    if (taken.length > 0) this.tell(player, `You gather up what was left: ${taken.join(', ')}.`, 'system');
     player.dirty = true;
   }
 
@@ -464,11 +476,18 @@ export class Realm {
     const health = new Map(standing.map((id) => [id, this.mobs[id]!.hp]));
 
     state.friends = this.friendsIn(player, from).map((friend) => friend.name);
+    state.boardShared = this.inRoom(from).some((other) => other !== player && !other.bot && Boolean(other.state.battlefield));
     this.lend(state);
+    const hadBoard = state.battlefield;
+    if (hadBoard) {
+      this.fields.takeUp(from, hadBoard);
+      this.fields.seat(player, this.fightersWith(player, from));
+    }
     const { paused, book } = this.records;
     const result = run({ world: this.world, state, keeper: player.keeper, ...(paused || player.bot ? {} : { records: book }) });
     if (player.bot) this.synthetics.tidy(player);
     this.takeBack(state);
+    this.shareField(player, from, hadBoard !== undefined);
     this.touchRoom(from);
     this.handOutAid(player, from);
 
@@ -501,6 +520,35 @@ export class Realm {
       this.moved(player, from, (state.tally.deaths ?? 0) > deaths);
     }
     return result;
+  }
+
+  /** Everyone else who could be drawn into this player's fight: their group here, and whoever here is fighting. */
+  private fightersWith(player: Player, room: LocationId): Player[] {
+    return this.inRoom(room).filter(
+      (other) => other !== player && (player.party?.has(other) || this.fighting(other)),
+    );
+  }
+
+  /** After somebody acts: the monsters stay where they went, and every board in the room is brought up to date. */
+  private shareField(player: Player, from: LocationId, hadBoard: boolean): void {
+    const { state } = player;
+    const room = state.locationId;
+    const board = state.battlefield;
+    if (board) {
+      // A board made just now takes the room's monsters as they already stand.
+      if (!hadBoard) this.fields.takeUp(room, board);
+      const others = this.fightersWith(player, room);
+      this.fields.makeRoom(player, others);
+      this.fields.putDown(room, board);
+    }
+    for (const where of new Set([from, room])) {
+      for (const each of this.inRoom(where)) {
+        if (!each.state.battlefield) continue;
+        this.fields.takeUp(where, each.state.battlefield);
+        this.fields.seat(each, this.fightersWith(each, where));
+        each.dirty = true;
+      }
+    }
   }
 
   private friendsIn(player: Player, room: LocationId): Player[] {

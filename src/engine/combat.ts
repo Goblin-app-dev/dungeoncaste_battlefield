@@ -703,7 +703,11 @@ function swing(state: GameState, chance: number): 'miss' | 'hit' | 'critical' {
 export function autoStrike(world: World, state: GameState, skill?: ActiveSkill): ActionOutcome {
   const target = strikeTarget(world, state);
   if (!target) return { tier: 'neutral', text: 'There is nothing left to fight.' };
-  return strikeMob(world, state, target.id, skill);
+  // Beside others a monster may stand with one of them, so the automatic blow walks over to it.
+  const beside = Object.values(state.battlefield?.units ?? {}).some(
+    (unit) => unit.side === 'player' && unit.id !== PLAYER_UNIT,
+  );
+  return beside && !skill ? closeAndStrike(world, state, target.id) : strikeMob(world, state, target.id, skill);
 }
 
 function strikeTarget(world: World, state: GameState): LiveMob | undefined {

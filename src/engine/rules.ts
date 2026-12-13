@@ -40,7 +40,7 @@ import type { Difficulty } from '../models/difficulty';
 import { unspentText } from './train';
 import { log } from './state';
 import { mobsHere } from './combat';
-import { arrivalSide, beginBattlefield, clearBattlefield } from './battlefield';
+import { arrivalSide, beginBattlefield, clearBattlefield, collectLoot } from './battlefield';
 import { din, dinChance } from './din';
 import { template } from './text';
 
@@ -338,6 +338,9 @@ export function applyEffects(
       }
       case 'move': {
         const destination = getLocation(world, effect.to);
+        // Walking out, or being dragged out, shuts the grid and gathers what is on it.
+        const taken = state.character.hp.current > 0 ? collectLoot(world, state) : [];
+        if (taken.length > 0) report.messages.push(`You gather up what was left: ${taken.join(', ')}.`);
         state.locationId = effect.to;
         clearBattlefield(state);
         // A move with no way told (a recall, a journey, a portal) leaves the

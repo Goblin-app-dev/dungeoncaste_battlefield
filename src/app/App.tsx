@@ -15,7 +15,7 @@ import { useMenuTrigger, type MenuPoint } from '../components/useMenuTrigger';
 import { useDragSize } from '../components/useDragSize';
 import { menuFor, type MenuEntry, type MenuWho } from '../engine/menu';
 import { CardPopup } from '../components/CardPopup';
-import type { CombatSummary } from '../components/CombatEndBanner';
+import { CombatEndBanner, type CombatSummary } from '../components/CombatEndBanner';
 import { DeathModal, type DeathNotice } from '../components/DeathModal';
 import { LevelUpModal, type LevelUpCelebration } from '../components/LevelUpModal';
 import { TipPopup, useSeenTips } from '../components/TipPopup';
@@ -229,9 +229,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const spirit = Math.floor(playerSpirit(state));
   const location = getLocation(world, state.locationId);
   const fighting = inCombat(world, state);
-  // A foe can still be listed for a beat after the board is cleared, so the picture
-  // only gives way to the grid while there is a grid to show.
-  const boardUp = fighting && Boolean(state.battlefield);
+  // The grid keeps the picture's place from the first blow until it is shut or left.
+  const boardUp = Boolean(state.battlefield);
   // Auto-minimize the translucent overlay map back into the sidebar when combat starts.
   useEffect(() => {
     if (fighting && radarOverlay) setRadarOverlay(false);
@@ -1433,7 +1432,17 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           )}
 
           {/* Navigation exits bar + Altar Offer All + Corpse compass right between the room picture and command panel */}
-          {!boardUp && (
+          {boardUp && !fighting && combatSummary && !deathNotice && (
+            <div className="game__board-banner">
+              <CombatEndBanner
+                summary={combatSummary}
+                soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
+                onDismiss={() => setCombatSummary(null)}
+              />
+            </div>
+          )}
+
+          {!(boardUp && fighting) && (
             <div className="game__exits-strip">
               <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />
               <div className="game__exits-extras">
@@ -1495,6 +1504,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   onSkill={handleSkill}
                   onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
                   onCloseBattlefield={closeBattlefield}
+                  onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
                   onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
                   leading={leadsGroup}
                   pickUp={itemDrag.pickUp}

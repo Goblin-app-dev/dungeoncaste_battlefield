@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   PLAYER_UNIT,
+  enemiesOnField,
   canReachTarget,
   canUseRoyalSkill,
   classifyWeaponRange,
@@ -13,12 +14,15 @@ import {
   type GridCoord,
   type WeaponRangeType,
 } from '../engine/battlefield';
+import { skillsReady } from '../engine/royalFight';
 import type { LiveMob } from '../engine/combat';
 import { equippedItem } from '../models/character';
 import { plateFor } from '../data/battlefield-terrain';
 import type { GameState, World } from '../models/types';
 import { useCombatFx, type FxFriend, type FxMob, type HitFx } from '../app/useCombatFx';
+import { menuFor } from '../engine/menu';
 import { Portrait } from './Portrait';
+import { ItemIcon } from './Icons';
 
 export interface BattlefieldOverlayProps {
   world: World;
@@ -48,6 +52,8 @@ export interface BattlefieldOverlayProps {
   active?: boolean;
   /** The player shut the grid. It stays shut until a fight opens it again. */
   onClose?: () => void;
+  /** Sends a command for loot dragged off the grid. */
+  onLoot?: (commands: string[]) => void;
 }
 
 interface DragState {
@@ -90,6 +96,7 @@ export function BattlefieldOverlay({
   onCommand,
   active = true,
   onClose,
+  onLoot,
 }: BattlefieldOverlayProps) {
   const bf = state.battlefield;
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -98,6 +105,8 @@ export function BattlefieldOverlay({
   const [menu, setMenu] = useState<{ unitId: string; col: number; row: number } | null>(null);
   /** A drag ends with a click on the same token, which must not also open its menu. */
   const swallowClick = useRef(false);
+  /** A piece of loot under the finger. */
+  const lootRef = useRef<string | null>(null);
 
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
@@ -120,6 +129,10 @@ export function BattlefieldOverlay({
   if (state.character.hp.current > 0) livingIds.push(PLAYER_UNIT);
   for (const mob of mobs) {
     if (mob.state.alive && !mob.state.dormant) livingIds.push(mob.id);
+  }
+
+  for (const unit of Object.values(bf?.units ?? {})) {
+    if (unit.side === 'player' && unit.id !== PLAYER_UNIT) livingIds.push(unit.id);
   }
 
   const activeUnitId = drag?.unitId ?? (bf?.units[selectedUnitId] ? selectedUnitId : PLAYER_UNIT);
@@ -218,7 +231,7 @@ export function BattlefieldOverlay({
       if (dest && !sameCoord(dest, activePos ?? dest)) onMoveUnit?.(current.unitId, dest);
       return;
     }
-    if (bf && isUnitPlayerControlled(bf, current.unitId)) {
+    if (current.unitId === PLAYER_UNIT) {
       onSelectUnit?.(current.unitId);
       return;
     }
@@ -246,6 +259,67 @@ export function BattlefieldOverlay({
   };
 
   if (!bf) return null;
+
+  const held = enemiesOnField(state);
+  const pile = state.ground[state.locationId] ?? [];
+  // Loot lies on the empty squares where the monsters stood.
+  const spots: { col: number; row: number }[] = [];
+  for (let col = bf.cols - 2; col >= 0 && spots.length < pile.length; col -= 1) {
+    for (let row = 1; row < bf.rows && spots.length < pile.length; row += 2) {
+      if (!unitAt(bf, col, row)) spots.push({ col, row });
+    }
+  }
+  const allies = party.slice(1);
+  /** Dropped on your own token it goes in your pack; on an ally, it is theirs. */
+  const give = (itemId: string, ally?: string) => {
+    const name = world.items[itemId]?.name.toLowerCase();
+    if (name) onLoot?.(ally ? [`take ${name}`, `give ${name} to ${ally}`] : [`take ${name}`]);
+  };
+  const dropLoot = (event: React.PointerEvent<HTMLElement>) => {
+    const itemId = lootRef.current;
+    lootRef.current = null;
+    if (!itemId) return;
+    const under = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-loot-to]');
+    const to = under?.dataset.lootTo;
+    if (to !== undefined) give(itemId, to || undefined);
+  };
+  const loot = pile.map((entry, index) => {
+    const item = world.items[entry.itemId];
+    const spot = spots[index];
+    if (!item || !spot) return null;
+    const label = entry.qty > 1 ? `${item.name} x${entry.qty}` : item.name;
+    return (
+      <button
+        key={entry.itemId}
+        type="button"
+        className="battlefield__loot"
+        title={`${label}: drag onto whoever should have it`}
+        aria-label={`Take ${label}`}
+        style={{
+          left: `${(spot.col / bf.cols) * 100}%`,
+          top: `${(spot.row / bf.rows) * 100}%`,
+          width: `${100 / bf.cols}%`,
+          height: `${100 / bf.rows}%`,
+        }}
+        onPointerDown={(event) => {
+          event.preventDefault();
+          event.currentTarget.setPointerCapture?.(event.pointerId);
+          lootRef.current = entry.itemId;
+        }}
+        onPointerUp={dropLoot}
+        onPointerCancel={() => {
+          lootRef.current = null;
+        }}
+        onClick={(event) => {
+          // The keyboard's way of taking it.
+          if (event.detail === 0) give(entry.itemId);
+        }}
+      >
+        <ItemIcon item={item} size={28} />
+        {entry.qty > 1 && <span className="battlefield__loot-qty">{entry.qty}</span>}
+      </button>
+    );
+  });
 
   const cells = [];
   for (let row = 0; row < bf.rows; row += 1) {
@@ -387,6 +461,7 @@ export function BattlefieldOverlay({
           tabIndex={0}
           aria-label={note ? `${name}, ${note}` : name}
           title={note ? `${name} — ${note}` : name}
+          data-loot-to={isPlayer ? '' : isFriend ? unit.id : undefined}
           onPointerDown={(event) => beginDrag(unit.id, event)}
           onPointerMove={moveDrag}
           onPointerUp={endDrag}
@@ -414,7 +489,7 @@ export function BattlefieldOverlay({
         >
           <Portrait
             of={isFriend ? 'people' : 'mobs'}
-            id={isFriend ? (isPlayer ? state.character.portrait || state.character.name : unit.id) : unit.id}
+            id={isPlayer ? state.character.portrait || state.character.name : (unit.portrait ?? unit.id)}
             name={name}
           />
           {mob && <span className="battlefield__pip" style={{ '--share': share } as CSSProperties} />}
@@ -425,7 +500,14 @@ export function BattlefieldOverlay({
     });
 
   const chosen = menu ? mobs.find((mob) => mob.id === menu.unitId) : undefined;
-  const chosenFriend = menu ? bf.units[menu.unitId] : undefined;
+  // Only somebody on your side gets the friend's menu; a monster's token is a unit too.
+  const chosenFriend = menu && bf.units[menu.unitId]?.side === 'player' ? bf.units[menu.unitId] : undefined;
+  // Everything else that can be done to this foe now: skills, aiming, sizing it up.
+  const foeOptions = chosen
+    ? (menuFor(world, state, { kind: 'mob', id: chosen.id })?.entries ?? []).filter(
+        (entry) => entry.command && !entry.command.startsWith('attack '),
+      )
+    : [];
   const chosenNote = chosen ? rangeNote(chosen.id) : undefined;
   const canStrike = Boolean(chosen && !chosenNote);
   const friendSkills = chosenFriend
@@ -482,8 +564,9 @@ export function BattlefieldOverlay({
           <button
             type="button"
             className="win-btn win-btn--close"
-            title="Close the battlefield"
+            title={held ? 'An enemy is still on the battlefield' : 'Close the battlefield'}
             aria-label="Close the battlefield"
+            disabled={held}
             onClick={() => onClose?.()}
           >
             ×
@@ -519,9 +602,21 @@ export function BattlefieldOverlay({
           >
             {cells}
           </div>
-          <div className="battlefield__tokens">{tokens}</div>
+          <div className="battlefield__tokens">
+            {loot}
+            {tokens}
+          </div>
         </div>
       </div>
+      )}
+      {!minimized && pile.length > 0 && allies.length > 0 && (
+        <div className="battlefield__allies" aria-label="Drop loot on an ally to give it to them">
+          {allies.map((ally) => (
+            <span key={ally.name} className="battlefield__ally" data-loot-to={ally.name}>
+              {ally.name}
+            </span>
+          ))}
+        </div>
       )}
       {menu && chosen && !minimized && (
         <div
@@ -556,24 +651,23 @@ export function BattlefieldOverlay({
             <b>Move &amp; attack</b>
             <span>{weaponRange === 'missile' ? 'to a firing square, then shoot' : 'walk in and swing'}</span>
           </button>
-          <button
-            type="button"
-            role="menuitem"
-            className="battlefield__menu-item"
-            onClick={() => say(`aim ${chosen.def.shortName}`)}
-          >
-            <b>Aim</b>
-            <span>keep it as the target</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            className="battlefield__menu-item"
-            onClick={() => say(`consider ${chosen.def.shortName}`)}
-          >
-            <b>Consider</b>
-            <span>size it up</span>
-          </button>
+          {foeOptions.map((entry) => {
+            const skill = skillsReady(state).find((own) => entry.command!.startsWith(`${own.name.toLowerCase()} on `));
+            const short = skill && !canUseRoyalSkill(bf, PLAYER_UNIT, skill.name, chosen.id);
+            return (
+              <button
+                key={entry.command}
+                type="button"
+                role="menuitem"
+                className="battlefield__menu-item"
+                disabled={short}
+                onClick={() => say(entry.command!)}
+              >
+                <b>{entry.label}</b>
+                {short && <span>cannot reach it</span>}
+              </button>
+            );
+          })}
         </div>
       )}
       {menu && chosenFriend && (

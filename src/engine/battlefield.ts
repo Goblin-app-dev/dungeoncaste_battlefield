@@ -1,4 +1,5 @@
-import { attributeValue, equippedItem } from '../models/character';
+import { addItem, attributeValue, equippedItem } from '../models/character';
+import { COINS } from '../models/gear';
 import { STAT_MOST } from '../models/stats';
 import type {
   BattlefieldState,
@@ -259,6 +260,8 @@ export function getMonsterSkillSpec(skillName: string): SkillSpec | undefined {
 
 /** Everyone on the other side of the fight from this unit. */
 function enemiesOf(battlefield: BattlefieldState, unit: BattlefieldUnit): BattlefieldUnit[] {
+  // On one player's board the monsters are fighting that player, not whoever else stands on it.
+  if (unit.side === 'monster') return Object.values(battlefield.units).filter((each) => each.id === PLAYER_UNIT);
   return Object.values(battlefield.units).filter((each) => each.side !== unit.side);
 }
 
@@ -550,7 +553,8 @@ function syncUnits(
   );
   for (const id of Object.keys(battlefield.units)) {
     const unit = battlefield.units[id];
-    if (id === PLAYER_UNIT) continue;
+    // The others fighting here are stood on the board by the server, which also takes them off.
+    if (id === PLAYER_UNIT || unit?.side === 'player') continue;
     // A fallen unit held its square for one beat so the blow that felled it could be seen.
     if (!live.includes(id) || unit?.dying) delete battlefield.units[id];
   }
@@ -636,6 +640,39 @@ export function refreshBeatBattlefield(world: World, state: GameState): Battlefi
 export function removeBattlefieldUnit(state: GameState, id: string): void {
   const unit = state.battlefield?.units[id];
   if (unit) unit.dying = true;
+}
+
+/** A monster still standing on the grid. While there is one, the grid cannot be shut. */
+export function enemiesOnField(state: GameState): boolean {
+  return Object.values(state.battlefield?.units ?? {}).some(
+    (unit) => unit.side === 'monster' && !unit.dying && state.mobs[unit.id]?.alive && !state.mobs[unit.id]?.dormant,
+  );
+}
+
+/**
+ * Whoever is last to leave the grid takes what still lies on it. Returns what was
+ * gathered; nothing while somebody else in the room still has their grid open.
+ */
+export function collectLoot(world: World, state: GameState): string[] {
+  if (!state.battlefield || state.boardShared) return [];
+  const pile = state.ground[state.locationId] ?? [];
+  if (pile.length === 0) return [];
+  delete state.ground[state.locationId];
+  return pile.map((lying) => {
+    const item = world.items[lying.itemId];
+    if (item?.coins) addItem(state.character, COINS, item.coins * lying.qty);
+    else addItem(state.character, lying.itemId, lying.qty);
+    const name = item?.name ?? lying.itemId;
+    return lying.qty > 1 ? `${name} x${lying.qty}` : name;
+  });
+}
+
+/** The player shuts the grid. Refused while an enemy is on it. */
+export function closeBoard(world: World, state: GameState): { closed: boolean; taken: string[] } {
+  if (!state.battlefield || enemiesOnField(state)) return { closed: false, taken: [] };
+  const taken = collectLoot(world, state);
+  clearBattlefield(state);
+  return { closed: true, taken };
 }
 
 /** The fight is over: the grid goes with it. */

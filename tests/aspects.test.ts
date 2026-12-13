@@ -352,7 +352,9 @@ describe('together', () => {
     tether.realm.beat();
     expect(tether.bob.said()).toContain('Ann gives you a Ward.');
     const lance = pair('king of hearts', 0);
-    spaceOut(lance.ann.player.state);
+    // The room's field says where its monsters stand, so here it is Ann who steps back.
+    const { units } = lance.ann.player.state.battlefield!;
+    units[PLAYER_UNIT]!.row = (units[AIMED]!.row + 3) % 6;
     lance.ann.does('sympathetic lance');
     lance.realm.beat();
     expect(lance.bob.said()).toMatch(/Ann gives you \d+ health/);

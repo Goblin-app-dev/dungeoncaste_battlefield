@@ -75,6 +75,8 @@ interface ActionPanelProps {
   onHoverItem?: (hover: HoverItem | null) => void;
   /** The player closed the tactical grid, which then stays closed until a fight opens it again. */
   onCloseBattlefield?: () => void;
+  /** Commands for loot dragged off the grid. */
+  onLoot?: (commands: string[]) => void;
   /** The combat beat length the realm runs (ms). */
   combatBeatMs?: number;
   /** Sets how long every combat round lasts. */
@@ -130,6 +132,7 @@ export function ActionPanel({
   wasDragged: _wasDragged,
   onHoverItem: _onHoverItem,
   onCloseBattlefield,
+  onLoot,
   combatBeatMs = DEFAULT_COMBAT_BEAT_MS,
   onPace,
   nextCombatAt,
@@ -273,6 +276,7 @@ export function ActionPanel({
       combatBeatMs={combatBeatMs}
       soundEnabled={soundEnabled}
       onClose={onCloseBattlefield}
+      onLoot={onLoot}
       onCommand={onCommand}
     />
   ) : null;

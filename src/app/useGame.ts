@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { world } from '../data/world';
 import { beat, createGame, playTurn, type CreateGameOptions, type Game, type TurnResult } from '../engine/game';
-import { clearBattlefield, moveUnit as applyGridMove } from '../engine/battlefield';
+import { closeBoard, moveUnit as applyGridMove } from '../engine/battlefield';
+import { log as logLine } from '../engine/state';
 import type { CharacterOptions } from '../models/character';
 import type { LogEntry } from '../models/types';
 import { createStorage, type StorageAdapter } from '../storage/adapters';
@@ -127,8 +128,10 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
   );
 
   const closeBattlefield = useCallback(() => {
-    if (!gameRef.current!.state.battlefield) return;
-    clearBattlefield(gameRef.current!.state);
+    const { world, state } = gameRef.current!;
+    const { closed, taken } = closeBoard(world, state);
+    if (!closed) return;
+    if (taken.length > 0) logLine(state, 'success', `You gather up what was left: ${taken.join(', ')}.`);
     bump();
     void persist(gameRef.current!);
   }, [persist]);

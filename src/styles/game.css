@@ -10068,7 +10068,7 @@ button.item-name {
   object-fit: fill;
   border-radius: var(--radius);
   filter: invert(1) grayscale(1) brightness(1.05) contrast(0.95);
-  opacity: 0.34;
+  opacity: 0.85;
   pointer-events: none;
   user-select: none;
 }
@@ -10079,7 +10079,7 @@ button.item-name {
   display: grid;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--ink) 45%, transparent);
+  background: transparent;
   overflow: hidden;
 }
 
@@ -10089,12 +10089,12 @@ button.item-name {
   place-items: center;
   padding: 0;
   border: 0;
-  /* A wash of its own per square, so the plate's floor tiles never read as cells. */
-  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  /* Nothing of its own, so the ground shows through; the line round it is barely there. */
+  background: transparent;
   /* Drawn inside the cell so the ten columns keep exact tenths of the width. */
   box-shadow:
-    inset -1px 0 0 var(--rule),
-    inset 0 -1px 0 var(--rule);
+    inset -1px 0 0 color-mix(in srgb, var(--rule) 30%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--rule) 30%, transparent);
   cursor: default;
 }
 
@@ -10123,8 +10123,8 @@ button.item-name {
 /* The foe the log is aimed at keeps a quiet corner mark. */
 .battlefield__cell.is-marked {
   box-shadow:
-    inset -1px 0 0 var(--rule),
-    inset 0 -1px 0 var(--rule),
+    inset -1px 0 0 color-mix(in srgb, var(--rule) 30%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--rule) 30%, transparent),
     inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
@@ -10378,4 +10378,86 @@ button.item-name {
   flex-wrap: wrap;
   min-width: 0;
   max-width: 100%;
+}
+
+/* The grid keeps the size it had in the fight until it is shut. */
+.action-panel--explore .battlefield:not(.battlefield--minimized):not(.battlefield--maximized) {
+  flex: 0 0 auto;
+  height: clamp(15rem, 55vh, 36rem);
+}
+
+.game__board-banner {
+  position: relative;
+  min-height: 9rem;
+}
+
+.battlefield__loot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 2px;
+  border: 1px solid var(--signal);
+  border-radius: 6px;
+  background: var(--signal-wash);
+  color: var(--signal);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.battlefield__loot img,
+.battlefield__loot svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.battlefield__loot-qty {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-family: var(--font-machine);
+  font-size: 0.65rem;
+  color: var(--chalk);
+}
+
+.battlefield__allies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.battlefield__ally {
+  padding: 0.3rem 0.7rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 999px;
+  font-family: var(--font-machine);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.battlefield .win-btn--close:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The pointer passing over the field lights nothing; only a square you can move to or drop on does. */
+.battlefield__cell:not(.is-lit):not(.is-drop):hover,
+.battlefield__cell:not(.is-lit):not(.is-drop):active {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* The plates are drawn with floor tiles of their own, so a second set of lines only muddies them. */
+.battlefield__cell {
+  box-shadow:
+    inset -1px 0 0 color-mix(in srgb, var(--rule) 12%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--rule) 12%, transparent);
+}
+
+.battlefield__token {
+  cursor: pointer;
 }

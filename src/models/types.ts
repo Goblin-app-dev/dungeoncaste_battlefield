@@ -323,6 +323,8 @@ export interface BattlefieldUnit {
   move: number;
   /** Struck down this beat: the square is free, but the token stays to draw the last blow. */
   dying?: boolean;
+  /** Another player or helper on the field: their face. */
+  portrait?: string;
 }
 
 /**
@@ -684,6 +686,8 @@ export interface GameState {
   friends?: string[];
   /** A server owns the clock: it heals, moves the monsters and brings them back. */
   shared?: boolean;
+  /** Somebody else here still has their battlefield open, so its loot is not all yours yet. The server keeps it. */
+  boardShared?: boolean;
   /** Sitting down until healed or disturbed. */
   resting?: boolean;
   /** Fast-traveling to another area over several beats. */
