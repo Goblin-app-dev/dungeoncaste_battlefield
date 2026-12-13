@@ -66,13 +66,13 @@ describe('the battlefield grid', () => {
     expect(chebyshev({ col: 5, row: 4 }, { col: 2, row: 1 })).toBe(3);
   });
 
-  it('is ten columns by twelve rows', () => {
+  it('is ten columns by six rows', () => {
     const game = graveyard();
     const battlefield = ensureBattlefield(game.world, game.state);
     expect(battlefield.cols).toBe(10);
-    expect(battlefield.rows).toBe(12);
+    expect(battlefield.rows).toBe(6);
     expect(BATTLEFIELD_COLS).toBe(10);
-    expect(BATTLEFIELD_ROWS).toBe(12);
+    expect(BATTLEFIELD_ROWS).toBe(6);
   });
 });
 
@@ -133,7 +133,7 @@ describe('starting placement', () => {
 
     const player = battlefield.units[PLAYER_UNIT]!;
     expect(player.col).toBe(0);
-    expect(player.row).toBe(5);
+    expect(player.row).toBe(Math.floor((battlefield.rows - 1) / 2));
     expect(player.side).toBe('player');
 
     expect(battlefield.units.skeleton?.col).toBe(9);
@@ -146,7 +146,19 @@ describe('starting placement', () => {
     fromSouth.state.locationId = 'graveyard-north';
     const battlefield = ensureBattlefield(fromSouth.world, fromSouth.state);
     expect(battlefield.units[PLAYER_UNIT]?.col).toBe(0);
-    expect(battlefield.units[PLAYER_UNIT]?.row).toBe(5);
+    expect(battlefield.units[PLAYER_UNIT]?.row).toBe(Math.floor((battlefield.rows - 1) / 2));
+  });
+
+  it('rebuilds a field saved under an older grid', () => {
+    const game = graveyard();
+    ensureBattlefield(game.world, game.state);
+    game.state.battlefield!.cols = 10;
+    game.state.battlefield!.rows = 12;
+
+    const rebuilt = ensureBattlefield(game.world, game.state);
+    expect(rebuilt.rows).toBe(6);
+    expect(rebuilt.units[PLAYER_UNIT]?.col).toBe(0);
+    expect(rebuilt.units.skeleton?.col).toBe(9);
   });
 
   it('is plain data, so a save or a shared world carries it', () => {

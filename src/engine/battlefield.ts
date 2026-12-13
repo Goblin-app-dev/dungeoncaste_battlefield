@@ -19,10 +19,17 @@ import { mobIdsIn } from './din';
  * side and the monsters hold the other; distance is Chebyshev, so a diagonal
  * step is one square like any other. Positions are plain records so a save and
  * a shared world both carry them unchanged.
+ *
+ * Ten by six, because a landscape phone is the tightest screen that has to show
+ * it and six rows is what fits a 390px-tall viewport at a square a finger can
+ * drag. The width stays at ten: that is the number the balance bot was measured
+ * on, and every extra column is a square the player must cross under fire. Depth
+ * is the free axis — the journey bot walks 6 and 8 rows to the same levels and
+ * the same deaths on all three seeds.
  */
 
 export const BATTLEFIELD_COLS = 10;
-export const BATTLEFIELD_ROWS = 12;
+export const BATTLEFIELD_ROWS = 6;
 /** The player holds the left wall and the monsters the right, whatever the room's doors say. */
 const PLAYER_WALL: EntrySide = 'west';
 const MONSTER_WALL: EntrySide = 'east';
@@ -566,6 +573,11 @@ function syncUnits(
  * the foe the fight opened on, which starts in reach of the player.
  */
 export function ensureBattlefield(world: World, state: GameState, focus?: MobId): BattlefieldState {
+  // A save made under an older grid would otherwise keep drawing its own shape.
+  const stored = state.battlefield;
+  if (stored && (stored.cols !== BATTLEFIELD_COLS || stored.rows !== BATTLEFIELD_ROWS)) {
+    state.battlefield = undefined;
+  }
   const created = !state.battlefield;
   const battlefield = (state.battlefield ??= {
     cols: BATTLEFIELD_COLS,

@@ -75,7 +75,7 @@ daily backups so nothing is ever more than a day old. **No fake load, ever.**
 ## Battlefield feature — code survey (2026-12-11)
 
 Implemented and tested (60 tests in `tests/battlefield.test.ts`, all green):
-10×12 grid, Chebyshev distance, Move points per beat (player 3 + up to 3 from Agility; mobs 1–4 from
+10×6 grid, Chebyshev distance, Move points per beat (player 3 + up to 3 from Agility; mobs 1–4 from
 their `move` field or description keywords), weapon range (melee/reach/missile from item `rangeType`),
 range specs for every Royal and Monster skill, entry-side placement, beat refresh, fallen-unit
 removal, and combat integration (`combat.ts`, `rules.ts`, `game.ts`, `din.ts`, `notice.ts`).
@@ -119,7 +119,7 @@ Remaining gaps, in priority order:
      it, and `grid` only names the door the player came in by.
    Still open: nothing draws the plate yet — `BattlefieldOverlay` could use `battlefield.terrain`
    for its background once the art exists.
-4. **Field size is 10×12 — width costs the player, depth does not.** Measured with the journey bot
+4. **Field size is 10×6 — width costs the player, depth does not.** Measured with the journey bot
    (level 20 in 12,000 commands, seeds 1–3):
 
    | field | levels | deaths |
@@ -128,11 +128,16 @@ Remaining gaps, in priority order:
    | 10×5 | **18**, 20, 20 | 611–833 |
    | 8×12 | 20, 20, **21** | 124–363 |
    | 10×12 | 20, **18**, 20 | 204–841 |
+   | 10×8 | 22, 20, 20 | 293, 611, 833 |
+   | 10×6 | 22, 20, 20 | 293, 611, 833 |
 
    Each extra column is a square the player must cross while monsters close and hit; extra rows cost
-   nothing and give room to manoeuvre, so depth is the cheap way to make the field look bigger. If
-   10×12 proves too hard in play, drop to 8×12 before touching any formula. Two of nine seeds stall
-   at level 18 in 12,000 commands (seeds 2 and 8); the rest reach 20.
+   nothing and give room to manoeuvre, so depth is the cheap way to make the field look bigger. The
+   field was cut from 10×12 to 10×6 on 2026-12-13 because a landscape phone is the tightest screen
+   that has to show it: eight or twelve rows leave squares too small to drag on a 390px-tall
+   viewport. Six and eight rows walk the bot to the same levels and the same deaths on all three
+   seeds, so the depth that was given up was free. If 10×6 proves too hard in play, drop to 8×6
+   before touching any formula. Seed 2 reaches 20 on 10×6 and 10×8; it stalled at 18 on 10×12.
 
 5. **Move-economy spec divergence — needs a decision.** The cloud plan references
    `docs/battlefield-move-economy-prompt.md` (walk 2 / run 4 / disengage 6 AP). That doc does not

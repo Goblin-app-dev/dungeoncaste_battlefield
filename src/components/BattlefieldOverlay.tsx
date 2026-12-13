@@ -61,7 +61,7 @@ const DRAG_SLACK_PX = 6;
 const TOUCH_HOLD_MS = 150;
 
 /**
- * The 10x12 tactical grid, shown while a fight runs. Units sit on a token layer
+ * The 10x6 tactical grid, shown while a fight runs. Units sit on a token layer
  * above the squares, so a step slides instead of jumping; a tap on a foe opens
  * the words you can use on it, a tap on a friend opens what you can do for them,
  * and a drag carries a unit to a square it can reach.
@@ -425,7 +425,16 @@ export function BattlefieldOverlay({
         <span className="battlefield__reach">{aimingSkill ? `Aiming ${aimingSkill}` : `Reach ${weaponRange}`}</span>
       </div>
       <div className="battlefield__frame">
-        <div className="battlefield__board" style={{ aspectRatio: `${bf.cols} / ${bf.rows}` }}>
+        <div
+          className="battlefield__board"
+          style={
+            {
+              aspectRatio: `${bf.cols} / ${bf.rows}`,
+              '--bf-cols': bf.cols,
+              '--bf-rows': bf.rows,
+            } as CSSProperties
+          }
+        >
           <div
             className="battlefield__grid"
             ref={gridRef}

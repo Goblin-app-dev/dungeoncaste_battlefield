@@ -3210,9 +3210,11 @@ button.item-name {
     grid-template-rows: minmax(0, 1fr);
   }
 
-  /* Too short for both panels: while a fight runs, the blows sit above the actions. */
+  /* A fight on a phone: the board takes the wider column and the whole height, and the
+     blows keep the narrow one. Six rows of squares is what has to fit above the bar. */
   .game__main[data-tab='play'] .game__story:has(.game__fight) {
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .game__story:has(.game__fight) .art {
@@ -3239,7 +3241,52 @@ button.item-name {
   }
 
   .action-panel--combat {
-    max-height: max(4.5rem, 100dvh - 17.5rem);
+    max-height: none;
+    height: 100%;
+    min-height: 0;
+    gap: 0.15rem;
+    padding: 0.15rem 0.25rem;
+  }
+
+  .action-panel--combat .battlefield {
+    gap: 0.2rem;
+    min-height: 0;
+  }
+
+  /* The bars above the board stay, because Move and reach are read mid-beat; they shrink. */
+  .action-panel--combat .battlefield__head {
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* The line explaining the empty hotbar is the first thing to go on a short screen. */
+  .action-panel--combat .hotbar__empty {
+    display: none;
+  }
+
+  .action-panel--combat .hotbar__btn {
+    min-height: 2.2rem;
+    font-size: 0.72rem;
+  }
+
+  .action-panel--combat .fight-panel__hotbar,
+  .action-panel--combat .fight-panel__commands {
+    gap: 0.25rem;
+  }
+
+  /* One row of commands, not two: every row the bar takes is a row of board lost. */
+  .action-panel--combat .fight-panel__commands {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+
+  .action-panel--combat .hotbar__btn {
+    min-height: 1.9rem;
+    padding: 0.15rem 0.3rem;
+    line-height: 1.1;
+  }
+
+  .action-panel--combat .hotbar__meta {
+    font-size: 0.62rem;
   }
 
   .art__frame,
@@ -3251,6 +3298,16 @@ button.item-name {
 
   .game__tabs button {
     padding: 0.25rem 0;
+  }
+
+  /* A fight owns the screen: the tab bar steps aside so its height goes to the board.
+     The blows are already in the column beside it, so nothing is lost. */
+  body:has(.game__fight) .game__tabs {
+    display: none;
+  }
+
+  body:has(.game__fight) .app-header {
+    padding-block: 0.1rem;
   }
 }
 
@@ -9851,7 +9908,7 @@ button.item-name {
   color: var(--accent);
 }
 
-/* Tactical battlefield: ten columns by twelve rows, the player on the left wall.
+/* Tactical battlefield: ten columns by six rows, the player on the left wall.
    Units sit on their own layer over the squares so a step can slide. */
 .battlefield {
   position: relative;
@@ -9909,17 +9966,21 @@ button.item-name {
   position: relative;
   display: flex;
   flex: 1 1 auto;
+  align-items: center;
   justify-content: center;
   width: 100%;
   min-height: 0;
+  /* So the board below can measure the room it has and keep its squares square. */
+  container-type: size;
 }
 
-/* The board keeps its ten-by-twelve shape and takes its size from the height on offer,
-   so a wide screen widens the squares rather than pushing the bars out of sight. */
+/* The board is the largest ten-by-six rectangle that fits the frame, whichever way
+   the frame is squeezed. Square cells are not optional: a stretched square makes a
+   drag land on the wrong one. */
 .battlefield__board {
   position: relative;
-  height: 100%;
-  width: auto;
+  width: min(100cqw, calc(100cqh * var(--bf-cols) / var(--bf-rows)));
+  height: min(100cqh, calc(100cqw * var(--bf-rows) / var(--bf-cols)));
   max-width: 100%;
   max-height: 100%;
   margin: 0 auto;
