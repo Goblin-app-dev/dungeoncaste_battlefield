@@ -10609,34 +10609,13 @@ html.no-anim *::after {
   .battlefield__token .portrait { animation: none; }
 }
 
-/* ---- Window buttons: large, and each its own colour ---- */
-.win-btn {
-  min-width: 2.4rem;
-  min-height: 2.1rem;
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1;
-  border: 1.5px solid var(--caution);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--caution) 16%, transparent);
-  color: var(--caution);
-}
-.win-btn[aria-label^='Maximize'],
-.win-btn[aria-label*='size'],
-.win-btn[title^='Maximize'],
-.win-btn[title^='Restore Down'] {
-  border-color: var(--hit);
-  background: color-mix(in srgb, var(--hit) 16%, transparent);
-  color: var(--hit);
-}
+/* ---- Window buttons: small and quiet, coloured only enough to tell apart ---- */
 .win-btn--close,
 .win-btn[aria-label^='Close'] {
-  border-color: var(--blood);
-  background: color-mix(in srgb, var(--blood) 18%, transparent);
-  color: var(--blood);
+  color: color-mix(in srgb, var(--blood) 75%, var(--text-dim));
 }
 .win-btn:hover:not(:disabled) {
-  background: color-mix(in srgb, currentColor 34%, transparent);
+  background: color-mix(in srgb, currentColor 16%, transparent);
 }
 .win-btn:disabled {
   opacity: 0.4;
@@ -10656,9 +10635,6 @@ html.no-anim *::after {
   padding: 0;
   border: 0;
   background: transparent;
-}
-.win-btn {
-  min-width: 2.1rem;
 }
 .battlefield__swap {
   display: inline-flex;
@@ -10682,4 +10658,19 @@ html.no-anim *::after {
 .battlefield__board.is-fitted {
   width: min(calc(98cqw * var(--fit-across)), calc(98cqh * var(--fit-down) * var(--bf-cols) / var(--bf-rows)));
   height: min(calc(98cqh * var(--fit-down)), calc(98cqw * var(--fit-across) * var(--bf-rows) / var(--bf-cols)));
+}
+
+/* The title and the window buttons share the top line; Move and the weapon toggle sit below. */
+.battlefield__head .battlefield__controls {
+  order: 1;
+  gap: 0.15rem;
+}
+.battlefield__head::after {
+  content: '';
+  order: 2;
+  flex-basis: 100%;
+}
+.battlefield__head .battlefield__move,
+.battlefield__head .battlefield__reach {
+  order: 3;
 }
