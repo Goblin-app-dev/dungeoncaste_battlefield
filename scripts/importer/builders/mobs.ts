@@ -29,6 +29,14 @@ function firstLook(description: string, roomText: string): string {
     .join(' ');
 }
 
+const KIT_TYPES: Record<MobArchetype, NonNullable<MobSource['type']>> = {
+  brute: 'brute',
+  skirmisher: 'skirmisher',
+  caster: 'hexer',
+  tank: 'sentinel',
+  beast: 'beast',
+};
+
 export function buildMobSources(area: ParsedArea): MobSource[] {
   return area.mobs.map((mob) => {
     const archetype: MobArchetype = mob.archetype ?? 'brute';
@@ -52,6 +60,7 @@ export function buildMobSources(area: ParsedArea): MobSource[] {
       roomText,
       level: Math.max(1, mob.level),
       rank: mob.rank ?? 'normal',
+      type: KIT_TYPES[archetype],
       attributes: spreadStats(ARCHETYPES[archetype], pointsAt(Math.max(1, mob.level))),
       skills,
       hostility: mob.hostility ?? (mob.aggressive ? 'hostile' : 'peaceful'),

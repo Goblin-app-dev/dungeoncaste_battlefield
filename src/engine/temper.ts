@@ -55,4 +55,12 @@ const NOTICES = {
 /** What CONSIDER says of how hard it would be to slip past. */
 export const alertWords = (def: MobDefinition): string => NOTICES[def.alertness];
 
+/** Said by EXAMINE and CONSIDER when a foe's hide or mail turns part of a blow. */
+export function armourWords(def: MobDefinition): string {
+  if (!def.armour) return '';
+  if (def.armour >= 20) return `It is heavily armoured (${def.armour}%).`;
+  if (def.armour >= 10) return `It is armoured (${def.armour}%).`;
+  return `It is lightly armoured (${def.armour}%).`;
+}
+
 export const TEMPER_LABELS = { peaceful: 'peaceful', wary: 'wary', hostile: 'hostile' } as const;

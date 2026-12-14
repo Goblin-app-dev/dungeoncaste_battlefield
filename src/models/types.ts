@@ -262,6 +262,8 @@ export type AutoId = 'eat' | 'flee';
 
 export type MobRank = 'training' | 'normal' | 'mini-boss' | 'boss';
 
+export type ArchetypeId = 'brute' | 'skirmisher' | 'hexer' | 'beast' | 'sentinel' | 'horror' | 'marksman';
+
 /** Something a mob does in place of a plain blow, whenever its beat comes round. */
 export interface MobSkill {
   name: string;
@@ -293,6 +295,10 @@ export interface MobDefinition {
   roomText: string;
   level: number;
   rank: MobRank;
+  /** Which of the seven archetypes gives it its armour and type skills; training dummies have none. */
+  type?: ArchetypeId;
+  /** Percent of weapon damage its hide or armour turns aside. */
+  armour?: number;
   attributes: Record<AttributeId, number>;
   skills: MobSkill[];
   hp: number;

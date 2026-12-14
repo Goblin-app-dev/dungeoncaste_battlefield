@@ -1,3 +1,4 @@
+import { ARCHETYPES } from '../data/mobKits';
 import { xpEdge } from '../models/rework';
 import { statPercent } from '../models/stats';
 import { mobSkill, type MobSkillName } from '../data/skills';
@@ -148,7 +149,7 @@ function worthOf(skill: MobSkill, hit: number): number {
   );
 }
 
-export type MobSource = Omit<MobDefinition, 'rank' | 'hp' | 'spirit' | 'damage' | 'skills'> & {
+export type MobSource = Omit<MobDefinition, 'rank' | 'armour' | 'hp' | 'spirit' | 'damage' | 'skills'> & {
   rank?: MobRank;
   /** Their names in data/skills.ts. */
   skills: MobSkillName[];
@@ -162,6 +163,7 @@ export const makeMobs = ({ twins = 0, ...source }: MobSource): MobDefinition[] =
 
 export function makeMob(source: MobSource): MobDefinition {
   const rank = source.rank ?? 'normal';
+  const armour = rank === 'training' || !source.type ? 0 : ARCHETYPES[source.type].armour;
   const average = averageAt(source.level);
   const { might, precision, agility, endurance } = source.attributes;
   const side = Math.sqrt(RANK_EDGE[rank]);
@@ -181,15 +183,16 @@ export function makeMob(source: MobSource): MobDefinition {
     (average.damage * side * ((even + CRITICALS) / (hits + CRITICALS))) / (worth * lean);
   const low = Math.max(1, Math.round(blow * 0.6));
   const high = Math.max(low, Math.round(blow * 2) - low);
-  // Damage comes in whole numbers, so health makes up what rounding took.
+  // Damage comes in whole numbers, so health makes up what rounding took; armour lowers both alike.
   const rounding = blow / ((low + high) / 2);
-  const hp = average.hp * side * ((isHit + CRITICALS) / (even + CRITICALS)) * lean * rounding;
+  const hp = average.hp * side * ((isHit + CRITICALS) / (even + CRITICALS)) * lean * rounding * (1 - armour / 100);
 
   return {
     ...source,
     skills,
     rank,
-    hp: Math.round(hp),
+    armour,
+    hp: Math.max(1, Math.round(hp)),
     spirit: Math.round(SPIRIT * RANK_EDGE[rank]),
     damage: [low, high],
   };

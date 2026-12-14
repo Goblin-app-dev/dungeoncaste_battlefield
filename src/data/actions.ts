@@ -1,5 +1,5 @@
 import { worthTo } from '../models/rework';
-import { temperWords } from '../engine/temper';
+import { armourWords, temperWords } from '../engine/temper';
 import { dinChance } from '../engine/din';
 import type {
   ActionContext,
@@ -191,7 +191,10 @@ const examine: ActionDefinition = {
     }
     if (ctx.target.ref.type === 'mob') {
       const mob = ctx.world.mobs[ctx.target.ref.id];
-      if (mob) return { tier: 'neutral', text: `${mob.description} ${temperWords(mob, ctx.state.mobs[mob.id]?.engaged)}` };
+      if (mob) {
+        const armour = armourWords(mob);
+        return { tier: 'neutral', text: `${mob.description}${armour ? ` ${armour}` : ''} ${temperWords(mob, ctx.state.mobs[mob.id]?.engaged)}` };
+      }
     }
 
     const object = objectTarget(ctx);

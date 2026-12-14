@@ -58,6 +58,7 @@ import {
   skillAim,
   GUARD_ALONE,
   hitPenalty,
+  mobArmour,
   skillCost,
   skillNamed,
   skillWait,
@@ -91,7 +92,7 @@ import {
   stepUnitAway,
   stepUnitCloser,
 } from './battlefield';
-import { alertWords, temperWords, whyAttacks } from './temper';
+import { alertWords, armourWords, temperWords, whyAttacks } from './temper';
 import { theirBlow, yourBlow } from './wording';
 import { tally } from './records';
 import { mendMob } from './recovery';
@@ -747,7 +748,8 @@ function offBlow(world: World, state: GameState, mobId: MobId): ActionOutcome | 
     between(state, blade.damage ?? playerDamage(world, state)) *
       OFF_HAND *
       (rolled === 'critical' ? 2 : 1) *
-      (1 + damageBonus(world, state, mob) / 100),
+      (1 + damageBonus(world, state, mob) / 100) *
+      (1 - mobArmour(state, def, mob) / 100),
   );
   mob.hp -= Math.min(mob.hp, damage);
   return mob.hp > 0
@@ -956,7 +958,11 @@ export function ambush(world: World, state: GameState, mobId: MobId): ActionOutc
   const damage = whole(
     state,
     'done',
-    between(state, playerDamage(world, state)) * share * (critical ? 2 : 1) * (1 + damageBonus(world, state, mob) / 100),
+    between(state, playerDamage(world, state)) *
+      share *
+      (critical ? 2 : 1) *
+      (1 + damageBonus(world, state, mob) / 100) *
+      (1 - mobArmour(state, def, mob) / 100),
   );
   mob.hp -= Math.min(mob.hp, damage);
   if (mob.hp <= 0) return named('Ambush', fell(world, state, mobId, critical ? 'critical-success' : 'success'));
@@ -1032,7 +1038,8 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
           'done',
           (between(state, playerDamage(world, state)) * op.share + extra) *
             (rolled === 'critical' ? 2 : 1) *
-            (1 + damageBonus(world, state, mob) / 100),
+            (1 + damageBonus(world, state, mob) / 100) *
+            (1 - mobArmour(state, def, mob, op.armour) / 100),
         );
         mob.hp -= Math.min(mob.hp, damage);
         said.push(
@@ -1139,7 +1146,8 @@ export function strikeMob(
     between(state, playerDamage(world, state)) *
       (critical ? 2 : 1) *
       times *
-      (1 + damageBonus(world, state, mob, skill) / 100),
+      (1 + damageBonus(world, state, mob, skill) / 100) *
+      (1 - mobArmour(state, def, mob) / 100),
   );
   // The tether heals by what the blow took, not by what it might have.
   const taken = Math.min(mob.hp, damage);
@@ -1439,7 +1447,7 @@ export function mobSwings(
       if (happens(state, Math.min(90, Math.max(10, chance)))) {
         log(state, 'success', `You parry ${def.name}.`, 'aid');
         if (fight.parry.riposte) {
-          const done = harm(foe, plainBlow(world, state), 1);
+          const done = harm(foe, plainBlow(world, state) * (1 - mobArmour(state, def, mob) / 100), 1);
           if (done > 0) log(state, 'success', `Your riposte takes ${done} from the ${def.shortName}.`, 'you');
         }
         continue;
@@ -1583,13 +1591,18 @@ export function tickWorld(world: World, state: GameState): void {
 export function considerMob(world: World, state: GameState, base: MobDefinition): string {
   const def = scaled(base, state.mobs[base.id]?.players);
   const rank = RANK_LABELS[def.rank];
-  return `${weigh(world, state, def)}${rank ? ` It is ${rank}.` : ''} ${temperWords(def, state.mobs[base.id]?.engaged)} ${alertWords(def)} You would land ${Math.round(playerHitChance(world, state, def))}% of your blows, and it would land ${Math.round(mobHitChance(world, state, def))}%. ${loreOf(world, state, def)}`;
+  const armour = armourWords(def);
+  return `${weigh(world, state, def)}${rank ? ` It is ${rank}.` : ''}${armour ? ` ${armour}` : ''} ${temperWords(def, state.mobs[base.id]?.engaged)} ${alertWords(def)} You would land ${Math.round(playerHitChance(world, state, def))}% of your blows, and it would land ${Math.round(mobHitChance(world, state, def))}%. ${loreOf(world, state, def)}`;
 }
 
 /** How long you would last, next to how long it would. Wounds count. */
 function weigh(world: World, state: GameState, def: MobDefinition): string {
   const mean = ([low, high]: [number, number]) => (low + high) / 2;
-  const yours = mean(playerDamage(world, state)) * (1 + strength(world, state) / 100) * playerHitChance(world, state, def);
+  const yours =
+    mean(playerDamage(world, state)) *
+    (1 + strength(world, state) / 100) *
+    (1 - mobArmour(state, def, state.mobs[def.id]) / 100) *
+    playerHitChance(world, state, def);
   const its = mean(def.damage) * harmTimes(world, state) * mobHitChance(world, state, def);
   const health = state.mobs[def.id]?.hp ?? def.hp;
   const odds = (state.character.hp.current * yours) / (health * its);

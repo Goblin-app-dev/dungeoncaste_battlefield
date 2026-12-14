@@ -1,6 +1,8 @@
 /** The seven monster archetypes: what each is built of, and what it does at each band of levels. */
-import type { AttributeId, MobRank } from '../models/types';
+import type { ArchetypeId, AttributeId, MobRank } from '../models/types';
 import type { EffectId } from '../engine/effects';
+
+export type { ArchetypeId };
 
 export interface KitSkill {
   name: string;
@@ -49,9 +51,7 @@ export const ARCHETYPES = {
   marksman: { stats: ['precision', 'agility'], armour: 5, skills: [
     s('Aimed Shot', 1, 3, 20, 1.3), s('Pinning Shot', 11, 4, 25, 1.1, { gives: 'rooted', beats: 2 }),
     s('Flare', 11, 6, 20, 0.8, { gives: 'revealed', beats: 3 }) ] },
-} satisfies Record<string, Archetype>;
-
-export type ArchetypeId = keyof typeof ARCHETYPES;
+} satisfies Record<ArchetypeId, Archetype>;
 
 /** How many skills a monster of this level and rank brings. */
 export function skillsAllowed(level: number, rank: MobRank): number {
