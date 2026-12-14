@@ -242,27 +242,11 @@
 }
 
 .company__room,
-.company__offer,
-.company__group,
-.company__group li {
+.company__offer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.2rem 0.6rem;
-}
-
-.company__group {
-  gap: 0.2rem 1.4rem;
-  list-style: none;
-}
-
-.company__group .is-away {
-  color: var(--text-faint);
-}
-
-.company__group .gauge {
-  flex: 0 0 4rem;
-  width: 4rem;
 }
 
 .guide {
@@ -274,17 +258,10 @@
   text-transform: capitalize;
 }
 
-.bank,
-.trade-form label {
+.bank {
   display: grid;
   gap: 0.25rem;
   margin-bottom: 0.5rem;
-}
-
-.trade-form input,
-.trade-form select {
-  min-width: 0;
-  width: 100%;
 }
 
 .company__here {
@@ -1207,60 +1184,10 @@
   font-size: 0.82rem;
 }
 
-.action-panel__skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: 0.4rem;
-}
-
-.action-panel__skill {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  min-height: 0;
-  padding: 0.35rem 0.6rem;
-  text-align: left;
-}
-
-.action-panel__skill[aria-disabled='true'] {
-  opacity: 0.72;
-}
-
-.action-panel__skill-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  width: 100%;
-  font-size: 0.88rem;
-}
-
-.action-panel__skill-cost {
-  font-family: var(--font-machine);
-  font-size: 0.74rem;
-  color: var(--signal);
-  white-space: nowrap;
-}
-
-.action-panel__skill-desc {
-  display: block;
-  font-size: 0.76rem;
-  line-height: 1.3;
-  color: var(--text-dim);
-}
-
 .action-panel__chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.38rem;
-}
-
-.fight-panel__vitals {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.6rem;
 }
 
 .auto-settings label {
@@ -1283,34 +1210,12 @@
   padding: 0.35rem 0.5rem;
 }
 
-.fight-panel__quick-skills {
-  display: none;
-}
-
 .fight-panel__aiming {
   display: flex;
   grid-column: 1 / -1;
   align-items: center;
   gap: 0.6rem;
   color: var(--signal);
-}
-
-.fight-panel__choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.fight-panel__choices button {
-  flex: 1 1 7rem;
-  min-height: 2.5rem;
-  padding: 0.25rem 0.5rem;
-}
-
-.fight-panel__choices button > span {
-  display: block;
-  font-family: var(--font-machine);
-  font-size: 0.75rem;
 }
 
 /* Unified right-hand story & battle scroll window, resizable in width and height. */
@@ -1813,22 +1718,6 @@
   padding: 0.5rem 0.2rem;
 }
 
-.character__close {
-  flex: 0 0 auto;
-  border: 0;
-  border-left: 1px solid var(--rule);
-  border-radius: 0;
-  background: transparent;
-  padding: 0.35rem 0.85rem;
-  font-size: 1.25rem;
-  line-height: 1;
-  color: var(--text-dim);
-}
-
-.character__close:hover {
-  color: var(--chalk);
-}
-
 .character__body {
   font-family: var(--font-machine);
   font-size: 0.95rem;
@@ -1907,79 +1796,11 @@
   margin-bottom: 0.3rem;
 }
 
-.equipped__row {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.3rem 0;
-  border-top: 1px solid var(--rule);
-  font-size: 0.95rem;
-}
-
-.equipped__row .faint::first-letter {
-  text-transform: uppercase;
-}
-
 .skills,
 .inventory {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.skills__parts {
-  display: block;
-}
-
-.skills__row button {
-  min-width: 2rem;
-}
-
-.skills__row {
-  display: grid;
-  grid-template-columns: 1fr 3rem 2rem;
-  gap: 0.6rem;
-  align-items: baseline;
-  padding: 0.4rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-.skills__row .faint {
-  font-size: 0.82rem;
-}
-
-.skills__mod {
-  font-family: var(--font-machine);
-  font-size: 0.85rem;
-  color: var(--signal);
-  text-align: right;
-}
-
-.skills__mod.is-negative {
-  color: var(--blood);
-}
-
-.card-slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card-slots li {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 46px;
-  border: 1px dashed var(--rule-strong);
-  border-radius: 4px;
-}
-
-.card-slots li.is-filled {
-  border-style: solid;
-  background: var(--page-raised);
-  color: var(--chalk);
 }
 
 .deck {
@@ -1996,24 +1817,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-}
-
-.deck .wares__does {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.75rem;
-  margin: 0.25rem 0;
-  padding: 0;
-  list-style: none;
-  color: var(--chalk);
-  font-family: var(--font-machine);
-  font-size: 0.9rem;
-}
-
-.wares__change {
-  display: block;
-  font-family: var(--font-machine);
-  font-size: 0.9rem;
 }
 
 .deck li .faint {
@@ -2048,15 +1851,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-}
-
-.deck li.deck__royal {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.deck__aspect p {
-  margin: 0.2rem 0 0;
 }
 
 .term {
@@ -2201,27 +1995,6 @@
 }
 
 /* A name that opens its card. */
-button.item-name {
-  padding: 0.15rem 0;
-  min-height: 0;
-  background: transparent;
-  border: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
-  text-underline-offset: 3px;
-}
-
-.equipped__row button.item-name {
-  text-align: right;
-}
-
-.equipped__row button.item-name .faint {
-  display: block;
-  font-size: 0.8rem;
-}
 
 .attributes.attributes--wide {
   grid-template-columns: 1fr;
@@ -2257,12 +2030,10 @@ button.item-name {
   font-weight: 400;
 }
 
-.wares__change.is-better,
 .changes .is-better {
   color: var(--hit);
 }
 
-.wares__change.is-worse,
 .changes .is-worse {
   color: var(--blood);
 }
@@ -2453,30 +2224,6 @@ button.item-name {
   clip-path: inset(50%);
 }
 
-.inventory__item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-.inventory__item button {
-  font-size: 0.82rem;
-  padding: 0.2rem 0.55rem;
-}
-
-.inventory__name,
-.inventory__meta {
-  display: block;
-}
-
-.inventory__meta {
-  font-family: var(--font-machine);
-  font-size: 0.72rem;
-}
-
 .hint {
   margin: 0;
   font-size: 0.88rem;
@@ -2487,11 +2234,6 @@ button.item-name {
   height: auto;
   /* Wide panels would otherwise push the player off the bottom. */
   max-height: 22rem;
-}
-
-.minimap__edge {
-  stroke: var(--rule-strong);
-  stroke-width: 2;
 }
 
 .minimap__node circle {
@@ -3024,10 +2766,6 @@ button.item-name {
     white-space: nowrap;
   }
 
-  .character__close {
-    padding: 0.35rem 0.6rem;
-  }
-
   .art__frame {
     aspect-ratio: 16 / 9;
     max-height: 28vh;
@@ -3122,46 +2860,6 @@ button.item-name {
   }
 
   /* So that attacks and skills are on screen with the ways to survive. */
-  .fight-panel__survive .hint {
-    display: none;
-  }
-
-  .fight-panel__choices {
-    gap: 0.3rem;
-  }
-
-  .fight-panel__choices button {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.8rem;
-  }
-
-  .fight-panel__quick-skills {
-    display: flex;
-    grid-column: 1 / -1;
-    /* It scrolls sideways, so the panel would squash it to nothing. */
-    min-height: 2.6rem;
-    flex-wrap: nowrap;
-    gap: 0.35rem;
-    overflow-x: auto;
-    padding: 0.25rem 0;
-    scrollbar-width: none;
-  }
-
-  .fight-panel__quick-skills button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex: 0 0 auto;
-    min-height: 2.1rem;
-    padding: 0.25rem 0.6rem;
-    font-size: 0.8rem;
-    touch-action: manipulation;
-  }
-
-  .fight-panel__quick-skills button > span {
-    opacity: 0.75;
-    font-size: 0.72rem;
-  }
 
   .game__story:has(.game__fight) .company__room {
     display: none;
@@ -4723,67 +4421,6 @@ button.item-name {
 }
 
 /* Compact single-row Targets, Flee & Auto bar */
-.fight-panel__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.6rem;
-  padding-top: 0.35rem;
-  border-top: 1px solid var(--rule);
-}
-
-.fight-panel__targets,
-.fight-panel__escape {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.fight-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  min-height: 1.75rem;
-  padding: 0.16rem 0.5rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
-  background: var(--page-raised);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
-}
-
-.fight-chip.is-active {
-  border-color: var(--signal);
-  background: var(--signal-wash);
-  color: var(--chalk);
-}
-
-.fight-chip--flee {
-  border-color: var(--blood);
-  color: var(--chalk);
-}
-
-.fight-chip--dir {
-  font-family: var(--font-machine);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-}
-
-.fight-chip--auto {
-  font-family: var(--font-machine);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.fight-chip__odds {
-  font-family: var(--font-machine);
-  font-size: 0.7rem;
-  color: var(--text-dim);
-}
 
 .fight-panel__auto {
   padding: 0.4rem 0.55rem;
@@ -5002,40 +4639,6 @@ button.item-name {
   min-height: 0;
   display: flex;
   flex-direction: column;
-}
-
-.inv-give-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.inv-give-bar__label {
-  margin-bottom: 0;
-}
-
-.inv-give-bar__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.inv-give-target {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.25rem 0.55rem 0.25rem 0.25rem;
-  border: 1px dashed var(--rule-strong);
-  border-radius: 5px;
-  background: var(--page);
-  font-family: var(--font-machine);
-  font-size: 0.78rem;
-  color: var(--chalk);
-}
-
-.inv-give-target .portrait {
-  width: 28px;
-  height: 28px;
 }
 
 .etched-frame {
@@ -5633,42 +5236,6 @@ button.item-name {
   gap: 0.65rem;
 }
 
-.inv-pane__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem 1rem;
-}
-
-.inv-pane__tip {
-  margin: 0.15rem 0 0;
-  font-size: 0.8rem;
-}
-
-.inv-pane__purse {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.2rem;
-}
-
-.inv-pane__coin-tile {
-  flex-direction: row;
-  min-width: 0;
-  min-height: 0;
-  padding: 0.35rem 0.65rem;
-  gap: 0.45rem;
-}
-
-.inv-pane__coin-tile .item-tile__label {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  white-space: nowrap;
-}
-
 .inv-pane__bank {
   font-family: var(--font-machine);
   font-size: 0.72rem;
@@ -5688,73 +5255,6 @@ button.item-name {
 }
 
 /* 14-slot Paper-Doll */
-.paperdoll__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.4rem;
-}
-
-.doll-slot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15rem;
-  min-height: 4.5rem;
-  padding: 0.35rem 0.3rem;
-  border: 1px dashed var(--rule-strong);
-  border-radius: 5px;
-  background: var(--ink);
-  color: var(--text-dim);
-  text-align: center;
-  cursor: pointer;
-  touch-action: none;
-}
-
-.doll-slot.is-filled {
-  border-style: solid;
-  background: var(--page);
-  color: var(--chalk);
-  cursor: grab;
-}
-
-.doll-slot.is-compat {
-  border-style: solid;
-  border-color: var(--signal);
-  box-shadow: 0 0 0 2px var(--signal-wash);
-}
-
-.doll-slot__name {
-  font-family: var(--font-machine);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-faint);
-}
-
-.doll-slot__icon {
-  opacity: 0.7;
-}
-
-.doll-slot.is-filled .doll-slot__icon {
-  opacity: 1;
-}
-
-.doll-slot__item {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.74rem;
-  font-weight: 600;
-}
-
-.doll-slot__stat {
-  font-family: var(--font-machine);
-  font-size: 0.64rem;
-  color: var(--text-dim);
-}
 
 /* Pack Grid & Labeled Color-Coded Item Tiles */
 .pack-panel {
@@ -5766,8 +5266,7 @@ button.item-name {
   font-size: 0.84rem;
 }
 
-.pack-grid,
-.room-loot__grid {
+.pack-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr));
   gap: 0.4rem;
@@ -5846,24 +5345,21 @@ button.item-name {
 .item-tile--weapon {
   border-color: var(--blood);
 }
-.item-tile--weapon .item-tile__icon,
-.item-tile--weapon .doll-slot__icon {
+.item-tile--weapon .item-tile__icon {
   color: var(--blood);
 }
 
 .item-tile--armour {
   border-color: var(--signal);
 }
-.item-tile--armour .item-tile__icon,
-.item-tile--armour .doll-slot__icon {
+.item-tile--armour .item-tile__icon {
   color: var(--signal);
 }
 
 .item-tile--jewel {
   border-color: var(--skill);
 }
-.item-tile--jewel .item-tile__icon,
-.item-tile--jewel .doll-slot__icon {
+.item-tile--jewel .item-tile__icon {
   color: var(--skill);
 }
 
@@ -5898,24 +5394,6 @@ button.item-name {
 }
 
 /* Room Loot Strip */
-.room-loot {
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 5px;
-  background: var(--page-raised);
-}
-
-.room-loot__all {
-  margin-left: auto;
-  min-height: 0;
-  padding: 0.16rem 0.55rem;
-  font-family: var(--font-machine);
-  font-size: 0.74rem;
-}
-
-.room-loot__tile {
-  min-height: 3.9rem;
-}
 
 /* Active drag ghost & drop-over target highlights */
 .item-drag-ghost {
@@ -6597,20 +6075,6 @@ button.item-name {
   background: var(--ink);
 }
 
-.wares__info {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-}
-
-.wares__icon {
-  margin-top: 2px;
-  padding: 2px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--ink);
-}
-
 /* ------------------------------------------------ Matte Sci-Fi Overhaul (Sessions 2-6) */
 
 .etched-frame {
@@ -7096,16 +6560,6 @@ button.item-name {
   color: var(--ai);
 }
 
-.character__header-bar .character__close {
-  border-radius: 999px;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  margin-left: 0.2rem;
-}
-
 /* Aspect-Locked 14-Slot Anatomical Paper-Doll (+15% larger equipment icons & slots) */
 .inv-layout--mockup {
   display: grid;
@@ -7556,12 +7010,6 @@ button.item-name {
   margin: 0.15rem 0 0;
 }
 
-.action-panel__auto {
-  margin-top: 0.45rem;
-  padding-top: 0.4rem;
-  border-top: 1px solid var(--rule);
-}
-
 /* Undocked floating Character Menu window (move via header, resize via corner grip) */
 .character--floating {
   position: fixed;
@@ -7593,33 +7041,6 @@ button.item-name {
   background: var(--ai-wash);
   border-color: var(--ai-edge);
   color: var(--ai);
-}
-
-.character__resize-grip {
-  position: absolute;
-  right: 2px;
-  bottom: 2px;
-  width: 18px;
-  height: 18px;
-  cursor: nwse-resize;
-  z-index: 10;
-  touch-action: none;
-}
-
-.character__resize-grip::after {
-  content: '';
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 9px;
-  height: 9px;
-  border-right: 2px solid var(--rule-strong);
-  border-bottom: 2px solid var(--rule-strong);
-  border-bottom-right-radius: 3px;
-}
-
-.character__resize-grip:hover::after {
-  border-color: var(--ai);
 }
 
 /* Standard Windows-style Minimize / Maximize / Close window controls */
@@ -7686,21 +7107,6 @@ button.item-name {
   flex-direction: column;
   gap: 0.65rem;
   padding: 0.65rem 0.85rem;
-}
-
-.action-panel__room-actions .command__hint {
-  border-style: solid;
-  border-color: var(--rule);
-  background: var(--page-raised);
-  border-radius: 999px;
-  padding: 0.24rem 0.72rem;
-  font-size: 0.8rem;
-}
-
-.action-panel__room-actions .command__hint:hover:not(:disabled) {
-  border-color: var(--ai);
-  color: var(--chalk);
-  background: var(--ai-wash);
 }
 
 .explore-dock {
@@ -8353,10 +7759,6 @@ button.item-name {
   min-height: 0;
 }
 
-.dock-part--input.dockable--docked {
-  flex: 0 0 auto;
-}
-
 .dock-part--log.dockable--docked {
   flex: 1 1 0;
   min-height: 0;
@@ -8448,20 +7850,12 @@ button.item-name {
 }
 
 .dockable--floating .story-pane,
-.dockable--floating .game__log,
-.dockable--floating .input-panel {
+.dockable--floating .game__log {
   flex: 1 1 0;
   min-height: 0;
   height: 100% !important;
   border: none;
   background: transparent;
-}
-
-.input-panel {
-  display: flex;
-  flex-direction: column;
-  padding: 5px;
-  border-radius: var(--radius);
 }
 
 /* 2 dedicated bottom lines of context-driven room commands inside the Exploration Command Panel */
@@ -8498,12 +7892,6 @@ button.item-name {
   border-color: var(--ai);
   color: var(--chalk);
   background: var(--ai-wash);
-}
-
-.cmd-context__quiet {
-  font-family: var(--font-machine);
-  font-size: 0.72rem;
-  padding: 0 0.25rem;
 }
 
 .action-panel--explore .explore-dock {
@@ -8657,29 +8045,6 @@ button.item-name {
   box-shadow: 0 22px 60px color-mix(in srgb, var(--ink) 88%, transparent), 0 0 48px color-mix(in srgb, var(--gold) 42%, transparent);
 }
 
-.levelup-confetti {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.levelup-confetti__piece {
-  position: absolute;
-  top: -14px;
-  border-radius: 2px;
-  opacity: 0;
-  animation: confetti-fall 1.6s cubic-bezier(0.2, 0.65, 0.35, 1) forwards;
-}
-
-.levelup-confetti__piece--gold { background: var(--gold); }
-.levelup-confetti__piece--xp { background: var(--xp); }
-.levelup-confetti__piece--hit { background: var(--hit); }
-.levelup-confetti__piece--aid { background: var(--aid); }
-.levelup-confetti__piece--skill { background: var(--skill); }
-.levelup-confetti__piece--crit { background: var(--crit); }
-
 @keyframes confetti-fall {
   0% {
     opacity: 0;
@@ -8802,15 +8167,6 @@ button.item-name {
   box-shadow: 0 0 14px color-mix(in srgb, var(--xp) 65%, transparent);
   transition-property: width;
   transition-timing-function: cubic-bezier(0.22, 0.8, 0.28, 1);
-}
-
-.levelup-card__summary {
-  position: relative;
-  z-index: 2;
-  margin: 0 0 1rem;
-  font-family: var(--font-machine);
-  font-size: 0.8rem;
-  color: var(--hit);
 }
 
 .levelup-card__actions {
@@ -9128,7 +8484,6 @@ button.item-name {
   bottom: auto !important;
 }
 
-.world-map.win--minimized .world-map__controls,
 .world-map.win--minimized .world-map__board,
 .world-map.win--minimized .world-map__list,
 .world-map.win--minimized .world-map__confirm,
@@ -9790,22 +9145,6 @@ button.item-name {
   background: color-mix(in srgb, var(--blood) 38%, var(--ink));
 }
 
-.death-card__secondary {
-  padding: 0.52rem 1rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  background: var(--ink);
-  color: var(--text);
-  font-family: var(--font-machine);
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-
-.death-card__secondary:hover {
-  border-color: var(--accent);
-  color: var(--chalk);
-}
-
 /* Non-blocking Centered Combat Victory / Escaped Banner (always centered inside .art__frame) */
 .combat-end-banner {
   position: absolute;
@@ -10207,25 +9546,6 @@ button.item-name {
 }
 
 /* Health left, as a sliver under the feet. */
-.battlefield__pip {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 0;
-  height: 3px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) 75%, transparent);
-  overflow: hidden;
-}
-
-.battlefield__pip::after {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(var(--share, 1) * 100%);
-  background: var(--hit);
-  transition: width 220ms ease-out;
-}
 
 /* A foe that swings lunges west, at the player who stands on that wall. */
 .battlefield__token.is-foe.being--attacking {
@@ -10341,15 +9661,13 @@ button.item-name {
 
 @media (prefers-reduced-motion: reduce) {
   .battlefield__token,
-  .battlefield__pip::after,
   .battlefield__menu {
     transition: none;
     animation: none;
   }
 
   .battlefield__token.is-hit,
-  .battlefield__token.is-hit .portrait,
-  .battlefield__float {
+  .battlefield__token.is-hit .portrait {
     animation: none;
   }
 }

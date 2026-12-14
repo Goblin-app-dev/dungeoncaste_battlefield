@@ -153,15 +153,6 @@ export function spareQty(character: Character, item: ItemDefinition): number {
   return Math.max(0, inventoryQty(character, item.id) - used);
 }
 
-export function equippedItem(
-  world: World,
-  character: Character,
-  slot: EquipSlot,
-): ItemDefinition | undefined {
-  const id = character.equipment[slot];
-  return id ? world.items[id] : undefined;
-}
-
 /** What every miniature carried is worth at the temple. */
 export function miniatureXp(world: World, character: Character): number {
   return character.inventory.reduce((sum, { itemId, qty }) => {

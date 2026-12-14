@@ -80,7 +80,7 @@ export function skillHelp(world: World, state: GameState, skill: SkillId): Skill
     lore: [
       ...[0, 1, 2].map((index): [string, string] => [
         `${['First', 'Second', 'Third'][index]} extra is readable on gear up to level`,
-        `${Math.max(0, Math.round(skillRating(world, character, 'lore') - loreForTrait({ level: 0 } as never, index)))}`,
+        `${Math.max(0, Math.round(skillRating(world, character, 'lore') - loreForTrait({ level: 0 }, index)))}`,
       ]),
       ['Recognising a foe’s skills (your level)', pct(taskChance(world, character, 'lore', 'average', character.level))],
       ['Paying a shopkeeper to identify', 'Shows every extra, for good'],

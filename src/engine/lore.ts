@@ -12,7 +12,7 @@ const STEP = 10;
 
 export const loreOf = (world: World, character: Character): number => skillRating(world, character, 'lore');
 
-export const loreForTrait = (item: ItemDefinition, index: number): number => (item.level ?? 1) + FIRST + STEP * index;
+export const loreForTrait = (item: Pick<ItemDefinition, 'level'>, index: number): number => (item.level ?? 1) + FIRST + STEP * index;
 
 const traitsOf = (item: ItemDefinition): ItemTrait[] =>
   item.traits ?? [
