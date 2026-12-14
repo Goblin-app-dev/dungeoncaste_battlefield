@@ -33,6 +33,16 @@ export function xpEdge(rank: MobRank, level: number): number {
 export const levelFalloff = (mine: number, theirs: number): number =>
   Math.max(0.2, Math.min(1, 1 - 0.2 * (mine - theirs - 2)));
 
+/** What one miniature is worth to this character: less for an easy boss, and less again for the Broken. */
+export function worthTo(
+  who: { level: number; attributes: Record<string, number> },
+  miniature: { level: number; xp: number; elite?: boolean },
+): number {
+  // Only bosses and mini-bosses lose worth with distance, so that they are not farmed.
+  const kept = (miniature.elite ? levelFalloff(who.level, miniature.level) : 1) * (1 - brokenPenalty(who.attributes, who.level) / 100);
+  return Math.round(miniature.xp * kept);
+}
+
 /** The three draughts, whose strength follows the drinker. */
 export function draughtShare(kind: 'health' | 'spirit' | 'combined', level: number): { health: number; spirit: number } {
   const step = level <= 10 ? 0 : level <= 24 ? 1 : 2;

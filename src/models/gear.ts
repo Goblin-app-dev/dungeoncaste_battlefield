@@ -53,6 +53,16 @@ export function placesFor(item: ItemDefinition): EquipSlot[] {
   return item.slot === 'weapon' && item.rangeType === 'missile' ? ['ranged'] : slotsFor(item.slot);
 }
 
+/** Small enough for the other hand: daggers, knives, shivs and shortswords, never anything thrown or shot. */
+export const isLight = (item: ItemDefinition | undefined): boolean =>
+  item?.slot === 'weapon' && item.rangeType !== 'missile' && /dagger|knife|shiv|shortsword/i.test(`${item.name} ${item.keywords.join(' ')}`);
+
+/** The weapon in the off hand, which is where a shield would be. */
+export function offWeapon(world: World, character: Character): ItemDefinition | undefined {
+  const item = inUse(character, 'shield') ? world.items[character.equipment.shield ?? ''] : undefined;
+  return item?.slot === 'weapon' ? item : undefined;
+}
+
 /** Whether what is in this slot counts now: the ranged weapon, or the weapon and shield, never both. */
 export function inUse(character: Character, slot: EquipSlot): boolean {
   return character.readied === 'ranged' ? slot !== 'weapon' && slot !== 'shield' : slot !== 'ranged';

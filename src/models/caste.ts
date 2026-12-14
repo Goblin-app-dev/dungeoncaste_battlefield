@@ -1,3 +1,4 @@
+import { brokenPenalty } from './rework';
 import { SUITS, suitOf } from './cards';
 import type { Character, SuitId } from './types';
 
@@ -28,9 +29,10 @@ export function casteSuit(character: Pick<Character, 'cards'>): SuitId | undefin
   return best.sum > 0 ? best.suit : undefined;
 }
 
-export function casteTitle(character: Pick<Character, 'level' | 'cards'>): string {
+export function casteTitle(character: Pick<Character, 'level' | 'cards'> & { attributes?: Record<string, number> }): string {
   const rank = casteRank(character.level);
   const suit = casteSuit(character);
   const title = rank === 'Sovereign' ? rank : `${rank} Caste`;
-  return `${title}${suit ? ` of ${SUIT_NAMES[suit]}` : ''}`;
+  const broken = character.attributes && brokenPenalty(character.attributes, character.level) > 0 ? 'Broken ' : '';
+  return `${broken}${title}${suit ? ` of ${SUIT_NAMES[suit]}` : ''}`;
 }

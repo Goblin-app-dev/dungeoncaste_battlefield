@@ -1,6 +1,7 @@
+import { offWeapon } from '../models/gear';
 import { genId } from './gearGen';
 import { ARTS, type ArtId, type ArtOp } from '../data/combatSkills';
-import { ART_PREFIX, artBlock, tierOf, usable } from './artFight';
+import { ART_PREFIX, artBlock, tierOf, twoHandPenalty, usable } from './artFight';
 import {
   addItem,
   attributeValue,
@@ -497,6 +498,8 @@ function lingering(world: World, state: GameState): ActionOutcome[] {
   return deaths;
 }
 
+const named = (name: string, outcome: ActionOutcome): ActionOutcome => ({ ...outcome, text: `${name}: ${outcome.text}` });
+
 function joined(outcomes: ActionOutcome[]): ActionOutcome {
   return {
     ...outcomes[0]!,
@@ -715,7 +718,35 @@ export function autoStrike(world: World, state: GameState, skill?: ActiveSkill):
   // With nothing chosen: what is beside you is struck, and a ranged weapon shoots what is not.
   readyFor(world, state, target.id);
   const settled = checkPlayerTargetReach(world, state, target.id).ok;
-  return beside && !skill && !settled ? closeAndStrike(world, state, target.id) : strikeMob(world, state, target.id, skill);
+  const first = beside && !skill && !settled ? closeAndStrike(world, state, target.id) : strikeMob(world, state, target.id, skill);
+  const second = skill ? undefined : offBlow(world, state, target.id);
+  return second ? joined([first, second]) : first;
+}
+
+/** The share of its damage a blade does in the other hand. */
+const OFF_HAND = 0.5;
+
+/** The other hand's swing, for those who fight with two blades. */
+function offBlow(world: World, state: GameState, mobId: MobId): ActionOutcome | undefined {
+  const penalty = twoHandPenalty(world, state);
+  const mob = state.mobs[mobId];
+  const def = world.mobs[mobId];
+  if (penalty === undefined || !mob?.alive || !def || !checkPlayerTargetReach(world, state, mobId).ok) return undefined;
+  const blade = offWeapon(world, state.character)!;
+  const rolled = swing(state, playerHitChance(world, state, def) - penalty);
+  if (rolled === 'miss') return { tier: 'failure', tone: 'miss', text: `Your ${blade.shortName} misses.` };
+  const damage = whole(
+    state,
+    'done',
+    between(state, blade.damage ?? playerDamage(world, state)) *
+      OFF_HAND *
+      (rolled === 'critical' ? 2 : 1) *
+      (1 + damageBonus(world, state, mob) / 100),
+  );
+  mob.hp -= Math.min(mob.hp, damage);
+  return mob.hp > 0
+    ? { tier: 'success', tone: 'you', text: `Your ${blade.shortName} takes ${damage}. It has ${mob.hp} left.` }
+    : fell(world, state, mobId, 'success');
 }
 
 /**
@@ -869,6 +900,7 @@ export function planArt(world: World, state: GameState, id: ArtId, who?: string)
   const art = ARTS[id];
   const tier = tierOf(state, id);
   if (!tier) return `You have not learned ${art.name}. Type learn ${art.name.toLowerCase()}.`;
+  if ('passive' in art) return `${art.name} works by itself once you wield a second light blade.`;
   if (!usable(id)) return `${art.name} is learned, but cannot be used in a fight yet.`;
   if (!inCombat(world, state)) return `${art.name} is for a fight. Attack something first.`;
   const wait = Math.max(0, (fightOf(state).ready[art.name] ?? 0) - fightOf(state).beat - 1);
@@ -934,7 +966,7 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
         said.push(
           mob.hp > 0
             ? { tier: 'success', tone: 'you', text: `${name} hits the ${def.shortName} for ${damage}. It has ${mob.hp} left.` }
-            : fell(world, state, mobId, 'success'),
+            : named(name, fell(world, state, mobId, 'success')),
         );
       }
     } else if (op.op === 'apply') {
@@ -1013,12 +1045,12 @@ export function strikeMob(
     }
   }
 
-  const rolled = swing(state, playerHitChance(world, state, def));
+  const rolled = swing(state, playerHitChance(world, state, def) - (skill ? 0 : (twoHandPenalty(world, state) ?? 0)));
   const keen = extraCritical(world, state, mob, skill);
   const result =
     rolled === 'hit' && happens(state, keen) ? 'critical' : rolled;
   if (result === 'miss') {
-    return { tier: 'failure', tone: 'miss', text: `You swing at the ${def.shortName} and miss.` };
+    return { tier: 'failure', tone: 'miss', text: `You ${handWeapon(world, state.character)?.rangeType === 'missile' ? 'shoot' : 'swing'} at the ${def.shortName} and miss.` };
   }
 
   const critical = result === 'critical';

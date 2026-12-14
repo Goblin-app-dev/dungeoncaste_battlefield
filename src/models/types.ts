@@ -184,7 +184,7 @@ export interface ItemDefinition {
   /** Line shown at the moment the item is opened. */
   openText?: string;
   /** What a slain monster leaves: eaten for health, or given up at the temple for experience. */
-  miniature?: { level: number; boss: boolean; xp: number };
+  miniature?: { level: number; boss: boolean; xp: number; elite?: boolean };
   /** Eaten away from a fight: wounds close this many times as fast, for this many beats of being hurt. */
   food?: { times: number; beats: number };
   /** Drunk at any time. It mends by its `level`, or gives back this much spirit. */

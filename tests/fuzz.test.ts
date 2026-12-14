@@ -1,4 +1,4 @@
-import { placesFor } from '../src/models/gear';
+import { placesFor, isLight } from '../src/models/gear';
 import { describe, expect, it } from 'vitest';
 import { people } from '@/data/people';
 import { world } from '@/data/world';
@@ -21,7 +21,7 @@ function check({ state }: Game, typed: string) {
   }
   for (const [slot, id] of Object.entries(character.equipment)) {
     if (!id) continue;
-    expect(placesFor(world.items[id]!), typed).toContain(slot);
+    if (!(slot === 'shield' && isLight(world.items[id]))) expect(placesFor(world.items[id]!), typed).toContain(slot);
     expect(world.items[id]!.level ?? 1, typed).toBeLessThanOrEqual(character.level);
     expect(inventoryQty(character, id), typed).toBeGreaterThan(0);
   }

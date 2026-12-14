@@ -523,7 +523,7 @@ export function ActionPanel({
             <span className="hotbar__meta">switch weapons</span>
           </button>
 
-          {ART_IDS.filter((id) => state.character.arts?.[id] && usable(id)).map((id) => (
+          {ART_IDS.filter((id) => state.character.arts?.[id] && usable(id) && !('passive' in ARTS[id])).map((id) => (
             <button
               key={id}
               type="button"

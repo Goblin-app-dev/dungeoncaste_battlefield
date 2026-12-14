@@ -54,7 +54,7 @@ import { miniatureXp, skillPointsLeft, TRAINABLE } from '../models/character';
 import { expandAlias, handleAliasCommand, loadAliases, saveAliases } from '../engine/aliases';
 import { pickAmbientLine } from '../engine/ambient';
 import { log as appendLog } from '../engine/state';
-import { slotsFor } from '../models/gear';
+import { placesFor, isLight } from '../models/gear';
 import { statsLeft } from '../models/stats';
 import type { ItemDefinition } from '../models/types';
 import { getLocation, inCompassOrder, visibleExits, visibleObjects } from '../models/world';
@@ -667,6 +667,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const prevXpRef = useRef(character.xp);
   const prevDeathsRef = useRef(state.tally.deaths ?? 0);
   const prevFightingRef = useRef(fighting);
+  const bossFightRef = useRef(false);
   const prevLocIdRef = useRef(state.locationId);
   const fightStartLogIdRef = useRef<string | undefined>(log.at(-1)?.id);
   const [levelUp, setLevelUp] = useState<LevelUpCelebration | null>(null);
@@ -712,6 +713,12 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     }
     prevDeathsRef.current = deathsNow;
 
+    // Noted while they are on the board, as the dead may be gone from it by the end.
+    if (!prevFightingRef.current && fighting) bossFightRef.current = false;
+    if (fighting && Object.keys(state.battlefield?.units ?? {}).some((id) => /boss/.test(world.mobs[id]?.rank ?? ''))) {
+      bossFightRef.current = true;
+    }
+
     // Combat End (Victory / Escaped) notification
     if (!prevFightingRef.current && fighting) {
       fightStartLogIdRef.current = log.at(-1)?.id;
@@ -734,7 +741,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             const dropM = /It drops ([^.]+) on the ground\./.exec(kl.text);
             if (dropM?.[1]) spoils.push(`Dropped: ${dropM[1]}`);
           }
-          setCombatSummary({ id: Date.now(), outcome: 'victory', kills: killLines.length, spoils });
+          setCombatSummary({ id: Date.now(), outcome: 'victory', kills: killLines.length, spoils, boss: bossFightRef.current });
         }
       }
     }
@@ -805,10 +812,36 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       const freshEntries = prevIdx >= 0 ? log.slice(prevIdx + 1) : [latest];
       prevLogIdRef.current = latest.id;
       const audioOn = soundOn || localStorage.getItem('watchtower-sound') !== 'off';
+      // A shield's own line, which sounds alongside whatever the player's swing did.
+      const blocked = (e: (typeof log)[number]) => e.tone === 'aid' && /^Your .+ takes \d+\. It can take \d+ more\.$/.test(e.text);
+      // The blow that uses the last of it breaks it instead.
+      if (freshEntries.some((e) => blocked(e) && e.text.endsWith(' 0 more.'))) playSound('shieldBreak', audioOn);
+      else if (freshEntries.some(blocked)) playSound('block', audioOn);
+      const parried = (e: (typeof log)[number]) => e.tone === 'aid' && /^You parry /.test(e.text);
+      if (freshEntries.some(parried)) playSound('parry', audioOn);
+      // The fighter's yell, landed or not.
+      if (freshEntries.some((e) => /^(Kick|Boxing)(:| hits| misses)/.test(e.text))) playSound('kick', audioOn);
+      // Only a Bash that lands crashes.
+      if (freshEntries.some((e) => /^Bash(:| hits)/.test(e.text))) playSound('bash', audioOn);
+      // A legendary piece falling. White and blue ones drop quietly.
+      if (freshEntries.some((e) => /It drops .*\bfabled /i.test(e.text))) playSound('legendary', audioOn);
+      const drank = (e: (typeof log)[number]) => /^You drink the /.test(e.text);
+      if (freshEntries.some(drank)) playSound('drink', audioOn);
+      // Being healed, or healing someone else. Wards and blocks are also 'aid', and are not this.
+      if (freshEntries.some((e) => e.tone === 'aid' && /(heals you for|gives you |^You give )/.test(e.text))) playSound('heal', audioOn);
+      // Money changing hands, not merely being counted or priced.
+      if (freshEntries.some((e) => /(You (take|sell|buy|find|collect|pick up)\b[^.]*\d CR\b|(gives you|holds) [\d,]+ CR\b)/.test(e.text))) playSound('coin', audioOn);
+      // Over the blow that did it.
+      if (freshEntries.some((e) => e.tone === 'kill')) playSound('foeDeath', audioOn);
+      // A foe's swing or shot going past. The player's own misses all begin "You" or "Your".
+      const dodged = freshEntries.find((e) => e.tone === 'miss' && !/^You/.test(e.text) && /(misses|where you were)\.$/.test(e.text));
+      if (dodged) playSound(/Arrow/.test(dodged.text) ? 'arrowMiss' : 'foeMiss', audioOn);
       if (freshEntries.some((e) => e.tone === 'death') && !justDied) {
         playDeathChord(audioOn);
       } else if (freshEntries.some((e) => e.tone === 'crit' || (e.tone === 'skill' && /\bcritically\b/i.test(e.text)))) {
         playSound('crit', audioOn);
+      } else if (freshEntries.some((e) => e.tone === 'miss' && /^You shoot at\b/i.test(e.text))) {
+        playSound('arrowMiss', audioOn);
       } else if (
         freshEntries.some(
           (e) =>
@@ -819,14 +852,20 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       ) {
         playSound('miss', audioOn);
       } else if (freshEntries.some((e) => e.tone === 'you' || e.tone === 'skill' || e.tone === 'kill')) {
-        playSound('hit', audioOn);
-      } else if (soundOn) {
-        if (freshEntries.some((e) => e.tone === 'aid')) playSound('heal', true);
-        else if (freshEntries.some((e) => /\b\d+\s*CR\b/i.test(e.text))) playSound('coin', true);
+        playSound(character.readied === 'ranged' ? 'arrowHit' : 'hit', audioOn);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, character.level, state.achievements.length, state.heldCards?.length, state.newCards?.length, online?.company.offer, revision, soundOn]);
+
+  // Swapping between blade and bow, whether you asked for it or a foe closed.
+  const readiedRef = useRef(character.readied);
+  useEffect(() => {
+    const was = readiedRef.current;
+    readiedRef.current = character.readied;
+    if (was !== character.readied) playSound('drawBlade', soundOn || localStorage.getItem('watchtower-sound') !== 'off');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [character.readied]);
 
   // Load & run user-defined IF / THEN Automated Commands once per combat beat.
   const [autoRules, setAutoRules] = useState<AutoRule[]>(() => loadAutoRules(character.name));
@@ -1105,7 +1144,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       if (!item) return;
       if (target.startsWith('slot:')) {
         const slot = target.slice('slot:'.length);
-        if (item.slot && slotsFor(item.slot).includes(slot as typeof item.slot)) {
+        const offHand = slot === 'shield' && isLight(item) && Boolean(state.character.arts?.dualWield);
+        if (offHand || placesFor(item).includes(slot as typeof item.slot & string)) {
           handleCommand(`wear ${item.name.toLowerCase()}`);
         }
         return;

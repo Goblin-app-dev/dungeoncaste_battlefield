@@ -1,3 +1,4 @@
+import { worthTo } from '../models/rework';
 import { temperWords } from '../engine/temper';
 import { dinChance } from '../engine/din';
 import type {
@@ -1012,7 +1013,7 @@ const offer: ActionDefinition = {
       text: `You give ${given.length === 1 ? `the ${given[0]!.shortName}` : `${given.length} miniatures`} to the ${altar.shortName}. It hums and takes ${given.length === 1 ? 'it' : 'them'}.`,
       effects: [
         ...given.map((item) => ({ type: 'removeItem' as const, itemId: item.id })),
-        { type: 'awardXp', amount: given.reduce((sum, item) => sum + (item.miniature?.xp ?? 0), 0) },
+        { type: 'awardXp', amount: given.reduce((sum, item) => sum + (item.miniature ? worthTo(ctx.state.character, item.miniature) : 0), 0) },
       ],
     };
   },

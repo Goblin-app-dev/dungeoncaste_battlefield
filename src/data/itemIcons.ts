@@ -81,6 +81,8 @@ export const ITEM_ICON_FILE: Record<ItemId, string> = {
   "antler-crook": "mx_vol41_11_hooked_reaper_guisarme_billhook.webp",
   "antler-ring": "mx_vol11_writhing_ring.webp",
   "goblin-bow": "cl_c03_13_hunter_s_bow.webp",
+  "short-bow": "cl_c03_13_hunter_s_bow.webp",
+  "athletic-shoes": "cl_c10_01_leather_boots.webp",
   "surgeons-hammer": "cl_c02_06_smith_s_hammer.webp",
   "cutter-gloves": "cl_c10_11_leather_gloves.webp",
   "carrion-cloak": "mx_vol33_04_crow_feather_shroud.webp",

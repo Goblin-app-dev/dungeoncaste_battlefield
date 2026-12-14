@@ -1,3 +1,4 @@
+import { isLight } from './gear';
 import { suitTotal } from './cards';
 import { attributeValue, hasItem, spareQty } from './character';
 import { LEVEL_MOST, healthAt, statPercent } from './stats';
@@ -42,7 +43,10 @@ function changeGear(world: World, character: Character, change: () => void): voi
 }
 
 export function equipItem(world: World, character: Character, item: ItemDefinition): boolean {
-  const target = equipSlotFor(character, item);
+  // With Dual Wield, a light blade drawn while one is in hand goes to the empty shield arm.
+  const second =
+    isLight(item) && Boolean(character.arts?.dualWield) && Boolean(character.equipment.weapon) && !character.equipment.shield;
+  const target = second ? 'shield' : equipSlotFor(character, item);
   if (!target || wearTrouble(character, item) || !hasItem(character, item.id) || spareQty(character, item) < 1) return false;
   changeGear(world, character, () => (character.equipment[target] = item.id));
   return true;

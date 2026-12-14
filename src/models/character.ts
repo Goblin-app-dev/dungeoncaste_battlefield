@@ -1,3 +1,4 @@
+import { worthTo } from './rework';
 import type {
   AttributeId,
   Character,
@@ -154,7 +155,10 @@ export function equippedItem(
 
 /** What every miniature carried is worth at the temple. */
 export function miniatureXp(world: World, character: Character): number {
-  return character.inventory.reduce((sum, { itemId, qty }) => sum + (world.items[itemId]?.miniature?.xp ?? 0) * qty, 0);
+  return character.inventory.reduce((sum, { itemId, qty }) => {
+    const miniature = world.items[itemId]?.miniature;
+    return sum + (miniature ? worthTo(character, miniature) * qty : 0);
+  }, 0);
 }
 
 /** What everything carried would fetch. Coins are items like any other. */

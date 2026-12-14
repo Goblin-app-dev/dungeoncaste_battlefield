@@ -63,3 +63,20 @@ describe('defensive skills', () => {
     expect(said(playTurn(fighter('turtle'), 'turtle').entries)).toContain('needs a shield');
   });
 });
+
+describe('dual wield', () => {
+  it('puts a second light blade in the shield hand and swings both', () => {
+    const game = createGame({ seed: 7, startAt: 'graveyard-road' });
+    game.state.character.level = 20;
+    game.state.character.hp = { current: 500, max: 500 };
+    playTurn(game, 'learn dual wield');
+    game.state.character.inventory.find((entry) => entry.itemId === 'dagger')!.qty = 2;
+    playTurn(game, 'wield dagger');
+    expect(game.state.character.equipment.shield).toBe('dagger');
+    playTurn(game, 'attack skeleton');
+    game.state.mobs.skeleton!.hp = 500;
+    let text = '';
+    for (let beat = 0; beat < 6; beat += 1) text += said(combatRound(game)?.entries ?? []);
+    expect(text).toMatch(/Your (chipped )?dagger (takes|misses)/);
+  });
+});

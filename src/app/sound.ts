@@ -5,7 +5,7 @@
 
 const KEY = 'watchtower-sound';
 
-export type SoundCue = 'hit' | 'crit' | 'miss' | 'hurt' | 'heal' | 'coin' | 'card' | 'level' | 'ui';
+export type SoundCue = 'hit' | 'crit' | 'miss' | 'arrowMiss' | 'arrowHit' | 'block' | 'shieldBreak' | 'foeMiss' | 'parry' | 'foeDeath' | 'kick' | 'bash' | 'drawBlade' | 'legendary' | 'drink' | 'hurt' | 'heal' | 'coin' | 'card' | 'level' | 'ui';
 
 let ctx: AudioContext | null = null;
 
@@ -176,14 +176,10 @@ export function playTrumpetFanfare(enabled = !isSoundMuted()): void {
   });
 }
 
-/** Subtle triumphant chord when clearing a combat encounter. */
-export function playVictoryChime(enabled = !isSoundMuted()): void {
+/** The win music, which is grander over a boss or mini-boss. */
+export function playVictoryChime(enabled = !isSoundMuted(), boss = false): void {
   if (!enabled) return;
-  const ac = audio();
-  if (!ac) return;
-  modernChimeNote(ac, 523.25, 0.42, 0.0, 0.06);
-  modernChimeNote(ac, 659.25, 0.5, 0.1, 0.06);
-  modernChimeNote(ac, 783.99, 0.85, 0.21, 0.07);
+  playAudioFile(boss ? '/audio/win-boss.mp3' : '/audio/win.mp3', 0.7);
 }
 
 const ATTACK_CLIPS = [
@@ -196,8 +192,22 @@ const ATTACK_CLIPS = [
 const HURT_CLIPS = ['/audio/hurt-1.mp3', '/audio/hurt-2.mp3'];
 const DEATH_CLIPS = ['/audio/death-1.mp3', '/audio/death-2.mp3'];
 
+const ARROW_MISS_CLIPS = ['/audio/arrow-miss-1.mp3', '/audio/arrow-miss-2.mp3', '/audio/arrow-miss-3.mp3'];
+
+const BLOCK_CLIPS = ['/audio/shield-block-1.mp3', '/audio/shield-block-2.mp3', '/audio/shield-block-3.mp3'];
+
+const FOE_MISS_CLIPS = ['/audio/foe-miss-1.mp3', '/audio/foe-miss-2.mp3'];
+
+const PARRY_CLIPS = ['/audio/parry-1.mp3', '/audio/parry-2.mp3'];
+
+const FOE_DEATH_CLIPS = ['/audio/foe-death-1.mp3', '/audio/foe-death-2.mp3'];
+
+const KICK_CLIPS = ['/audio/kick-1.mp3', '/audio/kick-2.mp3', '/audio/kick-3.mp3'];
+
+const COIN_CLIPS = ['/audio/coins-1.mp3', '/audio/coins-2.mp3'];
+
 /** Every clip a fight can ask for, warmed together so none of them starts cold. */
-const CLIP_URLS = [...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
+const CLIP_URLS = ['/audio/win.mp3', '/audio/win-boss.mp3', ...COIN_CLIPS, '/audio/heal.mp3', '/audio/drink.mp3', '/audio/legendary.mp3', '/audio/draw-blade.mp3', '/audio/bash.mp3', ...KICK_CLIPS, ...FOE_DEATH_CLIPS, ...PARRY_CLIPS, ...FOE_MISS_CLIPS, '/audio/shield-break.mp3', ...BLOCK_CLIPS, '/audio/arrow-hit.mp3', ...ARROW_MISS_CLIPS, ...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
 
 function pickClip(clips: string[]): string {
   return clips[Math.floor(Math.random() * clips.length)] ?? clips[0]!;
@@ -231,6 +241,48 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
         tone(ac, 520, 680, 0.12, 'triangle', 0.1, 0.03);
       });
       return;
+    case 'drink':
+      playAudioFile('/audio/drink.mp3', 0.7);
+      return;
+    case 'heal':
+      playAudioFile('/audio/heal.mp3', 0.65);
+      return;
+    case 'coin':
+      playAudioFile(pickClip(COIN_CLIPS), 0.65);
+      return;
+    case 'legendary':
+      playAudioFile('/audio/legendary.mp3', 0.75);
+      return;
+    case 'drawBlade':
+      playAudioFile('/audio/draw-blade.mp3', 0.6);
+      return;
+    case 'bash':
+      playAudioFile('/audio/bash.mp3', 0.65);
+      return;
+    case 'kick':
+      playAudioFile(pickClip(KICK_CLIPS), 0.7);
+      return;
+    case 'foeDeath':
+      playAudioFile(pickClip(FOE_DEATH_CLIPS), 0.7);
+      return;
+    case 'parry':
+      playAudioFile(pickClip(PARRY_CLIPS), 0.7);
+      return;
+    case 'foeMiss':
+      playAudioFile(pickClip(FOE_MISS_CLIPS), 0.6);
+      return;
+    case 'shieldBreak':
+      playAudioFile('/audio/shield-break.mp3', 0.75);
+      return;
+    case 'block':
+      playAudioFile(pickClip(BLOCK_CLIPS), 0.7);
+      return;
+    case 'arrowHit':
+      playAudioFile('/audio/arrow-hit.mp3', 0.7);
+      return;
+    case 'arrowMiss':
+      playAudioFile(pickClip(ARROW_MISS_CLIPS), 0.7);
+      return;
     case 'miss':
       playAudioFile('/audio/miss.mp3', 0.62);
       return;
@@ -244,14 +296,6 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
   const ac = audio();
   if (!ac) return;
   switch (cue) {
-    case 'heal':
-      tone(ac, 440, 587, 0.14, 'sine', 0.09);
-      tone(ac, 587, 740, 0.18, 'sine', 0.08, 0.08);
-      break;
-    case 'coin':
-      tone(ac, 1280, 1680, 0.08, 'sine', 0.08);
-      tone(ac, 1680, 2100, 0.11, 'sine', 0.07, 0.05);
-      break;
     case 'card':
       tone(ac, 320, 620, 0.08, 'triangle', 0.1);
       break;

@@ -94,7 +94,7 @@ export const ARTS = {
     tiers: [
       tier(0, 'A blade in each hand, each much less sure.', { op: 'twoHands', penalty: 25 }),
       tier(0, 'Each hand surer.', { op: 'twoHands', penalty: 10 }),
-      tier(0, 'Both hands nearly as sure as one.', { op: 'twoHands', penalty: 1 }),
+      tier(0, 'Both hands nearly as sure as one.', { op: 'twoHands', penalty: 5 }),
     ],
   },
   pierce: {

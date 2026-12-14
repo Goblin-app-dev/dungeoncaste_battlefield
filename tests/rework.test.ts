@@ -37,3 +37,14 @@ describe('monster kits', () => {
     }
   });
 });
+
+describe('worth of a miniature', () => {
+  it('falls for an easy boss and for the Broken', async () => {
+    const { worthTo } = await import('../src/models/rework');
+    const even = { might: 10, wits: 10 };
+    expect(worthTo({ level: 10, attributes: even }, { level: 10, xp: 100, elite: true })).toBe(100);
+    expect(worthTo({ level: 14, attributes: even }, { level: 10, xp: 100, elite: true })).toBe(60);
+    expect(worthTo({ level: 14, attributes: even }, { level: 10, xp: 100 })).toBe(100);
+    expect(worthTo({ level: 20, attributes: { might: 40, wits: 0 } }, { level: 20, xp: 100 })).toBe(50);
+  });
+});

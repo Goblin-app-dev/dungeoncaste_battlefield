@@ -1,3 +1,4 @@
+import { xpEdge } from '../models/rework';
 import { statPercent } from '../models/stats';
 import { mobSkill, type MobSkillName } from '../data/skills';
 import type { ItemDefinition, MobDefinition, MobId, MobRank, MobSkill } from '../models/types';
@@ -65,7 +66,7 @@ export function scaled(def: MobDefinition, players = 1): MobDefinition {
 /** Paid when its miniature is offered on an altar, never for the kill itself. */
 export function xpFor(def: MobDefinition): number {
   if (def.rank === 'training') return TRAINING_XP * def.level;
-  return Math.round(XP_PER_LEVEL * def.level * RANK_EDGE[def.rank]);
+  return Math.round(XP_PER_LEVEL * def.level * xpEdge(def.rank, def.level));
 }
 
 /** The monster that this one is another of: `goblin-scout~2` is a second goblin scout, in another room. */
@@ -91,6 +92,7 @@ export function miniatureOf(def: MobDefinition): ItemDefinition {
     miniature: {
       level: def.level,
       boss: def.rank === 'boss',
+      elite: def.rank === 'boss' || def.rank === 'mini-boss',
       xp: xpFor(def),
     },
     weight: 0,

@@ -6,6 +6,8 @@ export interface CombatSummary {
   outcome: 'victory' | 'escaped';
   kills: number;
   spoils: string[];
+  /** A boss or mini-boss was among the fallen. */
+  boss?: boolean;
 }
 
 interface CombatEndBannerProps {
@@ -23,7 +25,7 @@ export function CombatEndBanner({ summary, soundEnabled, onDismiss }: CombatEndB
   useEffect(() => {
     if (playedIdRef.current !== summary.id) {
       playedIdRef.current = summary.id;
-      if (summary.outcome === 'victory') playVictoryChime(soundEnabled);
+      if (summary.outcome === 'victory') playVictoryChime(soundEnabled, summary.boss);
     }
     const timer = window.setTimeout(() => onDismissRef.current(), 4200);
     return () => window.clearTimeout(timer);

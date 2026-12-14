@@ -1,12 +1,12 @@
 import { ARTS, ART_IDS, type ArtId, type ArtOp, type ArtTier } from '../data/combatSkills';
-import { handWeapon, heldShield } from '../models/gear';
+import { handWeapon, heldShield, offWeapon } from '../models/gear';
 import type { GameState, ItemDefinition, World } from '../models/types';
 
 /** A planned combat skill, waiting for the next beat, is written like this. */
 export const ART_PREFIX = 'art:';
 
 /** The ops the fight can carry out so far; a skill with any other cannot be used yet. */
-const READY: ArtOp['op'][] = ['strike', 'apply', 'contest', 'push', 'evade', 'parry', 'brace'];
+const READY: ArtOp['op'][] = ['strike', 'apply', 'contest', 'push', 'evade', 'parry', 'brace', 'twoHands'];
 const runs = (ops: ArtOp[]): boolean =>
   ops.every((op) => READY.includes(op.op) && (op.op !== 'contest' || runs([...op.then, ...(op.otherwise ?? [])])));
 
@@ -16,6 +16,13 @@ export const artNamed = (words: string): ArtId | undefined =>
   ART_IDS.find((id) => ARTS[id].name.toLowerCase() === words);
 
 export const tierOf = (state: GameState, id: ArtId): ArtTier | undefined => ARTS[id].tiers[(state.character.arts?.[id] ?? 0) - 1];
+
+/** What Dual Wield takes off each hand's chance to hit, or nothing while one hand is empty of steel. */
+export function twoHandPenalty(world: World, state: GameState): number | undefined {
+  if (!offWeapon(world, state.character)) return undefined;
+  const does = tierOf(state, 'dualWield')?.does[0];
+  return does?.op === 'twoHands' ? does.penalty : undefined;
+}
 
 /** Blades cut, points and missiles pierce, everything else bludgeons. */
 export function damageType(weapon: ItemDefinition | undefined): 'slashing' | 'piercing' | 'bludgeoning' {
