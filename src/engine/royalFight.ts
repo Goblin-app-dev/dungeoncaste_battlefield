@@ -6,6 +6,7 @@ import { gearSoak } from '../models/gear';
 import { statPercent } from '../models/stats';
 import type { Aid, AttributeId, GameState, MobDefinition, MobState, World } from '../models/types';
 import { maxSpirit } from '../models/rework';
+import { afflicted } from './afflictions';
 
 /** How much of a skill's written power is added to a plain blow. */
 export const SKILL_SHARE = 0.2;
@@ -185,7 +186,7 @@ export function healingTimes(world: World, state: GameState): number {
     wardTimes(state) +
     (hasRoyal(state, 'queen of hearts') ? 0.1 : 0) +
     percentOf(world, state, 'resolve') / 100
-  );
+  ) * (afflicted(state, 'curse') ? 0.5 : 1);
 }
 
 /** Percent of weapon damage a foe's armour turns now, after Sunder (25% per stack, two at most) and Pierce. */

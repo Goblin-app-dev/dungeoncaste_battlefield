@@ -1,4 +1,4 @@
-import { ARCHETYPES } from '../data/mobKits';
+import { ARCHETYPES, buildKit, skillsAllowed } from '../data/mobKits';
 import { xpEdge } from '../models/rework';
 import { statPercent } from '../models/stats';
 import { mobSkill, type MobSkillName } from '../data/skills';
@@ -161,6 +161,19 @@ export type MobSource = Omit<MobDefinition, 'rank' | 'armour' | 'hp' | 'spirit' 
 export const makeMobs = ({ twins = 0, ...source }: MobSource): MobDefinition[] =>
   Array.from({ length: twins + 1 }, (_, index) => makeMob(index ? { ...source, id: `${source.id}~${index + 1}` } : source));
 
+/** Its own skills, made up to the number its level allows from its type's. */
+function kitFor(source: MobSource, rank: MobRank): MobSkill[] {
+  const own = source.skills.map(mobSkill);
+  if (!source.type || rank === 'training') return own;
+  const spare = skillsAllowed(source.level, rank) - own.length;
+  if (spare <= 0) return own;
+  const kit = buildKit(source.type, source.level, rank).filter((skill) => !own.some((each) => each.name === skill.name));
+  // buildKit leads with the plain one and follows with the latest learned; a monster with a plain blow of its own takes the latest.
+  const picks = own.length > 0 && kit.length > 1 ? [...kit.slice(1), kit[0]!] : kit;
+  const added = picks.slice(0, spare).map(({ from: _from, ...skill }) => skill);
+  return [...own, ...added];
+}
+
 export function makeMob(source: MobSource): MobDefinition {
   const rank = source.rank ?? 'normal';
   const armour = rank === 'training' || !source.type ? 0 : ARCHETYPES[source.type].armour;
@@ -171,7 +184,7 @@ export function makeMob(source: MobSource): MobDefinition {
   const even = HIT_CHANCE + average.attack - average.dodge;
   const hits = HIT_CHANCE + statPercent('precision', precision) - average.dodge;
   const isHit = HIT_CHANCE + average.attack - statPercent('agility', agility);
-  const skills = source.skills.map(mobSkill);
+  const skills = kitFor(source, rank);
   const worth = skills.reduce(
     (total, skill) => total + (worthOf(skill, hits) - 1) / skill.every,
     1,

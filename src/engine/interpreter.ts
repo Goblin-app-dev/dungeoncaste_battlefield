@@ -133,7 +133,7 @@ const CARD_VERBS: Record<string, CardVerb> = {
 const CARD_COMMAND =
   /^(use|play|slot|unslot|lock|unlock|flag|want|unflag|buy|sell|trade|swap|exchange|drop|discard) (?:for )?(?:the )?((?:10|[2-9]|jack|queen|king) of (?:clubs|spades|diamonds|hearts))$/;
 /** Anything else a shop deals in. */
-const TRADE = /^(buy|purchase|sell|value|appraise) (?:(?:the|an?|my) )?(.+)$/;
+const TRADE = /^(buy|purchase|sell|value|appraise|identify) (?:(?:the|an?|my) )?(.+)$/;
 const TRADE_VERBS: Record<string, TradeVerb> = { purchase: 'buy', appraise: 'value' };
 const BANK = /^(deposit|withdraw|balance)(?: (.+))?$/;
 const HELP = /^(?:help|\?) (?:(?:with|about|on) )?(?:the )?(.+)$/;

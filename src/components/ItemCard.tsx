@@ -2,7 +2,9 @@ import { known } from '../engine/lore';
 import { rarityClass } from '../engine/gearGen';
 import { gearText } from '../engine/describe';
 import { gearChanges } from '../engine/gearStats';
-import { goodsText } from '../engine/shop';
+import { goodsText, identifyFee, shopsHere } from '../engine/shop';
+import { hiding } from '../engine/lore';
+import { money } from '../models/gear';
 import { buyPrice, sellPrice, wearTrouble, placesFor } from '../models/gear';
 import type { GameState, ItemDefinition, World } from '../models/types';
 import { Coins } from './Coins';
@@ -82,6 +84,11 @@ export function ItemCard({ world, state, item, onCommand, onClose }: ItemCardPro
         </>
       )}
       <div className="dialog__actions">
+        {onCommand && carried && hiding(world, character, item) && shopsHere(world, state).length > 0 && (
+          <button type="button" onClick={() => onCommand(`identify ${item.name.toLowerCase()}`)}>
+            Identify ({money(identifyFee(state, item))})
+          </button>
+        )}
         {onCommand && item.slot && carried && !trouble && (
           <button
             type="button"

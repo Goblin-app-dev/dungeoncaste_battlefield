@@ -4,7 +4,7 @@
  */
 import { skillRating } from '../models/character';
 import type { Character, ItemDefinition, ItemTrait, World } from '../models/types';
-import { MADE, rarityOf } from './gearGen';
+import { MADE, generate, rarityOf } from './gearGen';
 
 /** Over the item's level: the rating its first extra asks, and how much more each one after. */
 const FIRST = 20;
@@ -22,9 +22,17 @@ const traitsOf = (item: ItemDefinition): ItemTrait[] =>
     ...(item.evasion ? [{ evasion: true }] : []),
   ];
 
+/** Whether any of it is still to be learned. */
+export const hiding = (world: World, character: Character, item: ItemDefinition): boolean =>
+  asKnown(item, loreOf(world, character), character.identified) !== item;
+
+/** The item as this character can read it. */
+export const readBy = (world: World, character: Character, item: ItemDefinition): ItemDefinition =>
+  asKnown(item, loreOf(world, character), character.identified);
+
 /** The item as somebody with this rating can read it. */
-export function asKnown(item: ItemDefinition, rating: number): ItemDefinition {
-  if (!item.slot) return item;
+export function asKnown(item: ItemDefinition, rating: number, identified: readonly string[] = []): ItemDefinition {
+  if (!item.slot || identified.includes(item.id)) return item;
   const traits = traitsOf(item);
   const read = traits.filter((_, index) => rating >= loreForTrait(item, index)).length;
   if (read === traits.length) return item;
@@ -49,11 +57,17 @@ export function asKnown(item: ItemDefinition, rating: number): ItemDefinition {
 
 /* The page has one reader, so what it draws can ask without passing the rating about. */
 let reader = 0;
-export const readAs = (rating: number): void => void (reader = rating);
-export const known = (item: ItemDefinition): ItemDefinition => asKnown(item, reader);
+let paidFor: readonly string[] = [];
+export const readAs = (rating: number, identified: readonly string[] = []): void => {
+  reader = rating;
+  paidFor = identified;
+};
+export const known = (item: ItemDefinition): ItemDefinition => asKnown(item, reader, paidFor);
 
 /** A made item's full name, as the reader knows it; any other name is left alone. */
 export function knownName(name: string): string {
   const made = MADE.get(name.toLowerCase());
-  return made ? known(made).name : name;
+  // A log line has only the name to go by.
+  if (!made || paidFor.some((id) => generate(id)?.shortName === made.shortName)) return name;
+  return known(made).name;
 }

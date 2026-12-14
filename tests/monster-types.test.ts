@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ARCHETYPES, type ArchetypeId } from '../src/data/mobKits';
+import { ARCHETYPES, skillsAllowed, type ArchetypeId } from '../src/data/mobKits';
+import { afflict, afflicted, tickAfflictions } from '../src/engine/afflictions';
 import { world } from '../src/data/world';
 import { makeMob, type MobSource } from '../src/engine/foes';
 import { combatRound, createGame, playTurn } from '../src/engine/game';
@@ -45,7 +46,9 @@ describe('monster armour', () => {
     const sentinel = makeMob({ ...base, type: 'sentinel' });
     expect(unarmoured.armour).toBe(0);
     expect(sentinel.armour).toBe(25);
-    expect(sentinel.hp).toBe(Math.round(unarmoured.hp * 0.75));
+    // Their type skills differ too, so the share is near three quarters and not exactly it.
+    expect(sentinel.hp / unarmoured.hp).toBeGreaterThan(0.68);
+    expect(sentinel.hp / unarmoured.hp).toBeLessThan(0.82);
   });
 
   it('loses 25% of the armour per stack of sunder, up to two stacks, and zero to Pierce', () => {
@@ -116,5 +119,31 @@ describe('monster armour', () => {
     chapel.state.unseen = 'chapel';
     expect(said(playTurn(chapel, 'consider ghoul').entries)).not.toContain('armoured');
     expect(said(playTurn(chapel, 'examine ghoul').entries)).not.toContain('armoured');
+  });
+});
+
+describe('type skills and the states they leave', () => {
+  it('makes each monster up to its number from its type, keeping its own', () => {
+    for (const mob of Object.values(world.mobs)) {
+      if (!mob.type || mob.rank === 'training') continue;
+      expect(mob.skills.length, mob.id).toBeGreaterThanOrEqual(skillsAllowed(mob.level, mob.rank));
+      if (mob.level < 11) expect(mob.skills.some((s) => s.gives === 'fear' || s.gives === 'silence'), mob.id).toBe(false);
+    }
+  });
+
+  it('bleeds the player, never to the last point, and holds them with a stagger once', () => {
+    const game = createGame({ seed: 2, startAt: 'graveyard-road' });
+    game.state.character.hp = { current: 500, max: 500 };
+    playTurn(game, 'attack skeleton');
+    const skeleton = world.mobs.skeleton!;
+    fightOf(game.state);
+    afflict(game.state, { name: 'x', cost: 0, every: 1, power: 1, gives: 'stagger', beats: 1 }, skeleton);
+    expect(said(combatRound(game)!.entries)).toContain('reeling');
+    afflict(game.state, { name: 'y', cost: 0, every: 1, power: 1, gives: 'bleed', beats: 3 }, skeleton);
+    game.state.character.hp.current = 2;
+    fightOf(game.state).beat += 1;
+    tickAfflictions(game.state);
+    expect(game.state.character.hp.current).toBe(1);
+    expect(afflicted(game.state, 'bleed')).toBe(true);
   });
 });

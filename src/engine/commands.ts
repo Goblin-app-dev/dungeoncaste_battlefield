@@ -10,12 +10,13 @@ import { getLocation, visibleExits, visibleObjects } from '../models/world';
 import { PLAYER_UNIT, insideGrid, moveUnit } from './battlefield';
 import { draughtWait, hostileMobs, inCombat, mobsHere } from './combat';
 import { gearText, joinList } from './describe';
-import { asKnown, loreOf } from './lore';
+import { readBy } from './lore';
 import { rouse, slipIn } from './notice';
 import { shopsHere, shopStock } from './shop';
 import { collectTargets, itemToTarget } from './targets';
 import { mentionOf } from './around';
 import { din, mobIdsIn } from './din';
+import { afflictionList } from './afflictions';
 import { resolveTarget } from './keywords';
 import { log } from './state';
 
@@ -210,7 +211,7 @@ function compare(world: World, state: GameState, words: string): string {
       const targetSlot = equipSlotFor(state.character, item) ?? item.slot;
       const wornId = state.character.equipment[targetSlot];
       const worn = wornId ? world.items[wornId] : undefined;
-      const read = (each: ItemDefinition) => asKnown(each, loreOf(world, state.character));
+      const read = (each: ItemDefinition) => readBy(world, state.character, each);
       if (worn?.id === item.id) return `You are using the ${item.shortName}: ${gearText(read(item))}.`;
       if (!worn) return `${item.name}: ${gearText(read(item))}. You have nothing in that place.`;
       return `${item.name}: ${gearText(read(item))}. You are using ${worn.name}: ${gearText(read(worn))}. ${differences(read(item), read(worn))}`;
@@ -225,6 +226,7 @@ const beats = (count: number) => `${count} more ${count === 1 ? 'beat' : 'beats'
 function affects(world: World, state: GameState): string {
   const { character, fight } = state;
   const on: string[] = [];
+  on.push(...afflictionList(state));
   const { fed } = character;
   if (fed) on.push(`fed: wounds close ${fed.times} times as fast for ${beats(fed.beats)} of being hurt`);
   if (state.resting) on.push('resting, until you do something else or are whole');

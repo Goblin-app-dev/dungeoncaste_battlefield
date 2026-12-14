@@ -1,6 +1,6 @@
 import { draughtShare } from '../models/rework';
 import { addItem, inventoryQty, removeItem, spareQty } from '../models/character';
-import { asKnown, loreOf } from './lore';
+import { hiding, readBy } from './lore';
 import { COINS, buyPrice, money, sellPrice } from '../models/gear';
 
 /** Percent a haggler shaves off a price, or adds to what they are given. */
@@ -15,7 +15,10 @@ import { resolveTarget } from './keywords';
 import { itemToTarget } from './targets';
 
 /** Buying and selling. Anyone in the world with a `shop` does it, and prices are in models/gear.ts. */
-export type TradeVerb = 'buy' | 'sell' | 'value';
+export type TradeVerb = 'buy' | 'sell' | 'value' | 'identify';
+
+/** A quarter of what the piece is worth, and never less than ten; a haggler pays less. */
+export const identifyFee = (state: GameState, item: ItemDefinition): number => Math.max(10, Math.round(asks(state, item) / 4));
 
 /** How far above the buyer's level the gear on show goes, and how many pieces for each slot. */
 const ABOVE = 2;
@@ -74,7 +77,7 @@ function counted(asked: string): [number, string] {
 
 export function listGear(world: World, state: GameState, keeper: GameObject): string {
   const stock = shopStock(world, state, keeper).map(
-    (item) => `${item.name} (${goodsText(state, item) ?? gearText(asKnown(item, loreOf(world, state.character)))}), ${money(asks(state, item))}`,
+    (item) => `${item.name} (${goodsText(state, item) ?? gearText(readBy(world, state.character, item))}), ${money(asks(state, item))}`,
   );
   return `${keeper.name} has: ${stock.join('; ')}.`;
 }
@@ -112,6 +115,14 @@ export function trade(world: World, state: GameState, verb: TradeVerb, asked: st
   if (typeof item === 'string') return item || `You are not carrying any "${words}".`;
   if (verb === 'sell' && character.inventory.some((entry) => entry.itemId === item.id && entry.outcasteBound)) {
     return 'Outcaste-bound items can only be kept in your personal vault or destroyed.';
+  }
+  if (verb === 'identify') {
+    if (!hiding(world, character, item)) return `There is nothing more to learn about the ${item.shortName}.`;
+    const fee = identifyFee(state, item);
+    if (purse(state) < fee) return `To identify that costs ${money(fee)}, and you have ${money(purse(state))}.`;
+    removeItem(character, COINS, fee);
+    (character.identified ??= []).push(item.id);
+    return `For ${money(fee)} it is looked over: ${item.name}: ${gearText(item)}.`;
   }
   const price = offers(state, item) * count;
   if (price === 0) return `Nobody here would give you anything for the ${item.shortName}.`;

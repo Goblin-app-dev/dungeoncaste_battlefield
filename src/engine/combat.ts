@@ -68,7 +68,7 @@ import {
   wardTimes,
 } from './royalFight';
 import { lockedCards } from '../models/royals';
-import { COINS, GEAR_AGAIN, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
+import { COINS, GEAR_AGAIN, gearSoak, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
 import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
 import {
@@ -92,6 +92,7 @@ import {
   stepUnitAway,
   stepUnitCloser,
 } from './battlefield';
+import { afflict, afflicted, afflictedStacks, taunter, tickAfflictions } from './afflictions';
 import { alertWords, armourWords, temperWords, whyAttacks } from './temper';
 import { theirBlow, yourBlow } from './wording';
 import { tally } from './records';
@@ -156,7 +157,7 @@ export function aimAt(world: World, state: GameState, mobId: MobId): boolean {
 
 /** Percent added to your chance to hit. */
 export function playerAttackBonus(world: World, state: GameState): number {
-  return skillModifier(world, state.character, 'combat');
+  return skillModifier(world, state.character, 'combat') - (afflicted(state, 'blind') ? 80 : 0);
 }
 
 /** However nimble, half of what would have hit still does. */
@@ -173,6 +174,7 @@ export function playerDefence(world: World, state: GameState): number {
 }
 
 export function playerDamage(world: World, state: GameState): [number, number] {
+  if (afflicted(state, 'disarmed')) return UNARMED_DAMAGE;
   const weapon = handWeapon(world, state.character);
   return weapon ? (weapon.damage ?? weaponDamage(weapon.level ?? 1)) : UNARMED_DAMAGE;
 }
@@ -656,6 +658,16 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
   const { character } = state;
   fightOf(state).beat += 1;
   refreshBeatBattlefield(world, state);
+  tickAfflictions(state);
+  const own = state.battlefield?.units[PLAYER_UNIT];
+  if (own) own.move = afflicted(state, 'rooted') ? 0 : Math.max(0, own.move - afflictedStacks(state, 'chill'));
+  const made = taunter(state);
+  if (made && state.mobs[made]?.alive) state.combatTarget = made;
+  if (afflicted(state, 'stagger') || afflicted(state, 'unconscious')) {
+    state.healing = undefined;
+    state.aidTo = undefined;
+    return { tier: 'failure', text: 'You are reeling, and get nothing done.' };
+  }
   const planned = state.healing;
   const to = state.aidTo;
   state.healing = undefined;
@@ -675,6 +687,7 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
   const act = (): ActionOutcome => {
     if (blocked) return { tier: 'failure', text: blocked };
     if (food?.draught) return drinkDraught(state, food);
+    if (afflicted(state, 'fear')) return { tier: 'failure', text: 'You are too afraid to strike.' };
     if (skill) return useSkill(world, state, skill, to);
     if (art) return useArt(world, state, art);
     return autoStrike(world, state);
@@ -684,7 +697,7 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
 }
 
 /**
- * Away from a fight, spirit is whole again and nothing is planned. The grid is
+ * Away from a fight nothing is planned, and spirit is left as it was. The grid is
  * left standing: the player closes it, so the last square of a fight does not
  * vanish the moment the last blow lands.
  */
@@ -1332,22 +1345,25 @@ export function takeSpoils(
 
 /** The skill that will fire on this mob's very next beat, or undefined if none (or silenced). */
 export function peekMobSkill(state: GameState, def: MobDefinition, mob: MobState): string | undefined {
-  if (!mob.alive || hasTag(state, mob, 'silenced') || def.skills.length === 0) return undefined;
+  if (!mob.alive || def.skills.length === 0) return undefined;
+  const hushed = hasTag(state, mob, 'silenced');
   const beats = (mob.beats ?? 0) + 1;
   const spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
-  const skill = def.skills.find((each) => beats % each.every === 0 && spirit >= each.cost);
+  const skill = def.skills.find((each) => !(hushed && each.vocal) && beats % each.every === 0 && spirit >= each.cost);
   if (!skill) return undefined;
   // Do not promise a blow the monster cannot land from where it stands.
   if (!canUseMonsterSkill(state.battlefield, def.id, skill.name, PLAYER_UNIT)) return undefined;
   return skill.name;
 }
 
+/** A silenced monster can still do what needs no voice. */
 /** The skill whose beat this is, if the mob has the spirit and the reach for it. */
 function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkill | undefined {
   mob.beats = (mob.beats ?? 0) + 1;
   mob.spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
   const { beats, spirit } = mob;
-  const skill = def.skills.find((each) => beats % each.every === 0 && spirit >= each.cost);
+  const hushed = hasTag(state, mob, 'silenced');
+  const skill = def.skills.find((each) => !(hushed && each.vocal) && beats % each.every === 0 && spirit >= each.cost);
   if (!skill) return undefined;
 
   const battlefield = state.battlefield;
@@ -1419,7 +1435,7 @@ export function mobSwings(
       if (aside?.quick && fight.rested) fight.rested -= 1;
       continue;
     }
-    const skill = hasTag(state, mob, 'silenced') ? undefined : nextSkill(state, def, mob);
+    const skill = nextSkill(state, def, mob);
     // A plain blow is a swing from where the monster stands: it walks in first, or it does not land.
     if (!skill && state.battlefield) {
       const unit = state.battlefield.units[def.id];
@@ -1461,13 +1477,15 @@ export function mobSwings(
       between(state, def.damage) *
         (skill?.power ?? 1) *
         (result === 'critical' ? 2 : 1) *
-        harmTimes(world, state),
+        harmTimes(world, state) *
+        // Rent armour turns a quarter less for each stack.
+        (1 + (gearSoak(world, state.character) * 0.25 * afflictedStacks(state, 'sunder')) / 100),
     );
     const soaked = Math.min(fight.ward, full);
     fight.ward -= soaked;
     if (soaked > 0) log(state, 'success', `Your ward takes ${soaked}.`, 'aid');
     // Then the shield in your hand, which is another thing and goes by its own name.
-    const blocked = takeOnShield(world, state.character, full - soaked);
+    const blocked = takeOnShield(world, state.character, Math.round((full - soaked) * (1 - 0.25 * afflictedStacks(state, 'sunder'))));
     const landed = full - soaked - blocked;
     const { guarded } = fight;
     const spared = guarded && guarded.until >= fight.beat && state.friends?.includes(guarded.by) ? Math.round(landed * guarded.share) : 0;
@@ -1496,6 +1514,7 @@ export function mobSwings(
     // Never the last of its health, so a death always comes on the player's own beat.
     const back = reflect > 0 ? harm(foe, damage * reflect, 1) : 0;
     if (brace?.sunder) addTags(state, mob, { sunder: 3 }, plainBlow(world, state));
+    if (skill) afflict(state, skill, def);
     if (back > 0) {
       log(state, 'success', `${def.name} takes ${back} back. It has ${mob.hp} left.`, 'you');
     }

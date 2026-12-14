@@ -96,6 +96,7 @@ export const HELP: HelpTopic[] = [
       'Right-click anyone in the picture, or press and hold, for what you can do: on a foe that includes your strongest skills. The menu key or Shift+F10 opens it too. attack <foe> with <skill> opens a fight with that skill. cancel clears a queued skill or draught before the beat lands.',
       'stealth (or hide, sneak) toggles moving quietly on or off so you can slip into rooms unseen past hostile foes, as long as you wear no heavy armour.',
       'ambush <foe> opens a fight from stealth that nothing has seen through: a much harder blow that leaves it bleeding and staggered. In melee you start beside it in the middle of the field; with a bow, at the middle of a long side. It costs 8 spirit.',
+      'At any shop, identify <item> pays to have it looked over, and everything about it is yours to read from then on.',
       'Lore works by itself. Gear shows its plain self and its colour; each extra bonus, with its prefix or suffix, appears once your Lore rating reaches it.',
       'Spirit does not refill when a fight ends. It comes back slowly, faster when you rest, and fastest when you meditate (Meditation).',
       'Between fights, bandage (First Aid) closes your own wounds, and tracks (Tracking) names what is next door. Both need a skill point in them.',

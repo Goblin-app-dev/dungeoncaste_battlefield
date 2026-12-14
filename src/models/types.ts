@@ -1,3 +1,4 @@
+import type { EffectId, Effects } from '../engine/effects';
 /**
  * Core domain types for the game.
  *
@@ -267,6 +268,11 @@ export type ArchetypeId = 'brute' | 'skirmisher' | 'hexer' | 'beast' | 'sentinel
 /** Something a mob does in place of a plain blow, whenever its beat comes round. */
 export interface MobSkill {
   name: string;
+  /** A state it leaves on the player when it lands, and for how many beats. */
+  gives?: EffectId;
+  beats?: number;
+  /** Spoken, so silence stops it. */
+  vocal?: true;
   /** Spirit it costs. */
   cost: number;
   /** Used every this many beats of a fight. */
@@ -575,6 +581,8 @@ export interface Character {
   /** Combat skills bought with level unlocks: the highest tier of each. */
   /** The most spirit, worked out whenever gear, stats or level change. */
   spiritMax?: number;
+  /** Gear somebody was paid to identify. Known in full for good, whatever the Lore. */
+  identified?: ItemId[];
   /** When First Aid was last used. */
   aidedAt?: number;
   arts?: Partial<Record<string, number>>;
@@ -758,6 +766,8 @@ export interface GameState {
     evade?: number;
     /** Foes made to come for this player, and the last beat it holds. */
     taunts?: Partial<Record<MobId, number>>;
+    /** States monsters have left on the player. */
+    effects?: Effects;
     /** What else happens when that next blow is turned aside. */
     aside?: { quick?: boolean };
     reflect?: number;

@@ -50,7 +50,9 @@ function duel(card: string, aspect: number | undefined, seed: number, setup: Set
   state.character.slots = state.character.locked = [card];
   if (aspect !== undefined) state.character.aspects = { [card]: aspect };
   // A heavy weapon, so that shares of a blow are whole numbers to look at.
-  game.world = { ...world, items: { ...world.items, maul: { ...world.items['rusty-blade']!, id: 'maul', damage: [100, 100] } } };
+  // Armour would shave the figures, so these two foes wear none.
+  const bare = Object.fromEntries([AIMED, BESIDE].map((id) => [id, { ...world.mobs[id]!, armour: 0 }]));
+  game.world = { ...world, mobs: { ...world.mobs, ...bare }, items: { ...world.items, maul: { ...world.items['rusty-blade']!, id: 'maul', damage: [100, 100] } } };
   state.character.inventory.push({ itemId: 'maul', qty: 1 });
   state.character.equipment.weapon = 'maul';
   state.character.hp = { current: setup.hp ?? 5000, max: 10_000 };
@@ -337,6 +339,9 @@ describe('together', () => {
       for (let i = 0; i < 60 && !spared; i += 1) {
         fight!.guarded = { by: 'Ann', share: part, until: fight!.beat + 5 };
         fight!.ward = 0;
+        // Should the foe turn on Ann, the swing misses: this is about what Ann takes for Bob.
+        const own = ann.player.state.fight;
+        if (own) own.dodge = true;
         ann.player.state.character.hp.current = 2;
         realm.beat();
         spared = Number(/Ann takes (\d+) of it for you/.exec(bob.said())?.[1] ?? 0);

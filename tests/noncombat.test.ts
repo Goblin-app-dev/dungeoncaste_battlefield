@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createGame, playTurn, restRound } from '../src/engine/game';
+import { generate, genId, rarityOf } from '../src/engine/gearGen';
+import { readBy } from '../src/engine/lore';
 
 const said = (entries: { text: string }[]) => entries.map((each) => each.text).join(' ');
 
@@ -45,5 +47,17 @@ describe('spirit after a fight', () => {
     expect(game.state.character.spirit).toBeUndefined();
     expect(game.state.resting).toBeFalsy();
     expect(game.state.character.hp.current).toBeLessThan(20);
+  });
+});
+
+describe('paid identification', () => {
+  it('shows everything about the piece from then on', () => {
+    const id = Array.from({ length: 400 }, (_, seed) => genId(20, seed + 1)).find((each) => rarityOf(generate(each)!) === 'legendary')!;
+    const game = createGame({ seed: 4, startAt: 'general-store' });
+    game.state.character.inventory.push({ itemId: id, qty: 1 }, { itemId: 'coins', qty: 100000 });
+    const item = game.world.items[id]!;
+    expect(readBy(game.world, game.state.character, item).name).toBe(item.base);
+    expect(said(playTurn(game, `identify ${item.shortName}`).entries)).toContain(item.name);
+    expect(readBy(game.world, game.state.character, item)).toBe(item);
   });
 });

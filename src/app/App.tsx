@@ -137,7 +137,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   } = session;
   const { world, state } = game;
   // Item names and bonuses are drawn as this character can read them.
-  readAs(loreOf(world, state.character));
+  readAs(loreOf(world, state.character), state.character.identified);
 
   const [panelTab, setPanelTab] = useState<PanelTab>('character');
   const [characterOpen, setCharacterOpen] = useState(false);
