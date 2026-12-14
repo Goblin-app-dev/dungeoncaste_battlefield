@@ -13,6 +13,7 @@ import { draughtPercent } from './combat';
 import { gearText, joinList } from './describe';
 import { resolveTarget } from './keywords';
 import { itemToTarget } from './targets';
+import { itemLabels } from './itemNames';
 
 /** Buying and selling. Anyone in the world with a `shop` does it, and prices are in models/gear.ts. */
 export type TradeVerb = 'buy' | 'sell' | 'value' | 'identify';
@@ -82,8 +83,8 @@ export function listGear(world: World, state: GameState, keeper: GameObject): st
   return `${keeper.name} has: ${stock.join('; ')}.`;
 }
 
-function named(words: string, items: ItemDefinition[]): ItemDefinition | string {
-  const found = resolveTarget(words, items.map(itemToTarget));
+function named(words: string, items: ItemDefinition[], labels = new Map<string, string>()): ItemDefinition | string {
+  const found = resolveTarget(words, items.map((each) => itemToTarget(each, labels.get(each.id))));
   if (found.status === 'match') return items.find((item) => item.id === found.target.id)!;
   return found.status === 'ambiguous'
     ? `Which do you mean: ${joinList(found.candidates.map((each) => each.name))}?`
@@ -111,7 +112,7 @@ export function trade(world: World, state: GameState, verb: TradeVerb, asked: st
   }
 
   const carried = character.inventory.flatMap((entry) => world.items[entry.itemId] ?? []);
-  const item = named(words, carried);
+  const item = named(words, carried, itemLabels(world, state.character));
   if (typeof item === 'string') return item || `You are not carrying any "${words}".`;
   if (verb === 'sell' && character.inventory.some((entry) => entry.itemId === item.id && entry.outcasteBound)) {
     return 'Outcaste-bound items can only be kept in your personal vault or destroyed.';

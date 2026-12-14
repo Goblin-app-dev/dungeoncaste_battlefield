@@ -8,6 +8,7 @@ import type {
   Target,
   World,
 } from '../models/types';
+import { itemLabels } from './itemNames';
 import {
   getLocation,
   isContainer,
@@ -36,8 +37,9 @@ export function objectToTarget(object: GameObject): Target {
   };
 }
 
-export function itemToTarget(item: ItemDefinition): Target {
+export function itemToTarget(item: ItemDefinition, label?: string): Target {
   return {
+    ...(label ? { label } : {}),
     id: item.id,
     name: item.name,
     shortName: item.shortName,
@@ -117,9 +119,10 @@ export function collectTargets(world: World, state: GameState): Target[] {
     }
   }
 
+  const labels = itemLabels(world, state.character);
   for (const entry of state.character.inventory) {
     const item = world.items[entry.itemId];
-    if (item) targets.push(itemToTarget(item));
+    if (item) targets.push(itemToTarget(item, labels.get(item.id)));
   }
 
   return targets;

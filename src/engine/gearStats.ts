@@ -2,10 +2,11 @@
  * What a character's equipment comes to in a fight, and what changing it would do. Both are read
  * from the same functions the fight uses, on a copy, so the numbers shown are the numbers rolled.
  */
+import { asKnown, loreOf } from './lore';
 import { SKILL_LABELS, TRAINABLE, addItem, skillRating, spareQty } from '../models/character';
 import { gearEvasion, gearSoak, heldShield } from '../models/gear';
 import { equipItem, unequipSlot } from '../models/progression';
-import type { EquipSlot, GameState, ItemDefinition, World } from '../models/types';
+import type { Character, EquipSlot, GameState, ItemDefinition, World } from '../models/types';
 import { playerAttackBonus, playerDamage, playerDefence } from './combat';
 import { harmTimes, insight, strength } from './royalFight';
 
@@ -50,6 +51,22 @@ export function combatNumbers(world: World, state: GameState): CombatNumbers {
     shield: heldShield(world, state.character)?.of ?? 0,
   };
 }
+
+/** The world as this character can read it: gear gives only what Lore has shown. */
+function asRead(world: World, character: Character): World {
+  const rating = loreOf(world, character);
+  const items = new Proxy({} as World['items'], {
+    get: (_, key: string) => {
+      const item = world.items[key];
+      return item && asKnown(item, rating, character.identified);
+    },
+  });
+  return { ...world, items };
+}
+
+/** What putting something on, or emptying a place, looks to do, going only by what can be read. */
+export const gearPreview = (world: World, state: GameState, change: ItemDefinition[] | EquipSlot[]): GearChange[] =>
+  gearChanges(asRead(world, state.character), state, change);
 
 /** The same game with something put on, or a place emptied. The real one is not touched. */
 function wearing(world: World, state: GameState, change: ItemDefinition[] | EquipSlot[]): GameState {

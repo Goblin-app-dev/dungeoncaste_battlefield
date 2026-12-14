@@ -215,6 +215,11 @@ export function resolveTarget<T extends Matchable>(
         b.score - a.score || KIND_PRIORITY[b.candidate.kind] - KIND_PRIORITY[a.candidate.kind],
     );
 
+  // "halberd 2" names one particular piece in the pack.
+  const exact = tokenize(query).join(' ');
+  const labelled = candidates.find((candidate) => candidate.label && tokenize(candidate.label).join(' ') === exact);
+  if (labelled) return { status: 'match', target: labelled, score: 300, matchedKeyword: labelled.label! };
+
   const top = scored[0];
   if (!top) {
     const vocabulary = [...new Set(candidates.flatMap((candidate) => candidate.keywords))];

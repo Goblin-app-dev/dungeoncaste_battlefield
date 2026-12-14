@@ -779,7 +779,9 @@ export function parseCommand(input: string, world: World, state: GameState): Par
     return { kind: 'action', request: { action: match.action, direction: 'a tree' }, raw };
   }
   let { action } = match;
-  const targets = bestFirst(preferCopies(everything, action.id), action.id, world, state);
+  const meant = bestFirst(preferCopies(everything, action.id), action.id, world, state);
+  // TAKE means what is on the floor, whatever the pack calls its own.
+  const targets = action.id === 'take' ? meant.map((target) => ({ ...target, label: undefined })) : meant;
 
   if ((action.id === 'eat' || action.id === 'offer') && ANY_MINIATURE.test(rest.trim())) {
     return { kind: 'action', request: { action, all: true }, raw };

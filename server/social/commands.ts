@@ -233,7 +233,7 @@ function boundTransferBlocked(realm: Realm, player: Player, said: string, rest: 
   if (boundEntries.length === 0) return false;
   const items = boundEntries.flatMap((entry) => realm.world.items[entry.itemId] ?? []);
   const clean = rest.replace(/^(?:the|my|an?|\d+)\s+/i, '').replace(/\s+(?:in|into|inside)\s+.+$/i, '').trim();
-  const match = resolveTarget(clean, items.map(itemToTarget));
+  const match = resolveTarget(clean, items.map((each) => itemToTarget(each)));
   if (match.status !== 'match') return false;
   realm.tell(player, 'Outcaste-bound items can only be kept in your personal vault or destroyed.', 'system');
   return true;

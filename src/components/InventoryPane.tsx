@@ -1,7 +1,8 @@
 import { known } from '../engine/lore';
 import { rarityClass } from '../engine/gearGen';
 import { useMemo } from 'react';
-import { combatNumbers, gearChanges, tenth } from '../engine/gearStats';
+import { combatNumbers, gearPreview, tenth } from '../engine/gearStats';
+import { itemLabels } from '../engine/itemNames';
 import { gearText } from '../engine/describe';
 import { savings } from '../engine/bank';
 import { goodsText, purse } from '../engine/shop';
@@ -20,7 +21,7 @@ import type { DragPayload } from './useItemDrag';
 /** Returns true if equipping this item improves net combat stats over the current slot. */
 export function isGearUpgrade(world: World, state: GameState, item: ItemDefinition): boolean {
   if (!item.slot || wearTrouble(state.character, item)) return false;
-  const rows = gearChanges(world, state, [item]);
+  const rows = gearPreview(world, state, [item]);
   if (rows.length === 0) return false;
   const score = rows.reduce((sum, row) => sum + (row.better ? 1 : -1), 0);
   return score > 0;
@@ -117,6 +118,11 @@ export function InventoryPane({
       .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
   }, [world, state, character]);
 
+  const labels = itemLabels(world, character);
+  const callOf = (item: ItemDefinition) => labels.get(item.id) ?? item.name.toLowerCase();
+  /** The full name as read, with its number where two would read alike. */
+  const titleOf = (item: ItemDefinition) => known(item).name + (labels.get(item.id)?.match(/ \d+$/)?.[0] ?? '');
+
   const compatibleSlots = draggingSlot ? slotsFor(draggingSlot) : [];
 
   return (
@@ -187,7 +193,7 @@ export function InventoryPane({
                       .join(' ')}
                     title={
                       item
-                        ? `${SLOT_LABELS[slot]}: ${known(item).name} (${gearText(known(item))}) — drag to Pack or double-click to unequip`
+                        ? `${SLOT_LABELS[slot]}: ${titleOf(item)} (${gearText(known(item))}) — drag to Pack or double-click to unequip`
                         : `${SLOT_LABELS[slot]}: empty — drag matching gear here`
                     }
                     onPointerDown={
@@ -198,7 +204,7 @@ export function InventoryPane({
                               kind: 'equipped',
                               slot,
                               itemId: item.id,
-                              label: known(item).shortName,
+                              label: callOf(item),
                               icon: iconForItem(item),
                               tone: toneForItem(item),
                             })(event);
@@ -212,7 +218,7 @@ export function InventoryPane({
                       if (item && !wasDragged()) onInspect(item.id);
                     }}
                     onDoubleClick={() => {
-                      if (item && !fighting) onCommand(`remove ${item.name.toLowerCase()}`);
+                      if (item && !fighting) onCommand(`remove ${callOf(item)}`);
                     }}
                   >
                     {item ? (
@@ -442,7 +448,7 @@ export function InventoryPane({
                       type="button"
                       className={`item-tile item-tile--${tone}${trouble ? ' is-locked' : ''}`}
                       title={[
-                        known(item).name,
+                        titleOf(item),
                         item.slot ? gearText(known(item)) : (goodsText(state, item) ?? 'misc'),
                         sellPrice(item) > 0 ? `Worth ${money(sellPrice(item))}` : '',
                         trouble ? `Cannot wear: ${trouble}` : 'Click to inspect · Right-click or double-click to equip · Drag to slot or player',
@@ -458,7 +464,7 @@ export function InventoryPane({
                                 kind: 'pack',
                                 itemId: item.id,
                                 qty,
-                                label: known(item).shortName,
+                                label: callOf(item),
                                 icon: iconForItem(item),
                                 tone,
                                 slot: placesFor(item)[0],
@@ -475,14 +481,14 @@ export function InventoryPane({
                         if (fighting) return;
                         if (item.slot && !trouble) {
                           event.preventDefault();
-                          onCommand(`wear ${item.name.toLowerCase()}`);
+                          onCommand(`wear ${callOf(item)}`);
                         }
                       }}
                       onDoubleClick={() => {
                         if (fighting) return;
-                        if (item.slot && !trouble) onCommand(`wear ${item.name.toLowerCase()}`);
-                        else if (item.draught) onCommand(`drink ${item.name.toLowerCase()}`);
-                        else if (item.food) onCommand(`eat ${item.name.toLowerCase()}`);
+                        if (item.slot && !trouble) onCommand(`wear ${callOf(item)}`);
+                        else if (item.draught) onCommand(`drink ${callOf(item)}`);
+                        else if (item.food) onCommand(`eat ${callOf(item)}`);
                       }}
                     >
                       {upgrade && (
@@ -493,7 +499,7 @@ export function InventoryPane({
                       {qty > 1 && <span className="item-tile__qty">×{qty}</span>}
                       {bound && <span className="item-tile__bound" title="Outcaste-bound">B</span>}
                       <ItemIcon item={item} size={52} className="item-tile__icon" />
-                      <span className={`item-tile__label ${rarityClass(item)}`}>{known(item).shortName}</span>
+                      <span className={`item-tile__label ${rarityClass(item)}`}>{labels.get(item.id) ?? known(item).shortName}</span>
                     </button>
                   );
                 })}

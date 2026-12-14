@@ -1,6 +1,7 @@
 import { joinList } from '../src/engine/describe';
 import { resolveTarget } from '../src/engine/keywords';
 import { itemToTarget } from '../src/engine/targets';
+import { itemLabels } from '../src/engine/itemNames';
 import { playCard } from '../src/engine/cards';
 import { createGameState } from '../src/engine/state';
 import { NUMBER_CARDS } from '../src/models/cards';
@@ -418,7 +419,8 @@ function resolveStock(
   const held = holder.inventory
     .filter((entry) => entry.itemId !== COINS)
     .flatMap((entry) => world.items[entry.itemId] ?? []);
-  const match = resolveTarget(name.toLowerCase(), held.map(itemToTarget));
+  const labels = itemLabels(world, holder);
+  const match = resolveTarget(name.toLowerCase(), held.map((each) => itemToTarget(each, labels.get(each.id))));
   if (match.status === 'ambiguous') return `Which: ${joinList(match.candidates.map((each) => each.name))}?`;
   if (match.status !== 'match') return `I am not carrying any "${name}".`;
   const item = world.items[match.target.ref.id]!;
@@ -446,7 +448,8 @@ function resolveOffer(
   const held = character.inventory
     .filter((entry) => entry.itemId !== COINS)
     .flatMap((entry) => world.items[entry.itemId] ?? []);
-  const match = resolveTarget(name.toLowerCase(), held.map(itemToTarget));
+  const labels = itemLabels(world, character);
+  const match = resolveTarget(name.toLowerCase(), held.map((each) => itemToTarget(each, labels.get(each.id))));
   if (match.status === 'ambiguous') return `Which: ${joinList(match.candidates.map((each) => each.name))}?`;
   if (match.status !== 'match') return `You are not carrying any "${name}".`;
   const item = world.items[match.target.ref.id]!;

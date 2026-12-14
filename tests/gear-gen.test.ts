@@ -2,7 +2,8 @@ import { asKnown } from '../src/engine/lore';
 import { describe, expect, it } from 'vitest';
 import { RARITIES, generate, genId, rarityOf } from '../src/engine/gearGen';
 import { createGame, playTurn } from '../src/engine/game';
-import { combatNumbers } from '../src/engine/gearStats';
+import { combatNumbers, gearChanges, gearPreview } from '../src/engine/gearStats';
+import { itemLabels } from '../src/engine/itemNames';
 import { addItem } from '../src/models/character';
 
 const many = Array.from({ length: 600 }, (_, seed) => generate(genId(1 + (seed % 24), seed))!);
@@ -81,5 +82,45 @@ describe('putting generated gear on and off', () => {
       expect(JSON.stringify([combatNumbers(game.world, game.state), character.equipment]), item.name).toBe(before);
     }
     expect(seen.size).toBeGreaterThan(55);
+  });
+});
+
+describe('telling alike gear apart', () => {
+  const two = () => {
+    const game = createGame({ seed: 2 });
+    const { character } = game.state;
+    character.level = 30;
+    // Two hoods with hidden extras: a reader with no Lore sees two plain hoods.
+    const hoods: string[] = [];
+    for (let seed = 1; hoods.length < 2; seed += 1) {
+      const item = game.world.items[genId(12, seed)];
+      if (item?.base === 'Hood' && item.traits) hoods.push(item.id);
+    }
+    for (const id of hoods) addItem(character, id);
+    return { game, character, first: hoods[0]!, second: hoods[1]! };
+  };
+
+  it('numbers them by their place in the pack, and each number is that piece', () => {
+    const { game, character, first, second } = two();
+    expect([...itemLabels(game.world, character).values()].filter((name) => name.startsWith('hood'))).toEqual(['hood 1', 'hood 2']);
+    playTurn(game, 'wear hood 2');
+    expect(character.equipment.head).toBe(second);
+    playTurn(game, 'remove hood 2');
+    playTurn(game, 'wear hood 1');
+    expect(character.equipment.head).toBe(first);
+    playTurn(game, 'drop hood 2');
+    expect(character.inventory.map((entry) => entry.itemId)).not.toContain(second);
+    // Alone again, it needs no number.
+    expect(itemLabels(game.world, character).get(first)).toBe('hood');
+  });
+
+  it('judges a piece only by what Lore has shown', () => {
+    const { game, character, first } = two();
+    const item = game.world.items[first]!;
+    const plain = { ...item, id: 'plain-hood', traits: undefined, stats: {}, bonus: {}, soak: undefined, evasion: undefined };
+    game.world.items[plain.id] = plain;
+    addItem(character, plain.id);
+    expect(gearPreview(game.world, game.state, [item])).toEqual(gearPreview(game.world, game.state, [plain]));
+    expect(gearPreview(game.world, game.state, [item])).not.toEqual(gearChanges(game.world, game.state, [item]));
   });
 });

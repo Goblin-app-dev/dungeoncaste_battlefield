@@ -1,6 +1,7 @@
 import { joinList } from '../../src/engine/describe';
 import { resolveTarget } from '../../src/engine/keywords';
 import { itemToTarget } from '../../src/engine/targets';
+import { itemLabels } from '../../src/engine/itemNames';
 import { addItem, removeItem, spareQty } from '../../src/models/character';
 import { COINS, money } from '../../src/models/gear';
 import type { ItemId } from '../../src/models/types';
@@ -33,7 +34,8 @@ function bundle(realm: Realm, owner: Player, words: string, whose: string): Bund
     let id: ItemId = COINS;
     if (!allMoney && !coins) {
       const held = character.inventory.flatMap((entry) => realm.world.items[entry.itemId] ?? []);
-      const match = resolveTarget(name, held.map(itemToTarget));
+      const labels = itemLabels(realm.world, character);
+      const match = resolveTarget(name, held.map((each) => itemToTarget(each, labels.get(each.id))));
       if (match.status === 'ambiguous') return `Which: ${joinList(match.candidates.map((each) => each.name))}?`;
       if (match.status !== 'match') return `${whose} no "${name}".`;
       id = match.target.ref.id;

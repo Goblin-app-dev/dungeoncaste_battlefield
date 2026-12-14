@@ -39,6 +39,7 @@ import { PersonCard } from '../components/PersonCard';
 import { CharacterPanel, type PanelTab } from '../components/CharacterPanel';
 import { DockablePanel, resetAllDockablePanels } from '../components/DockablePanel';
 import { isGearUpgrade } from '../components/InventoryPane';
+import { callIt } from '../engine/itemNames';
 import { Dialog } from '../components/Dialog';
 import { ItemIconById } from '../components/Icons';
 import { ItemCard } from '../components/ItemCard';
@@ -957,7 +958,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     for (const entry of character.inventory) {
       const item = world.items[entry.itemId];
       if (!item || item.miniature || item.id === 'coins') continue;
-      const lower = item.name.toLowerCase();
+      const lower = callIt(world, character, item);
       list.push(lower);
       if (item.draught) list.push(`drink ${lower}`);
       else if (item.slot) list.push(`wear ${lower}`);
@@ -1150,20 +1151,20 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         const slot = target.slice('slot:'.length);
         const offHand = slot === 'shield' && isLight(item) && Boolean(state.character.arts?.dualWield);
         if (offHand || placesFor(item).includes(slot as typeof item.slot & string)) {
-          handleCommand(`wear ${item.name.toLowerCase()}`);
+          handleCommand(`wear ${callIt(world, state.character, item)}`);
         }
         return;
       }
       if (target === 'ground') {
-        handleCommand(`drop ${item.name.toLowerCase()}`);
+        handleCommand(`drop ${callIt(world, state.character, item)}`);
         return;
       }
       if (target.startsWith('portrait:player:')) {
         const to = target.slice('portrait:player:'.length);
         if (payload.qty > 1) {
-          setSplitPrompt({ to, kind: 'item', itemName: item.name, max: payload.qty, amount: '1' });
+          setSplitPrompt({ to, kind: 'item', itemName: callIt(world, state.character, item), max: payload.qty, amount: '1' });
         } else {
-          handleCommand(`give ${item.name.toLowerCase()} to ${to}`);
+          handleCommand(`give ${callIt(world, state.character, item)} to ${to}`);
         }
       }
       return;
@@ -1172,7 +1173,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       const item = world.items[payload.itemId];
       if (!item) return;
       if (target === 'pack') {
-        handleCommand(`remove ${item.name.toLowerCase()}`);
+        handleCommand(`remove ${callIt(world, state.character, item)}`);
       }
       return;
     }

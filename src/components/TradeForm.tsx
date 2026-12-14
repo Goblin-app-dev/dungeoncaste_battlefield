@@ -1,3 +1,4 @@
+import { callIt, itemLabels } from '../engine/itemNames';
 import { known } from '../engine/lore';
 import { useState, type DragEvent } from 'react';
 import { COINS, money } from '../models/gear';
@@ -30,6 +31,8 @@ export function TradeForm({ world, state, name, onCommand }: TradeFormProps) {
   const [count, setCount] = useState('1');
   const [price, setPrice] = useState('');
   const [dropOver, setDropOver] = useState(false);
+
+  const labels = itemLabels(world, state.character);
 
   if (things.length === 0) return null;
 
@@ -66,7 +69,7 @@ export function TradeForm({ world, state, name, onCommand }: TradeFormProps) {
 
   const submitTrade = () => {
     if (!fine || !currentStaged) return;
-    const what = isMoney ? `${qty} coins` : `${qty} ${currentStaged.item.name.toLowerCase()}`;
+    const what = isMoney ? `${qty} coins` : `${qty} ${callIt(world, state.character, currentStaged.item)}`;
     onCommand(asked > 0 ? `trade ${name} ${what} for ${asked} coins` : `give ${what} to ${name}`);
     setStaged(null);
     setPrice('');
@@ -104,7 +107,7 @@ export function TradeForm({ world, state, name, onCommand }: TradeFormProps) {
                   ) : (
                     <ItemIcon item={item} size={44} className="exchange__icon" />
                   )}
-                  <span className="exchange__name">{isCoins ? money(spare) : known(item).shortName}</span>
+                  <span className="exchange__name">{isCoins ? money(spare) : labels.get(item.id) ?? known(item).shortName}</span>
                   {!isCoins && spare > 1 && <span className="item-tile__qty">×{spare}</span>}
                 </button>
               );

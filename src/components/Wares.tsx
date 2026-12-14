@@ -9,6 +9,7 @@ import { buyPrice, money, sellPrice, wearTrouble } from '../models/gear';
 import { Coins } from './Coins';
 import { ItemIcon, toneForItem } from './Icons';
 import { isGearUpgrade } from './InventoryPane';
+import { callIt, itemLabels } from '../engine/itemNames';
 import { ItemCard } from './ItemCard';
 import { ItemTooltip, type HoverItem } from './ItemTooltip';
 import type { GameObject, GameState, ItemDefinition, World } from '../models/types';
@@ -71,7 +72,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
 
   const onDragStart = (side: 'shop' | 'pack', item: ItemDefinition) => (event: DragEvent<HTMLButtonElement>) => {
     setHoverItem(null);
-    event.dataTransfer.setData('application/x-dc-shop', JSON.stringify({ side, name: item.name }));
+    event.dataTransfer.setData('application/x-dc-shop', JSON.stringify({ side, name: side === 'pack' ? callIt(world, state.character, item) : item.name }));
     event.dataTransfer.effectAllowed = 'move';
   };
 
@@ -231,10 +232,10 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       onMouseMove={(e) => setHoverItem({ item, x: e.clientX, y: e.clientY })}
                       onMouseLeave={() => setHoverItem(null)}
                       onClick={() => setSelected(isSel ? null : { side: 'pack', item })}
-                      onDoubleClick={() => onCommand(`sell ${item.name.toLowerCase()}`)}
+                      onDoubleClick={() => onCommand(`sell ${callIt(world, state.character, item)}`)}
                     >
                       <ItemIcon item={item} size={46} className="exchange__icon" />
-                      <span className="exchange__name">{known(item).shortName}</span>
+                      <span className="exchange__name">{itemLabels(world, state.character).get(item.id) ?? known(item).shortName}</span>
                       <span className="exchange__price">{money(price)}</span>
                     </button>
                   );
@@ -273,7 +274,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                 type="button"
                 className="is-primary"
                 onClick={() => {
-                  onCommand(`sell ${selected.item.name.toLowerCase()}`);
+                  onCommand(`sell ${callIt(world, state.character, selected.item)}`);
                   setSelected(null);
                 }}
               >

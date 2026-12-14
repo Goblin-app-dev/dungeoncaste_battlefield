@@ -6,6 +6,7 @@ import { joinList } from './describe';
 import { resolveTarget } from './keywords';
 import { purse } from './shop';
 import { itemToTarget } from './targets';
+import { itemLabels } from './itemNames';
 
 /**
  * Money and things put away with a teller, where dying cannot leave them behind.
@@ -60,7 +61,8 @@ export function movement(world: World, state: GameState, vault: Vault, verb: 'de
   const held = (storing ? state.character.inventory : vault.items)
     .filter((entry) => entry.itemId !== COINS)
     .flatMap((entry) => world.items[entry.itemId] ?? []);
-  const found = resolveTarget(name.replace(/^(?:the|my|an?)\s+/, ''), held.map(itemToTarget));
+  const labels = storing ? itemLabels(world, state.character) : new Map<string, string>();
+  const found = resolveTarget(name.replace(/^(?:the|my|an?)\s+/, ''), held.map((each) => itemToTarget(each, labels.get(each.id))));
   if (found.status === 'ambiguous') return `Which: ${joinList(found.candidates.map((each) => each.name))}?`;
   if (found.status !== 'match') return storing ? `You are not carrying any "${name}".` : `There is no "${name}" in the bank.`;
   const item = world.items[found.target.ref.id]!;

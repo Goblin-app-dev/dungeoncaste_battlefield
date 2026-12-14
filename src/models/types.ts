@@ -824,6 +824,8 @@ export interface Matchable {
   id: string;
   name: string;
   shortName?: string;
+  /** What the player calls this one of their own things, such as "halberd 2". */
+  label?: string;
   keywords: string[];
   kind: TargetKind;
 }

@@ -14,6 +14,7 @@ import { readBy } from './lore';
 import { rouse, slipIn } from './notice';
 import { shopsHere, shopStock } from './shop';
 import { collectTargets, itemToTarget } from './targets';
+import { itemLabels } from './itemNames';
 import { mentionOf } from './around';
 import { din, mobIdsIn } from './din';
 import { afflictionList } from './afflictions';
@@ -204,7 +205,8 @@ function compare(world: World, state: GameState, words: string): string {
     // Something not yet worn is the more likely thing to be asking about.
     const spare = items.filter((item) => !EQUIP_SLOTS.some((slot) => state.character.equipment[slot] === item.id));
     for (const among of [spare, items]) {
-      const found = resolveTarget(asked, among.map(itemToTarget));
+      const labels = itemLabels(world, state.character);
+      const found = resolveTarget(asked, among.map((each) => itemToTarget(each, labels.get(each.id))));
       const target = found.status === 'match' ? found.target : found.status === 'ambiguous' ? found.candidates[0] : undefined;
       const item = target && world.items[target.ref.id];
       if (!item?.slot) continue;
@@ -293,7 +295,8 @@ function jokerbind(world: World, state: GameState, rest: string): string {
   const held = state.character.inventory
     .filter((entry) => entry.itemId !== COINS && entry.itemId !== 'joker')
     .flatMap((entry) => world.items[entry.itemId] ?? []);
-  const found = resolveTarget(words, held.map(itemToTarget));
+  const labels = itemLabels(world, state.character);
+  const found = resolveTarget(words, held.map((each) => itemToTarget(each, labels.get(each.id))));
   if (found.status === 'ambiguous') return `Which: ${joinList(found.candidates.map((each) => each.name))}?`;
   if (found.status !== 'match') return `You are not carrying any "${words}".`;
   const item = world.items[found.target.ref.id]!;
