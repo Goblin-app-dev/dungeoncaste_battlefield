@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DungeonCaste — Area Mini-Map Atlas (Areas 01–06)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Utilitarian + Technical Cartography · Answer-first compact hero · Sequential 1-7 · IBM Plex Sans + IBM Plex Mono · Crisp White #FFFFFF · 0px radius · Room-grid SVG maps · 7:1 AAA contrast */
+    :root {
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #0F766E;
+      --accent-text: #115E59;
+      --accent-2: #B45309;
+      --accent-2-text: #92400E;
+      --pad-x: clamp(24px, 8vw, 96px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    body {
+      padding: 56px var(--pad-x) 84px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      text-wrap: pretty;
+    }
+
+    .deck {
+      font-size: 17px;
+      color: var(--ink2);
+      max-width: 68ch;
+      margin: 0 0 28px;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 44px;
+      font-size: 13px;
+      color: var(--ink2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+      background: #F8FAFC;
+    }
+    .swatch--sanctuary { background: #CCFBF1; border-color: var(--accent); }
+    .swatch--boss { background: #FEF3C7; border-color: var(--accent-2); }
+    .swatch--hub { background: #E2E8F0; border-color: var(--ink); border-width: 2px; }
+    .swatch--portal { background: #FFFFFF; border-style: dashed; border-color: var(--ink2); }
+
+    section.sec-s {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hair);
+    }
+
+    section.sec-s:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    h2 {
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin: 0 0 8px;
+      text-wrap: pretty;
+    }
+
+    .zone-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--mute);
+      margin: 0 0 12px;
+    }
+
+    p.summary {
+      max-width: 68ch;
+      color: var(--ink2);
+      margin: 0 0 20px;
+    }
+
+    figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    figcaption {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 8px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .edge { stroke: #475569; stroke-width: 2; fill: none; }
+    .edge-loop { stroke: #0F766E; stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+    .edge-ext { stroke: #64748B; stroke-width: 1.75; stroke-dasharray: 4 3; fill: none; }
+    .node { fill: #F8FAFC; stroke: #0F172A; stroke-width: 1.75; }
+    .node-sanctuary { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.25; }
+    .node-boss { fill: #FEF3C7; stroke: #B45309; stroke-width: 2.25; }
+    .node-hub { fill: #E2E8F0; stroke: #0F172A; stroke-width: 2.5; }
+    .node-ext { fill: #FFFFFF; stroke: #475569; stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+    .lbl { font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600; fill: #0F172A; }
+    .sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: #334155; }
+    .tag-sanc { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; fill: #115E59; }
+    .tag-boss { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; fill: #92400E; }
+    .dir { font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: #475569; }
+
+    .pt { transition: opacity 0.15s ease; }
+    svg:hover .pt:not(:hover) { opacity: 0.78; }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DungeonCaste Mini-Map Atlas: Areas 01–06</h1>
+    <p class="deck">Spatial room-and-corridor layouts for all six designed zones from Level 1 through Level 8, showing merged hubs, diagonal Market Square shops, pond-to-forest loops, pruned villages, and Sanctuary waypoints.</p>
+
+    <div class="legend-bar">
+      <span class="legend-item"><span class="swatch"></span> Standard Room</span>
+      <span class="legend-item"><span class="swatch swatch--hub"></span> Central Hub</span>
+      <span class="legend-item"><span class="swatch swatch--sanctuary"></span> Sanctuary / Safe Rest</span>
+      <span class="legend-item"><span class="swatch swatch--boss"></span> Boss / Mini-Boss</span>
+      <span class="legend-item"><span class="swatch swatch--portal"></span> External Zone Link</span>
+      <span class="legend-item"><svg width="28" height="10" viewBox="0 0 28 10" style="width:28px;height:10px;"><line x1="0" y1="5" x2="28" y2="5" class="edge-loop" /></svg> Inter-Wing Loop</span>
+    </div>
+
+    <!-- AREA 01 -->
+    <section class="sec-s">
+      <h2>Area 01: Calibration Wing 10023</h2>
+      <div class="zone-meta">ID: calibration · Lv. 1 (Null) · 8 Rooms · Layout Unchanged</div>
+      <p class="summary">Linear 8-room quarantine airlock leading from wake-up in Cell 01 through escalating leaked-bug chambers to the Extraction Altar and one-way exit into Midgaard.</p>
+      <figure>
+        <div class="fig-title">Eight linear chambers funnel Nulls from Cell 01 to the Extraction Altar</div>
+        <svg viewBox="0 0 720 230" width="100%" role="img" aria-label="Area 01 Calibration Wing 10023 Mini-Map">
+          <line x1="90" y1="70" x2="620" y2="70" class="edge" />
+          <line x1="620" y1="70" x2="620" y2="165" class="edge" />
+          <line x1="620" y1="165" x2="170" y2="165" class="edge" />
+          <line x1="170" y1="165" x2="90" y2="165" class="edge-ext" />
+
+          <g class="pt"><title>calib-cell: Wake-up &amp; rusted-iron-pipe</title><rect x="25" y="45" width="125" height="50" class="node" /><text x="87" y="67" text-anchor="middle" class="lbl">1. Cell 01</text><text x="87" y="84" text-anchor="middle" class="sub">calib-cell</text></g>
+          <g class="pt"><title>calib-cistern: Pillbug + grate trap</title><rect x="175" y="45" width="130" height="50" class="node" /><text x="240" y="67" text-anchor="middle" class="lbl">2. Cistern</text><text x="240" y="84" text-anchor="middle" class="sub">Perception/Disarm</text></g>
+          <g class="pt"><title>calib-aqueduct: Cave-roach + newsprint</title><rect x="330" y="45" width="130" height="50" class="node" /><text x="395" y="67" text-anchor="middle" class="lbl">3. Aqueduct</text><text x="395" y="84" text-anchor="middle" class="sub">Lore / roach</text></g>
+          <g class="pt"><title>calib-gallery: Safe rest alcove + centipede</title><rect x="485" y="45" width="185" height="50" class="node-sanctuary" /><text x="577" y="67" text-anchor="middle" class="lbl">4. Calcified Gallery</text><text x="577" y="84" text-anchor="middle" class="tag-sanc">Safe Alcove</text></g>
+
+          <g class="pt"><title>calib-sump: Velvet-mite + pillbug~2</title><rect x="520" y="140" width="150" height="50" class="node" /><text x="595" y="162" text-anchor="middle" class="lbl">5. Fungal Sump</text><text x="595" y="179" text-anchor="middle" class="sub">Multi-target</text></g>
+          <g class="pt"><title>calib-sluice: Stag-beetle + Athletics/Lockpick bypass</title><rect x="355" y="140" width="145" height="50" class="node" /><text x="427" y="162" text-anchor="middle" class="lbl">6. Rusted Sluice</text><text x="427" y="179" text-anchor="middle" class="sub">Bypass / Beetle</text></g>
+          <g class="pt"><title>calib-vault: Vinegaroon Mini-Boss</title><rect x="190" y="140" width="145" height="50" class="node-boss" /><text x="262" y="162" text-anchor="middle" class="lbl">7. Chitin Vault</text><text x="262" y="179" text-anchor="middle" class="tag-boss">Vinegaroon</text></g>
+          <g class="pt"><title>calib-vestibule: Upload 5 Miniatures -> Midgaard</title><rect x="20" y="140" width="150" height="50" class="node-sanctuary" /><text x="95" y="162" text-anchor="middle" class="lbl">8. Vestibule</text><text x="95" y="179" text-anchor="middle" class="tag-sanc">Altar -> Midgaard</text></g>
+        </svg>
+        <figcaption>Hover any room node for encounter and skill details. Exit from Vestibule leads one-way to temple-altar.</figcaption>
+      </figure>
+    </section>
+
+    <!-- AREA 03 -->
+    <section class="sec-s">
+      <h2>Area 02: Midgaard &amp; The Training Yard (Combined with Streets)</h2>
+      <div class="zone-meta">ID: midgaard + training · Sanctuary Hub &amp; Lv. 2–3 Pip Drill · 26 Rooms · Market Octagon + Full Streets + Watch Garrison</div>
+      <p class="summary">Unified 26-room City-State combining Temple Square, the 4-cardinal/4-diagonal Market Octagon (Bank Terminal), all Main Street gates, Grubby Inn, the City Watch Training Yard Garrison (Brannoc &amp; Watch Barracks Sanctuary), and the Dump.</p>
+      <figure>
+        <div class="fig-title">All 26 rooms across Temple Square, Market Octagon, Main Streets, Watch Garrison, and Dump</div>
+        <svg viewBox="0 0 1040 650" width="100%" role="img" aria-label="Midgaard and Training Yard Combined Mini-Map">
+          <!-- Temple Spine -->
+          <line x1="330" y1="36" x2="520" y2="36" class="edge" />
+          <line x1="520" y1="36" x2="520" y2="270" class="edge" />
+          <line x1="520" y1="129" x2="847" y2="129" class="edge" />
+          <line x1="700" y1="129" x2="700" y2="55" class="edge" />
+          <line x1="520" y1="129" x2="312" y2="129" class="edge-ext" />
+
+          <!-- Market Octagon -->
+          <line x1="520" y1="270" x2="403" y2="194" class="edge" />
+          <line x1="520" y1="270" x2="642" y2="194" class="edge" />
+          <line x1="520" y1="270" x2="388" y2="348" class="edge" />
+          <line x1="520" y1="270" x2="658" y2="348" class="edge" />
+
+          <!-- West Artery -->
+          <line x1="520" y1="270" x2="169" y2="270" class="edge" />
+          <line x1="169" y1="270" x2="59" y2="270" class="edge-ext" />
+
+          <!-- Grubby Inn Branch -->
+          <line x1="280" y1="270" x2="280" y2="464" class="edge" />
+          <line x1="280" y1="464" x2="280" y2="518" class="edge-ext" />
+
+          <!-- East Artery -->
+          <line x1="520" y1="270" x2="869" y2="270" class="edge" />
+          <line x1="869" y1="270" x2="980" y2="270" class="edge-ext" />
+
+          <!-- South Artery + Merged Training Yard Garrison -->
+          <line x1="520" y1="270" x2="520" y2="554" class="edge" />
+          <line x1="520" y1="554" x2="520" y2="612" class="edge-ext" />
+          <line x1="415" y1="422" x2="690" y2="422" class="edge" />
+          <line x1="520" y1="422" x2="690" y2="486" class="edge" />
+
+          <!-- Temple Nodes -->
+          <g class="pt"><title>portal-room: Ring of Portals to dungeons</title><rect x="270" y="16" width="120" height="40" class="node-sanctuary" /><text x="330" y="40" text-anchor="middle" class="lbl">Portal Ring</text></g>
+          <g class="pt"><title>temple-altar: High-Tech Packet Upload Console + Ashlin</title><rect x="450" y="16" width="140" height="40" class="node-sanctuary" /><text x="520" y="34" text-anchor="middle" class="lbl">Temple Altar</text><text x="520" y="48" text-anchor="middle" class="tag-sanc">Tech Console</text></g>
+          <g class="pt"><title>temple: The Scholar (Number Cards)</title><rect x="460" y="68" width="120" height="30" class="node" /><text x="520" y="87" text-anchor="middle" class="sub">Temple (Scholar)</text></g>
+          <g class="pt"><title>gatehouse: West to Watchtower Gatehouse</title><rect x="255" y="110" width="115" height="36" class="node-ext" /><text x="312" y="132" text-anchor="middle" class="sub">W: gatehouse</text></g>
+          <g class="pt"><title>temple-square: Fountain (2x Rest) + Notice Board</title><rect x="445" y="110" width="150" height="38" class="node-sanctuary" /><text x="520" y="133" text-anchor="middle" class="lbl">Temple Square</text></g>
+          <g class="pt"><title>inn-hall: The Boar &amp; Thistle</title><rect x="645" y="110" width="110" height="36" class="node" /><text x="700" y="132" text-anchor="middle" class="sub">Boar Inn</text></g>
+          <g class="pt"><title>inn-reception: Upstairs guest landing</title><rect x="645" y="38" width="110" height="34" class="node" /><text x="700" y="59" text-anchor="middle" class="sub">Reception (U)</text></g>
+          <g class="pt"><title>inn-bar: Corvane the Mapmaker</title><rect x="785" y="110" width="125" height="36" class="node" /><text x="847" y="132" text-anchor="middle" class="sub">Inn Bar (Corvane)</text></g>
+
+          <!-- Market Octagon -->
+          <g class="pt"><title>bakery (NW): Pippa the Baker</title><rect x="350" y="176" width="106" height="36" class="node" /><text x="403" y="198" text-anchor="middle" class="lbl">NW: Bakery</text></g>
+          <g class="pt"><title>weapon-shop (NE): Ilse the Weaponsmith</title><rect x="584" y="176" width="116" height="36" class="node" /><text x="642" y="198" text-anchor="middle" class="lbl">NE: Weapons</text></g>
+          <g class="pt"><title>market: Center Bank Computer Terminal (scans coin &amp; gear)</title><rect x="454" y="244" width="132" height="52" class="node-hub" /><text x="520" y="266" text-anchor="middle" class="lbl">Market Square</text><text x="520" y="284" text-anchor="middle" class="tag-sanc">[Bank Terminal]</text></g>
+          <g class="pt"><title>armory (SW): Bram the Armourer</title><rect x="348" y="328" width="102" height="36" class="node" /><text x="399" y="350" text-anchor="middle" class="lbl">SW: Armory</text></g>
+          <g class="pt"><title>general-store (SE): Orin (Outfitter + Identifier)</title><rect x="598" y="328" width="120" height="36" class="node" /><text x="658" y="350" text-anchor="middle" class="lbl">SE: Store + ID</text></g>
+
+          <!-- West Street & Gate -->
+          <g class="pt"><title>haon-edge: West to Haon-Dor</title><rect x="12" y="252" width="94" height="36" class="node-ext" /><text x="59" y="274" text-anchor="middle" class="sub">-> Haon-Dor</text></g>
+          <g class="pt"><title>west-gate: West Gate (Captain Osric)</title><rect x="122" y="252" width="94" height="36" class="node" /><text x="169" y="274" text-anchor="middle" class="lbl">West Gate</text></g>
+          <g class="pt"><title>street-west-end: West End of Main Street</title><rect x="232" y="252" width="96" height="36" class="node" /><text x="280" y="274" text-anchor="middle" class="lbl">West St End</text></g>
+          <g class="pt"><title>street-west: Main Street West</title><rect x="344" y="252" width="94" height="36" class="node" /><text x="391" y="274" text-anchor="middle" class="lbl">W. Main St</text></g>
+
+          <!-- Grubby Inn Branch -->
+          <g class="pt"><title>grubby-inn: The Grubby Inn (Edda)</title><rect x="224" y="328" width="112" height="38" class="node" /><text x="280" y="346" text-anchor="middle" class="lbl">Grubby Inn</text><text x="280" y="360" text-anchor="middle" class="sub">Edda</text></g>
+          <g class="pt"><title>grubby-back: Grubby Inn Back Room</title><rect x="224" y="388" width="112" height="36" class="node" /><text x="280" y="410" text-anchor="middle" class="sub">Back Room</text></g>
+          <g class="pt"><title>grubby-cellar: Grubby Inn Cellar (Down)</title><rect x="224" y="446" width="112" height="36" class="node" /><text x="280" y="468" text-anchor="middle" class="sub">Cellar (D)</text></g>
+          <g class="pt"><title>sewer-mud: South to Sewers</title><rect x="224" y="502" width="112" height="32" class="node-ext" /><text x="280" y="522" text-anchor="middle" class="sub">S: Sewers</text></g>
+
+          <!-- East Street & Gate -->
+          <g class="pt"><title>street-east: Main Street East</title><rect x="602" y="252" width="94" height="36" class="node" /><text x="649" y="274" text-anchor="middle" class="lbl">E. Main St</text></g>
+          <g class="pt"><title>street-east-end: East End of Main Street</title><rect x="712" y="252" width="96" height="36" class="node" /><text x="760" y="274" text-anchor="middle" class="lbl">East St End</text></g>
+          <g class="pt"><title>east-gate: East Gate (Warden Maerwyn)</title><rect x="822" y="252" width="94" height="36" class="node" /><text x="869" y="274" text-anchor="middle" class="lbl">East Gate</text></g>
+          <g class="pt"><title>plains-cross: East to Plains &amp; Miden'Nir</title><rect x="932" y="252" width="96" height="36" class="node-ext" /><text x="980" y="274" text-anchor="middle" class="sub">-> Plains</text></g>
+
+          <!-- Merged Training Yard Garrison & Dump -->
+          <g class="pt"><title>training-pen: Animal Pen (Goose / Dog)</title><rect x="348" y="402" width="104" height="38" class="node" /><text x="400" y="419" text-anchor="middle" class="lbl">Animal Pen</text><text x="400" y="433" text-anchor="middle" class="sub">Goose / Dog</text></g>
+          <g class="pt"><title>training-yard: Brannoc + Watch Sparring (Lv. 2–3 Pip)</title><rect x="466" y="398" width="128" height="46" class="node-hub" /><text x="530" y="418" text-anchor="middle" class="lbl">Training Yard</text><text x="530" y="434" text-anchor="middle" class="sub">Brannoc + Watch</text></g>
+          <g class="pt"><title>training-store: Grain Store (Rat / Beetle)</title><rect x="614" y="402" width="115" height="38" class="node" /><text x="671" y="419" text-anchor="middle" class="lbl">Grain Store</text><text x="671" y="433" text-anchor="middle" class="sub">Rat / Beetle</text></g>
+          <g class="pt"><title>training-barracks: Watch Barracks Sanctuary + Pikeman</title><rect x="614" y="466" width="145" height="44" class="node-sanctuary" /><text x="686" y="485" text-anchor="middle" class="lbl">Watch Barracks</text><text x="686" y="501" text-anchor="middle" class="tag-sanc">Sanctuary + Pike</text></g>
+
+          <g class="pt"><title>dump: City Dump (Moss the Gleaner, non-combat)</title><rect x="462" y="534" width="116" height="38" class="node" /><text x="520" y="552" text-anchor="middle" class="lbl">City Dump</text><text x="520" y="566" text-anchor="middle" class="sub">Moss (Safe)</text></g>
+          <g class="pt"><title>sewer-junction: Down to Sewers</title><rect x="462" y="594" width="116" height="34" class="node-ext" /><text x="520" y="615" text-anchor="middle" class="sub">D: Sewers</text></g>
+        </svg>
+        <figcaption>The Training Yard Garrison (Training Yard, Animal Pen, Grain Store, Watch Barracks) sits directly between Market Square and City Dump; all 26 Midgaard rooms are shown individually.</figcaption>
+      </figure>
+    </section>
+
+    <!-- AREA 04 -->
+    <section class="sec-s">
+      <h2>Area 03: The Western Marches (Watchtower + 3×3 Cemetery + Web-Forest)</h2>
+      <div class="zone-meta">ID: watchtower + graveyard + arachnos · Lv. 1–5 · 21-Room Jaquaysed Loop</div>
+      <p class="summary">Combines the Watchtower vertical ascent, Pond-to-Web-Forest north link, and a full 3×3 Cemetery (skeletons, zombies, tombs, gravestones, and old oaks) ending at the Chapel Ghoul and linking east to The Queen Spider.</p>
+      <figure>
+        <div class="fig-title">Watchtower Pond and a 3×3 Cemetery grid both feed into the Web-Forest</div>
+        <svg viewBox="0 0 900 540" width="100%" role="img" aria-label="Area 04 Western Marches Mini-Map">
+          <!-- Watchtower Top -->
+          <line x1="250" y1="45" x2="250" y2="175" class="edge" />
+          <line x1="92" y1="110" x2="250" y2="110" class="edge" />
+
+          <!-- Gatehouse to Pond & Cemetery -->
+          <line x1="250" y1="175" x2="720" y2="175" class="edge" />
+          <line x1="250" y1="175" x2="250" y2="498" class="edge" />
+
+          <!-- 3x3 Cemetery Grid (x=95, 250, 405; y=250, 320, 390) -->
+          <line x1="95" y1="250" x2="405" y2="250" class="edge" />
+          <line x1="95" y1="320" x2="405" y2="320" class="edge" />
+          <line x1="95" y1="390" x2="405" y2="390" class="edge" />
+          <line x1="95" y1="250" x2="95" y2="390" class="edge" />
+          <line x1="405" y1="250" x2="405" y2="390" class="edge" />
+
+          <!-- Cemetery East to Web-Forest -->
+          <line x1="405" y1="320" x2="720" y2="320" class="edge" />
+          <line x1="720" y1="175" x2="720" y2="320" class="edge" />
+          <line x1="720" y1="250" x2="785" y2="250" class="edge" />
+
+          <!-- Watchtower Nodes -->
+          <g class="pt"><title>warden-alcove: Sanctuary Shrine + Vigil Ledger</title><rect x="25" y="88" width="135" height="44" class="node-sanctuary" /><text x="92" y="107" text-anchor="middle" class="lbl">Warden Alcove</text><text x="92" y="123" text-anchor="middle" class="tag-sanc">Sanctuary</text></g>
+          <g class="pt"><title>hall: Ground Floor + cellar below</title><rect x="185" y="88" width="130" height="44" class="node" /><text x="250" y="107" text-anchor="middle" class="lbl">Tower Hall</text><text x="250" y="123" text-anchor="middle" class="sub">+ Cellar (D)</text></g>
+          <g class="pt"><title>upper: Hollow Bell-Warden Mini-Boss</title><rect x="185" y="22" width="130" height="44" class="node-boss" /><text x="250" y="41" text-anchor="middle" class="lbl">Belfry (Upper)</text><text x="250" y="57" text-anchor="middle" class="tag-boss">Bell-Warden</text></g>
+
+          <g class="pt"><title>gatehouse: Entry from Midgaard</title><rect x="180" y="152" width="140" height="46" class="node-hub" /><text x="250" y="172" text-anchor="middle" class="lbl">Gatehouse (Hub)</text><text x="250" y="188" text-anchor="middle" class="sub">From Midgaard</text></g>
+          <g class="pt"><title>watchtower-pond: Links gatehouse directly to arachnos-pool</title><rect x="440" y="154" width="140" height="42" class="node" /><text x="510" y="172" text-anchor="middle" class="lbl">Watchtower Pond</text><text x="510" y="187" text-anchor="middle" class="sub">Lake Link</text></g>
+          <g class="pt"><title>arachnos-pool: Still Pool (Hunter Spider)</title><rect x="655" y="154" width="130" height="42" class="node" /><text x="720" y="172" text-anchor="middle" class="lbl">Still Pool</text><text x="720" y="187" text-anchor="middle" class="sub">arachnos-pool</text></g>
+
+          <!-- 3x3 Cemetery Nodes -->
+          <g class="pt"><title>cemetery-nw: Old Oak Grove (Skeleton)</title><rect x="28" y="230" width="134" height="40" class="node" /><text x="95" y="248" text-anchor="middle" class="lbl">NW: Old Oaks</text><text x="95" y="262" text-anchor="middle" class="sub">Skeleton</text></g>
+          <g class="pt"><title>graveyard-north: Iron Grate &amp; North Path</title><rect x="185" y="230" width="130" height="40" class="node" /><text x="250" y="248" text-anchor="middle" class="lbl">N: Iron Grate</text><text x="250" y="262" text-anchor="middle" class="sub">North Path</text></g>
+          <g class="pt"><title>cemetery-ne: Mossy Headstone Slope (Zombie)</title><rect x="338" y="230" width="134" height="40" class="node" /><text x="405" y="248" text-anchor="middle" class="lbl">NE: Gravestones</text><text x="405" y="262" text-anchor="middle" class="sub">Zombie</text></g>
+
+          <g class="pt"><title>cemetery-w: Sunken Family Tombs (Skeleton + Zombie)</title><rect x="28" y="300" width="134" height="40" class="node" /><text x="95" y="318" text-anchor="middle" class="lbl">W: Stone Tombs</text><text x="95" y="332" text-anchor="middle" class="sub">Lockpick</text></g>
+          <g class="pt"><title>graveyard-road: Central Gravel Crossing (Skeleton + Zombie)</title><rect x="185" y="300" width="130" height="40" class="node" /><text x="250" y="318" text-anchor="middle" class="lbl">C: Gravel Cross</text><text x="250" y="332" text-anchor="middle" class="sub">Skel / Zombie</text></g>
+          <g class="pt"><title>cemetery-e: East Wall &amp; Needle Gate -> Web-Forest</title><rect x="338" y="300" width="134" height="40" class="node" /><text x="405" y="318" text-anchor="middle" class="lbl">E: Needle Gate</text><text x="405" y="332" text-anchor="middle" class="sub">-> Web-Forest</text></g>
+
+          <g class="pt"><title>cemetery-sw: Root-Split Crypts (Zombies + Old Oaks)</title><rect x="28" y="370" width="134" height="40" class="node" /><text x="95" y="388" text-anchor="middle" class="lbl">SW: Oak Crypts</text><text x="95" y="402" text-anchor="middle" class="sub">Zombies</text></g>
+          <g class="pt"><title>graveyard-end: Chapel Forecourt (Oaks &amp; Twin Tombs)</title><rect x="185" y="370" width="130" height="40" class="node" /><text x="250" y="388" text-anchor="middle" class="lbl">S: Forecourt</text><text x="250" y="402" text-anchor="middle" class="sub">Chapel Door</text></g>
+          <g class="pt"><title>cemetery-se: Collapsed Mausoleum (Skeleton + Zombie)</title><rect x="338" y="370" width="134" height="40" class="node" /><text x="405" y="388" text-anchor="middle" class="lbl">SE: Mausoleum</text><text x="405" y="402" text-anchor="middle" class="sub">Trinket Niche</text></g>
+
+          <g class="pt"><title>chapel: Chapel Ghoul Mini-Boss</title><rect x="180" y="476" width="140" height="44" class="node-boss" /><text x="250" y="495" text-anchor="middle" class="lbl">Chapel (End)</text><text x="250" y="511" text-anchor="middle" class="tag-boss">Chapel Ghoul</text></g>
+
+          <!-- Web-Forest Nodes -->
+          <g class="pt"><title>arachnos-edge: Web-Forest Edge</title><rect x="500" y="300" width="130" height="40" class="node" /><text x="565" y="318" text-anchor="middle" class="lbl">Web-Forest Edge</text><text x="565" y="332" text-anchor="middle" class="sub">arachnos-edge</text></g>
+          <g class="pt"><title>arachnos-threads: Tangled Threads</title><rect x="655" y="300" width="130" height="40" class="node" /><text x="720" y="318" text-anchor="middle" class="lbl">Tangled Threads</text><text x="720" y="332" text-anchor="middle" class="sub">Spiders</text></g>
+          <g class="pt"><title>arachnos-lair: The Queen Spider (Lv. 5 Boss)</title><rect x="710" y="228" width="170" height="44" class="node-boss" /><text x="795" y="247" text-anchor="middle" class="lbl">Queen's Lair</text><text x="795" y="263" text-anchor="middle" class="tag-boss">Queen Spider (Boss)</text></g>
+        </svg>
+        <figcaption>Watchtower climbs up to the Hollow Bell-Warden; the 3×3 Cemetery leads south to the Chapel Ghoul and east into the Web-Forest.</figcaption>
+      </figure>
+    </section>
+
+    <!-- AREA 05 -->
+    <section class="sec-s">
+      <h2>Area 04: Haon-Dor</h2>
+      <div class="zone-meta">ID: haondor · Lv. 3–6 · 13 Rooms + Deer-Trail Loop</div>
+      <p class="summary">Open-territory wilderness west of Midgaard split into the Woodcutter Cabin trail and the Dense Forest, joined by a southern deer-trail loop to cut backtracking.</p>
+      <figure>
+        <div class="fig-title">A southern deer-trail links the Woodcutter Clearing directly to the Great Oak</div>
+        <svg viewBox="0 0 720 290" width="100%" role="img" aria-label="Area 05 Haon-Dor Mini-Map">
+          <line x1="650" y1="45" x2="510" y2="45" class="edge" />
+          <line x1="510" y1="45" x2="210" y2="45" class="edge" />
+          <line x1="210" y1="45" x2="75" y2="45" class="edge-ext" />
+          <line x1="510" y1="45" x2="510" y2="150" class="edge" />
+          <line x1="510" y1="150" x2="625" y2="150" class="edge" />
+          <line x1="210" y1="45" x2="210" y2="225" class="edge" />
+          <line x1="210" y1="135" x2="85" y2="135" class="edge" />
+          <line x1="210" y1="225" x2="85" y2="225" class="edge" />
+          <line x1="210" y1="225" x2="320" y2="225" class="edge" />
+          <path d="M 455 170 C 400 225, 300 245, 255 230" class="edge-loop" />
+
+          <g class="pt"><title>haon-edge: Entry from West Gate</title><rect x="590" y="25" width="110" height="40" class="node-ext" /><text x="645" y="49" text-anchor="middle" class="sub">E: West Gate</text></g>
+          <g class="pt"><title>haon-trail: Light Forest Trail</title><rect x="445" y="25" width="125" height="40" class="node" /><text x="507" y="49" text-anchor="middle" class="lbl">Light Trail</text></g>
+          <g class="pt"><title>haon-dense: Old Buck</title><rect x="300" y="25" width="120" height="40" class="node" /><text x="360" y="49" text-anchor="middle" class="lbl">Dense Forest</text></g>
+          <g class="pt"><title>haon-fallen: Fallen Tree -> Saltreach (W)</title><rect x="150" y="25" width="125" height="40" class="node" /><text x="212" y="49" text-anchor="middle" class="lbl">Fallen Tree</text></g>
+          <g class="pt"><title>West to Saltreach (Lv. 5–8)</title><rect x="15" y="25" width="110" height="40" class="node-ext" /><text x="70" y="49" text-anchor="middle" class="sub">W: Saltreach</text></g>
+
+          <g class="pt"><title>haon-clearing: Stranger Woodcutter Mini-Boss</title><rect x="445" y="128" width="130" height="44" class="node-boss" /><text x="510" y="147" text-anchor="middle" class="lbl">Clearing</text><text x="510" y="163" text-anchor="middle" class="tag-boss">Woodcutter</text></g>
+          <g class="pt"><title>haon-cabin: Sanctuary Hearth + Twin Plates</title><rect x="595" y="128" width="110" height="44" class="node-sanctuary" /><text x="650" y="147" text-anchor="middle" class="lbl">Cabin</text><text x="650" y="163" text-anchor="middle" class="tag-sanc">Sanctuary</text></g>
+
+          <g class="pt"><title>haon-lake: Beside the Lake</title><rect x="25" y="115" width="110" height="40" class="node" /><text x="80" y="139" text-anchor="middle" class="lbl">Forest Lake</text></g>
+          <g class="pt"><title>haon-field: Grassy Field</title><rect x="155" y="115" width="115" height="40" class="node" /><text x="212" y="139" text-anchor="middle" class="lbl">Grassy Field</text></g>
+
+          <g class="pt"><title>haon-cave: Grizzled Brown Bear (Lv. 6 Boss)</title><rect x="20" y="203" width="125" height="44" class="node-boss" /><text x="82" y="222" text-anchor="middle" class="lbl">Bear Cave</text><text x="82" y="238" text-anchor="middle" class="tag-boss">Brown Bear (Boss)</text></g>
+          <g class="pt"><title>haon-oak: Great Oak</title><rect x="160" y="205" width="105" height="40" class="node" /><text x="212" y="229" text-anchor="middle" class="lbl">Great Oak</text></g>
+          <g class="pt"><title>haon-oak-top: Oak Bobcat (Up)</title><rect x="285" y="205" width="115" height="40" class="node" /><text x="342" y="229" text-anchor="middle" class="lbl">Oak Top (U)</text></g>
+        </svg>
+        <figcaption>Optional Tracking reveals both the Woodcutter Echo and Brown Bear early for Turn-1 Opening Advantage.</figcaption>
+      </figure>
+    </section>
+
+    <!-- AREA 06 -->
+    <section class="sec-s">
+      <h2>Area 05: Gnome Village</h2>
+      <div class="zone-meta">ID: gnome-village · Lv. 5–8 · 20 Rooms (11 Village + 8-Room Non-Linear Mining Complex + Boss)</div>
+      <p class="summary">Streamlined hillside village centered on Village Green, branching south to the Mouse-King and north into an interconnected 8-room mining web before the Bore-Golem chamber.</p>
+      <figure>
+        <div class="fig-title">An 8-room 3-column mining web with two entrances converges on the Bore-Golem chamber</div>
+        <svg viewBox="0 0 860 560" width="100%" role="img" aria-label="Area 06 Gnome Village Mini-Map">
+          <!-- Mining Complex 3-Column Web -->
+          <!-- Vertical spines -->
+          <line x1="210" y1="126" x2="210" y2="238" class="edge" />
+          <line x1="395" y1="30" x2="395" y2="515" class="edge" />
+          <line x1="580" y1="126" x2="580" y2="238" class="edge" />
+          <!-- Horizontal rows in mining complex -->
+          <line x1="210" y1="182" x2="580" y2="182" class="edge" />
+          <line x1="210" y1="238" x2="580" y2="238" class="edge" />
+          <!-- Convergence onto Hoist Platform (y=74) -->
+          <line x1="210" y1="126" x2="395" y2="74" class="edge" />
+          <line x1="580" y1="126" x2="395" y2="74" class="edge" />
+          <!-- Flooded Seam diagonal to Air-Bellows & Overgrown Flank -->
+          <line x1="85" y1="238" x2="210" y2="238" class="edge" />
+          <line x1="85" y1="238" x2="210" y2="126" class="edge" />
+          <path d="M 85 258 C 85 330, 440 310, 515 330" class="edge-loop" />
+
+          <!-- Village Horizontal & Vertical Spines -->
+          <line x1="95" y1="385" x2="585" y2="385" class="edge" />
+          <line x1="395" y1="330" x2="540" y2="330" class="edge" />
+          <line x1="540" y1="330" x2="540" y2="288" class="edge" />
+          <line x1="250" y1="515" x2="540" y2="515" class="edge" />
+
+          <!-- Boss Chamber -->
+          <g class="pt"><title>mine-shaft: Corrupted Bore-Golem (Lv. 8 Boss)</title><rect x="320" y="10" width="150" height="38" class="node-boss" /><text x="395" y="28" text-anchor="middle" class="lbl">20. Bore Chamber</text><text x="395" y="42" text-anchor="middle" class="tag-boss">Bore-Golem (Boss)</text></g>
+
+          <!-- Mining Complex (8 Rooms: 12-19) -->
+          <g class="pt"><title>hoist-platform: Winch &amp; Hoist Platform (Stealth overlook)</title><rect x="325" y="56" width="140" height="36" class="node" /><text x="395" y="78" text-anchor="middle" class="lbl">19. Hoist Platform</text></g>
+
+          <g class="pt"><title>ventilation-shaft: Air-Bellows Drift (Disarm steam valve)</title><rect x="142" y="108" width="136" height="36" class="node" /><text x="210" y="130" text-anchor="middle" class="sub">15. Air-Bellows</text></g>
+          <g class="pt"><title>ore-gallery: Copper-Seam Gallery</title><rect x="330" y="108" width="130" height="36" class="node" /><text x="395" y="130" text-anchor="middle" class="lbl">16. Copper Gallery</text></g>
+          <g class="pt"><title>blasting-locker: Powder &amp; Assay Alcove (Lockpick)</title><rect x="512" y="108" width="136" height="36" class="node" /><text x="580" y="130" text-anchor="middle" class="sub">18. Assay Alcove</text></g>
+
+          <g class="pt"><title>drainage-sump: Drainage Sump</title><rect x="142" y="164" width="136" height="36" class="node" /><text x="210" y="186" text-anchor="middle" class="sub">13. Drainage Sump</text></g>
+          <g class="pt"><title>mine-adit: Timbered Mine Adit</title><rect x="330" y="164" width="130" height="36" class="node" /><text x="395" y="186" text-anchor="middle" class="lbl">12. Mine Adit</text></g>
+          <g class="pt"><title>slag-switchback: Slag-Cart Switchback</title><rect x="512" y="164" width="136" height="36" class="node" /><text x="580" y="186" text-anchor="middle" class="sub">17. Slag Switchback</text></g>
+
+          <g class="pt"><title>flooded-seam: Flooded Copper Seam (Flank entry from Overgrown Path)</title><rect x="18" y="220" width="134" height="36" class="node" /><text x="85" y="242" text-anchor="middle" class="sub">14. Flooded Seam</text></g>
+
+          <!-- Fortress & Chief -->
+          <g class="pt"><title>chief-hall: Chief Pipwick (Ally or Mini-Boss)</title><rect x="335" y="268" width="120" height="36" class="node-boss" /><text x="395" y="290" text-anchor="middle" class="lbl">11. Chief's Hall</text></g>
+          <g class="pt"><title>iron-gateway: Clockwork Guards</title><rect x="335" y="314" width="120" height="34" class="node" /><text x="395" y="335" text-anchor="middle" class="lbl">9. Iron Gateway</text></g>
+          <g class="pt"><title>overgrown-path: Stealth/Athletics flank into Flooded Seam</title><rect x="475" y="314" width="135" height="34" class="node" /><text x="542" y="335" text-anchor="middle" class="sub">10. Overgrown Flank</text></g>
+
+          <!-- Village Hub -->
+          <g class="pt"><title>gnome-entrance: From plains-cross</title><rect x="20" y="365" width="135" height="40" class="node-ext" /><text x="87" y="389" text-anchor="middle" class="sub">Plains -> Entrance</text></g>
+          <g class="pt"><title>gnome-commons: Gnome Skirmishers &amp; Sentries</title><rect x="175" y="365" width="115" height="40" class="node" /><text x="232" y="389" text-anchor="middle" class="lbl">3. Commons</text></g>
+          <g class="pt"><title>village-green: Sanctuary Sundial + Elder Nissa</title><rect x="325" y="362" width="140" height="46" class="node-sanctuary" /><text x="395" y="382" text-anchor="middle" class="lbl">2. Village Green</text><text x="395" y="398" text-anchor="middle" class="tag-sanc">Sanctuary</text></g>
+          <g class="pt"><title>tinker-workshop: Scientist Grimbottle</title><rect x="485" y="365" width="150" height="40" class="node" /><text x="560" y="389" text-anchor="middle" class="lbl">4. Workshop</text></g>
+
+          <!-- South Stream & Meadow -->
+          <g class="pt"><title>stream-path: Alder-Bank Weir</title><rect x="338" y="430" width="115" height="36" class="node" /><text x="395" y="452" text-anchor="middle" class="lbl">5. Stream Path</text></g>
+          <g class="pt"><title>hermit-hut: Locked stash</title><rect x="190" y="496" width="115" height="38" class="node" /><text x="247" y="519" text-anchor="middle" class="lbl">7. Hermit Hut</text></g>
+          <g class="pt"><title>stream-crossing: Stepping-Stone Ford</title><rect x="342" y="496" width="106" height="38" class="node" /><text x="395" y="519" text-anchor="middle" class="lbl">6. Crossing</text></g>
+          <g class="pt"><title>mouse-meadow: Mouse-King Mini-Boss</title><rect x="475" y="494" width="150" height="42" class="node-boss" /><text x="550" y="513" text-anchor="middle" class="lbl">8. Mouse Meadow</text><text x="550" y="528" text-anchor="middle" class="tag-boss">Mouse-King</text></g>
+        </svg>
+        <figcaption>The 8-room mining complex (Rooms 12–19) forms a 3-column loop with a flank entry from Overgrown Path into Flooded Seam.</figcaption>
+      </figure>
+    </section>
+
+    <!-- AREA 07 -->
+    <section class="sec-s">
+      <h2>Area 06: The Plains &amp; Miden'Nir</h2>
+      <div class="zone-meta">ID: midennir · Lv. 5–8 · 22-Room Jaquaysed Warfront + Dual Mountain Breach</div>
+      <p class="summary">Crossroads hub feeding a 22-room interconnected Goblin warfront with canopy &amp; orchard flanks, a Drummer Tempo mechanic, zero dead-end wings, and dual mountain entrances converging on the Goblin Warlord.</p>
+      <figure>
+        <div class="fig-title">Twenty-two interconnected rooms loop across canopy, orchard, convoy, and mountain breaches</div>
+        <svg viewBox="0 0 920 570" width="100%" role="img" aria-label="Area 07 Plains and Miden'Nir 22-Room Mini-Map">
+          <!-- Crossroads & Outer Picket -->
+          <line x1="165" y1="32" x2="360" y2="32" class="edge-ext" />
+          <line x1="360" y1="32" x2="360" y2="528" class="edge" />
+          <line x1="185" y1="90" x2="545" y2="90" class="edge" />
+
+          <!-- West Column (watch-tower-ruin -> canopy-walk -> worg-den -> mud-ford -> cave-cistern -> drill-yard) -->
+          <line x1="185" y1="90" x2="185" y2="408" class="edge" />
+          <line x1="185" y1="408" x2="360" y2="466" class="edge" />
+
+          <!-- East Orchard Column (miden-inn -> inn-orchard -> miden-ambush -> wagon-graveyard -> miden-carnage) -->
+          <line x1="545" y1="90" x2="545" y2="324" class="edge" />
+          <line x1="545" y1="208" x2="735" y2="208" class="edge" />
+          <line x1="735" y1="208" x2="735" y2="266" class="edge" />
+          <line x1="545" y1="266" x2="735" y2="266" class="edge" />
+
+          <!-- Horizontal Cross-Links -->
+          <line x1="185" y1="150" x2="360" y2="150" class="edge" />
+          <line x1="185" y1="208" x2="545" y2="208" class="edge" />
+          <line x1="185" y1="295" x2="360" y2="295" class="edge" />
+          <line x1="360" y1="295" x2="545" y2="324" class="edge" />
+          <line x1="360" y1="295" x2="545" y2="266" class="edge" />
+          <line x1="185" y1="408" x2="540" y2="408" class="edge" />
+
+          <!-- Ravine Loop-Back (miden-alcove -> miden-inn) -->
+          <path d="M 605 408 C 865 395, 865 100, 610 90" class="edge-loop" />
+
+          <!-- Sector A: Crossroads & Picket -->
+          <g class="pt"><title>east-gate: West to Midgaard East Gate</title><rect x="20" y="14" width="145" height="36" class="node-ext" /><text x="92" y="36" text-anchor="middle" class="sub">W: East Gate</text></g>
+          <g class="pt"><title>plains-cross: Central Crossroads to 6 Zones</title><rect x="280" y="12" width="160" height="40" class="node-hub" /><text x="360" y="30" text-anchor="middle" class="lbl">1. Crossroads</text><text x="360" y="45" text-anchor="middle" class="sub">6-Zone Hub</text></g>
+
+          <g class="pt"><title>watch-tower-ruin: Fallen Signal Post (Athletics sightline)</title><rect x="115" y="72" width="140" height="36" class="node" /><text x="185" y="94" text-anchor="middle" class="sub">3. Signal Post</text></g>
+          <g class="pt"><title>miden-trail: Goblin Scout + Stakes</title><rect x="295" y="72" width="130" height="36" class="node" /><text x="360" y="94" text-anchor="middle" class="lbl">2. Rutted Path</text></g>
+          <g class="pt"><title>miden-inn: Burned Inn Sanctuary Hearth</title><rect x="475" y="70" width="140" height="40" class="node-sanctuary" /><text x="545" y="88" text-anchor="middle" class="lbl">4. Burned Inn</text><text x="545" y="103" text-anchor="middle" class="tag-sanc">Sanctuary</text></g>
+
+          <!-- Sector B: Canopy & Hunting Grounds -->
+          <g class="pt"><title>canopy-walk: Rope-Bridge Canopy (Stealth flank)</title><rect x="115" y="132" width="140" height="36" class="node" /><text x="185" y="154" text-anchor="middle" class="sub">6. Canopy Walk</text></g>
+          <g class="pt"><title>miden-deep: Goblin Archer (Marksman)</title><rect x="295" y="132" width="130" height="36" class="node" /><text x="360" y="154" text-anchor="middle" class="lbl">7. Iron Canopy</text></g>
+          <g class="pt"><title>inn-orchard: Scorched Apple Orchard</title><rect x="480" y="132" width="130" height="36" class="node" /><text x="545" y="154" text-anchor="middle" class="sub">5. Orchard Flank</text></g>
+
+          <g class="pt"><title>worg-den: Briar Worg-Kennels (Disarm gate)</title><rect x="115" y="190" width="140" height="36" class="node" /><text x="185" y="212" text-anchor="middle" class="sub">9. Worg Kennels</text></g>
+          <g class="pt"><title>miden-crossroads: Goblin Drummer (Tempo Aura)</title><rect x="290" y="190" width="140" height="36" class="node" /><text x="360" y="212" text-anchor="middle" class="lbl">8. Drummer Clear</text></g>
+          <g class="pt"><title>miden-ambush: Plains Worg (Tracking)</title><rect x="480" y="190" width="130" height="36" class="node" /><text x="545" y="212" text-anchor="middle" class="lbl">10. Ambush Pt</text></g>
+          <g class="pt"><title>miden-dead-end: Dark Horseman Mini-Boss</title><rect x="660" y="188" width="150" height="40" class="node-boss" /><text x="735" y="206" text-anchor="middle" class="lbl">11. Dead End</text><text x="735" y="221" text-anchor="middle" class="tag-boss">Dark Horseman</text></g>
+
+          <!-- Sector C: Mire, Convoy & Nest -->
+          <g class="pt"><title>mud-ford: Sunken Timber Causeway (West Breach)</title><rect x="115" y="277" width="140" height="36" class="node" /><text x="185" y="299" text-anchor="middle" class="sub">15. Timber Ford</text></g>
+          <g class="pt"><title>miden-mud: Muddy Ground (Tracking)</title><rect x="295" y="277" width="130" height="36" class="node" /><text x="360" y="299" text-anchor="middle" class="lbl">14. Muddy Ground</text></g>
+          <g class="pt"><title>wagon-graveyard: Overturned Supply Convoy</title><rect x="475" y="248" width="140" height="36" class="node" /><text x="545" y="270" text-anchor="middle" class="sub">12. Supply Convoy</text></g>
+          <g class="pt"><title>ravine-ledge: Mist-Choked Ravine Rim</title><rect x="660" y="248" width="150" height="36" class="node" /><text x="735" y="270" text-anchor="middle" class="sub">13. Ravine Rim</text></g>
+          <g class="pt"><title>miden-carnage: Jagged Wyvern Mini-Boss</title><rect x="470" y="304" width="150" height="40" class="node-boss" /><text x="545" y="322" text-anchor="middle" class="lbl">16. The Carnage</text><text x="545" y="337" text-anchor="middle" class="tag-boss">Jagged Wyvern</text></g>
+
+          <!-- Sector D: Goblin Mountain Stronghold -->
+          <g class="pt"><title>miden-dark: The Chalk Gallery</title><rect x="295" y="334" width="130" height="34" class="node" /><text x="360" y="355" text-anchor="middle" class="lbl">17. Dark Forest</text></g>
+
+          <g class="pt"><title>cave-cistern: Subterranean Cistern (West Mountain Entry)</title><rect x="115" y="390" width="140" height="36" class="node" /><text x="185" y="412" text-anchor="middle" class="sub">18. Cave Cistern</text></g>
+          <g class="pt"><title>miden-tunnel: Subterranean Chokepoint (Lieutenant)</title><rect x="295" y="390" width="130" height="36" class="node" /><text x="360" y="412" text-anchor="middle" class="lbl">19. Tunnel</text></g>
+          <g class="pt"><title>miden-alcove: Goblin Chest + Ravine Loop</title><rect x="475" y="390" width="135" height="36" class="node" /><text x="542" y="412" text-anchor="middle" class="lbl">20. Alcove (Chest)</text></g>
+
+          <g class="pt"><title>drill-yard: Underground Drill Hall (Chalk Grids)</title><rect x="285" y="448" width="150" height="36" class="node" /><text x="360" y="470" text-anchor="middle" class="lbl">21. Drill Hall</text></g>
+          <g class="pt"><title>miden-hq: Goblin Warlord (Lv. 8 Boss -> Orcs)</title><rect x="270" y="506" width="180" height="42" class="node-boss" /><text x="360" y="525" text-anchor="middle" class="lbl">22. Warlord HQ</text><text x="360" y="540" text-anchor="middle" class="tag-boss">Warlord (Boss) -> Orcs</text></g>
+        </svg>
+        <figcaption>Dashed green ravine crawlway loops from Goblin Alcove back to Burned Inn; every wing loops back with zero dead ends.</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
