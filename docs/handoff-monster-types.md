@@ -98,7 +98,7 @@ npx vitest run
 
 ## Being changed on this branch at the same time
 
-Claude is changing spirit so it no longer refills when a fight ends, and adding Meditation
-(`src/engine/recovery.ts`, `settleSpirit` in `combat.ts`, `commands.ts`, the skill tables). Then Lore
+Since this was written, spirit no longer refills when a fight ends and Meditation has been added
+(`src/engine/recovery.ts`, `settleSpirit` in `combat.ts`, `commands.ts`, the skill tables). Claude is next on Lore
 identification of items, and Royal card kits, auras and Major Arcana. Pull `battlefield-check` before you start
 and before you merge; `combat.ts` is the file most likely to conflict.

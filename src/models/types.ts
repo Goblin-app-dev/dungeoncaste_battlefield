@@ -24,6 +24,7 @@ export type SkillId =
   | 'haggling'
   | 'firstaid'
   | 'tracking'
+  | 'meditation'
   | 'combat';
 
 export type EquipSlot =
@@ -710,6 +711,8 @@ export interface GameState {
   boardShared?: boolean;
   /** Sitting down until healed or disturbed. */
   resting?: boolean;
+  /** Resting for spirit alone, which comes back much faster and health not at all. */
+  meditating?: boolean;
   /** Fast-traveling to another area over several beats. */
   travel?: { to: LocationId; beats: number; place: string };
   /** What royal skills have running in this fight. */

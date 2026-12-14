@@ -688,7 +688,7 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
  * vanish the moment the last blow lands.
  */
 export function settleSpirit(state: GameState): void {
-  delete state.character.spirit;
+  // Spirit is left as the fight left it; it comes back with time (recovery.ts).
   delete state.healing;
   delete state.aidTo;
   delete state.joining;

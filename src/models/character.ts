@@ -39,6 +39,7 @@ export function createCharacter(options: CharacterOptions = {}): Character {
     haggling: 0,
     firstaid: 0,
     tracking: 0,
+    meditation: 0,
     combat: 0,
     ...options.skills,
   };
@@ -60,7 +61,7 @@ export function createCharacter(options: CharacterOptions = {}): Character {
 }
 
 /** The everyday skills, which points can go into. Fighting is not one. */
-export const TRAINABLE = ['lockpicking', 'stealth', 'perception', 'athletics', 'lore', 'disarm', 'haggling', 'firstaid', 'tracking'] as const;
+export const TRAINABLE = ['lockpicking', 'stealth', 'perception', 'athletics', 'lore', 'disarm', 'haggling', 'firstaid', 'tracking', 'meditation'] as const;
 
 /** One skill point a level, the first included, less what has been spent. */
 export function skillPointsLeft(character: Character): number {

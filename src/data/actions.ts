@@ -924,8 +924,11 @@ const rest: ActionDefinition = {
   resolve: (ctx) => {
     if (inCombat(ctx.world, ctx.state)) return { tier: 'failure', text: MID_FIGHT };
     const { hp } = ctx.state.character;
-    if (hp.current >= hp.max) return { tier: 'neutral', text: 'You are as rested as this place allows.' };
+    if (hp.current >= hp.max && ctx.state.character.spirit === undefined) {
+      return { tier: 'neutral', text: 'You are as rested as this place allows.' };
+    }
     ctx.state.resting = true;
+    delete ctx.state.meditating;
     return {
       tier: 'success',
       text:

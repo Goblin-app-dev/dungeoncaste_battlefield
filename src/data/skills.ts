@@ -17,6 +17,7 @@ export const SKILLS: SkillId[] = [
   'haggling',
   'firstaid',
   'tracking',
+  'meditation',
   'combat',
 ];
 
@@ -31,6 +32,7 @@ export const SKILL_ATTRIBUTES: Record<SkillId, AttributeId> = {
   haggling: 'wits',
   firstaid: 'resolve',
   tracking: 'wits',
+  meditation: 'resolve',
   combat: 'precision',
 };
 
@@ -44,6 +46,7 @@ export const SKILL_LABELS: Record<SkillId, string> = {
   haggling: 'Haggling',
   firstaid: 'First Aid',
   tracking: 'Tracking',
+  meditation: 'Meditation',
   combat: 'Combat',
 };
 

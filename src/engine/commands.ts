@@ -21,7 +21,7 @@ import { log } from './state';
 /** The small commands: looking about, taking stock, and the postures. None of them needs a thing's own say. */
 
 export const WORD_VERBS = [
-  'peek', 'scan', 'dig', 'compare', 'areas', 'affects', 'stand', 'kneel', 'pray', 'light', 'extinguish', 'rescue', 'split', 'jokerbind', 'handle', 'stealth', 'cancel', 'bandage', 'tracks',
+  'peek', 'scan', 'dig', 'compare', 'areas', 'affects', 'stand', 'kneel', 'pray', 'light', 'extinguish', 'rescue', 'split', 'jokerbind', 'handle', 'stealth', 'cancel', 'bandage', 'tracks', 'meditate',
   'grid', 'step',
 ] as const;
 export type WordVerb = (typeof WORD_VERBS)[number];
@@ -324,6 +324,16 @@ function jokerbind(world: World, state: GameState, rest: string): string {
   return `You burn a Joker over the ${item.name}. It binds permanently to ${state.character.name} (Outcaste-bound: personal vault or destroy only).`;
 }
 
+/** MEDITATE: sit for spirit, and nothing else. */
+function meditate(world: World, state: GameState): string {
+  if (!state.character.skills.meditation) return 'You have not trained Meditation. Put a skill point into it first.';
+  if (inCombat(world, state)) return 'Not in the middle of a fight.';
+  if (state.character.spirit === undefined) return 'Your mind is already clear.';
+  state.resting = true;
+  state.meditating = true;
+  return 'You sit, close your eyes and let your breathing slow.';
+}
+
 /** Turns that pass before a wound can be dressed again. */
 const AID_REST = 4;
 
@@ -519,6 +529,8 @@ export function runWord(world: World, state: GameState, verb: WordVerb, rest: st
         return toggleStealth(world, state, rest);
       case 'bandage':
         return bandage(world, state);
+      case 'meditate':
+        return meditate(world, state);
       case 'tracks':
         return tracks(world, state);
       case 'cancel':

@@ -84,6 +84,13 @@ export function Icon({ kind, size = 20, className }: IconProps) {
             <circle cx="15" cy="15" r="5" />
           </>
         );
+      case 'meditation':
+        return (
+          <>
+            <circle cx="12" cy="6" r="3" />
+            <path d="M4 20c2-5 5-7 8-7s6 2 8 7z" />
+          </>
+        );
       case 'firstaid':
         return <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" />;
       case 'tracking':

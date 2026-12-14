@@ -96,6 +96,10 @@ const SKILL_ACTIONS: Record<TrainableSkill, { summary: string; actions: { cmd: s
     summary: 'Paying less and getting more: 2% for each point, to 20%.',
     actions: [{ cmd: 'buy / sell', note: 'Better prices from shopkeepers.' }],
   },
+  meditation: {
+    summary: 'Gathering spirit quickly while you sit still.',
+    actions: [{ cmd: 'meditate', note: 'Spirit returns much faster. Moving, acting or being attacked ends it.' }],
+  },
   firstaid: {
     summary: 'Binding your own wounds between fights.',
     actions: [{ cmd: 'bandage', note: 'Recover a fifth of your health or more, out of a fight.' }],

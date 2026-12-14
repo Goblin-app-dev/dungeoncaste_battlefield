@@ -1,5 +1,6 @@
 import { mendShield } from '../models/gear';
-import { attributeValue } from '../models/character';
+import { attributeValue, skillModifier } from '../models/character';
+import { maxSpirit } from '../models/rework';
 import type { GameState, MobDefinition, MobState, World } from '../models/types';
 import { visibleObjects } from '../models/world';
 import { log } from './state';
@@ -44,22 +45,37 @@ export function mendPlayer(world: World, state: GameState): boolean {
   const { hp } = character;
   // A shield comes back whether or not you are hurt.
   const shield = mendShield(character);
-  if (hp.current >= hp.max) {
+  // No figure means full; spirit spent in a fight stays spent until time gives it back.
+  const most = maxSpirit(character);
+  const spent = character.spirit !== undefined && character.spirit < most;
+  const meditating = Boolean(state.resting && state.meditating);
+  if (!spent) delete character.spirit;
+  if (!spent && (meditating || hp.current >= hp.max)) {
     state.resting = undefined;
     return shield;
   }
-  const healed = owed(character, (hp.max * playerRecovery(world, state)) / 100);
+  if (spent) {
+    const percent = meditating
+      ? 8 + 0.25 * skillModifier(world, character, 'meditation')
+      : playerRecovery(world, state) * (1 + attributeValue(world, character, 'resolve') / 100);
+    const spirit = character.spirit! + (most * percent) / 100;
+    if (spirit < most) character.spirit = spirit;
+    else delete character.spirit;
+  }
+  const healed = meditating ? 0 : owed(character, (hp.max * playerRecovery(world, state)) / 100);
   hp.current = Math.min(hp.max, hp.current + healed);
   if (character.fed && (character.fed.beats -= 1) <= 0) {
     delete character.fed;
     log(state, 'narrative', 'What you ate has done its work.');
   }
-  if (hp.current === hp.max) {
-    delete character.mending;
-    if (state.resting) log(state, 'narrative', `You are whole again, and get to your feet. Health ${hp.max} of ${hp.max}.`);
+  if (hp.current === hp.max) delete character.mending;
+  if ((meditating || hp.current === hp.max) && character.spirit === undefined) {
+    if (state.resting) {
+      log(state, 'narrative', meditating ? 'Your mind is clear again, and you get to your feet.' : `You are whole again, and get to your feet. Health ${hp.max} of ${hp.max}.`);
+    }
     state.resting = undefined;
   }
-  return shield || healed > 0;
+  return shield || healed > 0 || spent;
 }
 
 /** One beat for a monster that nobody is fighting. Returns whether it made a difference. */
