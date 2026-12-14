@@ -282,6 +282,8 @@ export interface MobDefinition {
   rank: MobRank;
   /** Which of the seven archetypes gives it its armour and type skills; training dummies have none. */
   type?: ArchetypeId;
+  /** Percent of weapon damage its hide or armour turns aside. */
+  armour?: number;
   attributes: Record<AttributeId, number>;
   skills: MobSkill[];
   hp: number;

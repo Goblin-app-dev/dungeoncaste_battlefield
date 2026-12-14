@@ -4,7 +4,7 @@ import { lockedCards } from '../models/royals';
 import { attributeValue } from '../models/character';
 import { gearSoak } from '../models/gear';
 import { statPercent } from '../models/stats';
-import type { Aid, AttributeId, GameState, MobState, World } from '../models/types';
+import type { Aid, AttributeId, GameState, MobDefinition, MobState, World } from '../models/types';
 import { maxSpirit } from '../models/rework';
 
 /** How much of a skill's written power is added to a plain blow. */
@@ -186,6 +186,14 @@ export function healingTimes(world: World, state: GameState): number {
     (hasRoyal(state, 'queen of hearts') ? 0.1 : 0) +
     percentOf(world, state, 'resolve') / 100
   );
+}
+
+/** Percent of weapon damage a foe's armour turns now, after Sunder (25% per stack, two at most) and Pierce. */
+export function mobArmour(state: GameState, def: MobDefinition, mob?: MobState, ignore = 0): number {
+  const base = def.armour ?? 0;
+  if (base <= 0 || ignore >= 1) return 0;
+  const sundered = Math.min(2, mob ? stacksOf(state, mob, 'sunder') : 0);
+  return base * (1 - 0.25 * sundered) * (1 - Math.max(0, Math.min(1, ignore)));
 }
 
 /** Percent added to a blow on this foe. Bonuses add up and never multiply one another. */
