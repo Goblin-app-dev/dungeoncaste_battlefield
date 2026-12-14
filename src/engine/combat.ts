@@ -943,7 +943,7 @@ export function planArt(world: World, state: GameState, id: ArtId, who?: string)
 }
 
 /** Spirit an ambush costs. */
-const AMBUSH_SPIRIT = 8;
+const AMBUSH_SPIRIT = 12;
 
 /**
  * AMBUSH opens a fight from stealth that nothing has seen through: half as much

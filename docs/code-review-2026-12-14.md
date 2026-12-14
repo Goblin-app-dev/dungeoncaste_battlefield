@@ -49,8 +49,8 @@ node scripts/play.mjs tests/group.play.ts     # talk, group, give, split
 
 The bot plays badly (no draughts, fires whatever skill is ready), so treat death rates as a hint only.
 
-- Spirit comes back at 8% a beat, so skills costing 8 to 10 (Cleave, Pierce, Sweep) are close to free.
-- Many first-rank skills cost no spirit at all.
+- Retuned after this test: spirit came back at 8% a beat, which made skills costing 8 to 10 close to free. It is now 4%, and combat skills cost about half as much again.
+- Kick and Boxing cost no spirit at all. They now cost 5 and 7.
 - The Might and Endurance build died in 42 of 95 fights against monsters one level below it, against about 1 in 6 for the Agility and Precision builds.
 - More Tracking points add nothing: one point does all it can.
 - Generated gear came out near its intended mix (75 white, 21 blue, 4 orange): 66 to 75% white across the four builds.

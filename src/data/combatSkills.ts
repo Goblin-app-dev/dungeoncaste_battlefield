@@ -66,9 +66,9 @@ export const ARTS = {
   kick: {
     name: 'Kick', group: 'damage', wait: 2, target: 'one',
     tiers: [
-      tier(0, 'A hard kick that grows with Might.', strike(0.6, { perStat: ['might', 0.3] })),
-      tier(0, 'Might counts for more.', strike(0.6, { perStat: ['might', 0.45] })),
-      tier(0, 'Heavier still, and may knock them back.', strike(0.7, { perStat: ['might', 0.55] }), {
+      tier(5, 'A hard kick that grows with Might.', strike(0.6, { perStat: ['might', 0.3] })),
+      tier(5, 'Might counts for more.', strike(0.6, { perStat: ['might', 0.45] })),
+      tier(6, 'Heavier still, and may knock them back.', strike(0.7, { perStat: ['might', 0.55] }), {
         op: 'contest', stat: 'might', bonus: 0, then: [{ op: 'push', squares: 1 }],
       }),
     ],
@@ -76,17 +76,17 @@ export const ARTS = {
   boxing: {
     name: 'Boxing', group: 'damage', wait: 2, target: 'one',
     tiers: [
-      tier(0, 'Two quick, surer blows.', strike(0.35, { hits: 2, accuracy: 15 })),
-      tier(0, 'Harder, and may knock them out.', strike(0.45, { hits: 2, accuracy: 15 }), put('unconscious', 1, 8)),
-      tier(0, 'Harder again, and likelier to knock them out.', strike(0.55, { hits: 2, accuracy: 15 }), put('unconscious', 1, 15)),
+      tier(7, 'Two quick, surer blows.', strike(0.35, { hits: 2, accuracy: 15 })),
+      tier(7, 'Harder, and may knock them out.', strike(0.45, { hits: 2, accuracy: 15 }), put('unconscious', 1, 8)),
+      tier(8, 'Harder again, and likelier to knock them out.', strike(0.55, { hits: 2, accuracy: 15 }), put('unconscious', 1, 15)),
     ],
   },
   cleave: {
     name: 'Cleave', group: 'damage', wait: 3, target: 'one', needs: { damageType: 'slashing' },
     tiers: [
-      tier(8, 'Cuts through half a shield or ward.', strike(1.2, { shield: 0.5, ward: 0.5 })),
-      tier(9, 'Through all of a shield and half a ward.', strike(1.2, { shield: 1, ward: 0.5 })),
-      tier(10, 'Through any shield or ward.', strike(1.3, { shield: 1, ward: 1 })),
+      tier(12, 'Cuts through half a shield or ward.', strike(1.2, { shield: 0.5, ward: 0.5 })),
+      tier(13, 'Through all of a shield and half a ward.', strike(1.2, { shield: 1, ward: 0.5 })),
+      tier(15, 'Through any shield or ward.', strike(1.3, { shield: 1, ward: 1 })),
     ],
   },
   dualWield: {
@@ -100,25 +100,25 @@ export const ARTS = {
   pierce: {
     name: 'Pierce', group: 'damage', wait: 3, target: 'one', needs: { damageType: 'piercing' },
     tiers: [
-      tier(8, 'Goes through armour.', strike(1.1, { armour: 1 })),
-      tier(9, 'Through armour and shield.', strike(1.1, { armour: 1, shield: 1 })),
-      tier(10, 'And leaves them bleeding.', strike(1.1, { armour: 1, shield: 1 }), put('bleed', 3)),
+      tier(12, 'Goes through armour.', strike(1.1, { armour: 1 })),
+      tier(13, 'Through armour and shield.', strike(1.1, { armour: 1, shield: 1 })),
+      tier(15, 'And leaves them bleeding.', strike(1.1, { armour: 1, shield: 1 }), put('bleed', 3)),
     ],
   },
   bash: {
     name: 'Bash', group: 'control', wait: 4, target: 'one',
     tiers: [
-      tier(7, 'Might against Might to stagger.', { op: 'contest', stat: 'might', bonus: 0, then: [put('stagger', 1)] }),
-      tier(7, 'Far likelier to stagger.', { op: 'contest', stat: 'might', bonus: 10, then: [put('stagger', 1)] }),
-      tier(7, 'Likelier still, and it hurts.', { op: 'contest', stat: 'might', bonus: 20, then: [put('stagger', 1), strike(0.8)] }),
+      tier(11, 'Might against Might to stagger.', { op: 'contest', stat: 'might', bonus: 0, then: [put('stagger', 1)] }),
+      tier(11, 'Far likelier to stagger.', { op: 'contest', stat: 'might', bonus: 10, then: [put('stagger', 1)] }),
+      tier(12, 'Likelier still, and it hurts.', { op: 'contest', stat: 'might', bonus: 20, then: [put('stagger', 1), strike(0.8)] }),
     ],
   },
   push: {
     name: 'Push', group: 'control', wait: 3, target: 'one',
     tiers: [
-      tier(6, 'Shoves them a square.', { op: 'contest', stat: 'might', bonus: 0, then: [{ op: 'push', squares: 1 }] }),
-      tier(6, 'Shoves them two.', { op: 'contest', stat: 'might', bonus: 0, then: [{ op: 'push', squares: 2 }] }),
-      tier(6, 'Into a wall or a body, it staggers.', {
+      tier(9, 'Shoves them a square.', { op: 'contest', stat: 'might', bonus: 0, then: [{ op: 'push', squares: 1 }] }),
+      tier(9, 'Shoves them two.', { op: 'contest', stat: 'might', bonus: 0, then: [{ op: 'push', squares: 2 }] }),
+      tier(10, 'Into a wall or a body, it staggers.', {
         op: 'contest', stat: 'might', bonus: 0, then: [{ op: 'push', squares: 2, wallStaggers: true }],
       }),
     ],
@@ -126,51 +126,51 @@ export const ARTS = {
   trip: {
     name: 'Trip', group: 'control', wait: 4, target: 'one',
     tiers: [
-      tier(7, 'Agility against Agility to stagger.', { op: 'contest', stat: 'agility', bonus: 0, then: [put('stagger', 1)] }),
-      tier(7, 'Likelier, and slows them if they keep their feet.', {
+      tier(11, 'Agility against Agility to stagger.', { op: 'contest', stat: 'agility', bonus: 0, then: [put('stagger', 1)] }),
+      tier(11, 'Likelier, and slows them if they keep their feet.', {
         op: 'contest', stat: 'agility', bonus: 10, then: [put('stagger', 1)], otherwise: [put('slow', 2)],
       }),
-      tier(7, 'Staggers and marks them.', { op: 'contest', stat: 'agility', bonus: 20, then: [put('stagger', 1), put('marked', 3)] }),
+      tier(12, 'Staggers and marks them.', { op: 'contest', stat: 'agility', bonus: 20, then: [put('stagger', 1), put('marked', 3)] }),
     ],
   },
   sweep: {
     name: 'Sweep', group: 'control', wait: 4, target: 'around', needs: { range: 'close' },
     tiers: [
-      tier(10, 'Strikes every foe next to you.', strike(0.7)),
-      tier(10, 'And does it more surely.', strike(0.7, { accuracy: 15 })),
-      tier(10, 'May stagger them.', strike(0.75, { accuracy: 15 }), put('stagger', 1, 10)),
+      tier(16, 'Strikes every foe next to you.', strike(0.7)),
+      tier(16, 'And does it more surely.', strike(0.7, { accuracy: 15 })),
+      tier(18, 'May stagger them.', strike(0.75, { accuracy: 15 }), put('stagger', 1, 10)),
     ],
   },
   taunt: {
     name: 'Taunt', group: 'control', wait: 4, vocal: true, target: 'one',
     tiers: [
-      tier(6, 'Makes one foe come for you.', put('taunted', 2)),
-      tier(6, 'Or two.', put('taunted', 2)),
-      tier(6, 'Every foe near, and you brace for it.', put('taunted', 2), { op: 'apply', effect: 'ward', beats: 2, to: 'self' }),
+      tier(8, 'Makes one foe come for you.', put('taunted', 2)),
+      tier(9, 'Or two.', put('taunted', 2)),
+      tier(11, 'Every foe near, and you brace for it.', put('taunted', 2), { op: 'apply', effect: 'ward', beats: 2, to: 'self' }),
     ],
   },
   parry: {
     name: 'Parry', group: 'defence', wait: 3, target: 'self',
     tiers: [
-      tier(7, 'May turn one blow aside.', { op: 'parry', blows: 1 }),
-      tier(8, 'May turn two.', { op: 'parry', blows: 2 }),
-      tier(10, 'And answers with a blow.', { op: 'parry', blows: 2, riposte: true }),
+      tier(10, 'May turn one blow aside.', { op: 'parry', blows: 1 }),
+      tier(12, 'May turn two.', { op: 'parry', blows: 2 }),
+      tier(15, 'And answers with a blow.', { op: 'parry', blows: 2, riposte: true }),
     ],
   },
   dodge: {
     name: 'Dodge', group: 'defence', wait: 4, target: 'self',
     tiers: [
-      tier(8, 'Harder to hit for a beat.', { op: 'evade', beats: 1 }),
-      tier(8, 'For two.', { op: 'evade', beats: 2 }),
-      tier(8, 'For three.', { op: 'evade', beats: 3 }),
+      tier(12, 'Harder to hit for a beat.', { op: 'evade', beats: 1 }),
+      tier(12, 'For two.', { op: 'evade', beats: 2 }),
+      tier(13, 'For three.', { op: 'evade', beats: 3 }),
     ],
   },
   turtle: {
     name: 'Turtle', group: 'defence', wait: 4, target: 'self', needs: { shield: true },
     tiers: [
-      tier(7, 'Behind your shield, rooted for a beat.', { op: 'brace', block: 15, rooted: 1 }),
-      tier(7, 'Braced harder.', { op: 'brace', block: 25, rooted: 1 }),
-      tier(7, 'A wall.', { op: 'brace', block: 40, rooted: 1 }),
+      tier(10, 'Behind your shield, rooted for a beat.', { op: 'brace', block: 15, rooted: 1 }),
+      tier(10, 'Braced harder.', { op: 'brace', block: 25, rooted: 1 }),
+      tier(11, 'A wall.', { op: 'brace', block: 40, rooted: 1 }),
     ],
   },
 } satisfies Record<string, Art>;

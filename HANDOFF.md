@@ -110,7 +110,7 @@ Left out until there is something behind them: magic, stealing.
   below moves the chance 5%, and stats, cards and gear move it too. `consider` weighs a foe and gives both chances. Walking out is refused; `flee` can fail.
 - **How hard a monster is comes from its level and rank** (`engine/foes.ts`): 10% stronger than the average character
   of its level, 20% for a mini-boss, 30% for a boss. That is strength as a whole, health times damage. `makeMob` works
-  out health and damage; stats and skills only change how it fights. Skills cost spirit (100, 8 back a beat, and Resolve adds to that).
+  out health and damage; stats and skills only change how it fights. Skills cost spirit: the pool is 50 plus 3 a level, more with Resolve, and 4% of it comes back each beat of a fight.
   A gap of one level moves both sides' chance to hit by 5%.
 - **"Average" is measured.** `tests/fixtures/roster.ts` makes random characters and `node scripts/balance.mjs` fights
   them against every monster. Alone, at its own level, a player wins about 50% against a normal monster, 40% against a

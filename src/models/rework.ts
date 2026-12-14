@@ -5,7 +5,7 @@ import type { Character, MobRank } from './types';
 /** A pool of Spirit that grows with level and Resolve, in place of a flat hundred. */
 export const spiritAt = (level: number, resolvePercent: number): number =>
   Math.round((50 + 3 * level) * (1 + resolvePercent / 100));
-export const SPIRIT_SHARE_PER_BEAT = 0.08;
+export const SPIRIT_SHARE_PER_BEAT = 0.04;
 
 /** The most spirit this character has: what was last worked out with their gear, or else from their own Resolve. */
 export const maxSpirit = (character: Character): number =>
