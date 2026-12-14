@@ -188,7 +188,8 @@ export interface ItemDefinition {
   /** Eaten away from a fight: wounds close this many times as fast, for this many beats of being hurt. */
   food?: { times: number; beats: number };
   /** Drunk at any time. It mends by its `level`, or gives back this much spirit. */
-  draught?: { mends: true } | { spirit: number };
+  /** `both` restores health and spirit together, less of each. */
+  draught?: { mends: true } | { spirit: number; both?: true };
   /** What a shop asks for something that is not worn. It gives less. */
   price?: number;
   weight?: number;
@@ -547,6 +548,8 @@ export interface ActiveEffect {
 export interface Character {
   name: string;
   /** Combat skills bought with level unlocks: the highest tier of each. */
+  /** The most spirit, worked out whenever gear, stats or level change. */
+  spiritMax?: number;
   arts?: Partial<Record<string, number>>;
   /** Unlocks given up for stat points. */
   traded?: number;

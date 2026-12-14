@@ -1,10 +1,15 @@
 /** The numbers of the progression rework, each a pure function so they can be tried before play uses them. */
-import type { MobRank } from './types';
+import { statPercent } from './stats';
+import type { Character, MobRank } from './types';
 
 /** A pool of Spirit that grows with level and Resolve, in place of a flat hundred. */
 export const spiritAt = (level: number, resolvePercent: number): number =>
   Math.round((50 + 3 * level) * (1 + resolvePercent / 100));
 export const SPIRIT_SHARE_PER_BEAT = 0.08;
+
+/** The most spirit this character has: what was last worked out with their gear, or else from their own Resolve. */
+export const maxSpirit = (character: Character): number =>
+  character.spiritMax ?? spiritAt(character.level, statPercent('resolve', character.attributes.resolve));
 
 /** Level from which a lopsided character is called Broken. Below it nobody has had the chance to even out. */
 export const BROKEN_FROM = 10;

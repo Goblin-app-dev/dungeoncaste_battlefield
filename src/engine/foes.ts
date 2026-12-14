@@ -116,20 +116,20 @@ export interface Average {
  * fails if it drifts from the rules.
  */
 export const AVERAGE: Average[] = [
-  { level: 1, hp: 24, attack: 8, dodge: 3.6, damage: 5 },
-  { level: 2, hp: 31.3, attack: 6.9, dodge: 5.7, damage: 5.6 },
-  { level: 3, hp: 38.4, attack: 5.7, dodge: 7.4, damage: 6.3 },
-  { level: 4, hp: 45.2, attack: 3.9, dodge: 9.1, damage: 7.6 },
-  { level: 5, hp: 53.4, attack: 5.4, dodge: 11, damage: 8.9 },
-  { level: 10, hp: 93.2, attack: 8.4, dodge: 15.1, damage: 16 },
-  { level: 15, hp: 140.5, attack: 8.7, dodge: 18.1, damage: 23.4 },
-  { level: 20, hp: 192.9, attack: 10.3, dodge: 22, damage: 32.2 },
-  { level: 25, hp: 243.7, attack: 11.9, dodge: 25.6, damage: 38.7 },
-  { level: 30, hp: 302.7, attack: 15.1, dodge: 27.3, damage: 43.4 },
-  { level: 35, hp: 365.4, attack: 16.6, dodge: 29.5, damage: 54.3 },
-  { level: 40, hp: 434.3, attack: 15.6, dodge: 31.6, damage: 67.9 },
-  { level: 45, hp: 528.2, attack: 17.2, dodge: 31, damage: 74.5 },
-  { level: 50, hp: 602.9, attack: 19.8, dodge: 32.1, damage: 89.7 },
+  { level: 1, hp: 24, attack: 8, dodge: 4.9, damage: 5 },
+  { level: 2, hp: 31.3, attack: 6.9, dodge: 7, damage: 5.6 },
+  { level: 3, hp: 38.4, attack: 5.7, dodge: 8.6, damage: 6.3 },
+  { level: 4, hp: 45.2, attack: 3.9, dodge: 10.4, damage: 7.6 },
+  { level: 5, hp: 53.4, attack: 5.4, dodge: 12.4, damage: 8.9 },
+  { level: 10, hp: 93.2, attack: 8.4, dodge: 16.9, damage: 16 },
+  { level: 15, hp: 140.5, attack: 8.7, dodge: 20.2, damage: 23.4 },
+  { level: 20, hp: 192.9, attack: 10.3, dodge: 25.4, damage: 32.2 },
+  { level: 25, hp: 243.7, attack: 11.9, dodge: 28.9, damage: 38.7 },
+  { level: 30, hp: 302.7, attack: 15.1, dodge: 31, damage: 43.4 },
+  { level: 35, hp: 365.4, attack: 16.6, dodge: 33.4, damage: 54.3 },
+  { level: 40, hp: 434.3, attack: 15.6, dodge: 35.7, damage: 67.9 },
+  { level: 45, hp: 528.2, attack: 17.2, dodge: 35.8, damage: 74.5 },
+  { level: 50, hp: 602.9, attack: 19.8, dodge: 37.2, damage: 89.7 },
 ];
 
 export function averageAt(level: number): Average {

@@ -1,3 +1,4 @@
+import { SPIRIT_SHARE_PER_BEAT, draughtShare, maxSpirit } from '../models/rework';
 import { offWeapon } from '../models/gear';
 import { genId } from './gearGen';
 import { ARTS, type ArtId, type ArtOp } from '../data/combatSkills';
@@ -27,7 +28,7 @@ import type {
   World,
 } from '../models/types';
 import { LEVEL_PERCENT, attempt, between, chanceWith, drawAt, happens } from './chance';
-import { HIT_CHANCE, RANK_LABELS, SPIRIT, kindOf, miniatureId, scaled, spiritBack } from './foes';
+import { HIT_CHANCE, RANK_LABELS, kindOf, miniatureId, scaled, spiritBack } from './foes';
 import { OWN_HEARTS, sharesOf, type ActiveSkill, type FoeTag } from '../data/skills';
 import { dropsCard } from './cards';
 import {
@@ -224,7 +225,7 @@ export function fleeChance(world: World, state: GameState): number {
 /* --------------------------------------------------------------- healing */
 
 export function playerSpirit(state: GameState): number {
-  return state.character.spirit ?? SPIRIT;
+  return state.character.spirit ?? maxSpirit(state.character);
 }
 
 /** The best healing draught to drink automatically: least that mends everything, or else the strongest. */
@@ -264,7 +265,8 @@ export function draughtWait(state: GameState): number {
 function draughtTrouble(state: GameState, item: ItemDefinition): string | undefined {
   const { hp } = state.character;
   if (item.draught && 'spirit' in item.draught) {
-    if (playerSpirit(state) >= SPIRIT) return 'You have all your spirit.';
+    const full = playerSpirit(state) >= maxSpirit(state.character);
+    if (full && !(item.draught.both && hp.current < hp.max)) return 'You have all your spirit.';
   } else if (hp.current >= hp.max) return 'You are not hurt.';
   const wait = draughtWait(state);
   return wait > 0 ? `Another would not stay down yet. Wait ${wait} more ${wait === 1 ? 'beat' : 'beats'}.` : undefined;
@@ -285,12 +287,15 @@ export function drinkDraught(state: GameState, item: ItemDefinition): ActionOutc
   const { character } = state;
   const gone = { type: 'removeItem' as const, itemId: item.id };
   if ('spirit' in item.draught) {
-    character.spirit = Math.min(SPIRIT, playerSpirit(state) + item.draught.spirit);
+    const share = draughtShare(item.draught.both ? 'combined' : 'spirit', character.level);
+    const most = maxSpirit(character);
+    character.spirit = Math.min(most, playerSpirit(state) + Math.round(most * share.spirit));
+    const mended = Math.min(character.hp.max - character.hp.current, Math.round(character.hp.max * share.health));
     return {
       tier: 'success',
       tone: 'aid',
-      text: `You drink the ${item.shortName}, and your head clears. You have ${Math.floor(character.spirit)} spirit.`,
-      effects: [gone],
+      text: `You drink the ${item.shortName}, and your head clears. You have ${Math.floor(character.spirit)} spirit.${mended > 0 ? ` You recover ${mended}.` : ''}`,
+      effects: mended > 0 ? [gone, { type: 'heal', amount: mended }] : [gone],
     };
   }
   const { hp } = character;
@@ -658,8 +663,8 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
   const blocked = skill ? royalSkillBlock(world, state, skill, strikeTarget(world, state)?.id) : undefined;
   const art = planned?.startsWith(ART_PREFIX) ? (planned.slice(ART_PREFIX.length) as ArtId) : undefined;
   const spent = skill && !blocked ? skillCost(state, skill) : art ? tierOf(state, art)!.spirit : 0;
-  const regained = spiritBack(attributeValue(world, character, 'resolve')) + (hasRoyal(state, 'queen of hearts') ? 2 : 0);
-  character.spirit = Math.min(SPIRIT, playerSpirit(state) - spent + regained);
+  const regained = maxSpirit(character) * SPIRIT_SHARE_PER_BEAT + (hasRoyal(state, 'queen of hearts') ? 2 : 0);
+  character.spirit = Math.min(maxSpirit(character), playerSpirit(state) - spent + regained);
 
   const deaths = lingering(world, state);
   // What was burning may have been the last of them.

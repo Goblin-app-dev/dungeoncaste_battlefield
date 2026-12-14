@@ -5,7 +5,7 @@ import { attributeValue } from '../models/character';
 import { gearSoak } from '../models/gear';
 import { statPercent } from '../models/stats';
 import type { Aid, AttributeId, GameState, MobState, World } from '../models/types';
-import { SPIRIT } from './foes';
+import { maxSpirit } from '../models/rework';
 
 /** How much of a skill's written power is added to a plain blow. */
 export const SKILL_SHARE = 0.2;
@@ -249,7 +249,8 @@ export function gainVengeance(state: GameState, amount: number): void {
 }
 
 export function gainSpirit(state: GameState, amount: number): void {
-  state.character.spirit = Math.min(SPIRIT, (state.character.spirit ?? SPIRIT) + amount);
+  const most = maxSpirit(state.character);
+  state.character.spirit = Math.min(most, (state.character.spirit ?? most) + amount);
 }
 
 /** Shields do not add up: the larger one stays. */

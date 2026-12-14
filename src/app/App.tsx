@@ -71,7 +71,8 @@ import {
 } from '../engine/combat';
 import { findVisitedPath, type PathStep } from '../engine/pathfind';
 import { beatNow, isSupport, skillAim, skillCost, skillWait, skillsReady } from '../engine/royalFight';
-import { SPIRIT, scaled } from '../engine/foes';
+import { scaled } from '../engine/foes';
+import { maxSpirit } from '../models/rework';
 import { portraitOf } from '../data/portraits';
 import { hasTried, sweepQueue } from '../engine/search';
 import { guideStep } from '../engine/guide';
@@ -1057,7 +1058,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           return Boolean(item?.draught && 'spirit' in item.draught);
         });
         const spItem = spEntry ? world.items[spEntry.itemId] : undefined;
-        if (spItem && spirit < SPIRIT && draughtWait(state) === 0) {
+        if (spItem && spirit < maxSpirit(character) && draughtWait(state) === 0) {
           event.preventDefault();
           handleCommand(`drink ${spItem.name.toLowerCase()}`);
         }
@@ -1225,9 +1226,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           </span>
           <span className="vital vital--sp" title="Spirit">
             <span className="vital__label">SP</span>
-            <Gauge value={spirit} max={SPIRIT} kind="sp" />
+            <Gauge value={spirit} max={maxSpirit(character)} kind="sp" />
             <span className="vital__num">
-              {spirit}/{SPIRIT}
+              {spirit}/{maxSpirit(character)}
             </span>
           </span>
           <span className="vital vital--xp" title={`Experience (Level ${character.level})`}>

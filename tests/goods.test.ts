@@ -1,3 +1,4 @@
+import { maxSpirit } from '@/models/rework';
 import { describe, expect, it } from 'vitest';
 import { world } from '@/data/world';
 import { DRAUGHT_REST, downPlayer, draughtPercent, inCombat } from '@/engine/combat';
@@ -151,7 +152,8 @@ describe('draughts', () => {
     character.spirit = 10;
     type('drink clear draught');
     combatRound(game);
-    expect(character.spirit).toBeGreaterThanOrEqual(60);
+    // A quarter of the pool at this level, on top of the 10.
+    expect(character.spirit).toBeGreaterThanOrEqual(10 + Math.round(maxSpirit(character) * 0.25));
     expect(inventoryQty(character, 'clear-draught')).toBe(0);
   });
 });

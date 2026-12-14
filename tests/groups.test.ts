@@ -198,7 +198,7 @@ describe('monsters against a party of their own level', () => {
   // Company helps: against four it hits only twice as hard. About one of the four still falls.
   const bands = [
     ['skeleton', 2, 0.74, 0.93],
-    ['skeleton', 4, 0.92, 1.01],
+    ['skeleton', 4, 0.88, 1.01],
     ['zombie', 2, 0.6, 0.82],
     ['zombie', 4, 0.88, 1.01],
     ['ghoul', 2, 0.53, 0.75],

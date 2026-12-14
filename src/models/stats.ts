@@ -82,7 +82,7 @@ export function areFairStats(sent: unknown): sent is Stats {
 export const STAT_PERCENT: Stats = {
   might: 1,
   precision: 0.6,
-  agility: 0.4,
+  agility: 0.6,
   endurance: 1,
   wits: 1,
   resolve: 1,

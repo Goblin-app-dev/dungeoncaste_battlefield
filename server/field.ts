@@ -1,5 +1,5 @@
 import { playerSpirit } from '../src/engine/combat';
-import { SPIRIT } from '../src/engine/foes';
+import { maxSpirit } from '../src/models/rework';
 import { BATTLEFIELD_COLS, BATTLEFIELD_ROWS, PLAYER_UNIT, unitAt } from '../src/engine/battlefield';
 import type { BattlefieldState, LocationId } from '../src/models/types';
 import type { Player } from './realm';
@@ -49,7 +49,7 @@ export class Fields {
         move: own?.move ?? 0,
         portrait: other.state.character.portrait,
         health: other.state.character.hp.current / Math.max(1, other.state.character.hp.max),
-        spirit: playerSpirit(other.state) / SPIRIT,
+        spirit: playerSpirit(other.state) / maxSpirit(other.state.character),
       };
     }
   }

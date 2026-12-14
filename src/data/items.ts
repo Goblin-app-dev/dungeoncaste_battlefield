@@ -258,6 +258,16 @@ export const items: ItemDefinition[] = [
     price: 40,
   },
   {
+    id: 'twin-draught',
+    name: 'Twin Draught',
+    shortName: 'twin draught',
+    description: 'Two colours in one bottle, which do not mix until you shake it.',
+    keywords: ['twin draught', 'twin', 'draught', 'potion'],
+    weight: 1,
+    draught: { spirit: 0, both: true },
+    price: 80,
+  },
+  {
     id: 'loaf',
     name: 'Loaf of Bread',
     shortName: 'loaf',

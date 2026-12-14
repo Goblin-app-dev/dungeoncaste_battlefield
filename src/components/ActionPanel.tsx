@@ -27,7 +27,7 @@ import {
 } from '../engine/royalFight';
 import { ROYAL_KITS } from '../data/skills';
 import { lockedCards } from '../models/royals';
-import { SPIRIT } from '../engine/foes';
+import { draughtShare, maxSpirit } from '../models/rework';
 import type { NextStep } from '../engine/suggest';
 import type { GameState, World } from '../models/types';
 import { AutoSettings } from './AutoSettings';
@@ -177,7 +177,7 @@ export function ActionPanel({
     return Boolean(item?.draught && 'spirit' in item.draught);
   });
   const spiritItem = spiritEntry ? world.items[spiritEntry.itemId] : undefined;
-  const spiritAmt = spiritItem?.draught && 'spirit' in spiritItem.draught ? spiritItem.draught.spirit : 0;
+  const spiritAmt = spiritItem ? Math.round(maxSpirit(state.character) * draughtShare('spirit', state.character.level).spirit) : 0;
 
   // Human-readable name of whatever is queued for the next combat beat.
   const queuedLabel = state.healing
@@ -290,7 +290,7 @@ export function ActionPanel({
     const hpQueued = Boolean(bestHeal && state.healing === bestHeal.id);
     const hpReady = Boolean(bestHeal && !disabled && hurt && wait === 0);
     const spQueued = Boolean(spiritItem && state.healing === spiritItem.id);
-    const spReady = Boolean(spiritItem && !disabled && spirit < SPIRIT && wait === 0);
+    const spReady = Boolean(spiritItem && !disabled && spirit < maxSpirit(state.character) && wait === 0);
 
     return (
       <section className="action-panel action-panel--combat" aria-label="Combat command panel">
@@ -478,7 +478,7 @@ export function ActionPanel({
                 SP Draught{spiritEntry && spiritEntry.qty > 1 ? ` ×${spiritEntry.qty}` : ''}
               </span>
               <span className="hotbar__meta">
-                {spQueued ? 'queued' : wait > 0 ? `wait ${wait}b` : spirit >= SPIRIT ? 'full SP' : `+${spiritAmt} sp`}
+                {spQueued ? 'queued' : wait > 0 ? `wait ${wait}b` : spirit >= maxSpirit(state.character) ? 'full SP' : `+${spiritAmt} sp`}
               </span>
             </button>
           )}
@@ -807,8 +807,8 @@ export function ActionPanel({
             const item = world.items[itemId];
             if (!item) return null;
             if (item.draught) {
-              const spirits = 'spirit' in item.draught ? item.draught.spirit : 0;
-              if (spirits ? spirit >= SPIRIT : !hurt) return null;
+              const spirits = 'spirit' in item.draught;
+              if (spirits ? spirit >= maxSpirit(state.character) : !hurt) return null;
               return (
                 <button
                   key={itemId}

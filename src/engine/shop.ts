@@ -1,3 +1,4 @@
+import { draughtShare } from '../models/rework';
 import { addItem, inventoryQty, removeItem, spareQty } from '../models/character';
 import { COINS, buyPrice, money, sellPrice } from '../models/gear';
 import type { GameObject, GameState, ItemDefinition, World } from '../models/types';
@@ -56,7 +57,7 @@ export function sellable(world: World, state: GameState): ItemDefinition[] {
 export function goodsText(state: GameState, { food, draught, level }: ItemDefinition): string | undefined {
   if (food) return `heal ${food.times} times as fast for ${food.beats} beats`;
   if (!draught) return undefined;
-  return 'spirit' in draught ? `+${draught.spirit} spirit` : `+${draughtPercent(state, level)}% health`;
+  return 'spirit' in draught ? `+${Math.round(draughtShare(draught.both ? 'combined' : 'spirit', state.character.level).spirit * 100)}% spirit${draught.both ? ' and health' : ''}` : `+${draughtPercent(state, level)}% health`;
 }
 
 /** "3 loaves" is three of them, and "loaf" is one. */

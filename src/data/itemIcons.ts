@@ -299,6 +299,7 @@ export const ITEM_ICON_FILE: Record<ItemId, string> = {
   "deep-draught": "cl_c11_03_large_healing_potion.webp",
   "last-draught": "cl_c11_10_rainbow_elixir.webp",
   "clear-draught": "uf_potions_bluemana_00002.webp",
+  "twin-draught": "cl_c11_10_rainbow_elixir.webp",
   "loaf": "cl_c13_01_bread_loaf.webp",
   "danish": "cl_c14_06_cake.webp",
   "gnome-village-1511": "cl_c14_16_adventurer_s_lunch_box.webp",

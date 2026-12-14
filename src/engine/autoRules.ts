@@ -1,5 +1,6 @@
 import { bestHealingDraught, draughtWait, hostileMobs, peekMobSkill, playerSpirit } from './combat';
-import { SPIRIT, scaled } from './foes';
+import { scaled } from './foes';
+import { maxSpirit } from '../models/rework';
 import { isSupport, skillAim, skillCost, skillWait, skillsReady } from './royalFight';
 import type { GameState, World } from '../models/types';
 
@@ -96,7 +97,7 @@ export function evaluateAutoRules(
   const { character } = state;
   const myHpPct = pctOf(character.hp.current, character.hp.max);
   const spirit = playerSpirit(state);
-  const mySpPct = pctOf(spirit, SPIRIT);
+  const mySpPct = pctOf(spirit, maxSpirit(state.character));
   const foes = hostileMobs(world, state);
   if (foes.length === 0) return undefined;
 
@@ -158,7 +159,7 @@ export function evaluateAutoRules(
     }
 
     if (rule.action === 'drink_sp') {
-      if (waitDraught > 0 || spirit >= SPIRIT) continue;
+      if (waitDraught > 0 || spirit >= maxSpirit(state.character)) continue;
       const spEntry = character.inventory.find(({ itemId }) => {
         const item = world.items[itemId];
         return Boolean(item?.draught && 'spirit' in item.draught);

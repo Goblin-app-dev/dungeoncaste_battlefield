@@ -111,7 +111,7 @@ export const HELP: HelpTopic[] = [
     keywords: ['eat', 'drink', 'quaff', 'draught', 'draughts', 'potion', 'potions', 'bread', 'loaf', 'danish', 'bakery'],
     text: [
       'Hob the baker sells food. Eat it out of a fight: for a while your wounds close two or three times as fast. It is only used up while you are hurt.',
-      'Pell, at the general store, sells healing draughts (for health) and the Clear Draught (for spirit). drink <draught> works in a fight. It takes the beat, and you cannot drink another for ten beats.',
+      'Pell, at the general store, sells healing draughts (for health) the Clear Draught (for spirit) and the Twin Draught (for both, less of each). drink <draught> works in a fight. It takes the beat, and you cannot drink another for ten beats.',
     ],
   },
   {

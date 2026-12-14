@@ -1,5 +1,4 @@
 import { PROMOTE_AT, MOST_STACKS, SKILL_REST, STATE } from '../engine/royalFight';
-import { SPIRIT, SPIRIT_PER_BEAT } from '../engine/foes';
 
 export interface Term {
   name: string;
@@ -19,7 +18,7 @@ export const GLOSSARY: Term[] = [
   { name: 'Aspect', words: 'Aspects?', text: 'A choice you make for each royal card from level 5. It changes both skills you use. You can change it whenever you are not in a fight.' },
   { name: 'Beat', words: 'beats?|ticks?|heartbeat|\\d+t', text: 'One round of a fight, a second and a half long. You act once and each foe swings once.' },
   { name: 'Plain blow', words: 'plain blow', text: 'The middle of your weapon’s damage, with nothing added.' },
-  { name: 'Spirit', words: 'spirit', text: `What skills cost. You have ${SPIRIT} at the start of a fight and regain ${SPIRIT_PER_BEAT} a beat, or more or less with your Resolve.` },
+  { name: 'Spirit', words: 'spirit', text: 'What skills cost. The most you have grows with your level and your Resolve, and about a twelfth of it comes back each beat.' },
   { name: 'Critical', words: 'critical(?:ly)?(?: hits?| strikes?)?|crits?', text: 'A hit that does double damage, after every other bonus. One swing in twenty is critical by itself, and Wits adds to the chance.' },
   { name: 'Stack', words: 'stacks?|stacking', text: `How many times over something is in a state. The most is ${MOST_STACKS}. Some skills need ${PROMOTE_AT}.` },
   { name: 'Group', words: 'group|party|ally|allies|allied', text: 'Those you have joined with when playing together. Only those in the same room gain from your skills.' },

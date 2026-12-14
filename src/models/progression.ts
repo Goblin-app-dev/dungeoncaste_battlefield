@@ -1,3 +1,4 @@
+import { spiritAt } from './rework';
 import { isLight } from './gear';
 import { suitTotal } from './cards';
 import { attributeValue, hasItem, spareQty } from './character';
@@ -30,6 +31,8 @@ export function fullHealth(world: World, character: Character): number {
 export function changeHealth(world: World, character: Character, change: () => void): void {
   const before = fullHealth(world, character);
   change();
+  character.spiritMax = spiritAt(character.level, statPercent('resolve', attributeValue(world, character, 'resolve')));
+  if ((character.spirit ?? 0) > character.spiritMax) character.spirit = character.spiritMax;
   const gained = fullHealth(world, character) - before;
   character.hp.max += gained;
   character.hp.current += gained;

@@ -228,7 +228,7 @@ export const people: GameObject[] = [
       },
     ],
     shop: {
-      goods: ['thin-draught', 'plain-draught', 'good-draught', 'strong-draught', 'deep-draught', 'last-draught', 'clear-draught'],
+      goods: ['thin-draught', 'plain-draught', 'good-draught', 'strong-draught', 'deep-draught', 'last-draught', 'clear-draught', 'twin-draught'],
       slots: ['neck', 'hands', 'feet', 'wrist', 'ring', 'trinket'],
     },
     responses: { listen: 'Pell is taking stock aloud, and leaves a gap where one thing should be.' },

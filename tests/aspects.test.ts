@@ -54,6 +54,8 @@ function duel(card: string, aspect: number | undefined, seed: number, setup: Set
   state.character.inventory.push({ itemId: 'maul', qty: 1 });
   state.character.equipment.weapon = 'maul';
   state.character.hp = { current: setup.hp ?? 5000, max: 10_000 };
+  // A round pool, so that what an Aspect gives back is not cut off at this level's own.
+  state.character.spiritMax = 100;
   state.character.spirit = setup.spirit ?? 60;
   state.combat = true;
   state.combatTarget = AIMED;

@@ -25,7 +25,7 @@ import { menuFor } from '../engine/menu';
 import { useBoardOptions } from '../app/boardOptions';
 import { useBoardAlerts } from '../app/useBoardAlerts';
 import { playerSpirit } from '../engine/combat';
-import { SPIRIT } from '../engine/foes';
+import { maxSpirit } from '../models/rework';
 import { Portrait } from './Portrait';
 import { ItemIcon } from './Icons';
 
@@ -453,7 +453,7 @@ export function BattlefieldOverlay({
       const health = mob
         ? show.foeHealth ? part(mob.state.hp, mob.def.hp) : undefined
         : show.health ? (isPlayer ? part(hp.current, hp.max) : unit.health) : undefined;
-      const spirit = isFriend && show.spirit ? (isPlayer ? part(playerSpirit(state), SPIRIT) : unit.spirit) : undefined;
+      const spirit = isFriend && show.spirit ? (isPlayer ? part(playerSpirit(state), maxSpirit(state.character)) : unit.spirit) : undefined;
       const note = isFriend ? undefined : rangeNote(unit.id);
       const isActive = unit.id === activeUnitId;
       const reachableHere = !isFriend && reachable.includes(unit.id);

@@ -21,7 +21,7 @@ import { POINTS_MOST } from '../models/difficulty';
 import { combatNumbers, tenth } from '../engine/gearStats';
 import { playerRecovery } from '../engine/recovery';
 import { playerSpirit } from '../engine/combat';
-import { SPIRIT, spiritBack } from '../engine/foes';
+import { SPIRIT_SHARE_PER_BEAT, maxSpirit } from '../models/rework';
 import { achievedHere, openAchievements } from '../engine/cards';
 import { describeFirst } from '../engine/records';
 import { achievementMax } from '../models/cards';
@@ -144,7 +144,7 @@ export function CharacterPanel({
   const shield = heldShield(world, character);
   const heavy = tooHeavy(world, character);
   const spirit = Math.floor(playerSpirit(state));
-  const spiritRegen = tenth(spiritBack(attributeValue(world, character, 'resolve')));
+  const spiritRegen = tenth(maxSpirit(character) * SPIRIT_SHARE_PER_BEAT);
   const stealthPenalty = EQUIP_SLOTS.reduce((sum, slot) => {
     const id = inUse(character, slot) ? character.equipment[slot] : null;
     const item = id ? world.items[id] : undefined;
@@ -462,7 +462,7 @@ export function CharacterPanel({
                   <div className="attributes__row">
                     <dt>Spirit</dt>
                     <dd>
-                      {spirit}/{SPIRIT} <span className="faint">(+{spiritRegen}/beat)</span>
+                      {spirit}/{maxSpirit(character)} <span className="faint">(+{spiritRegen}/beat)</span>
                     </dd>
                   </div>
                 </dl>
