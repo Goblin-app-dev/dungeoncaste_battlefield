@@ -83,10 +83,10 @@ export const AREA_MAPS: Record<string, IllustratedAreaMap> = {
     image: '/images/maps/watchtower.jpg',
     alt: 'Hand-drawn illustrated cutaway map of the Watchtower',
     pins: {
-      gatehouse: { x: 33, y: 76 },
-      hall: { x: 47, y: 50 },
-      upper: { x: 48, y: 22 },
-      cellar: { x: 74, y: 65 },
+      gatehouse: { x: 32, y: 41 },
+      hall: { x: 20, y: 30 },
+      upper: { x: 19, y: 16 },
+      cellar: { x: 15, y: 48 },
     },
   },
   'the graveyard': {
