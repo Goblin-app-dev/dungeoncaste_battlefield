@@ -63,6 +63,10 @@ export function createCharacter(options: CharacterOptions = {}): Character {
 /** The everyday skills, which points can go into. Fighting is not one. */
 export const TRAINABLE = ['lockpicking', 'stealth', 'perception', 'athletics', 'lore', 'disarm', 'haggling', 'firstaid', 'tracking', 'meditation'] as const;
 
+/** What points and cards have put into a skill, as a percent. Nothing means it is untrained. */
+export const skillRanks = (character: Character, skill: SkillId): number =>
+  ((character.training as Partial<Record<SkillId, number>> | undefined)?.[skill] ?? 0) * POINT_PERCENT + (character.skills[skill] ?? 0);
+
 /** One skill point a level, the first included, less what has been spent. */
 export function skillPointsLeft(character: Character): number {
   const spent = Object.values(character.training ?? {}).reduce((sum, count) => sum + (count ?? 0), 0);
@@ -90,7 +94,7 @@ export function skillModifier(world: World, character: Character, skill: SkillId
   const attribute = SKILL_ATTRIBUTES[skill];
   let total =
     attributeValue(world, character, attribute) * CHECK_PERCENT +
-    (character.skills[skill] ?? 0) +
+    skillRanks(character, skill) +
     gearSkill(world, character, skill);
   for (const effect of character.effects) {
     total += effect.modifiers?.skills?.[skill] ?? 0;

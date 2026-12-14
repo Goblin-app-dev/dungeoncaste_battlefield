@@ -19,6 +19,8 @@ import {
 } from '../models/character';
 import { asPercent } from '../engine/chance';
 import { POINTS_MOST } from '../models/difficulty';
+import { artHelp, skillHelp } from '../engine/skillHelp';
+import { HelpNumbers, useHint } from './Hint';
 import { combatNumbers, tenth } from '../engine/gearStats';
 import { playerRecovery } from '../engine/recovery';
 import { playerSpirit } from '../engine/combat';
@@ -158,6 +160,7 @@ export function CharacterPanel({
     ...(waitingCards > 0 ? { cards: waitingCards } : {}),
   };
   const numbers = combatNumbers(world, state);
+  const hint = useHint();
   const [shown, setShown] = useState<string | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<TrainableSkill>('athletics');
   const shownItem = shown ? world.items[shown] : undefined;
@@ -598,10 +601,18 @@ export function CharacterPanel({
                 <thead>
                   <tr>
                     <th scope="col">Skill</th>
-                    <th scope="col">Stat</th>
-                    <th scope="col">Trained</th>
-                    <th scope="col">Gear</th>
-                    <th scope="col">Total</th>
+                    <th scope="col" tabIndex={0} {...hint.on('Stat', () => ({ about: 'The base 15 plus the stat this skill leans on.', numbers: [] }))}>
+                      Stat
+                    </th>
+                    <th scope="col" tabIndex={0} {...hint.on('Trained', () => ({ about: '2% for each skill point, 20 points at most. The figure in brackets is the points held.', numbers: [] }))}>
+                      Trained
+                    </th>
+                    <th scope="col" tabIndex={0} {...hint.on('Gear', () => ({ about: 'What you wear and anything in effect. Heavy things count against stealth.', numbers: [] }))}>
+                      Gear
+                    </th>
+                    <th scope="col" tabIndex={0} {...hint.on('Total', () => ({ about: 'Your rating, 100 at most. A task adds its difficulty; results stay between 5% and 95%.', numbers: [] }))}>
+                      Total
+                    </th>
                     {skillPts > 0 && <th scope="col">Train</th>}
                   </tr>
                 </thead>
@@ -616,8 +627,8 @@ export function CharacterPanel({
                       <tr
                         key={skill}
                         className={`skills-table__row${isSelected ? ' is-selected' : ''}${blocked ? ' is-warn' : ''}`}
-                        onMouseEnter={() => setSelectedSkill(skill)}
                         onClick={() => setSelectedSkill(skill)}
+                        {...hint.on(SKILL_LABELS[skill], () => skillHelp(world, state, skill))}
                       >
                         <th scope="row">
                           <button
@@ -666,43 +677,7 @@ export function CharacterPanel({
               </table>
             </div>
 
-            <section className="etched-frame" aria-labelledby="arts-heading">
-              <h3 id="arts-heading">Combat skills</h3>
-              <p className="faint">
-                {unlocksLeft(character)} unlock{unlocksLeft(character) === 1 ? '' : 's'} to spend. One comes with every level.
-              </p>
-              {character.level >= TRADE_LEVEL && (
-                <button type="button" disabled={state.combat || Boolean(whyNotTrade(character))} onClick={() => onCommand('trade unlock')}>
-                  Trade an unlock for a stat point
-                </button>
-              )}
-              <ul className="arts-list">
-                {ART_IDS.map((id) => {
-                  const held = character.arts?.[id] ?? 0;
-                  const no = whyNotLearn(character, id);
-                  return (
-                    <li key={id} className="arts-list__row">
-                      <span className="arts-list__name">
-                        {ARTS[id].name} <small className="faint">{held}/3{usable(id) ? '' : ' · not in fights yet'}</small>
-                      </span>
-                      <span className="faint">{ARTS[id].tiers[Math.min(2, held)]!.says}</span>
-                      <button
-                        type="button"
-                        className="skills-table__train"
-                        aria-label={`Learn ${ARTS[id].name}`}
-                        title={no ?? `Learn ${ARTS[id].name} ${held + 1}`}
-                        disabled={state.combat || Boolean(no)}
-                        onClick={() => onCommand(`learn ${ARTS[id].name.toLowerCase()}`)}
-                      >
-                        +
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-
-            {/* Hover / click skill detail card listing ONLY wired in-game actions */}
+            {/* The skill last clicked, in full. */}
             <section className="etched-frame skill-detail" aria-live="polite" aria-label={`${SKILL_LABELS[selectedSkill]} details`}>
               <div className="skill-detail__head">
                 <div className="skill-detail__title">
@@ -729,6 +704,9 @@ export function CharacterPanel({
               </div>
 
               <p className="muted">{activeSkillInfo.summary}</p>
+
+              <h4 className="etched-head">The numbers</h4>
+              <HelpNumbers help={skillHelp(world, state, selectedSkill)} />
 
               {selectedSkill === 'stealth' && heavy && (
                 <p className="skill-detail__warn" role="status">
@@ -762,6 +740,43 @@ export function CharacterPanel({
               )}
               <p className="faint hint">{SKILL_SOURCE}</p>
             </section>
+
+            <section className="etched-frame" aria-labelledby="arts-heading">
+              <h3 id="arts-heading">Combat skills</h3>
+              <p className="faint">
+                {unlocksLeft(character)} unlock{unlocksLeft(character) === 1 ? '' : 's'} to spend. One comes with every level.
+              </p>
+              {character.level >= TRADE_LEVEL && (
+                <button type="button" disabled={state.combat || Boolean(whyNotTrade(character))} onClick={() => onCommand('trade unlock')}>
+                  Trade an unlock for a stat point
+                </button>
+              )}
+              <ul className="arts-list">
+                {ART_IDS.map((id) => {
+                  const held = character.arts?.[id] ?? 0;
+                  const no = whyNotLearn(character, id);
+                  return (
+                    <li key={id} className="arts-list__row" tabIndex={0} {...hint.on(ARTS[id].name, () => artHelp(world, state, id))}>
+                      <span className="arts-list__name">
+                        {ARTS[id].name} <small className="faint">{held}/3{usable(id) ? '' : ' · not in fights yet'}</small>
+                      </span>
+                      <span className="faint">{ARTS[id].tiers[Math.min(2, held)]!.says}</span>
+                      <button
+                        type="button"
+                        className="skills-table__train"
+                        aria-label={`Learn ${ARTS[id].name}`}
+                        title={no ?? `Learn ${ARTS[id].name} ${held + 1}`}
+                        disabled={state.combat || Boolean(no)}
+                        onClick={() => onCommand(`learn ${ARTS[id].name.toLowerCase()}`)}
+                      >
+                        +
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+            {hint.box}
           </div>
         )}
 

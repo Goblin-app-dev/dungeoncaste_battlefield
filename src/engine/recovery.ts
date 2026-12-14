@@ -1,7 +1,7 @@
 import { mendShield } from '../models/gear';
 import { attributeValue, skillModifier } from '../models/character';
 import { maxSpirit } from '../models/rework';
-import type { GameState, MobDefinition, MobState, World } from '../models/types';
+import type { Character, GameState, MobDefinition, MobState, World } from '../models/types';
 import { visibleObjects } from '../models/world';
 import { log } from './state';
 
@@ -39,6 +39,10 @@ export function playerRecovery(world: World, state: GameState): number {
   return recoveryPercent(attributeValue(world, character, 'endurance'), resting, times);
 }
 
+/** Percent of full spirit a beat of meditation gathers. */
+export const meditatePercent = (world: World, character: Character): number =>
+  8 + 0.25 * skillModifier(world, character, 'meditation');
+
 /** One beat away from a fight. Returns whether it made a difference. */
 export function mendPlayer(world: World, state: GameState): boolean {
   const { character } = state;
@@ -56,7 +60,7 @@ export function mendPlayer(world: World, state: GameState): boolean {
   }
   if (spent) {
     const percent = meditating
-      ? 8 + 0.25 * skillModifier(world, character, 'meditation')
+      ? meditatePercent(world, character)
       : playerRecovery(world, state) * (1 + attributeValue(world, character, 'resolve') / 100);
     const spirit = character.spirit! + (most * percent) / 100;
     if (spirit < most) character.spirit = spirit;

@@ -1,5 +1,6 @@
 import { ARTS, ART_IDS, type ArtId, type ArtOp, type ArtTier } from '../data/combatSkills';
 import { handWeapon, heldShield, offWeapon } from '../models/gear';
+import { afflicted } from './afflictions';
 import type { GameState, ItemDefinition, World } from '../models/types';
 
 /** A planned combat skill, waiting for the next beat, is written like this. */
@@ -36,6 +37,7 @@ export function damageType(weapon: ItemDefinition | undefined): 'slashing' | 'pi
 export function artBlock(world: World, state: GameState, id: ArtId): string | undefined {
   const art = ARTS[id] as (typeof ARTS)[ArtId] & { needs?: { damageType?: string; shield?: true; range?: 'close' } };
   const weapon = handWeapon(world, state.character);
+  if ('vocal' in art && afflicted(state, 'silence')) return `You are silenced, and ${art.name} needs your voice.`;
   if (art.needs?.damageType && damageType(weapon) !== art.needs.damageType) return `${art.name} needs a ${art.needs.damageType} weapon.`;
   if (art.needs?.shield && !heldShield(world, state.character)) return `${art.name} needs a shield.`;
   if (art.needs?.range && weapon?.rangeType === 'missile') return `${art.name} cannot be done with a ranged weapon.`;

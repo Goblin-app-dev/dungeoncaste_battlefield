@@ -39,7 +39,6 @@ export const AREA_MAPS: Record<string, IllustratedAreaMap> = {
     image: '/images/maps/midgaard.jpg',
     alt: 'Hand-drawn illustrated map of Midgaard',
     pins: {
-      'market-square': { x: 50, y: 74 },
       'temple-square': { x: 50, y: 44 },
       temple: { x: 58, y: 28 },
       'temple-altar': { x: 65, y: 16 },
@@ -61,7 +60,6 @@ export const AREA_MAPS: Record<string, IllustratedAreaMap> = {
       'grubby-inn': { x: 23, y: 56 },
       'grubby-back': { x: 24, y: 75 },
       'grubby-cellar': { x: 25, y: 90 },
-      'market-square': { x: 47, y: 46 },
       'street-east': { x: 56, y: 46 },
       'general-store': { x: 56, y: 33 },
       'street-east-end': { x: 74, y: 46 },

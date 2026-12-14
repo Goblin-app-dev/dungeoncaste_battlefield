@@ -661,6 +661,10 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
   tickAfflictions(state);
   const own = state.battlefield?.units[PLAYER_UNIT];
   if (own) own.move = afflicted(state, 'rooted') ? 0 : Math.max(0, own.move - afflictedStacks(state, 'chill'));
+  for (const foe of hostileMobs(world, state)) {
+    const unit = state.battlefield?.units[foe.def.id];
+    if (unit && hasTag(state, foe.state, 'slowed')) unit.move = Math.floor(unit.move / 2);
+  }
   const made = taunter(state);
   if (made && state.mobs[made]?.alive) state.combatTarget = made;
   if (afflicted(state, 'stagger') || afflicted(state, 'unconscious')) {
@@ -914,7 +918,7 @@ function lootFrom(world: World, state: GameState, def: MobDefinition): string[] 
 }
 
 /** Taken off a monster's chance to hit while the Dodge skill holds. */
-const EVADE = 25;
+export const EVADE = 25;
 
 /** A combat skill, asked for by name: it takes the next beat. */
 export function planArt(world: World, state: GameState, id: ArtId, who?: string): string {
@@ -1009,10 +1013,11 @@ function taunt(world: World, state: GameState, mobId: MobId, beats: number, said
 }
 
 /** Stat against stat: even odds when matched, two in the hundred for each point between. */
+export const contestChance = (mine: number, theirs: number, bonus = 0): number =>
+  Math.min(90, Math.max(10, 50 + 2 * (mine - theirs) + bonus));
+
 function contest(world: World, state: GameState, mobId: MobId, stat: 'might' | 'agility', bonus: number): boolean {
-  const theirs = world.mobs[mobId]!.attributes[stat];
-  const chance = Math.min(90, Math.max(10, 50 + 2 * (attributeValue(world, state.character, stat) - theirs) + bonus));
-  return happens(state, chance);
+  return happens(state, contestChance(attributeValue(world, state.character, stat), world.mobs[mobId]!.attributes[stat], bonus));
 }
 
 function artOps(world: World, state: GameState, mobId: MobId, name: string, ops: ArtOp[], said: ActionOutcome[]): void {
@@ -1069,10 +1074,10 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
       said.push({ tier: 'success', text: `You brace behind a ward of ${ward}.` });
     } else if (op.op === 'apply') {
       if (op.to === 'self' || (op.chance !== undefined && !happens(state, op.chance))) continue;
-      const tag = op.effect === 'stagger' || op.effect === 'unconscious' ? 'prone' : op.effect === 'bleed' || op.effect === 'marked' ? op.effect : undefined;
+      const tag = op.effect === 'stagger' || op.effect === 'unconscious' ? 'prone' : op.effect === 'bleed' || op.effect === 'marked' ? op.effect : op.effect === 'slow' ? 'slowed' : undefined;
       if (!tag) continue;
       addTags(state, mob, { [tag]: op.beats }, plainBlow(world, state));
-      said.push({ tier: 'success', text: `The ${def.shortName} ${tag === 'prone' ? 'is staggered' : tag === 'bleed' ? 'is bleeding' : 'is marked'}.` });
+      said.push({ tier: 'success', text: `The ${def.shortName} ${tag === 'prone' ? 'is staggered' : tag === 'bleed' ? 'is bleeding' : tag === 'slowed' ? 'is slowed' : 'is marked'}.` });
     } else if (op.op === 'contest') {
       const won = contest(world, state, mobId, op.stat, op.bonus);
       if (!won) said.push({ tier: 'failure', tone: 'miss', text: `The ${def.shortName} holds against your ${name}.` });
@@ -1459,8 +1464,7 @@ export function mobSwings(
     const beside = !state.battlefield || distanceBetween(state.battlefield, def.id, PLAYER_UNIT) === 1;
     if (fight.parry && fight.parry.left > 0 && fight.parry.until >= fight.beat && beside) {
       fight.parry.left -= 1;
-      const chance = 50 + 2 * (attributeValue(world, state.character, 'agility') - def.attributes.agility);
-      if (happens(state, Math.min(90, Math.max(10, chance)))) {
+      if (happens(state, contestChance(attributeValue(world, state.character, 'agility'), def.attributes.agility))) {
         log(state, 'success', `You parry ${def.name}.`, 'aid');
         if (fight.parry.riposte) {
           const done = harm(foe, plainBlow(world, state) * (1 - mobArmour(state, def, mob) / 100), 1);

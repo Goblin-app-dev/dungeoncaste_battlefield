@@ -110,6 +110,8 @@ export type FoeTag =
   | 'scorch'
   | 'rooted'
   | 'prone'
+  /** Moves half as far. */
+  | 'slowed'
   | 'silenced'
   | 'tethered'
   | 'blind'

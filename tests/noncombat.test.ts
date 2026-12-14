@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { createGame, playTurn, restRound } from '../src/engine/game';
 import { generate, genId, rarityOf } from '../src/engine/gearGen';
 import { readBy } from '../src/engine/lore';
+import { bandagePercent } from '../src/engine/commands';
+import { haggled } from '../src/engine/shop';
+import { artBlock } from '../src/engine/artFight';
 
 const said = (entries: { text: string }[]) => entries.map((each) => each.text).join(' ');
 
@@ -59,5 +62,28 @@ describe('paid identification', () => {
     expect(readBy(game.world, game.state.character, item).name).toBe(item.base);
     expect(said(playTurn(game, `identify ${item.shortName}`).entries)).toContain(item.name);
     expect(readBy(game.world, game.state.character, item)).toBe(item);
+  });
+});
+
+describe('trained points', () => {
+  it('count for First Aid, Tracking, Haggling and Meditation', () => {
+    const game = createGame({ seed: 4 });
+    game.state.character.level = 10;
+    for (const name of ['haggling 5', 'first aid 1', 'tracking 1', 'meditation 5']) playTurn(game, `train ${name}`);
+    expect(haggled(game.state)).toBe(10);
+    expect(bandagePercent(game.world, game.state.character)).toBeGreaterThan(20 + 0.5);
+    game.state.character.hp = { current: 10, max: 100 };
+    expect(said(playTurn(game, 'bandage').entries)).toMatch(/recover/);
+    expect(said(playTurn(game, 'tracks').entries)).not.toMatch(/not trained/);
+  });
+});
+
+describe('states that used to do nothing', () => {
+  it('silences a shouted skill', () => {
+    const game = createGame({ seed: 4 });
+    expect(artBlock(game.world, game.state, 'taunt')).toBeUndefined();
+    game.state.fight = { ...(game.state.fight ?? {}), beat: 1, ready: {}, effects: { active: { silence: { until: 3, stacks: 1 } }, immune: {} } } as never;
+    expect(artBlock(game.world, game.state, 'taunt')).toMatch(/silenced/);
+    expect(artBlock(game.world, game.state, 'kick')).toBeUndefined();
   });
 });

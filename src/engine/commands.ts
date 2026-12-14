@@ -1,9 +1,9 @@
 import { areaLines } from '../data/areas/list';
 import { TERRAIN_LABELS } from '../data/battlefield-terrain';
-import { addItem, EQUIP_SLOTS, inventoryQty, removeItem, SKILL_LABELS, skillModifier } from '../models/character';
+import { addItem, EQUIP_SLOTS, inventoryQty, removeItem, SKILL_LABELS, skillModifier, skillRanks } from '../models/character';
 import { COINS, equipSlotFor, guards, money, shieldHolds, stealthCost, tooHeavy, weaponDamage } from '../models/gear';
 import { ATTRIBUTE_LABELS } from '../models/stats';
-import type { AttributeId, GameObject, GameState, ItemDefinition, SkillId, World } from '../models/types';
+import type { Character, AttributeId, GameObject, GameState, ItemDefinition, SkillId, World } from '../models/types';
 import { exitGate } from './rules';
 import { findExit } from './way';
 import { getLocation, visibleExits, visibleObjects } from '../models/world';
@@ -339,18 +339,22 @@ function meditate(world: World, state: GameState): string {
 }
 
 /** Turns that pass before a wound can be dressed again. */
-const AID_REST = 4;
+export const AID_REST = 4;
 
 /** FIRST AID: a fifth of your health back, more with practice, between fights. */
+/** Percent of full health one dressing gives back. */
+export const bandagePercent = (world: World, character: Character): number =>
+  Math.min(50, 20 + 0.5 * skillModifier(world, character, 'firstaid'));
+
 function bandage(world: World, state: GameState): string {
   const { character } = state;
-  if (!character.skills.firstaid) return 'You have not trained First Aid. Put a skill point into it first.';
+  if (!skillRanks(character, 'firstaid')) return 'You have not trained First Aid. Put a skill point into it first.';
   if (inCombat(world, state)) return 'Not in the middle of a fight.';
   if (character.hp.current >= character.hp.max) return 'You are not hurt.';
   const now = state.now ?? state.turn;
   if (character.aidedAt !== undefined && now - character.aidedAt < AID_REST) return 'Your dressings are still fresh. Give them a moment.';
   character.aidedAt = now;
-  const percent = Math.min(50, 20 + 0.5 * skillModifier(world, character, 'firstaid'));
+  const percent = bandagePercent(world, character);
   const mended = Math.min(character.hp.max - character.hp.current, Math.round((character.hp.max * percent) / 100));
   character.hp.current += mended;
   return `You bind your wounds and recover ${mended}. You have ${character.hp.current} of ${character.hp.max}.`;
@@ -358,7 +362,7 @@ function bandage(world: World, state: GameState): string {
 
 /** TRACKS: what is in the rooms next door. */
 function tracks(world: World, state: GameState): string {
-  if (!state.character.skills.tracking) return 'You have not trained Tracking. Put a skill point into it first.';
+  if (!skillRanks(state.character, 'tracking')) return 'You have not trained Tracking. Put a skill point into it first.';
   const found = visibleExits(world, state, state.locationId).flatMap((exit) => {
     const mobs = mobIdsIn(world, state, exit.to)
       .filter((id) => state.mobs[id]?.alive && !state.mobs[id]?.dormant)

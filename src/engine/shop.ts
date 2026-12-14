@@ -1,10 +1,10 @@
 import { draughtShare } from '../models/rework';
-import { addItem, inventoryQty, removeItem, spareQty } from '../models/character';
+import { addItem, inventoryQty, removeItem, skillRanks, spareQty } from '../models/character';
 import { hiding, readBy } from './lore';
 import { COINS, buyPrice, money, sellPrice } from '../models/gear';
 
 /** Percent a haggler shaves off a price, or adds to what they are given. */
-const haggled = (state: GameState) => Math.min(20, state.character.skills.haggling ?? 0);
+export const haggled = (state: GameState) => Math.min(20, skillRanks(state.character, 'haggling'));
 const asks = (state: GameState, item: ItemDefinition) => Math.round(buyPrice(item) * (1 - haggled(state) / 100));
 const offers = (state: GameState, item: ItemDefinition) => Math.round(sellPrice(item) * (1 + haggled(state) / 100));
 import type { GameObject, GameState, ItemDefinition, World } from '../models/types';
