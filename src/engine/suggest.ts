@@ -12,7 +12,7 @@ import {
   visibleExits,
   visibleObjects,
 } from '../models/world';
-import { wearTrouble } from '../models/gear';
+import { wearTrouble, placesFor } from '../models/gear';
 import type { Exit, GameObject, GameState, ItemDefinition, World } from '../models/types';
 import { inCombat, mobsHere } from './combat';
 import { parseCommand } from './interpreter';
@@ -158,7 +158,7 @@ function itemSteps(state: GameState, item: ItemDefinition): NextStep[] {
     if (!isOpen) steps.push({ command: `open ${item.shortName}`, ready: true });
     steps.push({ command: `read ${item.shortName}`, ready: isOpen });
   }
-  if (item.slot && !wearTrouble(state.character, item) && state.character.equipment[item.slot] !== item.id) {
+  if (item.slot && !wearTrouble(state.character, item) && !placesFor(item).some((slot) => state.character.equipment[slot] === item.id)) {
     steps.push({
       command: `${item.slot === 'weapon' ? 'wield' : 'wear'} ${item.shortName}`,
       ready: true,

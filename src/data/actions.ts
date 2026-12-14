@@ -18,7 +18,7 @@ import {
   spareQty,
 } from '../models/character';
 import { harmFrom } from '../models/difficulty';
-import { COINS, equipSlotFor, slotsFor, wearTrouble, wornSlotOf } from '../models/gear';
+import { COINS, equipSlotFor, placesFor, wearTrouble, wornSlotOf } from '../models/gear';
 import { changeText } from '../engine/gearStats';
 import {
   getLocation,
@@ -1548,7 +1548,7 @@ const wear: ActionDefinition = {
         if (equipment[slot]) continue;
         const candidate = spare
           .filter((item) => {
-            if (!item.slot || !slotsFor(item.slot).includes(slot) || wearTrouble(character, item)) return false;
+            if (!item.slot || !placesFor(item).includes(slot) || wearTrouble(character, item)) return false;
             const left = spareQty(character, item) - (pickedCount.get(item.id) ?? 0);
             return left > 0;
           })
@@ -1580,6 +1580,25 @@ const wear: ActionDefinition = {
       tier: 'success',
       text: `You ${item.slot === 'weapon' ? 'wield' : 'put on'} the ${item.shortName}.${item.kind === 'heavy' ? HEAVY : ''}${changeText(ctx.world, ctx.state, [item])}`,
       effects: [{ type: 'equip', itemId: item.id }],
+    };
+  },
+};
+
+const swap: ActionDefinition = {
+  id: 'swap',
+  label: 'Switch weapons',
+  verbs: ['swap', 'switch'],
+  needsTarget: false,
+  outcomes: { success: { tier: 'success', text: 'You switch weapons.' } },
+  resolve: (ctx) => {
+    const { character } = ctx.state;
+    const next = character.readied ? 'weapon' : 'ranged';
+    const item = ctx.world.items[character.equipment[next] ?? ''];
+    if (next === 'ranged' && !item) return { tier: 'neutral', text: 'You have no ranged weapon to switch to.' };
+    return {
+      tier: 'success',
+      text: item ? `You ready the ${item.shortName}.` : 'You put the ranged weapon away.',
+      effects: [{ type: 'swapWeapons' }],
     };
   },
 };
@@ -1644,6 +1663,7 @@ export const actionLibrary: ActionDefinition[] = [
   eat,
   offer,
   wear,
+  swap,
   remove,
   rest,
   recall,

@@ -48,6 +48,14 @@ export function equipItem(world: World, character: Character, item: ItemDefiniti
   return true;
 }
 
+/** Puts one weapon set away and takes up the other. */
+export function swapWeapons(world: World, character: Character): void {
+  changeGear(world, character, () => {
+    if (character.readied) delete character.readied;
+    else character.readied = 'ranged';
+  });
+}
+
 export function unequipSlot(world: World, character: Character, slot: EquipSlot): void {
   changeGear(world, character, () => (character.equipment[slot] = null));
 }

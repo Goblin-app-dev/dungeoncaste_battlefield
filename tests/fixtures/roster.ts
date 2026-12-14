@@ -21,12 +21,12 @@ function dress(game: Game, level: number, pick: (max: number) => number) {
   if (level === 1) return;
   const { state } = game;
   for (const slot of EQUIP_SLOTS) {
-    if (slot === 'ring2') continue;
+    if (slot === 'ring2' || slot === 'ranged') continue;
     const weapon = slot === 'weapon';
     if (!weapon && !attempt(state, WORN).endsWith('success')) continue;
     const most = level - pick(weapon ? 2 : 4);
     const known = Object.values(world.items)
-      .filter((item) => item.slot === slot && (item.level ?? 1) <= most && item.source !== 'starter')
+      .filter((item) => item.slot === slot && item.rangeType !== 'missile' && (item.level ?? 1) <= most && item.source !== 'starter')
       .sort((one, other) => (other.level ?? 1) - (one.level ?? 1));
     const item = known[pick(Math.min(2, known.length) - 1)];
     if (!item) continue;

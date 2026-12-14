@@ -1,3 +1,4 @@
+import { placesFor } from '../models/gear';
 import { addItem, createCharacter, type CharacterOptions } from '../models/character';
 import { equipItem } from '../models/progression';
 import { getLocation, initialObjectStates } from '../models/world';
@@ -76,7 +77,7 @@ export function createGameState(world: World, options: CreateStateOptions = {}):
   for (const itemId of world.startingItems ?? []) {
     addItem(state.character, itemId);
     const item = world.items[itemId];
-    if (item?.slot && !state.character.equipment[item.slot]) equipItem(world, state.character, item);
+    if (item?.slot && !state.character.equipment[placesFor(item)[0]!]) equipItem(world, state.character, item);
   }
 
   if (!options.silent) {

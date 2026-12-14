@@ -1,10 +1,10 @@
 import {
   addItem,
   attributeValue,
-  equippedItem,
   hasItem,
   skillModifier,
 } from '../models/character';
+import { swapWeapons } from '../models/progression';
 import { suitTotal } from '../models/cards';
 import { CHECK_PERCENT, statPercent } from '../models/stats';
 import { CORPSE_ID, getLocation, insideKey } from '../models/world';
@@ -62,7 +62,7 @@ import {
   wardTimes,
 } from './royalFight';
 import { lockedCards } from '../models/royals';
-import { COINS, GEAR_AGAIN, gearEvasion, heldShield, money, moneyFrom, takeOnShield, weaponDamage } from '../models/gear';
+import { COINS, GEAR_AGAIN, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
 import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
 import {
@@ -166,7 +166,7 @@ export function playerDefence(world: World, state: GameState): number {
 }
 
 export function playerDamage(world: World, state: GameState): [number, number] {
-  const weapon = equippedItem(world, state.character, 'weapon');
+  const weapon = handWeapon(world, state.character);
   return weapon ? (weapon.damage ?? weaponDamage(weapon.level ?? 1)) : UNARMED_DAMAGE;
 }
 
@@ -707,7 +707,24 @@ export function autoStrike(world: World, state: GameState, skill?: ActiveSkill):
   const beside = Object.values(state.battlefield?.units ?? {}).some(
     (unit) => unit.side === 'player' && unit.id !== PLAYER_UNIT,
   );
-  return beside && !skill ? closeAndStrike(world, state, target.id) : strikeMob(world, state, target.id, skill);
+  // With nothing chosen: what is beside you is struck, and a ranged weapon shoots what is not.
+  readyFor(world, state, target.id);
+  const settled = checkPlayerTargetReach(world, state, target.id).ok;
+  return beside && !skill && !settled ? closeAndStrike(world, state, target.id) : strikeMob(world, state, target.id, skill);
+}
+
+/**
+ * Changes weapon sets when the one in hand cannot reach and the other can: in close a
+ * ranged weapon is put away for the melee set, or for fists, and at a distance it comes out.
+ */
+function readyFor(world: World, state: GameState, mobId: MobId): void {
+  const { character } = state;
+  const { ok, distance } = checkPlayerTargetReach(world, state, mobId);
+  if (ok) return;
+  if (character.readied ? distance !== 1 : !character.equipment.ranged || distance < 2) return;
+  swapWeapons(world, character);
+  const inHand = handWeapon(world, character);
+  log(state, 'system', inHand ? `You ready the ${inHand.shortName}.` : 'You put the bow away and raise your fists.');
 }
 
 function strikeTarget(world: World, state: GameState): LiveMob | undefined {
@@ -849,6 +866,7 @@ export function strikeMob(
   if (!caught) engage(world, state, mob, mobId);
   // A blow only lands on a foe the weapon actually reaches; the grid is not walked for you.
   if (!caught) {
+    if (!skill) readyFor(world, state, mobId);
     const reach = checkPlayerTargetReach(world, state, mobId);
     if (!reach.ok) {
       return {
@@ -898,7 +916,7 @@ export function strikeMob(
     return {
       tier,
       tone: critical ? 'crit' : 'you',
-      text: `You ${critical ? 'critically ' : ''}${yourBlow(equippedItem(world, state.character, 'weapon'), damage, scaled(def, mob.players).hp)} the ${def.shortName} for ${damage}. It has ${mob.hp} left.`,
+      text: `You ${critical ? 'critically ' : ''}${yourBlow(handWeapon(world, state.character), damage, scaled(def, mob.players).hp)} the ${def.shortName} for ${damage}. It has ${mob.hp} left.`,
     };
   }
 
@@ -1227,7 +1245,7 @@ function leaveCorpse(world: World, state: GameState): void {
   const wearing = new Set<string>();
   for (const entry of character.inventory) {
     const item = world.items[entry.itemId];
-    const worn = item?.slot !== undefined && character.equipment[item.slot] === item.id;
+    const worn = item !== undefined && placesFor(item).some((slot) => character.equipment[slot] === item.id);
     // Bound things stay too: taking them back off a corpse would lose the binding.
     const stays = item?.keyFor || entry.outcasteBound ? entry.qty : worn && !wearing.has(entry.itemId) ? 1 : 0;
     if (stays > 0 && worn) wearing.add(entry.itemId);

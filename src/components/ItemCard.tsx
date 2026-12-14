@@ -1,7 +1,7 @@
 import { gearText } from '../engine/describe';
 import { gearChanges } from '../engine/gearStats';
 import { goodsText } from '../engine/shop';
-import { buyPrice, sellPrice, wearTrouble } from '../models/gear';
+import { buyPrice, sellPrice, wearTrouble, placesFor } from '../models/gear';
 import type { GameState, ItemDefinition, World } from '../models/types';
 import { Coins } from './Coins';
 import { Dialog } from './Dialog';
@@ -19,8 +19,9 @@ interface ItemCardProps {
 /** Everything about one thing, and what putting it on or off would do to your numbers. */
 export function ItemCard({ world, state, item, onCommand, onClose }: ItemCardProps) {
   const { character } = state;
-  const worn = item.slot !== undefined && character.equipment[item.slot] === item.id;
-  const inPlace = item.slot ? world.items[character.equipment[item.slot] ?? ''] : undefined;
+  const place = placesFor(item)[0];
+  const worn = placesFor(item).some((slot) => character.equipment[slot] === item.id);
+  const inPlace = place ? world.items[character.equipment[place] ?? ''] : undefined;
   const carried = character.inventory.some((entry) => entry.itemId === item.id);
   const trouble = item.slot ? wearTrouble(character, item) : undefined;
   const rows = item.slot && !trouble ? gearChanges(world, state, worn ? [item.slot] : [item]) : [];

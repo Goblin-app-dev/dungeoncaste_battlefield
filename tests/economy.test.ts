@@ -37,7 +37,7 @@ describe('equipment', () => {
     const sold = new Set(
       people.flatMap((person) => (person.shop?.slots ?? []).flatMap((slot) => (slot === 'ring' ? ['ring', 'ring2'] : [slot]))),
     );
-    expect(EQUIP_SLOTS.filter((slot) => !sold.has(slot))).toEqual([]);
+    expect(EQUIP_SLOTS.filter((slot) => slot !== 'ranged' && !sold.has(slot))).toEqual([]);
   });
 
   it('never sells for more than it costs', () => {

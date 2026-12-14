@@ -16,11 +16,14 @@ import {
 } from '../engine/battlefield';
 import { skillsReady } from '../engine/royalFight';
 import type { LiveMob } from '../engine/combat';
-import { equippedItem } from '../models/character';
+import { handWeapon } from '../models/gear';
 import { plateFor } from '../data/battlefield-terrain';
 import type { GameState, World } from '../models/types';
 import { useCombatFx, type FxFriend, type FxMob, type HitFx } from '../app/useCombatFx';
 import { menuFor } from '../engine/menu';
+import { useBoardOptions } from '../app/boardOptions';
+import { playerSpirit } from '../engine/combat';
+import { SPIRIT } from '../engine/foes';
 import { Portrait } from './Portrait';
 import { ItemIcon } from './Icons';
 
@@ -98,6 +101,7 @@ export function BattlefieldOverlay({
   onClose,
   onLoot,
 }: BattlefieldOverlayProps) {
+  const show = useBoardOptions();
   const bf = state.battlefield;
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [drag, setDrag] = useState<DragState | null>(null);
@@ -140,7 +144,7 @@ export function BattlefieldOverlay({
   const canControlActive = Boolean(bf && isUnitPlayerControlled(bf, activeUnitId));
 
   // Read afresh every render: a new weapon, a step or a beat all change what is legal.
-  const weaponRange: WeaponRangeType = classifyWeaponRange(equippedItem(world, state.character, 'weapon'));
+  const weaponRange: WeaponRangeType = classifyWeaponRange(handWeapon(world, state.character));
   const legalMoves = bf && canControlActive ? getLegalMoveSquares(bf, activeUnitId, livingIds) : [];
   // Squares light only while a unit is lifted; the board stays quiet the rest of the time.
   const showMoves = Boolean(drag);
@@ -430,7 +434,12 @@ export function BattlefieldOverlay({
       const isFriend = unit.side === 'player';
       const mob = isFriend ? undefined : mobs.find((each) => each.id === unit.id);
       const name = isPlayer ? state.character.name : (mob?.def.name ?? unit.id);
-      const share = mob ? Math.max(0, Math.min(1, mob.state.hp / Math.max(1, mob.def.hp))) : isFriend ? 1 : 0;
+      const part = (now: number, most: number) => Math.max(0, Math.min(1, now / Math.max(1, most)));
+      const { hp } = state.character;
+      const health = mob
+        ? show.foeHealth ? part(mob.state.hp, mob.def.hp) : undefined
+        : show.health ? (isPlayer ? part(hp.current, hp.max) : unit.health) : undefined;
+      const spirit = isFriend && show.spirit ? (isPlayer ? part(playerSpirit(state), SPIRIT) : unit.spirit) : undefined;
       const note = isFriend ? undefined : rangeNote(unit.id);
       const isActive = unit.id === activeUnitId;
       const reachableHere = !isFriend && reachable.includes(unit.id);
@@ -492,7 +501,13 @@ export function BattlefieldOverlay({
             id={isPlayer ? state.character.portrait || state.character.name : (unit.portrait ?? unit.id)}
             name={name}
           />
-          {mob && <span className="battlefield__pip" style={{ '--share': share } as CSSProperties} />}
+          {show.names && <span className="battlefield__name">{name.replace(/^(A|An|The) /, '')}</span>}
+          <span className="battlefield__bars" aria-hidden="true">
+            {health !== undefined && (
+              <i className={mob ? 'is-foe-health' : 'is-health'} style={{ '--share': health } as CSSProperties} />
+            )}
+            {spirit !== undefined && <i className="is-spirit" style={{ '--share': spirit } as CSSProperties} />}
+          </span>
           {renderSlash(unit.id)}
           {renderPops(unit.id)}
         </div>
@@ -521,6 +536,7 @@ export function BattlefieldOverlay({
         'battlefield',
         minimized ? 'battlefield--minimized' : '',
         maximized ? 'battlefield--maximized' : '',
+        show.animations ? '' : 'battlefield--still',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -536,7 +552,20 @@ export function BattlefieldOverlay({
           ))}
           {move === 0 && <span className="battlefield__move-none">spent</span>}
         </span>
-        <span className="battlefield__reach">{aimingSkill ? `Aiming ${aimingSkill}` : `Reach ${weaponRange}`}</span>
+        {aimingSkill ? (
+          <span className="battlefield__reach">Aiming {aimingSkill}</span>
+        ) : (
+          <button
+            type="button"
+            className="battlefield__reach battlefield__swap"
+            title="Switch between your melee set and your ranged weapon"
+            aria-pressed={state.character.readied === 'ranged'}
+            onClick={() => onCommand?.('swap')}
+          >
+            <b className={state.character.readied ? '' : 'is-on'}>Melee</b>
+            <b className={state.character.readied ? 'is-on' : ''}>Ranged</b>
+          </button>
+        )}
         <div className="win-controls battlefield__controls" role="group" aria-label="Battlefield window controls">
           <button
             type="button"
@@ -576,7 +605,7 @@ export function BattlefieldOverlay({
       {!minimized && (
       <div className="battlefield__frame">
         <div
-          className="battlefield__board"
+          className={plateFor(bf.terrain).includes('-grid.') ? 'battlefield__board is-fitted' : 'battlefield__board'}
           style={
             {
               aspectRatio: `${bf.cols} / ${bf.rows}`,

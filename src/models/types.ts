@@ -23,6 +23,7 @@ export type SkillId =
   | 'combat';
 
 export type EquipSlot =
+  | 'ranged'
   | 'weapon'
   | 'shield'
   | 'head'
@@ -325,6 +326,9 @@ export interface BattlefieldUnit {
   dying?: boolean;
   /** Another player or helper on the field: their face. */
   portrait?: string;
+  /** Theirs too: the share of health and of spirit left, for the bars under the token. */
+  health?: number;
+  spirit?: number;
 }
 
 /**
@@ -455,6 +459,7 @@ export type Effect =
   | { type: 'pickUpItem'; itemId: ItemId; container?: ObjectId }
   | { type: 'equip'; itemId: ItemId }
   | { type: 'unequip'; slot: EquipSlot }
+  | { type: 'swapWeapons' }
   | { type: 'setFlag'; flag: string; value: StateValue }
   | { type: 'move'; to: LocationId }
   | { type: 'discover'; target: string }
@@ -554,6 +559,8 @@ export interface Character {
   hp: { current: number; max: number };
   inventory: InventoryEntry[];
   equipment: Record<EquipSlot, ItemId | null>;
+  /** Set when the ranged weapon is in hand. The weapon and shield then do nothing, and otherwise it does nothing. */
+  readied?: 'ranged';
   effects: ActiveEffect[];
   xp: number;
   level: number;

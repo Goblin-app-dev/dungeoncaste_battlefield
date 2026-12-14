@@ -200,7 +200,7 @@ export function inspectWorld(world: World): WorldInspection {
   used.add('drop');
   used.add('take');
   // Aimed at mobs, exits and carried items or at nothing, rather than listed on objects.
-  for (const id of ['charge', 'consider', 'flee', 'wear', 'remove', 'lock', 'rest', 'recall', 'wait', 'heal', 'eat']) {
+  for (const id of ['charge', 'consider', 'flee', 'wear', 'swap', 'remove', 'lock', 'rest', 'recall', 'wait', 'heal', 'eat']) {
     used.add(id);
   }
 

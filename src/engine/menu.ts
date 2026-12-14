@@ -5,7 +5,7 @@
  */
 import { PARTY_LIMIT, type Company, type Neighbour } from '../net/protocol';
 import { spareQty } from '../models/character';
-import { COINS, buyPrice } from '../models/gear';
+import { COINS, buyPrice, placesFor } from '../models/gear';
 import type { GameObject, GameState, MobId, World } from '../models/types';
 import { savings } from './bank';
 import { bestSkills, inCombat, mobsHere, skillsNow } from './combat';
@@ -104,7 +104,8 @@ function localMenu(world: World, state: GameState, person: GameObject): Menu {
     entries.push({ label: 'List what is for sale', command: 'list' });
     if (prices.some((price) => price <= coins)) entries.push({ label: 'Buy…' });
     for (const item of shopStock(world, state, person)) {
-      const worn = item.slot && state.character.equipment[item.slot];
+      const place = placesFor(item)[0];
+      const worn = place && state.character.equipment[place];
       if (worn && worn !== item.id) entries.push({ label: `Compare the ${item.shortName}`, command: `compare ${item.shortName}` });
     }
     if (sellable(world, state).length > 0) entries.push({ label: 'Sell…' });

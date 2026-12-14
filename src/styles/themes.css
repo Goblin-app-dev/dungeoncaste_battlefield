@@ -48,6 +48,9 @@
   --copper: #d98254;
   /* Money (legacy alias for gold highlights). */
   --gold: #e8ad4a;
+  --plate-text: #f4f6fa;
+  --board-shade: rgb(3 4 6);
+  --foe-ring: #c8402f;
 
   /* Glass, scrims, and subtle matte Sci-Fi accents. */
   --glass: rgb(15 19 25 / 90%);

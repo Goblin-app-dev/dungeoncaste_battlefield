@@ -6,9 +6,9 @@ import {
   removeItem,
   skillModifier,
 } from '../models/character';
-import { equipItem, gainXp, unequipSlot } from '../models/progression';
+import { equipItem, gainXp, swapWeapons, unequipSlot } from '../models/progression';
 import { casteRank, casteTitle } from '../models/caste';
-import { COINS, money } from '../models/gear';
+import { COINS, money, placesFor } from '../models/gear';
 import {
   exitUnlockedFlag,
   getLocation,
@@ -322,10 +322,19 @@ export function applyEffects(
       }
       case 'equip': {
         const item = world.items[effect.itemId];
-        if (item && equipItem(world, state.character, item) && item.kind === 'heavy') {
+        if (!item || !equipItem(world, state.character, item)) break;
+        // A weapon just taken up is the one in hand.
+        if (item.slot === 'weapon' && placesFor(item)[0] === 'ranged' !== Boolean(state.character.readied)) {
+          swapWeapons(world, state.character);
+        }
+        if (item.kind === 'heavy') {
           delete state.stealth;
           delete state.unseen;
         }
+        break;
+      }
+      case 'swapWeapons': {
+        swapWeapons(world, state.character);
         break;
       }
       case 'unequip': {

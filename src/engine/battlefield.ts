@@ -1,5 +1,5 @@
-import { addItem, attributeValue, equippedItem } from '../models/character';
-import { COINS } from '../models/gear';
+import { addItem, attributeValue } from '../models/character';
+import { COINS, handWeapon } from '../models/gear';
 import { STAT_MOST } from '../models/stats';
 import type {
   BattlefieldState,
@@ -76,7 +76,7 @@ export function mobMove(def?: MobDefinition): number {
 
 /** What the player's weapon reaches, or a fist when nothing is held. */
 export function weaponRange(world: World, state: GameState): RangeType {
-  return classifyWeaponRange(equippedItem(world, state.character, 'weapon'));
+  return classifyWeaponRange(handWeapon(world, state.character));
 }
 
 /** Melee touches a neighbour, reach two squares, a missile anything but a neighbour. */

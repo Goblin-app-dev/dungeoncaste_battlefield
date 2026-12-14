@@ -25,7 +25,7 @@ export const TERRAIN_LABELS: Record<TerrainId, string> = {
  */
 export const TERRAIN_PLATES: Record<TerrainId, string> = {
   hall: '/images/battlefield/hall.jpg',
-  dungeon: '/images/battlefield/dungeon.jpg',
+  dungeon: '/images/battlefield/dungeon-grid.jpg',
   cave: '/images/battlefield/cave.jpg',
   street: '/images/battlefield/street.jpg',
   forest: '/images/battlefield/forest.jpg',

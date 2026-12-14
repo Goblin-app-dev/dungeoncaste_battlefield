@@ -10461,3 +10461,227 @@ button.item-name {
 .battlefield__token {
   cursor: pointer;
 }
+
+/* Pieces glide from square to square. */
+.battlefield__token {
+  transition: left 320ms ease-out, top 320ms ease-out;
+}
+
+/* ---- Names, bars and the board's own options ---- */
+.battlefield__frame { padding-top: 0.9rem; }
+.battlefield__name {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 112%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--board-shade) 82%, transparent);
+  color: var(--plate-text);
+  font: 700 clamp(0.55rem, 1.6cqw, 0.72rem)/1.5 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+.battlefield__bars {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  display: grid;
+  gap: 1px;
+  z-index: 2;
+  pointer-events: none;
+}
+.battlefield__bars i {
+  position: relative;
+  display: block;
+  height: clamp(3px, 0.7cqw, 6px);
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--board-shade) 85%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--board-shade) 85%, transparent);
+}
+.battlefield__bars i::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--share, 1) * 100%);
+  transition: width 260ms ease-out;
+}
+.battlefield__bars .is-health::after { background: var(--hit); }
+.battlefield__bars .is-spirit::after { background: var(--signal); }
+.battlefield__bars .is-foe-health::after { background: var(--foe-ring); }
+.options-menu {
+  position: relative;
+}
+.options-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  min-width: 13rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--page-raised);
+  box-shadow: 0 12px 30px var(--drop);
+  text-align: left;
+}
+.options-menu__panel label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.battlefield--still *,
+.battlefield--still *::before,
+.battlefield--still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The number sits above the ring drawn round it, and the card is a picture, not text to select. */
+.levelup-card__level-num {
+  position: relative;
+  z-index: 1;
+}
+
+.levelup-card {
+  user-select: none;
+}
+
+html.no-anim *,
+html.no-anim *::before,
+html.no-anim *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---- The board: the ink plates, lit and fitted ---- */
+/* A fitted plate's drawn tiles are the squares, and its walls stand outside them. */
+.battlefield__board.is-fitted {
+  margin-block: 2.6rem 1.6rem;
+}
+.battlefield__board.is-fitted .battlefield__plate {
+  left: -5.25%;
+  top: -8.96%;
+  right: auto;
+  bottom: auto;
+  width: 110.5%;
+  height: 117.9%;
+  max-width: none;
+  opacity: 1;
+}
+.battlefield__board.is-fitted .battlefield__grid { border: 0; }
+.battlefield__board.is-fitted .battlefield__cell:not(.is-lit):not(.is-drop) { box-shadow: none; }
+/* One weak cold light from the upper left, and heavy shadow toward the edges, as in the room pictures. */
+.battlefield__board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 90% at 12% 8%, color-mix(in srgb, var(--plate-text) 12%, transparent), transparent 70%),
+    radial-gradient(115% 125% at 45% 42%, transparent 48%, color-mix(in srgb, var(--board-shade) 72%, transparent));
+}
+/* Pieces stand on the floor and cast a shadow. */
+.battlefield__token .portrait {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--foe-ring),
+    0 0 0 4px color-mix(in srgb, var(--board-shade) 80%, transparent),
+    4px 8px 14px color-mix(in srgb, var(--board-shade) 80%, transparent);
+  animation: bf-breathe 3s ease-in-out infinite;
+}
+.battlefield__token.is-player .portrait {
+  box-shadow:
+    0 0 0 2px var(--signal),
+    0 0 0 4px color-mix(in srgb, var(--board-shade) 80%, transparent),
+    4px 8px 14px color-mix(in srgb, var(--board-shade) 80%, transparent);
+}
+@keyframes bf-breathe { 50% { translate: 0 -3%; } }
+@media (prefers-reduced-motion: reduce) {
+  .battlefield__token .portrait { animation: none; }
+}
+
+/* ---- Window buttons: large, and each its own colour ---- */
+.win-btn {
+  min-width: 2.4rem;
+  min-height: 2.1rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  border: 1.5px solid var(--caution);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--caution) 16%, transparent);
+  color: var(--caution);
+}
+.win-btn[aria-label^='Maximize'],
+.win-btn[aria-label*='size'],
+.win-btn[title^='Maximize'],
+.win-btn[title^='Restore Down'] {
+  border-color: var(--hit);
+  background: color-mix(in srgb, var(--hit) 16%, transparent);
+  color: var(--hit);
+}
+.win-btn--close,
+.win-btn[aria-label^='Close'] {
+  border-color: var(--blood);
+  background: color-mix(in srgb, var(--blood) 18%, transparent);
+  color: var(--blood);
+}
+.win-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 34%, transparent);
+}
+.win-btn:disabled {
+  opacity: 0.4;
+}
+
+/* ---- One box, not boxes within boxes: the panel frames the board, and nothing inside frames again ---- */
+.battlefield__head {
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.battlefield__head .battlefield__controls {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.win-btn {
+  min-width: 2.1rem;
+}
+.battlefield__swap {
+  display: inline-flex;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+.battlefield__swap b {
+  padding: 0.3rem 0.7rem;
+  color: var(--text-dim);
+}
+.battlefield__swap b.is-on {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+/* Room for the walls that stand outside the squares. */
+.battlefield__board.is-fitted {
+  width: min(90cqw, calc(84cqh * var(--bf-cols) / var(--bf-rows)));
+  height: min(84cqh, calc(90cqw * var(--bf-rows) / var(--bf-cols)));
+}

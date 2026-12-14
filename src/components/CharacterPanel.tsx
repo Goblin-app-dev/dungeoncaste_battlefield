@@ -24,7 +24,7 @@ import { describeFirst } from '../engine/records';
 import { achievementMax } from '../models/cards';
 import { levelProgress } from '../models/progression';
 import type { Character, EquipSlot, GameState, LocationId, SkillId, World } from '../models/types';
-import { GEAR_MOST, heldShield, stealthCost, tooHeavy } from '../models/gear';
+import { GEAR_MOST, heldShield, stealthCost, tooHeavy, inUse } from '../models/gear';
 import { ATTRIBUTE_USES, LEVEL_MOST, statEffect, statMost, statsLeft } from '../models/stats';
 import { casteTitle } from '../models/caste';
 import { CardsPane } from './CardsPane';
@@ -143,14 +143,14 @@ export function CharacterPanel({
   const spirit = Math.floor(playerSpirit(state));
   const spiritRegen = tenth(spiritBack(attributeValue(world, character, 'resolve')));
   const stealthPenalty = EQUIP_SLOTS.reduce((sum, slot) => {
-    const id = character.equipment[slot];
+    const id = inUse(character, slot) ? character.equipment[slot] : null;
     const item = id ? world.items[id] : undefined;
     return sum + (item ? stealthCost(item) : 0);
   }, 0);
 
   // Equipped items affecting the currently inspected skill.
   const skillGear = EQUIP_SLOTS.flatMap((slot) => {
-    const id = character.equipment[slot];
+    const id = inUse(character, slot) ? character.equipment[slot] : null;
     const item = id ? world.items[id] : undefined;
     if (!item) return [];
     const bonus = item.bonus?.[selectedSkill] ?? 0;

@@ -5,7 +5,7 @@ import { savings } from '../engine/bank';
 import { goodsText, purse } from '../engine/shop';
 import { EQUIP_SLOTS, attributeValue, spareQty } from '../models/character';
 import { suitTotal } from '../models/cards';
-import { COINS, SLOT_LABELS, guards, heldShield, money, sellPrice, slotsFor, wearTrouble } from '../models/gear';
+import { COINS, SLOT_LABELS, guards, handWeapon, heldShield, inUse, money, sellPrice, slotsFor, wearTrouble, placesFor } from '../models/gear';
 import { lockedCards } from '../models/royals';
 import type { EquipSlot, GameState, ItemDefinition, World } from '../models/types';
 import type { Neighbour } from '../net/protocol';
@@ -40,6 +40,7 @@ const DOLL_SLOTS: { slot: EquipSlot; label: string; x: number; y: number }[] = [
   { slot: 'legs', label: 'Legs', x: 112, y: 344 },
   { slot: 'feet', label: 'Feet', x: 222, y: 344 },
   { slot: 'trinket', label: 'Trinket', x: 318, y: 344 },
+  { slot: 'ranged', label: 'Ranged', x: 16, y: 80 },
 ];
 
 interface InventoryPaneProps {
@@ -81,10 +82,10 @@ export function InventoryPane({
   const diamondsPct = suitTotal(character, 'diamonds');
   const spadesPct = suitTotal(character, 'spades');
   const lockedRoyals = lockedCards(character);
-  const weaponItem = character.equipment.weapon ? world.items[character.equipment.weapon] : undefined;
+  const weaponItem = handWeapon(world, character);
   const defenceGear = EQUIP_SLOTS.flatMap((slot) => {
     const id = character.equipment[slot];
-    const item = id ? world.items[id] : undefined;
+    const item = id && inUse(character, slot) ? world.items[id] : undefined;
     if (!item) return [];
     const g = guards(item);
     if (!g.soak && !g.evasion) return [];
@@ -458,7 +459,7 @@ export function InventoryPane({
                                 label: item.shortName,
                                 icon: iconForItem(item),
                                 tone,
-                                slot: item.slot,
+                                slot: placesFor(item)[0],
                               })(event);
                             }
                       }

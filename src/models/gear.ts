@@ -9,6 +9,7 @@ import type { ArmourKind, AttributeId, Character, EquipSlot, ItemDefinition, Mob
 export const EQUIP_SLOTS: EquipSlot[] = [
   'weapon',
   'shield',
+  'ranged',
   'head',
   'neck',
   'body',
@@ -25,6 +26,7 @@ export const EQUIP_SLOTS: EquipSlot[] = [
 
 export const SLOT_LABELS: Record<EquipSlot, string> = {
   weapon: 'weapon',
+  ranged: 'ranged weapon',
   shield: 'shield',
   head: 'head',
   neck: 'neck',
@@ -45,10 +47,26 @@ export function slotsFor(slot: EquipSlot): EquipSlot[] {
   return slot === 'ring' || slot === 'ring2' ? ['ring', 'ring2'] : [slot];
 }
 
+/** Where this thing can go. A missile weapon has a place of its own, beside the melee set. */
+export function placesFor(item: ItemDefinition): EquipSlot[] {
+  if (!item.slot) return [];
+  return item.slot === 'weapon' && item.rangeType === 'missile' ? ['ranged'] : slotsFor(item.slot);
+}
+
+/** Whether what is in this slot counts now: the ranged weapon, or the weapon and shield, never both. */
+export function inUse(character: Character, slot: EquipSlot): boolean {
+  return character.readied === 'ranged' ? slot !== 'weapon' && slot !== 'shield' : slot !== 'ranged';
+}
+
+/** The weapon in hand, from whichever set is readied. */
+export function handWeapon(world: World, character: Character): ItemDefinition | undefined {
+  return world.items[character.equipment[character.readied === 'ranged' ? 'ranged' : 'weapon'] ?? ''];
+}
+
 /** Which slot equipping `item` should fill: prefers an open ring slot before replacing the left ring. */
 export function equipSlotFor(character: Character, item: ItemDefinition): EquipSlot | undefined {
   if (!item.slot) return undefined;
-  const choices = slotsFor(item.slot);
+  const choices = placesFor(item);
   return choices.find((slot) => !character.equipment[slot]) ?? choices[0];
 }
 
@@ -83,7 +101,7 @@ export function weaponDamage(level: number): [number, number] {
 /* ------------------------------------------------------------------- worn */
 
 export function wornItems(world: World, character: Character): ItemDefinition[] {
-  return EQUIP_SLOTS.flatMap((slot) => world.items[character.equipment[slot] ?? ''] ?? []);
+  return EQUIP_SLOTS.flatMap((slot) => (inUse(character, slot) ? (world.items[character.equipment[slot] ?? ''] ?? []) : []));
 }
 
 const total = (world: World, character: Character, of: (item: ItemDefinition) => number | undefined) =>
@@ -150,7 +168,7 @@ export function shieldHolds(item: ItemDefinition): number {
 
 /** The shield in hand, how much it can take, and how much of that is left. */
 export function heldShield(world: World, character: Character): { item: ItemDefinition; left: number; of: number } | undefined {
-  const item = world.items[character.equipment.shield ?? ''];
+  const item = inUse(character, 'shield') ? world.items[character.equipment.shield ?? ''] : undefined;
   if (!item?.size) return undefined;
   const of = shieldHolds(item);
   return { item, of, left: Math.round(of * (1 - (character.shieldUsed ?? 0))) };

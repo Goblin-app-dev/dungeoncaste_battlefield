@@ -77,6 +77,7 @@ interface ActionPanelProps {
   onCloseBattlefield?: () => void;
   /** Commands for loot dragged off the grid. */
   onLoot?: (commands: string[]) => void;
+
   /** The combat beat length the realm runs (ms). */
   combatBeatMs?: number;
   /** Sets how long every combat round lasts. */
@@ -133,6 +134,7 @@ export function ActionPanel({
   onHoverItem: _onHoverItem,
   onCloseBattlefield,
   onLoot,
+
   combatBeatMs = DEFAULT_COMBAT_BEAT_MS,
   onPace,
   nextCombatAt,
@@ -277,6 +279,7 @@ export function ActionPanel({
       soundEnabled={soundEnabled}
       onClose={onCloseBattlefield}
       onLoot={onLoot}
+
       onCommand={onCommand}
     />
   ) : null;

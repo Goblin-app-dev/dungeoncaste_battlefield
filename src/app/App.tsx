@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
+import { OptionsMenu } from '../components/OptionsMenu';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
 import { NarrativeLog, type InlineKeyword } from '../components/NarrativeLog';
 import { ActionPanel } from '../components/ActionPanel';
@@ -625,6 +626,15 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
   const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSoundEnabled(next);
+    if (next) {
+      warmSoundClips();
+      playSound('ui', true);
+    }
+  };
   useEffect(() => {
     if (soundOn) warmSoundClips();
   }, [soundOn]);
@@ -1203,23 +1213,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             </button>
           )}
           <ThemePicker />
-          <button
-            type="button"
-            className={soundOn ? 'is-active' : ''}
-            aria-pressed={soundOn}
-            title={soundOn ? 'Mute synthesized sound effects' : 'Enable synthesized sound effects'}
-            onClick={() => {
-              const next = !soundOn;
-              setSoundOn(next);
-              setSoundEnabled(next);
-              if (next) {
-                warmSoundClips();
-                playSound('ui', true);
-              }
-            }}
-          >
-            {soundOn ? 'SFX: On' : 'SFX: Off'}
-          </button>
+          <OptionsMenu soundOn={soundOn} onToggleSound={toggleSound} />
           {online?.company.keeper && (
             <button type="button" onClick={() => setAdmining(true)}>
               Admin
