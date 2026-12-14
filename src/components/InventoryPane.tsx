@@ -1,3 +1,4 @@
+import { rarityClass } from '../engine/gearGen';
 import { useMemo } from 'react';
 import { combatNumbers, gearChanges, tenth } from '../engine/gearStats';
 import { gearText } from '../engine/describe';
@@ -491,7 +492,7 @@ export function InventoryPane({
                       {qty > 1 && <span className="item-tile__qty">×{qty}</span>}
                       {bound && <span className="item-tile__bound" title="Outcaste-bound">B</span>}
                       <ItemIcon item={item} size={52} className="item-tile__icon" />
-                      <span className="item-tile__label">{item.shortName}</span>
+                      <span className={`item-tile__label ${rarityClass(item)}`}>{item.shortName}</span>
                     </button>
                   );
                 })}

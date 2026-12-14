@@ -10705,3 +10705,13 @@ html.no-anim *::after {
   85% { opacity: 1; }
   to { opacity: 0; }
 }
+
+/* ---- Gear names wear the colour of their rarity; common ones stay white ---- */
+.rarity-rare,
+.rarity-rare .item-tile__label {
+  color: var(--rarity-rare) !important;
+}
+.rarity-legendary,
+.rarity-legendary .item-tile__label {
+  color: var(--rarity-legendary) !important;
+}

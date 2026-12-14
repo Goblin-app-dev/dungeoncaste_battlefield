@@ -2,6 +2,7 @@ import { ATTRIBUTE_LABELS, ATTRIBUTES, statEffect, statMost, statsLeft } from '.
 import { changeHealth } from '../models/progression';
 import { SKILL_LABELS, TRAINABLE, skillPointsLeft, skillRating } from '../models/character';
 import { POINT_PERCENT, POINTS_MOST } from '../models/difficulty';
+import { unlocksLeft } from '../models/arts';
 import type { AttributeId, GameState, SkillId, World } from '../models/types';
 
 const points = (count: number) => `${count} point${count === 1 ? '' : 's'}`;
@@ -17,7 +18,13 @@ const skillsUnspent = ({ character }: GameState): string => {
 };
 
 /** What to do with points that a level has brought, or nothing if all are spent. */
-export const unspentText = (state: GameState): string => [statsUnspent(state), skillsUnspent(state)].filter(Boolean).join(' ');
+const artsUnspent = ({ character }: GameState): string => {
+  const left = unlocksLeft(character);
+  return left > 0 ? `You have ${left} combat unlock${left === 1 ? '' : 's'} to spend: type learn.` : '';
+};
+
+export const unspentText = (state: GameState): string =>
+  [statsUnspent(state), skillsUnspent(state), artsUnspent(state)].filter(Boolean).join(' ');
 
 const isSkill = (id: string): id is (typeof TRAINABLE)[number] => (TRAINABLE as readonly string[]).includes(id);
 

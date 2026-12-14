@@ -9,7 +9,7 @@ export const TRADE_LEVEL = 25;
 
 export interface ArtsKnown {
   /** The highest tier bought of each. */
-  arts?: Partial<Record<ArtId, number>>;
+  arts?: Partial<Record<string, number>>;
   /** Unlocks given up for stat points. */
   traded?: number;
   level: number;
@@ -36,6 +36,21 @@ export function learnArt(who: ArtsKnown, id: ArtId): boolean {
   if (whyNotLearn(who, id)) return false;
   who.arts = { ...who.arts, [id]: (who.arts?.[id] ?? 0) + 1 };
   return true;
+}
+
+/** What LEARN says: the list, or the result of spending an unlock. */
+export function learnText(who: ArtsKnown, id?: ArtId): string {
+  const left = unlocksLeft(who);
+  const spare = `You have ${left} unlock${left === 1 ? '' : 's'} to spend.`;
+  if (!id) {
+    const list = ART_IDS.map((each) => `${ARTS[each].name} ${who.arts?.[each] ?? 0}`).join(', ');
+    return `${list}. ${spare} Type learn and a skill.`;
+  }
+  const no = whyNotLearn(who, id);
+  if (no) return no;
+  learnArt(who, id);
+  const tier = who.arts![id]!;
+  return `You learn ${ARTS[id].name} ${tier}: ${ARTS[id].tiers[tier - 1]!.says}`;
 }
 
 export function whyNotTrade(who: ArtsKnown): string | undefined {

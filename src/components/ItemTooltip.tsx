@@ -1,3 +1,4 @@
+import { rarityClass } from '../engine/gearGen';
 import { gearText } from '../engine/describe';
 import { gearChanges } from '../engine/gearStats';
 import { goodsText } from '../engine/shop';
@@ -37,7 +38,7 @@ export function ItemTooltip({ world, state, hover }: ItemTooltipProps) {
     >
       <div className="item-tooltip__head">
         <ItemIcon item={item} size={24} className="item-tile__icon" />
-        <strong>{item.name}</strong>
+        <strong className={rarityClass(item)}>{item.name}</strong>
         {item.level ? <span className="faint item-tooltip__lv">Lv {item.level}</span> : null}
       </div>
       {does && <p className="item-tooltip__does">{does}</p>}

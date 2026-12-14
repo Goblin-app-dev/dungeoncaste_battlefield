@@ -17,6 +17,7 @@ import {
 import { skillsReady } from '../engine/royalFight';
 import type { LiveMob } from '../engine/combat';
 import { handWeapon } from '../models/gear';
+import { rarityClass } from '../engine/gearGen';
 import { fitFor, plateFor } from '../data/battlefield-terrain';
 import type { GameState, World } from '../models/types';
 import { useCombatFx, type FxFriend, type FxMob, type HitFx } from '../app/useCombatFx';
@@ -299,7 +300,7 @@ export function BattlefieldOverlay({
       <button
         key={entry.itemId}
         type="button"
-        className="battlefield__loot"
+        className={`battlefield__loot ${rarityClass(item)}`}
         title={`${label}: drag onto whoever should have it`}
         aria-label={`Take ${label}`}
         style={{

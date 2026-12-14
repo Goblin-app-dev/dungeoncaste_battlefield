@@ -18,6 +18,8 @@ import { money } from '../models/gear';
 import { casteTitle } from '../models/caste';
 import { asPercent } from './chance';
 import { train } from './train';
+import { learnText } from '../models/arts';
+import { planArt } from './combat';
 import { joinList } from './describe';
 import { longLookOf, shortLook, shortLookOf } from './looks';
 import type { ActionId, GameState, LocationId, LogEntry, MobId, Target, World } from '../models/types';
@@ -433,6 +435,16 @@ export function playTurn(game: Game, typed: string): TurnResult {
     log(state, 'narrative', talk(game.world, state, parsed.who, parsed.about));
     claimFirsts(game.world, state, done, game.records);
     settleCards(game.world, state);
+    return since(state, before);
+  }
+
+  if (parsed.kind === 'learn') {
+    log(state, 'system', state.combat ? 'Not in the middle of a fight.' : learnText(state.character, parsed.id));
+    return since(state, before);
+  }
+
+  if (parsed.kind === 'art') {
+    log(state, 'system', planArt(game.world, state, parsed.id, parsed.who));
     return since(state, before);
   }
 

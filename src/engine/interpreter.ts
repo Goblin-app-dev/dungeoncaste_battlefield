@@ -1,3 +1,5 @@
+import { ARTS, ART_IDS, type ArtId } from '../data/combatSkills';
+import { artNamed } from './artFight';
 import { TRAINABLE } from '../models/character';
 import { ODD_VERBS, wordCommand, type WordVerb } from './commands';
 import { mentionOf, treeToClimb } from './around';
@@ -89,6 +91,8 @@ export type ParseResult =
   | { kind: 'guide'; setting?: string; raw: string }
   | { kind: 'talk'; who: string; about?: string; raw: string }
   | { kind: 'train'; id?: AttributeId | SkillId; points: number; raw: string }
+  | { kind: 'learn'; id?: ArtId; raw: string }
+  | { kind: 'art'; id: ArtId; who?: string; raw: string }
   | { kind: 'travel'; place: string; raw: string }
   | {
       kind: 'error';
@@ -545,6 +549,20 @@ function fitting(words: string, action: ActionDefinition, targets: Target[], wor
  * Order of resolution: natural-language rewrite -> meta command -> verb ->
  * target/direction -> per-object permission check.
  */
+/** LEARN, and the names of skills the player has bought. An unbought name is left to mean what it always did. */
+function parseArt(spoken: string, state: GameState, raw: string): ParseResult | undefined {
+  if (spoken === 'learn') return { kind: 'learn', raw };
+  const learning = spoken.startsWith('learn ') ? artNamed(spoken.slice(6).trim()) : undefined;
+  if (learning) return { kind: 'learn', id: learning, raw };
+  const id = ART_IDS.find((each) => {
+    const name = ARTS[each].name.toLowerCase();
+    return Boolean(state.character.arts?.[each]) && (spoken === name || spoken.startsWith(`${name} `));
+  });
+  if (!id) return undefined;
+  const who = spoken.slice(ARTS[id].name.length).trim();
+  return { kind: 'art', id, ...(who ? { who } : {}), raw };
+}
+
 export function parseCommand(input: string, world: World, state: GameState): ParseResult {
   const raw = input;
   const trimmed = input.trim();
@@ -554,6 +572,8 @@ export function parseCommand(input: string, world: World, state: GameState): Par
   }
 
   const spoken = trimmed.toLowerCase();
+  const art = parseArt(spoken, state, raw);
+  if (art) return art;
   const named = CARD_COMMAND.exec(spoken);
   if (named) {
     return { kind: 'card', verb: CARD_VERBS[named[1]!]!, card: named[2]!, raw };

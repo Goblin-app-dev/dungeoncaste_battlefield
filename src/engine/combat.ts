@@ -1,3 +1,6 @@
+import { genId } from './gearGen';
+import { ARTS, type ArtId, type ArtOp } from '../data/combatSkills';
+import { ART_PREFIX, artBlock, tierOf, usable } from './artFight';
 import {
   addItem,
   attributeValue,
@@ -650,7 +653,8 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
   const food = planned && hasItem(character, planned) ? world.items[planned] : undefined;
   const skill = skillsReady(state).find((each) => planned === `${SKILL_PREFIX}${each.name}`);
   const blocked = skill ? royalSkillBlock(world, state, skill, strikeTarget(world, state)?.id) : undefined;
-  const spent = skill && !blocked ? skillCost(state, skill) : 0;
+  const art = planned?.startsWith(ART_PREFIX) ? (planned.slice(ART_PREFIX.length) as ArtId) : undefined;
+  const spent = skill && !blocked ? skillCost(state, skill) : art ? tierOf(state, art)!.spirit : 0;
   const regained = spiritBack(attributeValue(world, character, 'resolve')) + (hasRoyal(state, 'queen of hearts') ? 2 : 0);
   character.spirit = Math.min(SPIRIT, playerSpirit(state) - spent + regained);
 
@@ -662,6 +666,7 @@ export function playerBeat(world: World, state: GameState): ActionOutcome {
     if (blocked) return { tier: 'failure', text: blocked };
     if (food?.draught) return drinkDraught(state, food);
     if (skill) return useSkill(world, state, skill, to);
+    if (art) return useArt(world, state, art);
     return autoStrike(world, state);
   };
   const outcome = act();
@@ -832,6 +837,12 @@ function skillTimes(state: GameState, mob: MobState, skill: ActiveSkill): number
 /** For what a kill leaves, worked out apart from the fight's draws. */
 const lootDraw = (state: GameState, place: number) => drawAt(state.seed, place + (state.tally.kills ?? 0));
 
+/** One kill in five leaves a piece of gear made for the monster's level. */
+function gearFrom(state: GameState, def: MobDefinition): string[] {
+  if (lootDraw(state, 9_000_000) >= 0.2) return [];
+  return [genId(def.level, 1 + Math.floor(lootDraw(state, 7_000_000) * 1e6))];
+}
+
 /** Loot is unique: a respawned mob does not drop what the world already holds. */
 function lootFrom(world: World, state: GameState, def: MobDefinition): string[] {
   const onGround = new Set(
@@ -848,6 +859,118 @@ function lootFrom(world: World, state: GameState, def: MobDefinition): string[] 
     // Gear sells for far more than a kill pays, so the same monster does not hand it over every time.
     return !item.slot || !known || lootDraw(state, 7_000_000 + index * 100_000) < GEAR_AGAIN[def.rank];
   });
+}
+
+/** Taken off a monster's chance to hit while the Dodge skill holds. */
+const EVADE = 25;
+
+/** A combat skill, asked for by name: it takes the next beat. */
+export function planArt(world: World, state: GameState, id: ArtId, who?: string): string {
+  const art = ARTS[id];
+  const tier = tierOf(state, id);
+  if (!tier) return `You have not learned ${art.name}. Type learn ${art.name.toLowerCase()}.`;
+  if (!usable(id)) return `${art.name} is learned, but cannot be used in a fight yet.`;
+  if (!inCombat(world, state)) return `${art.name} is for a fight. Attack something first.`;
+  const wait = Math.max(0, (fightOf(state).ready[art.name] ?? 0) - fightOf(state).beat - 1);
+  if (wait > 0) return `${art.name} is ready in ${wait} ${wait === 1 ? 'beat' : 'beats'}.`;
+  if (playerSpirit(state) < tier.spirit) return `${art.name} needs ${tier.spirit} spirit and you have ${Math.floor(playerSpirit(state))}.`;
+  const blocked = artBlock(world, state, id);
+  if (blocked) return blocked;
+  if (who) {
+    const foe = mobsHere(world, state).find(({ def }) => def.shortName.toLowerCase() === who || def.keywords.includes(who));
+    if (!foe) return `There is no ${who} to use it on.`;
+    state.combatTarget = foe.id;
+  }
+  state.healing = `${ART_PREFIX}${id}`;
+  return `You ready ${art.name}.`;
+}
+
+/** Stat against stat: even odds when matched, two in the hundred for each point between. */
+function contest(world: World, state: GameState, mobId: MobId, stat: 'might' | 'agility', bonus: number): boolean {
+  const theirs = world.mobs[mobId]!.attributes[stat];
+  const chance = Math.min(90, Math.max(10, 50 + 2 * (attributeValue(world, state.character, stat) - theirs) + bonus));
+  return happens(state, chance);
+}
+
+function artOps(world: World, state: GameState, mobId: MobId, name: string, ops: ArtOp[], said: ActionOutcome[]): void {
+  for (const op of ops) {
+    const def = world.mobs[mobId]!;
+    const mob = state.mobs[mobId]!;
+    if (op.op === 'evade') {
+      fightOf(state).evade = fightOf(state).beat + op.beats - 1;
+      said.push({ tier: 'success', text: `${name}: you are harder to hit.` });
+      continue;
+    }
+    if (!mob.alive) continue;
+    if (op.op === 'strike') {
+      for (let blow = 0; blow < (op.hits ?? 1) && mob.alive; blow += 1) {
+        const rolled = swing(state, Math.min(95, playerHitChance(world, state, def) + (op.accuracy ?? 0)));
+        if (rolled === 'miss') {
+          said.push({ tier: 'failure', tone: 'miss', text: `${name} misses the ${def.shortName}.` });
+          continue;
+        }
+        const extra = op.perStat ? attributeValue(world, state.character, op.perStat[0]) * op.perStat[1] : 0;
+        const damage = whole(
+          state,
+          'done',
+          (between(state, playerDamage(world, state)) * op.share + extra) *
+            (rolled === 'critical' ? 2 : 1) *
+            (1 + damageBonus(world, state, mob) / 100),
+        );
+        mob.hp -= Math.min(mob.hp, damage);
+        said.push(
+          mob.hp > 0
+            ? { tier: 'success', tone: 'you', text: `${name} hits the ${def.shortName} for ${damage}. It has ${mob.hp} left.` }
+            : fell(world, state, mobId, 'success'),
+        );
+      }
+    } else if (op.op === 'apply') {
+      if (op.to === 'self' || (op.chance !== undefined && !happens(state, op.chance))) continue;
+      const tag = op.effect === 'stagger' || op.effect === 'unconscious' ? 'prone' : op.effect === 'bleed' || op.effect === 'marked' ? op.effect : undefined;
+      if (!tag) continue;
+      addTags(state, mob, { [tag]: op.beats }, plainBlow(world, state));
+      said.push({ tier: 'success', text: `The ${def.shortName} ${tag === 'prone' ? 'is staggered' : tag === 'bleed' ? 'is bleeding' : 'is marked'}.` });
+    } else if (op.op === 'contest') {
+      const won = contest(world, state, mobId, op.stat, op.bonus);
+      if (!won) said.push({ tier: 'failure', tone: 'miss', text: `The ${def.shortName} holds against your ${name}.` });
+      artOps(world, state, mobId, name, won ? op.then : (op.otherwise ?? []), said);
+    } else if (op.op === 'push' && state.battlefield) {
+      const moved = stepUnitAway(state.battlefield, mobId, PLAYER_UNIT, op.squares);
+      if (moved > 0) said.push({ tier: 'success', text: `The ${def.shortName} is driven back.` });
+      if (moved < op.squares && op.wallStaggers) {
+        addTags(state, mob, { prone: 1 }, plainBlow(world, state));
+        said.push({ tier: 'success', text: `The ${def.shortName} slams into something and is staggered.` });
+      }
+    }
+  }
+}
+
+function useArt(world: World, state: GameState, id: ArtId): ActionOutcome {
+  const art = ARTS[id];
+  const tier = tierOf(state, id)!;
+  const fight = fightOf(state);
+  fight.ready[art.name] = fight.beat + art.wait + 1;
+  const said: ActionOutcome[] = [];
+  if (art.target === 'self') {
+    for (const op of tier.does) if (op.op === 'evade') artOps(world, state, '', art.name, [op], said);
+  } else {
+    const target = strikeTarget(world, state);
+    if (!target) return { tier: 'neutral', text: 'There is nothing left to fight.' };
+    const foes = art.target === 'around'
+      ? mobsHere(world, state).filter((mob) => state.battlefield && distanceBetween(state.battlefield, PLAYER_UNIT, mob.id) === 1).map((mob) => mob.id)
+      : [target.id];
+    for (const mobId of foes) {
+      engage(world, state, state.mobs[mobId]!, mobId);
+      const reach = checkPlayerTargetReach(world, state, mobId);
+      if (!reach.ok) {
+        said.push({ tier: 'failure', tone: 'miss', text: `${art.name} cannot reach the ${world.mobs[mobId]!.shortName} from here.` });
+        continue;
+      }
+      artOps(world, state, mobId, art.name, tier.does, said);
+    }
+    if (foes.length === 0) said.push({ tier: 'failure', tone: 'miss', text: `${art.name} finds nobody beside you.` });
+  }
+  return said.length > 0 ? joined(said) : { tier: 'neutral', text: `You use ${art.name}.` };
 }
 
 export function strikeMob(
@@ -1045,7 +1168,7 @@ export function takeSpoils(
   dropGround = true,
 ): Pick<ActionOutcome, 'text' | 'effects'> {
   const miniature = miniatureId(def.id);
-  const dropped = dropGround ? lootFrom(world, state, def) : [];
+  const dropped = dropGround ? [...lootFrom(world, state, def), ...gearFrom(state, def)] : [];
   if (dropped.length > 0) {
     const pile = (state.ground[state.locationId] ??= []);
     for (const itemId of dropped) {
@@ -1179,7 +1302,8 @@ export function mobSwings(
       }
     }
     const using = skill ? ` uses ${skill.name} and` : '';
-    const chance = Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0));
+    const dodging = fight.evade !== undefined && fight.evade >= fight.beat ? EVADE : 0;
+    const chance = Math.max(5, Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0)) - dodging);
     const result = swing(state, chance);
     if (result === 'miss') {
       log(state, 'narrative', skill ? `${def.name}${using} misses.` : `${def.name} swings at you and misses.`, 'miss');

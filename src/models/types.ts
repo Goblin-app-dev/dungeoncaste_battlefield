@@ -546,6 +546,10 @@ export interface ActiveEffect {
 
 export interface Character {
   name: string;
+  /** Combat skills bought with level unlocks: the highest tier of each. */
+  arts?: Partial<Record<string, number>>;
+  /** Unlocks given up for stat points. */
+  traded?: number;
   /** Which of `PORTRAITS` was chosen. Read it through `portraitOf`. */
   portrait?: string;
   attributes: Record<AttributeId, number>;
@@ -714,6 +718,8 @@ export interface GameState {
     /** The beat any skill can be used after. */
     rested?: number;
     dodge?: boolean;
+    /** Last beat of being harder to hit, from the Dodge skill. */
+    evade?: number;
     /** What else happens when that next blow is turned aside. */
     aside?: { quick?: boolean };
     reflect?: number;

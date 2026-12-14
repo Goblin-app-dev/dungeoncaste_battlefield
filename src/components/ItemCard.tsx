@@ -1,3 +1,4 @@
+import { rarityClass } from '../engine/gearGen';
 import { gearText } from '../engine/describe';
 import { gearChanges } from '../engine/gearStats';
 import { goodsText } from '../engine/shop';
@@ -32,7 +33,7 @@ export function ItemCard({ world, state, item, onCommand, onClose }: ItemCardPro
     <Dialog className="item-card" labelledBy="item-card-title" onClose={onClose}>
       <div className="item-card__head">
         <ItemIcon item={item} size={44} className="item-card__icon" />
-        <h2 id="item-card-title">{item.name}</h2>
+        <h2 id="item-card-title" className={rarityClass(item)}>{item.name}</h2>
       </div>
       <p>{item.description}</p>
       {does && (

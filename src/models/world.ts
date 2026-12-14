@@ -1,3 +1,4 @@
+import { generate } from '../engine/gearGen';
 import type {
   AchievementDefinition,
   ActionDefinition,
@@ -38,7 +39,16 @@ export function defineWorld(input: WorldInput): World {
   const objects: Record<ObjectId, GameObject> = {};
   for (const object of input.objects) objects[object.id] = object;
 
-  const items: Record<ItemId, ItemDefinition> = {};
+  // Generated gear is made from its id the first time anything asks for it, here or on the server.
+  const items: Record<ItemId, ItemDefinition> = new Proxy({} as Record<ItemId, ItemDefinition>, {
+    get(held, key) {
+      if (typeof key === 'string' && !(key in held) && key.startsWith('gen:')) {
+        const made = generate(key);
+        if (made) held[key] = made;
+      }
+      return Reflect.get(held, key);
+    },
+  });
   for (const item of input.items ?? []) items[item.id] = item;
 
   const mobs: Record<MobId, MobDefinition> = {};

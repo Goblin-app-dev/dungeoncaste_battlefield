@@ -1,3 +1,5 @@
+import { ARTS, ART_IDS } from '../data/combatSkills';
+import { tierOf, usable } from '../engine/artFight';
 import { useEffect, useState } from 'react';
 import { heldShield, tooHeavy } from '../models/gear';
 import {
@@ -520,6 +522,20 @@ export function ActionPanel({
             <span className="hotbar__name">{state.character.readied ? 'Ranged' : 'Melee'}</span>
             <span className="hotbar__meta">switch weapons</span>
           </button>
+
+          {ART_IDS.filter((id) => state.character.arts?.[id] && usable(id)).map((id) => (
+            <button
+              key={id}
+              type="button"
+              className="hotbar__btn"
+              disabled={disabled || !target}
+              title={tierOf(state, id)?.says}
+              onClick={() => onCommand(ARTS[id].name.toLowerCase())}
+            >
+              <span className="hotbar__name">{ARTS[id].name}</span>
+              <span className="hotbar__meta">{tierOf(state, id)?.spirit || 'free'}</span>
+            </button>
+          ))}
 
           {ways.length > 0 && (
             <button

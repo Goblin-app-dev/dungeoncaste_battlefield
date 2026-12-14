@@ -1,3 +1,4 @@
+import { GENERATED_NAME, nameRarity, rarityClass } from '../engine/gearGen';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { skillIconSrc } from '../data/skillIcons';
 import { world } from '../data/world';
@@ -122,7 +123,7 @@ const ITEM_NAMES = Object.values(world.items)
   .sort((a, b) => b.name.length - a.name.length);
 const ITEM_BY_LOWER = new Map(ITEM_NAMES.map((item) => [item.name.toLowerCase(), item]));
 const ITEM_RE = new RegExp(
-  `\\b(${ITEM_NAMES.map((item) => item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`,
+  `\\b(${[...ITEM_NAMES.map((item) => item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), GENERATED_NAME].join('|')})\\b`,
   'gi',
 );
 
@@ -208,12 +209,21 @@ export function NarrativeLog({
         itemParts.forEach((piece, iIdx) => {
           if (!piece) return;
           const foundItem = ITEM_BY_LOWER.get(piece.toLowerCase());
+          const rarity = foundItem ? 'common' : nameRarity(piece);
+          if (rarity !== 'common') {
+            out.push(
+              <span key={`r-${idx}-${iIdx}`} className={`rarity-${rarity}`}>
+                {piece}
+              </span>,
+            );
+            return;
+          }
           if (foundItem && onInspectItem) {
             out.push(
               <button
                 key={`i-${idx}-${iIdx}`}
                 type="button"
-                className="log-link log-link--item"
+                className={`log-link log-link--item ${rarityClass(foundItem)}`}
                 title={`Inspect ${foundItem.name}`}
                 onClick={() => onInspectItem(foundItem)}
               >
