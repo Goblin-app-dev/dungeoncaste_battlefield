@@ -185,6 +185,7 @@ export const STAND_INS: Record<string, string> = {
   outfitter: 'people/scholar',
   baker: 'people/broken-nose',
   teller: 'people/scholar',
+  'surveyor-bram': 'people/broken-nose',
   'old-warden': 'people/grey-braid',
   innkeeper: 'people/broken-nose',
   'west-guard': 'people/split-brow',

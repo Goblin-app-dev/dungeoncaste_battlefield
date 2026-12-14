@@ -16,6 +16,28 @@ const person = (source: Person): GameObject => ({
  */
 export const people: GameObject[] = [
   person({
+    id: 'surveyor-bram',
+    name: 'Surveyor Bram',
+    shortName: 'bram',
+    shortLook: 'A surveyor sits by the stove with a lantern turned low. They check the roof timbers before they check you.',
+    description:
+      'A surveyor in a stiff canvas coat, chalk on both hands and a lantern turned low beside them. Their maps of the drift are pinned down with rail spikes, and the eastern side of every one is blank. They have not decided whether that is because nobody has been there.',
+    keywords: ['bram', 'surveyor'],
+    greeting: '"Keep your lantern low and watch the floor timber—kobolds strung wire across half the east drift before we could shore it up."',
+    topics: [
+      {
+        name: 'the order',
+        keywords: ['order', 'closed', 'plate', 'plaque', '10023'],
+        says: '"That brass plate on the hill trail? \'CLOSED BY ORDER // LOT 10023.\' Nobody in Midgaard signed it, and the dwarves on the far side never got word. Something\'s humming behind the end bulkhead."',
+      },
+      {
+        name: 'the troll and the wurm',
+        keywords: ['troll', 'wurm', 'worm', 'fire'],
+        says: '"Carry oil or fire for the troll in the Great Cave—cut it without flame and it knits right back together. And if you\'re heading for the Tunnel Wurm at the eastern wall, check the powder niche south of the fire chamber first."',
+      },
+    ],
+  }),
+  person({
     id: 'scholar',
     name: 'The Scholar',
     shortName: 'scholar',
