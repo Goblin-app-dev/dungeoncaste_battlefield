@@ -25,8 +25,7 @@ import type {
   MobSkill,
   MobState,
   RangeType,
-  World,
-} from '../models/types';
+  World, PowerId } from '../models/types';
 import { LEVEL_PERCENT, attempt, between, chanceWith, drawAt, happens } from './chance';
 import { HIT_CHANCE, RANK_LABELS, kindOf, miniatureId, scaled, spiritBack } from './foes';
 import { OWN_HEARTS, sharesOf, type ActiveSkill, type FoeTag } from '../data/skills';
@@ -68,7 +67,7 @@ import {
   wardTimes,
 } from './royalFight';
 import { lockedCards } from '../models/royals';
-import { COINS, GEAR_AGAIN, gearSoak, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
+import { COINS, GEAR_AGAIN, gearPower, gearSoak, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
 import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
 import {
@@ -187,7 +186,8 @@ export function objectBlow(world: World, state: GameState): number {
 export function playerHitChance(world: World, state: GameState, def: MobDefinition): number {
   return chanceWith(
     HIT_CHANCE,
-    playerAttackBonus(world, state) -
+    playerAttackBonus(world, state) +
+      gearPower(world, state.character, 'accuracy') -
       statPercent('agility', def.attributes.agility) +
       (state.character.level - def.level) * LEVEL_PERCENT,
   );
@@ -766,7 +766,7 @@ function offBlow(world: World, state: GameState, mobId: MobId): ActionOutcome | 
       OFF_HAND *
       (rolled === 'critical' ? 2 : 1) *
       (1 + damageBonus(world, state, mob) / 100) *
-      (1 - mobArmour(state, def, mob) / 100),
+      (1 - foeArmour(world, state, def, mob) / 100),
   );
   mob.hp -= Math.min(mob.hp, damage);
   return mob.hp > 0
@@ -976,7 +976,7 @@ export function ambush(world: World, state: GameState, mobId: MobId): ActionOutc
       share *
       (critical ? 2 : 1) *
       (1 + damageBonus(world, state, mob) / 100) *
-      (1 - mobArmour(state, def, mob) / 100),
+      (1 - foeArmour(world, state, def, mob) / 100),
   );
   mob.hp -= Math.min(mob.hp, damage);
   if (mob.hp <= 0) return named('Ambush', fell(world, state, mobId, critical ? 'critical-success' : 'success'));
@@ -1048,7 +1048,7 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
           (between(state, playerDamage(world, state)) * op.share + extra) *
             (rolled === 'critical' ? 2 : 1) *
             (1 + damageBonus(world, state, mob) / 100) *
-            (1 - mobArmour(state, def, mob, op.armour) / 100),
+            (1 - foeArmour(world, state, def, mob, op.armour) / 100),
         );
         mob.hp -= Math.min(mob.hp, damage);
         const critical = rolled === 'critical';
@@ -1159,11 +1159,12 @@ export function strikeMob(
       (critical ? 2 : 1) *
       times *
       (1 + damageBonus(world, state, mob, skill) / 100) *
-      (1 - mobArmour(state, def, mob) / 100),
+      (1 - foeArmour(world, state, def, mob) / 100),
   );
   // The tether heals by what the blow took, not by what it might have.
   const taken = Math.min(mob.hp, damage);
   mob.hp -= taken;
+  weaponPowers(world, state, mob, taken);
   if (hasTag(state, mob, 'tethered')) {
     const share = hasRoyal(state, 'king of hearts') ? OWN_HEARTS : 1;
     const tetheredHeal = mend(world, state, (taken * STATE.tether * share) / 100);
@@ -1187,6 +1188,26 @@ export function strikeMob(
   }
 
   return fell(world, state, mobId, tier);
+}
+
+/** The foe's armour against your own weapon, which a piercing one gets partly past. */
+function foeArmour(world: World, state: GameState, def: MobDefinition, mob: MobState, ignore = 0): number {
+  return mobArmour(state, def, mob, ignore + gearPower(world, state.character, 'pierce') / 100);
+}
+
+/** What a made weapon does besides the damage, after a blow that took \`taken\`. */
+function weaponPowers(world: World, state: GameState, mob: MobState, taken: number): void {
+  const has = (power: PowerId) => gearPower(world, state.character, power);
+  const leech = has('leech');
+  if (leech > 0) {
+    const healed = mend(world, state, (taken * leech) / 100);
+    if (healed > 0) log(state, 'success', `Your weapon gives you back ${healed} HP.`, 'aid');
+  }
+  if (mob.hp <= 0) return;
+  const comes = (power: PowerId) => has(power) > 0 && happens(state, has(power));
+  if (comes('bleed')) addTags(state, mob, { bleed: 3 }, plainBlow(world, state));
+  if (comes('burn')) addTags(state, mob, { burn: 3 }, plainBlow(world, state));
+  if (comes('stagger')) addTags(state, mob, { prone: 1 }, plainBlow(world, state));
 }
 
 /**
@@ -1462,11 +1483,14 @@ export function mobSwings(
     const evading = tierOf(state, 'dodge')?.does[0];
     const dodging = evading?.op === 'evade' ? evading.percent : 0;
     const chance = Math.max(5, Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0)) - dodging);
-    const result = swing(state, chance);
+    let result = swing(state, chance);
     if (result === 'miss') {
       log(state, 'narrative', skill ? `${def.name}${using} misses.` : `${def.name} swings at you and misses.`, 'miss');
       continue;
     }
+    // A warded piece can turn a critical into a plain blow.
+    const ward = gearPower(world, state.character, 'critward');
+    if (result === 'critical' && ward > 0 && happens(state, ward)) result = 'hit';
     const beside = !state.battlefield || distanceBetween(state.battlefield, def.id, PLAYER_UNIT) === 1;
     const parrying = tierOf(state, 'parry')?.does[0];
     if (parrying?.op === 'parry' && beside) {
@@ -1474,7 +1498,7 @@ export function mobSwings(
       if (happens(state, chance)) {
         log(state, 'success', `You parry ${def.name}.`, 'aid');
         if (parrying.riposte) {
-          const done = harm(foe, plainBlow(world, state) * (1 - mobArmour(state, def, mob) / 100), 1);
+          const done = harm(foe, plainBlow(world, state) * (1 - foeArmour(world, state, def, mob) / 100), 1);
           if (done > 0) log(state, 'success', `Your riposte takes ${done} from the ${def.shortName}.`, 'you');
         }
         continue;
@@ -1523,9 +1547,11 @@ export function mobSwings(
       return;
     }
     // Never the last of its health, so a death always comes on the player's own beat.
-    const back = reflect > 0 ? harm(foe, damage * reflect, 1) : 0;
+    const thorns = reflect + gearPower(world, state.character, 'thorns') / 100;
+    const back = thorns > 0 ? harm(foe, damage * thorns, 1) : 0;
     if (brace?.sunder) addTags(state, mob, { sunder: 3 }, plainBlow(world, state));
-    if (skill) afflict(state, skill, def);
+    const resist = gearPower(world, state.character, 'resist');
+    if (skill && !(resist > 0 && happens(state, resist))) afflict(state, skill, def);
     if (back > 0) {
       log(state, 'success', `${def.name} takes ${back} back. It has ${mob.hp} left.`, 'you');
     }

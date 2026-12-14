@@ -1,6 +1,6 @@
 import { asKnown } from '../src/engine/lore';
 import { describe, expect, it } from 'vitest';
-import { RARITIES, generate, genId, rarityOf } from '../src/engine/gearGen';
+import { GENERATED_NAME, RARITIES, generate, genId, rarityOf } from '../src/engine/gearGen';
 import { createGame, playTurn } from '../src/engine/game';
 import { combatNumbers, gearChanges, gearPreview } from '../src/engine/gearStats';
 import { itemLabels } from '../src/engine/itemNames';
@@ -122,5 +122,22 @@ describe('telling alike gear apart', () => {
     addItem(character, plain.id);
     expect(gearPreview(game.world, game.state, [item])).toEqual(gearPreview(game.world, game.state, [plain]));
     expect(gearPreview(game.world, game.state, [item])).not.toEqual(gearChanges(game.world, game.state, [item]));
+  });
+});
+
+describe('the second lists', () => {
+  const made = Array.from({ length: 4000 }, (_, seed) => generate(genId(20, seed))!);
+
+  it('keeps weapon powers on weapons and armour powers on armour', () => {
+    const weaponOnly = ['critical', 'damage', 'accuracy', 'pierce', 'bleed', 'burn', 'stagger', 'leech'];
+    for (const item of made) {
+      for (const power of Object.keys(item.powers ?? {})) expect(weaponOnly.includes(power)).toBe(item.slot === 'weapon');
+    }
+    expect(new Set(made.flatMap((item) => Object.keys(item.powers ?? {}))).size).toBe(13);
+  });
+
+  it('names them so the log can find them', () => {
+    const name = new RegExp(`^${GENERATED_NAME}$`);
+    for (const item of made) expect(item.name).toMatch(name);
   });
 });

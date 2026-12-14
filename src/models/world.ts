@@ -42,7 +42,7 @@ export function defineWorld(input: WorldInput): World {
   // Generated gear is made from its id the first time anything asks for it, here or on the server.
   const items: Record<ItemId, ItemDefinition> = new Proxy({} as Record<ItemId, ItemDefinition>, {
     get(held, key) {
-      if (typeof key === 'string' && !(key in held) && key.startsWith('gen:')) {
+      if (typeof key === 'string' && !(key in held) && /^gen2?:/.test(key)) {
         const made = generate(key);
         if (made) held[key] = made;
       }

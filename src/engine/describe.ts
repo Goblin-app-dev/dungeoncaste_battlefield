@@ -4,6 +4,23 @@ import { weaponDamage , SHIELDS, guards, shieldHolds, stealthCost } from '../mod
 import type { AttributeId, GameLocation, GameState, ItemDefinition, SkillId, World } from '../models/types';
 import { getLocation, visibleExits, visibleObjects } from '../models/world';
 import { mobsHere } from './combat';
+import type { PowerId } from '../models/types';
+
+export const POWER_WORDS: Record<PowerId, (percent: number) => string> = {
+  critical: (n) => `${n}% more critical hits`,
+  damage: (n) => `${n}% more damage`,
+  accuracy: (n) => `${n}% better to hit`,
+  pierce: (n) => `gets past ${n}% of a foe's armour`,
+  bleed: (n) => `${n}% chance a blow leaves it bleeding`,
+  burn: (n) => `${n}% chance a blow sets it burning`,
+  stagger: (n) => `${n}% chance a blow staggers it`,
+  leech: (n) => `heals you ${n}% of the damage you do`,
+  critward: (n) => `${n}% chance a critical against you lands plain`,
+  thorns: (n) => `returns ${n}% of each blow you take`,
+  resist: (n) => `${n}% chance to shake off what a foe's skill leaves`,
+  mending: (n) => `health comes back ${n}% faster`,
+  spirit: (n) => `spirit comes back ${n}% faster`,
+};
 
 /** What a piece of gear does, for shops and for the pack. */
 export function gearText(item: ItemDefinition): string {
@@ -19,6 +36,7 @@ export function gearText(item: ItemDefinition): string {
     guards(item).evasion < 0 && `${-guards(item).evasion}% easier to hit`,
     stealthCost(item) > 0 && `Stealth -${stealthCost(item)}`,
     item.kind === 'heavy' && 'no going unseen while you wear it',
+    ...Object.entries(item.powers ?? {}).map(([id, percent]) => POWER_WORDS[id as PowerId](percent)),
     ...Object.entries(item.stats ?? {}).map(([id, points]) => `${ATTRIBUTE_LABELS[id as AttributeId]} +${points}`),
     ...Object.entries(item.bonus ?? {}).map(([id, percent]) => `${SKILL_LABELS[id as SkillId]} ${asPercent(percent)}`),
   ]

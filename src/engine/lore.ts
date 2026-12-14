@@ -18,6 +18,7 @@ const traitsOf = (item: ItemDefinition): ItemTrait[] =>
   item.traits ?? [
     ...Object.keys(item.stats ?? {}).map((stat) => ({ stat }) as ItemTrait),
     ...Object.keys(item.bonus ?? {}).map((skill) => ({ skill }) as ItemTrait),
+    ...Object.keys(item.powers ?? {}).map((power) => ({ power }) as ItemTrait),
     ...(item.soak ? [{ soak: true }] : []),
     ...(item.evasion ? [{ evasion: true }] : []),
   ];
@@ -38,15 +39,18 @@ export function asKnown(item: ItemDefinition, rating: number, identified: readon
   if (read === traits.length) return item;
   const stats = { ...item.stats };
   const bonus = { ...item.bonus };
+  const powers = { ...item.powers };
   const known: ItemDefinition = { ...item, rarity: rarityOf(item), traits: traits.slice(0, read) };
   for (const trait of traits.slice(read)) {
     if (trait.stat) delete stats[trait.stat];
     if (trait.skill) delete bonus[trait.skill];
+    if (trait.power) delete powers[trait.power];
     if (trait.soak) delete known.soak;
     if (trait.evasion) delete known.evasion;
   }
   known.stats = stats;
   known.bonus = bonus;
+  known.powers = powers;
   // Only made gear carries its extras in its name. The first is its prefix, the second its suffix.
   if (item.base) {
     known.name = [traits[0] && read > 0 ? traits[0].word : '', item.base, read > 1 ? traits[1]!.word : ''].filter(Boolean).join(' ');

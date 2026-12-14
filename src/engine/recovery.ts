@@ -1,4 +1,4 @@
-import { mendShield } from '../models/gear';
+import { gearPower, mendShield } from '../models/gear';
 import { attributeValue, skillModifier } from '../models/character';
 import { maxSpirit } from '../models/rework';
 import type { Character, GameState, MobDefinition, MobState, World } from '../models/types';
@@ -36,7 +36,7 @@ export function restTimes(world: World, state: GameState): number {
 export function playerRecovery(world: World, state: GameState): number {
   const { character, resting } = state;
   const times = (resting ? restTimes(world, state) : 1) * (character.fed?.times ?? 1);
-  return recoveryPercent(attributeValue(world, character, 'endurance'), resting, times);
+  return recoveryPercent(attributeValue(world, character, 'endurance'), resting, times) * (1 + gearPower(world, character, 'mending') / 100);
 }
 
 /** Percent of full spirit a beat of meditation gathers. */
@@ -62,7 +62,7 @@ export function mendPlayer(world: World, state: GameState): boolean {
     const percent = meditating
       ? meditatePercent(world, character)
       : playerRecovery(world, state) * (1 + attributeValue(world, character, 'resolve') / 100);
-    const spirit = character.spirit! + (most * percent) / 100;
+    const spirit = character.spirit! + (most * percent * (1 + gearPower(world, character, 'spirit') / 100)) / 100;
     if (spirit < most) character.spirit = spirit;
     else delete character.spirit;
   }

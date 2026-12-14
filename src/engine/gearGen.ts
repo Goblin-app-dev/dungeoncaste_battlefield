@@ -2,7 +2,7 @@
  * Generated gear. An item's id is `gen:<level>:<seed>`, and the same id always makes the same
  * item, so a save only has to remember the id and nothing else.
  */
-import type { AttributeId, ItemDefinition, SkillId } from '../models/types';
+import type { AttributeId, ItemDefinition, PowerId, SkillId } from '../models/types';
 
 /** White, blue and orange, each rarer than the last. */
 export type Rarity = 'common' | 'rare' | 'legendary';
@@ -49,7 +49,18 @@ interface Affix {
   skill?: SkillId;
   soak?: boolean;
   evasion?: boolean;
+  power?: PowerId;
+  /** Only rolled on weapons, or only on armour and shields. */
+  on?: 'weapon' | 'armour';
 }
+
+/** A power's size at level one, what a fifth of a level adds, and the most one piece gives. */
+const SIZES: Record<PowerId, [base: number, step: number, most: number]> = {
+  critical: [4, 0.5, 10], damage: [4, 0.8, 12], accuracy: [2, 0.4, 6], pierce: [6, 1, 18],
+  bleed: [8, 1, 18], burn: [8, 1, 18], stagger: [4, 0.5, 9], leech: [2, 0.3, 5],
+  critward: [10, 1.5, 25], thorns: [5, 0.8, 13], resist: [8, 1.2, 20], mending: [10, 1.5, 25], spirit: [10, 1.5, 25],
+};
+
 const PREFIXES: Affix[] = [
   { word: 'Keen', skill: 'combat' },
   { word: 'Quiet', skill: 'stealth' },
@@ -57,6 +68,22 @@ const PREFIXES: Affix[] = [
   { word: 'Stout', soak: true },
   { word: 'Sharp-Eyed', skill: 'perception' },
   { word: "Thief's", skill: 'lockpicking' },
+];
+const NEW_PREFIXES: Affix[] = [
+  { word: 'Deadly', power: 'critical', on: 'weapon' },
+  { word: 'Cruel', power: 'damage', on: 'weapon' },
+  { word: 'Balanced', power: 'accuracy', on: 'weapon' },
+  { word: 'Piercing', power: 'pierce', on: 'weapon' },
+  { word: 'Jagged', power: 'bleed', on: 'weapon' },
+  { word: 'Warded', power: 'critward', on: 'armour' },
+  { word: 'Barbed', power: 'thorns', on: 'armour' },
+  { word: 'Steadfast', power: 'resist', on: 'armour' },
+  { word: "Scholar's", skill: 'lore', on: 'armour' },
+  { word: "Merchant's", skill: 'haggling', on: 'armour' },
+  { word: 'Surefooted', skill: 'athletics', on: 'armour' },
+  { word: "Tracker's", skill: 'tracking', on: 'armour' },
+  { word: "Mender's", skill: 'firstaid', on: 'armour' },
+  { word: "Tinker's", skill: 'disarm', on: 'armour' },
 ];
 const SUFFIXES: Affix[] = [
   { word: 'of the Bear', stat: 'might' },
@@ -66,6 +93,16 @@ const SUFFIXES: Affix[] = [
   { word: 'of the Fox', stat: 'wits' },
   { word: 'of the Oak', stat: 'resolve' },
 ];
+const NEW_SUFFIXES: Affix[] = [
+  { word: 'of Embers', power: 'burn', on: 'weapon' },
+  { word: 'of the Ram', power: 'stagger', on: 'weapon' },
+  { word: 'of the Leech', power: 'leech', on: 'weapon' },
+  { word: 'of Mending', power: 'mending', on: 'armour' },
+  { word: 'of the Well', power: 'spirit', on: 'armour' },
+  { word: 'of Stillness', skill: 'meditation', on: 'armour' },
+];
+const ALL_PREFIXES = [...PREFIXES, ...NEW_PREFIXES];
+const ALL_SUFFIXES = [...SUFFIXES, ...NEW_SUFFIXES];
 
 /** A small seeded stream, so the same seed always rolls the same item. */
 function stream(seed: number): (most: number) => number {
@@ -80,13 +117,15 @@ function stream(seed: number): (most: number) => number {
   };
 }
 
-export const genId = (level: number, seed: number): string => `gen:${level}:${seed}`;
+/** \`gen:\` pieces were made from the first, shorter lists, and must go on rolling what they rolled. */
+export const genId = (level: number, seed: number): string => `gen2:${level}:${seed}`;
 
 export function rarityOf(item: ItemDefinition): Rarity {
   if (item.rarity) return item.rarity;
   const count =
     Object.keys(item.stats ?? {}).length +
     Object.keys(item.bonus ?? {}).length +
+    Object.keys(item.powers ?? {}).length +
     (item.soak ? 1 : 0) +
     (item.evasion ? 1 : 0);
   return count === 0 ? 'common' : count < 3 ? 'rare' : 'legendary';
@@ -100,10 +139,11 @@ export const rarityClass = (item: ItemDefinition | undefined): string =>
 export const MADE = new Map<string, ItemDefinition>();
 
 export function generate(id: string): ItemDefinition | undefined {
-  const match = /^gen:(\d+):(\d+)$/.exec(id);
+  const match = /^gen(2?):(\d+):(\d+)$/.exec(id);
   if (!match) return undefined;
-  const level = Math.min(50, Math.max(1, Number(match[1])));
-  const roll = stream(Number(match[2]) + level * 7919);
+  const newer = match[1] === '2';
+  const level = Math.min(50, Math.max(1, Number(match[2])));
+  const roll = stream(Number(match[3]) + level * 7919);
   const base = BASES[roll(BASES.length)]!;
 
   let at = roll(100);
@@ -136,12 +176,20 @@ export function generate(id: string): ItemDefinition | undefined {
   for (let count = 0; count < affixes; count += 1) {
     const prefix = count % 2 === 0;
     // Armour takes its guard from its kind, so it rolls no guard of its own.
-    const pool = (prefix ? PREFIXES : SUFFIXES).filter(
-      (affix) => !used.includes(affix.word) && !((base.kind || base.size) && (affix.soak || affix.evasion)),
+    const list = prefix ? (newer ? ALL_PREFIXES : PREFIXES) : newer ? ALL_SUFFIXES : SUFFIXES;
+    const pool = list.filter(
+      (affix) =>
+        !used.includes(affix.word) &&
+        !((base.kind || base.size) && (affix.soak || affix.evasion)) &&
+        (!affix.on || (affix.on === 'weapon') === (base.slot === 'weapon')),
     );
     const affix = pool[roll(pool.length)]!;
     used.push(affix.word);
-    item.traits = [...(item.traits ?? []), { word: affix.word, stat: affix.stat, skill: affix.skill, soak: affix.soak, evasion: affix.evasion }];
+    item.traits = [...(item.traits ?? []), { word: affix.word, stat: affix.stat, skill: affix.skill, soak: affix.soak, evasion: affix.evasion, ...(affix.power ? { power: affix.power } : {}) }];
+    if (affix.power) {
+      const [start, step, limit] = SIZES[affix.power];
+      item.powers = { ...item.powers, [affix.power]: Math.min(limit, Math.round(start + step * Math.floor(level / 5)) + roll(2)) };
+    }
     if (affix.stat) item.stats = { ...item.stats, [affix.stat]: 1 + Math.floor(level / 10) + roll(2) };
     if (affix.skill) item.bonus = { ...item.bonus, [affix.skill]: 3 + Math.floor(level / 5) + roll(3) };
     if (affix.soak) item.soak = 2 + Math.floor(level / 10);
@@ -162,11 +210,11 @@ export function generate(id: string): ItemDefinition | undefined {
 
 const escaped = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Matches the name of any generated item, so the log can colour one it has never met. */
-export const GENERATED_NAME = `(?:Fabled )?(?:(?:${PREFIXES.map((a) => escaped(a.word)).join('|')}) )?(?:${BASES.map((b) => b.name).join('|')})(?: (?:${SUFFIXES.map((a) => a.word).join('|')}))?`;
+export const GENERATED_NAME = `(?:Fabled )?(?:(?:${ALL_PREFIXES.map((a) => escaped(a.word)).join('|')}) )?(?:${BASES.map((b) => b.name).join('|')})(?: (?:${ALL_SUFFIXES.map((a) => a.word).join('|')}))?`;
 
 /** The rarity of a generated name, going by how many modifiers it shows. */
 export function nameRarity(name: string): Rarity {
   const lower = name.toLowerCase();
-  const count = [...PREFIXES, ...SUFFIXES].filter((affix) => lower.includes(affix.word.toLowerCase())).length;
+  const count = [...ALL_PREFIXES, ...ALL_SUFFIXES].filter((affix) => lower.includes(affix.word.toLowerCase())).length;
   return lower.startsWith('fabled ') ? 'legendary' : count === 0 ? 'common' : 'rare';
 }

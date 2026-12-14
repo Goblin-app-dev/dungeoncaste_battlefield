@@ -1,81 +1,373 @@
-DUNGEONCASTE: PARTS OF GENERATED ITEM NAMES (for icons)
+DUNGEONCASTE: COMPLETE ICON LIST
+===============================
+Picture types needed: 93. Each one covers the items listed under it.
+(* = also used by randomly generated gear; optional richer version: add -fabled to the name.)
 
-A name is built as:  [Fabled] [Prefix] Item [Suffix]
-Example:             Fabled Keen Longsword of the Bear
-
-
-WHAT TO DRAW
-------------
-Needed:    22 pictures, one for each item type below.
-Optional:  22 more, a richer "fabled" version of each.
-Not needed: a picture for every prefix and suffix (that is over 1,000 pictures).
-           Rarity is already shown by the name's colour.
-
-Format:    square, 512x512 or larger, PNG, one object, centred,
-           transparent or plain black background, no text, no frame.
-Style:     black, white and grey charcoal and ink wash, to match the new interface.
-File name: the one given beside each item (fabled: add -fabled, e.g. dagger-fabled.png).
+Format:  square, 512x512 or larger, PNG, one object, centred, transparent or plain
+         black background, no text, no frame.
+Style:   black, white and grey charcoal and ink wash, to match the new interface.
 
 
-ITEM TYPES (22)
----------------
-Weapons
-  Dagger            dagger.png          short blade
-  Shortsword        shortsword.png      short straight sword
-  Longsword         longsword.png       one-and-a-half-hand sword
-  Greatsword        greatsword.png      very long two-handed sword
-  Mace              mace.png            flanged or knobbed club
-  Warhammer         warhammer.png       heavy war hammer
-  Spear             spear.png           long spear (reach)
-  Halberd           halberd.png         axe blade and spike on a pole (reach)
-  Shortbow          shortbow.png        small bow (ranged)
-  Crossbow          crossbow.png        crossbow (ranged)
+WEAPONS
+-------
+* dagger.png           Dagger or shiv
+      tin shiv, dagger, stiletto
+* shortsword.png       Shortsword
+      training sword, shortsword, gnome sword
+* longsword.png        Longsword or broadsword
+      warden sword, broadsword, longsword, blade, mythril sword, master's edge, electrum
+      sword, ethereal blade
+* greatsword.png       Greatsword or claymore
+      bastard sword, claymore
+  rapier.png           Rapier
+      rapier
+  scimitar.png         Scimitar
+      scimitar
+  cleaver.png          Cleaver
+      cleaver
+  axe.png              Hand axe
+      iron axe, battleaxe, other axe, stone axe
+  greataxe.png         Greataxe
+      greataxe
+* mace.png             Mace or club
+      pipe, mace, clubs maul, adamantite club, stone club
+* warhammer.png        Warhammer or maul
+      warhammer, surgeon's hammer
+  pick.png             Pick
+      pick
+  wrench.png           Wrench
+      wrench
+* spear.png            Spear, lance or harpoon
+      flame lance, harpoon, iron gaff
+* halberd.png          Halberd
+      halberd, watchman's halberd
+  staff.png            Staff or crook
+      crook, gnarled staff, stick, branch, ice staff, willow branch, staff
+  whip.png             Whip or lash
+      lash, shock whip
+  claw.png             Claw
+      claw
+  boomerang.png        Boomerang
+      toy boomerang
+  candlestick.png      Candlestick
+      candlestick
+* shortbow.png         Shortbow
+      short bow
+  longbow.png          Longbow
+      longbow
+* crossbow.png         Crossbow
+  wand.png             Wand, rod or sceptre
+      elemental wand of lightning, elemental wand of fire, elemental rod of earthquake,
+      elemental wand of wind and air, wand, sceptre
 
-Head
-  Hood              hood.png            cloth or leather hood (light)
-  Helm              helm.png            steel helmet (heavy)
 
-Body
-  Jerkin            jerkin.png          leather jacket (light)
-  Hauberk           hauberk.png         chain mail shirt (medium)
-  Cuirass           cuirass.png         steel breastplate (heavy)
-
-Arms
-  Sleeves           sleeves.png         pair of mail or plated sleeves (medium)
-
-Legs
-  Leggings          leggings.png        cloth or leather leggings (light)
-  Greaves           greaves.png         steel shin and leg plates (heavy)
-
-Feet
-  Boots             boots.png           pair of boots
-
-Shields
-  Buckler           buckler.png         small round shield
-  Heater Shield     heater-shield.png   medium flat-topped shield
-  Tower Shield      tower-shield.png    tall full-body shield
+SHIELDS
+-------
+* buckler.png          Buckler
+      buckler, slate buckler, ironwood buckler, aegis, iron buckler, steel buckler,
+      tempered buckler, barnacle buckler
+* heater-shield.png    Heater shield
+      banded shield, heater shield, kite shield, bulwark, shell shield, sentry shield,
+      plank heater, steel heater, tempered heater
+* tower-shield.png     Tower shield
+      plank tower shield, iron tower shield, tempered tower shield
 
 
-PREFIXES (6)                what it gives
-------------
-  Keen          Combat
-  Quiet         Stealth
-  Nimble        Evasion (weapons only; armour and shields already guard by their kind)
-  Stout         Soak (weapons only)
-  Sharp-Eyed    Perception
-  Thief's       Lockpicking
+HEAD
+----
+  cap.png              Cap or coif
+      cap, iron cap, oiled leather cap, studded coif, scale coif, blackened coif
+* hood.png             Hood
+      hedge-hood, shadowfelt hood, moth-silk hood, spades hood
+* helm.png             Helm
+      sallet, vigil helm, visor, lost helm, pot helm, iron greathelm, tempered greathelm,
+      ethereal helm, driftwood helm
+  circlet.png          Circlet, lamp band or veil
+      lamp band, circlet, veil
+  crown.png            Crown
+      unrevised crown, crown
 
 
-SUFFIXES (6)
-------------
-  of the Bear   Might
-  of the Hawk   Precision
-  of the Cat    Agility
-  of the Ox     Endurance
-  of the Fox    Wits
-  of the Oak    Resolve
+BODY
+----
+  shirt.png            Shirt or vest
+      t-shirt, vest
+* jerkin.png           Leather jerkin or jack
+      jerkin, greatcoat, hide jack, oiled leathers, shadow leathers, spider-silk coat,
+      suit of leather armor, oilskin coat
+* hauberk.png          Chain shirt or hauberk
+      ringmail, hauberk, earthen hauberk, gilded mail, wurm hauberk, drow mail, blackened
+      brigandine, diamonds hauberk
+* cuirass.png          Breastplate or plate
+      cuirass, sanctified plate, half-cuirass, gilded plate, old breastplate, iron
+      cuirass, suit of ethereal plate
+  robe.png             Robe or mantle
+      bear mantle, robe
+
+
+ARMS
+----
+  bracers.png          Bracers
+      leather bracers, bobcat bracers, badged bracers, oiled bracers, shadow bracers, silk
+      bracers, studded bracers, platinum arm bands
+* sleeves.png          Sleeves
+  vambraces.png        Vambraces or rerebraces
+      iron vambraces, gardbraces, silver vambraces, scale vambraces, blackened vambraces,
+      pot-iron vambraces, iron rerebraces, steel rerebraces
+
+
+LEGS
+----
+* trousers.png         Cloth or leather leggings
+      jeans, cloth leggings, oiled leggings, shadow leggings, silk leggings, studded
+      leggings, scale leggings, platinum leg bands
+* greaves.png          Greaves, cuisses or tassets
+      leather greaves, iron greaves, tassets, stone greaves, obsidian greaves, blackened
+      greaves, pot-iron greaves, iron cuisses, steel cuisses
+
+
+FEET
+----
+  shoes.png            Shoes or slippers
+      shoes, slippers, spades slippers
+* boots.png            Boots
+      hide boots, soft boots, riding boots, ash boots, horseman's boots, troll boots,
+      felt-soled boots, studded boots, deck boots
+  sabatons.png         Armoured boots (sabatons)
+      iron sabatons, steel sabatons
+
+
+HANDS
+-----
+  gloves.png           Gloves
+      gloves, fencing gloves, duelist gloves, digging gloves, cutter's gloves, trapper's
+      gloves, studded gloves, splinted gloves
+  gauntlets.png        Gauntlets
+      gauntlets, iron gauntlets, steel gauntlets
+  knuckles.png         Knuckles or cestus
+      clubs knuckles, clubs cestus
+
+
+WAIST
+-----
+  belt.png             Belt or girdle
+      belt, girdle, drummer's belt, chief's girdle, lizard belt, iron girdle, patient
+      buckle, rope belt, studded belt, scale belt, diamonds girdle
+  sash.png             Sash
+      sash, silk sash
+
+
+WRIST
+-----
+  wristband.png        Wristband or wrap
+      cord, steel cuff, wraps, snakeskin, cuff, mist cuffs, cloth wrap, silk wrap, studded
+      wristband, scale wristband, iron wristguard, diamonds armguard, elemental bracelet
+
+
+NECK
+----
+  cloak.png            Cloak
+      cloak, dusk cloak, feather cloak, guest's cloak, bloody cloak, tide-warden cloak
+  mantle.png           Short mantle or scarf
+      mantle, matron's mantle, wool scarf, spades mantle
+  gorget.png           Gorget or collar
+      collar, leather gorget, scale gorget, iron gorget, steel gorget
+  necklace.png         Necklace, pendant or charm
+      grass charm, torc, pendant, sigil, hearts cord, bead necklace, talisman, garland,
+      elemental amulet
+
+
+RINGS
+-----
+  ring.png             Ring
+      copper band, silver ring, amber band, antler ring, barb ring, signet, cupbearer
+      ring, eye ring, hearts signet, bat ring, ring (worn on the hand), pearl ring
+
+
+TRINKETS
+--------
+  glass-eye.png        Glass eye
+      glass eye
+  locket.png           Locket or medallion
+      locket, footnote, hearts medallion
+  feather.png          Feather
+      feather
+  flower.png           Flower
+      flower, wintergreen
+  bone.png             Bone or foot charm
+      foot, knucklebone
+  comb.png             Comb
+      comb
+  loupe.png            Loupe or monocle
+      loupe, monocle
+  vial.png             Vial or venom
+      venom, vial, anti-cyclops elixir
+  crystal.png          Lodestone or crystal
+      lodestone, orb
+  lamp.png             Lamp
+      lava lamp
+  charm.png            Charm or talisman
+      charm, sea-glass charm
+
+
+POTIONS AND FOOD
+----------------
+  potion.png           Draught or potion
+      thin draught, plain draught, good draught, strong draught, deep draught, last
+      draught, clear draught, twin draught, bloody potion, potion
+  bread.png            Loaf of bread
+      loaf
+  pastry.png           Pastry
+      danish
+  egg.png              Egg
+      egg
+  water-jug.png        Water jug
+      water jug
+
+
+KEYS AND MONEY
+--------------
+  key.png              Iron key
+      key, small brass key
+  brass-key.png        Brass key
+      brass key
+  bloody-key.png       Bloody key
+      bloody key
+  coins.png            Loose coins
+      cryptic coins, coins
+  purse.png            Coin purse
+      purse, small purse, heavy purse, fat purse, royal purse
+
+
+PAPERS
+------
+  page.png             Loose page or letter
+      page, letter
+  scroll.png           Scroll
+      energy scroll, scroll
+  book.png             Book
+      book
+
+
+OTHER OBJECTS
+-------------
+  tinderbox.png        Tinderbox
+      tinderbox
+  mould.png            Casting mould
+      mould
+  silk.png             Bolt of silk
+      silk
+  candle.png           Candle
+      candle
+  chest.png            Wooden chest
+      wooden chest
+  cask.png             Wooden cask
+      wooden cask
+  basket.png           Wicker basket
+      wicker basket
+  skiff.png            Small boat
+      skiff
+  magic-dust.png       Magic dust
+      magic dust
+  pearl.png            Pearl
+      sea-pearl
+  playing-card.png     Joker card
+      joker
+  stargate.png         Stargate
+      stargate
+  collar.png           Iron collar
+      collar
+
+
+MINIATURES (129), a separate set
+------------------------------
+One small figure for each monster. The game can go on using one shared figure until you
+want them one by one.
+
+  miniature.png        shared figure
+  miniature-boss.png   shared figure for a boss
+
+  dummy miniature, goose miniature, dog miniature, rat miniature, beetle miniature,
+  pillbug miniature, roach miniature, centipede miniature, mite miniature, vinegaroon
+  miniature, skeleton miniature, zombie miniature, ghoul miniature, spider miniature,
+  wrapped spider miniature, hunter miniature, queen miniature, hare miniature, fox
+  miniature, buck miniature, badger miniature, vulture miniature, bobcat miniature,
+  woodcutter miniature, bear miniature, scout miniature, archer miniature, drummer
+  miniature, worg miniature, lieutenant miniature, wyvern miniature, horseman miniature,
+  warlord miniature, lemure miniature, snake miniature, jones miniature, hag miniature,
+  wanderer miniature, homunculus miniature, keeper miniature, digger miniature, shaman
+  miniature, twisted orc miniature, chief miniature, thing miniature, subject miniature,
+  elstar miniature, kobold miniature, viper miniature, hobgoblin miniature, troll
+  miniature, warrior miniature, giant miniature, wurm miniature, sentry miniature, miner
+  miniature, lizard miniature, surgeon miniature, wraith miniature, champion miniature,
+  watchman miniature, lamia miniature, mimic miniature, golem miniature, howler miniature,
+  overseer miniature, runner miniature, slavekeeper miniature, mage miniature, priestess
+  miniature, weaponsmaster miniature, handmaiden miniature, sentinel miniature, matron
+  miniature, gnome child miniature, gnome woman miniature, gnome man miniature, gnome
+  scientist miniature, chief gnome miniature, gnome guard miniature, field mouse
+  miniature, traveler miniature, max, the local armorer miniature, shiela, the local
+  weapon vendor miniature, ix'tala, high priestess of the priests miniature, roshd
+  burlyneck, master warrior miniature, segata sanshiro miniature, yeti miniature, seamas
+  miniature, mountain climber miniature, little imp miniature, elixir vendor miniature,
+  cyclops miniature, small elemental miniature, elemental guardian miniature, large
+  elemental miniature, rainbow warrior miniature, medium elemental miniature, small
+  snowflake miniature, tiny elemental miniature, particle miniature, elemental mist
+  miniature, elemental magician miniature, lava beast miniature, illusionist miniature,
+  small blob of acid miniature, small rock miniature, mud monster miniature, dust cloud
+  miniature, blue flame miniature, magneto miniature, alchemist miniature, puddle
+  miniature, grand knight of paladins miniature, shazareth miniature, midnight familiar
+  miniature, dark ethereal knight miniature, weeping willow miniature, rock toad
+  miniature, old treant miniature, cave dweller miniature, mistling miniature, crawler
+  miniature, stalker miniature, leech miniature, reaver miniature, brine-singer miniature,
+  gulper miniature, brine-maw miniature
+
+
+PREFIXES AND SUFFIXES (32)
+==========================
+No pictures are needed for these. Sizes grow with the item's level; the range shown is
+what one piece gives. "Most" is the most all your gear together can give.
+
+ON ANY ITEM
+-----------
+  Prefix        Gives            Suffix            Gives
+  Keen          Combat           of the Bear       Might
+  Quiet         Stealth          of the Hawk       Precision
+  Nimble *      Evasion          of the Cat        Agility
+  Stout *       Soak             of the Ox         Endurance
+  Sharp-Eyed    Perception       of the Fox        Wits
+  Thief's       Lockpicking      of the Oak        Resolve
+  * In practice weapons only: armour and shields already guard by their kind.
+
+WEAPONS ONLY (8)                                          One piece    Most
+----------------
+  Deadly          more critical hits                      4 to 10%     20%
+  Cruel           more damage                             4 to 12%     20%
+  Balanced        better to hit                           2 to 6%      10%
+  Piercing        gets past a foe's armour                6 to 18%     25%
+  Jagged          chance a blow leaves it bleeding        8 to 18%     30%
+  of Embers       chance a blow sets it burning           8 to 18%     30%
+  of the Ram      chance a blow staggers it               4 to 9%      15%
+  of the Leech    heals you part of the damage you do     2 to 5%      8%
+
+ARMOUR AND SHIELDS ONLY (12)
+----------------------------
+  Warded          chance a critical against you is plain  10 to 25%    50%
+  Barbed          returns part of each blow you take      5 to 13%     20%
+  Steadfast       chance to shake off a foe's skill       8 to 20%     40%
+  of Mending      health comes back faster                10 to 25%    50%
+  of the Well     spirit comes back faster                10 to 25%    50%
+  Scholar's       Lore
+  Merchant's      Haggling
+  Surefooted      Athletics
+  Tracker's       Tracking
+  Mender's        First Aid
+  Tinker's        Disarm
+  of Stillness    Meditation
 
 
 RARITY WORD
 -----------
   Fabled        legendary pieces only (the top 4 in 100 drops)
+
+Items already owned keep the names and abilities they have. The new ones appear on new drops
+once this version is published.

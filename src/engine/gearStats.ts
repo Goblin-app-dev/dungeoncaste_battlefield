@@ -4,7 +4,7 @@
  */
 import { asKnown, loreOf } from './lore';
 import { SKILL_LABELS, TRAINABLE, addItem, skillRating, spareQty } from '../models/character';
-import { gearEvasion, gearSoak, heldShield } from '../models/gear';
+import { gearEvasion, gearSoak, heldShield, gearPower } from '../models/gear';
 import { equipItem, unequipSlot } from '../models/progression';
 import type { Character, EquipSlot, GameState, ItemDefinition, World } from '../models/types';
 import { playerAttackBonus, playerDamage, playerDefence } from './combat';
@@ -42,7 +42,7 @@ export function combatNumbers(world: World, state: GameState): CombatNumbers {
     average: tenth(((weapon[0] + weapon[1]) / 2) * (1 + bonus / 100)),
     bonus,
     toHit: playerAttackBonus(world, state),
-    critical: insight(world, state),
+    critical: insight(world, state) + gearPower(world, state.character, 'critical'),
     soak: tenth((1 - harmTimes(world, state)) * 100),
     gearSoak: tenth(gearSoak(world, state.character)),
     evasion: tenth(playerDefence(world, state)),

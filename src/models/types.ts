@@ -155,7 +155,13 @@ export type ShieldSize = 'small' | 'medium' | 'large';
 export type RangeType = 'melee' | 'reach' | 'missile';
 
 /** One extra a piece of gear carries, and the word it lends the name. */
+/** What only made gear does: the first seven on a weapon, the rest on armour and shields. */
+export type PowerId =
+  | 'critical' | 'damage' | 'accuracy' | 'pierce' | 'bleed' | 'burn' | 'stagger' | 'leech'
+  | 'critward' | 'thorns' | 'resist' | 'mending' | 'spirit';
+
 export interface ItemTrait {
+  power?: PowerId;
   word?: string;
   stat?: AttributeId;
   skill?: SkillId;
@@ -195,6 +201,8 @@ export interface ItemDefinition {
   soak?: number;
   /** Percent off every foe's chance to hit you. */
   evasion?: number;
+  /** Percentages, each for one power, while worn. */
+  powers?: Partial<Record<PowerId, number>>;
   /** Points added to stats while worn. */
   stats?: Partial<Record<AttributeId, number>>;
   /** Marks a key that opens specific objects. */

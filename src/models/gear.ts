@@ -1,5 +1,5 @@
 import { casteSuit } from './caste';
-import type { ArmourKind, AttributeId, Character, EquipSlot, ItemDefinition, MobRank, ShieldSize, SkillId, World } from './types';
+import type { ArmourKind, AttributeId, Character, EquipSlot, ItemDefinition, MobRank, ShieldSize, SkillId, World, PowerId } from './types';
 
 /**
  * What equipment is worth, in a fight and in the shops. Every rule about gear is here, so an
@@ -207,6 +207,16 @@ export function mendShield(character: Character): boolean {
 
 export function gearSoak(world: World, character: Character): number {
   return Math.min(GEAR_MOST.soak, total(world, character, (item) => guards(item).soak));
+}
+
+/** The most all worn gear can give of each power, whatever is piled on. */
+export const POWER_MOST: Record<PowerId, number> = {
+  critical: 20, damage: 20, accuracy: 10, pierce: 25, bleed: 30, burn: 30, stagger: 15, leech: 8,
+  critward: 50, thorns: 20, resist: 40, mending: 50, spirit: 50,
+};
+
+export function gearPower(world: World, character: Character, power: PowerId): number {
+  return Math.min(POWER_MOST[power], total(world, character, (item) => item.powers?.[power]));
 }
 
 export function gearEvasion(world: World, character: Character): number {

@@ -1,4 +1,5 @@
 import { ACTIVE_SKILLS, ROYAL_KITS, isHeart, type ActiveSkill, type Aspect, type FoeTag } from '../data/skills';
+import { gearPower } from '../models/gear';
 import { suitTotal } from '../models/cards';
 import { lockedCards } from '../models/royals';
 import { attributeValue } from '../models/character';
@@ -204,6 +205,7 @@ export function damageBonus(world: World, state: GameState, mob: MobState, skill
   const better = skill?.better?.when.some((tag) => hasTag(state, mob, tag)) ? skill.better.times : 1;
   return (
     strength(world, state) +
+    gearPower(world, state.character, 'damage') +
     (state.fight?.vengeance ?? 0) * each +
     open.length * STATE.open +
     Math.max(0, stacksOf(state, mob, 'sunder') - 1) * STATE.sunderExtra +
@@ -216,6 +218,7 @@ export function extraCritical(world: World, state: GameState, mob: MobState, ski
   const open = hasTag(state, mob, 'sunder') || hasTag(state, mob, 'marked');
   return (
     insight(world, state) +
+    gearPower(world, state.character, 'critical') +
     (open && hasRoyal(state, 'king of diamonds') ? 15 : 0) +
     (skill?.crit && hasTag(state, mob, skill.crit.when) ? skill.crit.percent : 0)
   );
