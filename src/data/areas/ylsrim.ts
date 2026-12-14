@@ -1,21 +1,21 @@
 import type { Area } from '../../models/types';
 
-/** Ylsrim. */
+/** The caravan town and its sand-pit, as the Area 09 design document lays them out. */
 export const ylsrim: Area = {
   "title": "Ylsrim",
   "terrain": "desert",
-  "way": "from the crossroads on the plains",
   "levels": [
     7,
     10
   ],
-  "level": 7,
+  "way": "from the crossroads on the plains",
+  "level": 8,
   "rooms": [
     {
       "id": "ylsrim-bazaar",
-      "name": "The central bazaar of Ylsrim",
-      "description": "Stalls and shaded awnings crowd the central bazaar of Ylsrim, where desert traders haggle over woven cloth and spiced goods. Behind you, the caravan track leads out toward the pale green edge of the Midgaard plains. Kaliid Road crosses just north of you, the armory and weaponry open on either side, and the bazaar continues south.",
-      "lookText": "Stalls and shaded awnings crowd the central bazaar of Ylsrim, where desert traders haggle over woven cloth and spiced goods.",
+      "name": "The Central Bazaar",
+      "description": "A broad plaza shaded by weathered saffron canvas awnings, anchored by a deep oasis cistern. Caravan merchants rest beasts of burden near the stone basin.",
+      "lookText": "A broad plaza shaded by weathered saffron canvas awnings, anchored by a deep oasis cistern.",
       "ambience": "Voices, clinking brass, and warm wind off the dunes fill the square.",
       "keywords": [
         "the",
@@ -23,9 +23,20 @@ export const ylsrim: Area = {
         "bazaar",
         "ylsrim"
       ],
-      "objects": [],
+      "objects": [
+        "oasis-well"
+      ],
       "mobs": [],
       "exits": [
+        {
+          "to": "plains-cross",
+          "label": "out",
+          "keywords": [
+            "out",
+            "back"
+          ],
+          "description": "The sun-baked caravan track runs back out to the crossroads on the plains."
+        },
         {
           "to": "ylsrim-kaliid4",
           "label": "north",
@@ -43,14 +54,6 @@ export const ylsrim: Area = {
           "description": "The way leads south."
         },
         {
-          "to": "ylsrim-armory",
-          "label": "armory",
-          "keywords": [
-            "armory"
-          ],
-          "description": "Enter the armory."
-        },
-        {
           "to": "ylsrim-weaponry",
           "label": "weaponry",
           "keywords": [
@@ -59,13 +62,12 @@ export const ylsrim: Area = {
           "description": "Enter the weaponry."
         },
         {
-          "to": "plains-cross",
-          "label": "out",
+          "to": "ylsrim-armory",
+          "label": "armory",
           "keywords": [
-            "out",
-            "back"
+            "armory"
           ],
-          "description": "The sun-baked caravan track runs back out to the crossroads on the plains."
+          "description": "Enter the armory."
         }
       ],
       "map": {
@@ -74,64 +76,10 @@ export const ylsrim: Area = {
       }
     },
     {
-      "id": "ylsrim-kaliid4",
-      "name": "Kaliid Road north of the bazaar",
-      "description": "Kaliid Road stretches as far as you can see east and west across Ylsrim. South, Kaliid opens up into the central bazaar where vendors sell goods day and night. on the opposite side of the road is the entrance to the local adventurers' hall. A dusty doorway leads north.",
-      "lookText": "Kaliid Road stretches as far as you can see east and west across Ylsrim.",
-      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
-      "keywords": [
-        "kaliid",
-        "road",
-        "north",
-        "the",
-        "bazaar"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "ylsrim-kaliid3",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "The way leads east."
-        },
-        {
-          "to": "ylsrim-bazaar",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "The way leads south."
-        },
-        {
-          "to": "ylsrim-kaliid5",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "The way leads west."
-        },
-        {
-          "to": "ylsrim-adv-hall",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "The way leads north."
-        }
-      ],
-      "map": {
-        "x": 64,
-        "y": 9
-      }
-    },
-    {
       "id": "ylsrim-s-bazaar",
-      "name": "The south end of the Ylsrim Bazaar",
-      "description": "Along this end of the Ylsrim Bazaar stands a restaurant and a pub. The central area of the Bazaar is just north of here.",
-      "lookText": "Along this end of the Ylsrim Bazaar stands a restaurant and a pub.",
+      "name": "The South Bazaar",
+      "description": "An open-air dining patio filled with rough-hewn date-palm tables, scented with cumin, mutton fat, and fermented goat milk.",
+      "lookText": "An open-air dining patio filled with rough-hewn date-palm tables, scented with cumin, mutton fat, and fermented goat milk.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -161,9 +109,9 @@ export const ylsrim: Area = {
     },
     {
       "id": "ylsrim-armory",
-      "name": "The Ylsrim armory",
-      "description": "the Ylsrim armory. The air is quiet here, carrying the faint chill of the surrounding passage. A dusty doorway leads west.",
-      "lookText": "the Ylsrim armory.",
+      "name": "The Ylsrim Armory",
+      "description": "A sandstone depot fronted by heavy bronze grates. Leather gambesons and bronze-plated cuirasses hang along sturdy wooden racks near bundles of desert equipment.",
+      "lookText": "A sandstone depot fronted by heavy bronze grates. Leather gambesons and bronze-plated cuirasses hang along sturdy wooden racks near bundles of desert equipment.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -191,9 +139,9 @@ export const ylsrim: Area = {
     },
     {
       "id": "ylsrim-weaponry",
-      "name": "The Ylsrim weaponry",
-      "description": "the Ylsrim weaponry. The air is quiet here, carrying the faint chill of the surrounding passage. A dusty doorway leads east.",
-      "lookText": "the Ylsrim weaponry.",
+      "name": "The Ylsrim Weaponry",
+      "description": "A forge-room cooled by drafting vents. Scimitars, weighted maces, and recurve bows line the limestone walls, freshly oiled against desert grit.",
+      "lookText": "A forge-room cooled by drafting vents. Scimitars, weighted maces, and recurve bows line the limestone walls, freshly oiled against desert grit.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -220,10 +168,64 @@ export const ylsrim: Area = {
       }
     },
     {
+      "id": "ylsrim-kaliid4",
+      "name": "Kaliid Road North of the Bazaar",
+      "description": "The primary thoroughfare of Ylsrim, paved with dry sandstone blocks worn smooth by desert boots and pack dromedaries.",
+      "lookText": "The primary thoroughfare of Ylsrim, paved with dry sandstone blocks worn smooth by desert boots and pack dromedaries.",
+      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
+      "keywords": [
+        "kaliid",
+        "road",
+        "north",
+        "the",
+        "bazaar"
+      ],
+      "objects": [],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "ylsrim-adv-hall",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north."
+        },
+        {
+          "to": "ylsrim-bazaar",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south."
+        },
+        {
+          "to": "ylsrim-kaliid3",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The way leads east."
+        },
+        {
+          "to": "ylsrim-kaliid5",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west."
+        }
+      ],
+      "map": {
+        "x": 64,
+        "y": 9
+      }
+    },
+    {
       "id": "ylsrim-kaliid3",
       "name": "Kaliid Road by the Church",
-      "description": "Kaliid Road runs through the desert town of Ylsrim, growing sandier where the dunes swallow its far end. On the northern side of the road stands a door belonging to the local church, and the road continues west. Next to the door sits a huge button.",
-      "lookText": "Kaliid Road runs through the desert town of Ylsrim, growing sandier where the dunes swallow its far end.",
+      "description": "Fine desert grit accumulates against the southern building foundations along the stone masonry outside the heavy cedar doors of the church.",
+      "lookText": "Fine desert grit accumulates against the southern building foundations along the stone masonry outside the heavy cedar doors of the church.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "kaliid",
@@ -257,10 +259,106 @@ export const ylsrim: Area = {
       }
     },
     {
+      "id": "ylsrim-church",
+      "name": "Ylsrim Church",
+      "description": "A cool, vaulted stone hall lit by beeswax tapers. The scent of bitter myrrh hangs over simple stone benches facing an altar of polished desert basalt. Beneath the solid flagstones, a subtle, low electrical hum faintly vibrates underfoot.",
+      "lookText": "A cool, vaulted stone hall lit by beeswax tapers. The scent of bitter myrrh hangs over simple stone benches facing an altar of polished desert basalt. Beneath the solid flagstones, a subtle, low electrical hum faintly vibrates underfoot.",
+      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
+      "keywords": [
+        "ylsrim",
+        "church"
+      ],
+      "objects": [],
+      "mobs": [
+        "ylsrim-priest"
+      ],
+      "exits": [
+        {
+          "to": "ylsrim-kaliid3",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south."
+        }
+      ],
+      "map": {
+        "x": 65,
+        "y": 8
+      }
+    },
+    {
+      "id": "ylsrim-adv-hall",
+      "name": "The Adventurers' Hall",
+      "description": "A wide circular administrative rotunda displaying municipal postings, regional bounties, and caravan safety declarations.",
+      "lookText": "A wide circular administrative rotunda displaying municipal postings, regional bounties, and caravan safety declarations.",
+      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
+      "keywords": [
+        "the",
+        "adventurer",
+        "hall"
+      ],
+      "objects": [],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "ylsrim-kaliid4",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south."
+        },
+        {
+          "to": "ylsrim-tower",
+          "label": "up",
+          "keywords": [
+            "up"
+          ],
+          "description": "The way leads up.",
+          "easy": true
+        }
+      ],
+      "map": {
+        "x": 64,
+        "y": 8
+      }
+    },
+    {
+      "id": "ylsrim-tower",
+      "name": "Ylsrim Tower",
+      "description": "A fortified observation platform exposed to the desert wind, looking out across the scrub toward the distant plains. In the center rests the Tower Stargate Astrolabe (ylsrim-tower-stargate), a bronze and slate navigational wheel.",
+      "lookText": "A fortified observation platform exposed to the desert wind, looking out across the scrub toward the distant plains. In the center rests the Tower Stargate Astrolabe (ylsrim-tower-stargate), a bronze and slate navigational wheel.",
+      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
+      "keywords": [
+        "ylsrim",
+        "tower"
+      ],
+      "objects": [
+        "ylsrim-tower-stargate"
+      ],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "ylsrim-adv-hall",
+          "label": "down",
+          "keywords": [
+            "down"
+          ],
+          "description": "The way leads down.",
+          "easy": true
+        }
+      ],
+      "map": {
+        "x": 66,
+        "y": 8
+      }
+    },
+    {
       "id": "ylsrim-kaliid5",
       "name": "Kaliid Road near the Fighters' Hall",
-      "description": "Kaliid Road stretches as far as you can see east and west across Ylsrim. Along the north side of this stretch of road sits the local Fighters' Hall. Immediately inside the entrance you notice a recruitment area where novice seekers of fortune decide to make their ways as fighters.",
-      "lookText": "Kaliid Road stretches as far as you can see east and west across Ylsrim.",
+      "description": "The road widens beneath dried-palm banners. The thud of wooden practice staves and rhythmic combat shouting drift over the northern parapet.",
+      "lookText": "The road widens beneath dried-palm banners. The thud of wooden practice staves and rhythmic combat shouting drift over the northern parapet.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "kaliid",
@@ -304,59 +402,79 @@ export const ylsrim: Area = {
       }
     },
     {
-      "id": "ylsrim-adv-hall",
-      "name": "The adventurer's hall",
-      "description": "A bulletin board sits in the middle of this circular room where adventurers from all over gather to meet one another. Kaliid Road lies to the south. Stairs lead up to the tower.",
-      "lookText": "A bulletin board sits in the middle of this circular room where adventurers from all over gather to meet one another.",
+      "id": "ylsrim-fighter-hall",
+      "name": "The Hall of Fighters",
+      "description": "A bustling guild facility constructed around limestone pillars. Weapon racks, medicine benches, and sign-in ledgers cover the perimeter.",
+      "lookText": "A bustling guild facility constructed around limestone pillars. Weapon racks, medicine benches, and sign-in ledgers cover the perimeter.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
-        "adventurer",
-        "hall"
+        "hall",
+        "fighters"
       ],
-      "objects": [],
-      "mobs": [],
+      "objects": [
+        "roshd-ledger"
+      ],
+      "mobs": [
+        "ylsrim-roshd"
+      ],
       "exits": [
         {
-          "to": "ylsrim-tower",
-          "label": "up",
-          "keywords": [
-            "up"
-          ],
-          "description": "The way leads up.",
-          "easy": true
-        },
-        {
-          "to": "ylsrim-kaliid4",
+          "to": "ylsrim-kaliid5",
           "label": "south",
           "keywords": [
             "south"
           ],
           "description": "The way leads south."
+        },
+        {
+          "to": "ylsrim-fighter",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north."
+        },
+        {
+          "to": "ylsrim-arena-pit",
+          "label": "down",
+          "keywords": [
+            "down",
+            "sunken sand-pit"
+          ],
+          "easy": true,
+          "description": "The way down leads to the Sunken Sand-Pit."
         }
       ],
       "map": {
-        "x": 64,
+        "x": 63,
         "y": 8
       }
     },
     {
-      "id": "ylsrim-church",
-      "name": "Ylsrim Church",
-      "description": "Dim candles create more than enough light to fill this very humble church of the Dalin religion. Dalites come here to pray, and others come to convert to Dalin. A dusty doorway leads south.",
-      "lookText": "Dim candles create more than enough light to fill this very humble church of the Dalin religion.",
+      "id": "ylsrim-fighter",
+      "name": "The Fighters' Sanctuary",
+      "description": "A quiet dressing and recuperation hall behind the main ring. Gear left hanging on pegs retains pristine durability, shielded from environmental decay.",
+      "lookText": "A quiet dressing and recuperation hall behind the main ring. Gear left hanging on pegs retains pristine durability, shielded from environmental decay.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
-        "ylsrim",
-        "church"
+        "the",
+        "interior",
+        "chamber",
+        "hall",
+        "fighters"
       ],
-      "objects": [],
+      "objects": [
+        "ylsrim-fighter-cask"
+      ],
       "mobs": [
-        "ylsrim-priest"
+        "ylsrim-segata",
+        "dojo-disciple",
+        "dojo-disciple~2"
       ],
       "exits": [
         {
-          "to": "ylsrim-kaliid3",
+          "to": "ylsrim-fighter-hall",
           "label": "south",
           "keywords": [
             "south"
@@ -365,15 +483,63 @@ export const ylsrim: Area = {
         }
       ],
       "map": {
-        "x": 65,
-        "y": 8
+        "x": 63,
+        "y": 7
+      }
+    },
+    {
+      "id": "ylsrim-arena-pit",
+      "name": "The Sunken Sand-Pit",
+      "description": "A circular pit sunk seven feet into the native bedrock, covered with fine crimson sand to absorb spilled blood. A steady, faint electrical hum resonates through the bedrock floor. Tiered stone balconies ring the pit above.",
+      "lookText": "A circular pit sunk seven feet into the native bedrock, covered with fine crimson sand to absorb spilled blood. A steady, faint electrical hum resonates through the bedrock floor. Tiered stone balconies ring the pit above.",
+      "keywords": [
+        "sunken sand-pit"
+      ],
+      "objects": [
+        "crimson-sand"
+      ],
+      "mobs": [
+        "kael",
+        "desert-cutthroat",
+        "desert-cutthroat~2",
+        "bramm",
+        "pit-pikeman",
+        "pit-pikeman~2",
+        "zahara",
+        "kiln-guard",
+        "kiln-guard~2"
+      ],
+      "exits": [
+        {
+          "to": "ylsrim-fighter-hall",
+          "label": "up",
+          "keywords": [
+            "up",
+            "hall of fighters"
+          ],
+          "easy": true,
+          "description": "The way up leads to the Hall of Fighters."
+        },
+        {
+          "to": "ylsrim-pit-tunnel",
+          "label": "west",
+          "keywords": [
+            "west",
+            "gladiator tunnel"
+          ],
+          "description": "The way west leads to the Gladiator Tunnel."
+        }
+      ],
+      "map": {
+        "x": 66,
+        "y": 9
       }
     },
     {
       "id": "ylsrim-kaliid6",
-      "name": "Kaliid Road south of the bank",
-      "description": "Kaliid Road stretches east and west across Ylsrim. Across the street rises the distinctive adobe wall of the Bank of Ylsrim, and the road continues in both directions.",
-      "lookText": "Kaliid Road stretches east and west across Ylsrim.",
+      "name": "Kaliid Road South of the Bank",
+      "description": "Flanked by the heavy, reinforced mud-brick walls of the civic vault. Dust devils curl along the curb.",
+      "lookText": "Flanked by the heavy, reinforced mud-brick walls of the civic vault. Dust devils curl along the curb.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "kaliid",
@@ -382,7 +548,9 @@ export const ylsrim: Area = {
         "the",
         "bank"
       ],
-      "objects": [],
+      "objects": [
+        "courier-box"
+      ],
       "mobs": [],
       "exits": [
         {
@@ -408,78 +576,10 @@ export const ylsrim: Area = {
       }
     },
     {
-      "id": "ylsrim-fighter-hall",
-      "name": "The Hall of Fighters",
-      "description": "The Great Hall of Fighters was constructed many ages ago to act as a meeting place for all the fighters who come through Ylsrim. In addition, it serves as a place to recruit new fighters into the fold. A magnificent oak door stands north. A dusty doorway leads south.",
-      "lookText": "The Great Hall of Fighters was constructed many ages ago to act as a meeting place for all the fighters who come through Ylsrim.",
-      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
-      "keywords": [
-        "the",
-        "hall",
-        "fighters"
-      ],
-      "objects": [],
-      "mobs": [
-        "ylsrim-roshd"
-      ],
-      "exits": [
-        {
-          "to": "ylsrim-fighter",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "The way leads north."
-        },
-        {
-          "to": "ylsrim-kaliid5",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "The way leads south."
-        }
-      ],
-      "map": {
-        "x": 63,
-        "y": 8
-      }
-    },
-    {
-      "id": "ylsrim-tower",
-      "name": "Ylsrim Tower",
-      "description": "From the high adobe tower you can look out over Kaliid Road, the bustling bazaar, and the pale plains far beyond the town. A tight spiral staircase winds down into the adventurer’s hall.",
-      "lookText": "From the high adobe tower you can look out over Kaliid Road, the bustling bazaar, and the pale plains far beyond the town.",
-      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
-      "keywords": [
-        "ylsrim",
-        "tower"
-      ],
-      "objects": [
-        "ylsrim-tower-stargate"
-      ],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "ylsrim-adv-hall",
-          "label": "down",
-          "keywords": [
-            "down"
-          ],
-          "description": "The way leads down.",
-          "easy": true
-        }
-      ],
-      "map": {
-        "x": 66,
-        "y": 8
-      }
-    },
-    {
       "id": "ylsrim-kaliid7",
-      "name": "The western edge of Ylsrim",
-      "description": "Kaliid Road comes to its western end here as Ylsrim disappears into the desert. Not too far east of here you see where the local bank rests.",
-      "lookText": "Kaliid Road comes to its western end here as Ylsrim disappears into the desert.",
+      "name": "The Western Edge of Ylsrim",
+      "description": "The cobblestone breaks down into packed caliche and drifting sand. The western mud-brick wall is partially collapsed, exposing the open wilderness.",
+      "lookText": "The cobblestone breaks down into packed caliche and drifting sand. The western mud-brick wall is partially collapsed, exposing the open wilderness.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -513,44 +613,10 @@ export const ylsrim: Area = {
       }
     },
     {
-      "id": "ylsrim-fighter",
-      "name": "The interior chamber of the Hall of Fighters",
-      "description": "Fighters gather here to drink, boast, and train. They also leave helpful weapons and items here for each other, because they know this is a sanctuary from the loss of objects when the world renews itself. A dusty doorway leads south.",
-      "lookText": "Fighters gather here to drink, boast, and train.",
-      "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
-      "keywords": [
-        "the",
-        "interior",
-        "chamber",
-        "hall",
-        "fighters"
-      ],
-      "objects": [
-        "ylsrim-fighter-cask"
-      ],
-      "mobs": [
-        "ylsrim-segata"
-      ],
-      "exits": [
-        {
-          "to": "ylsrim-fighter-hall",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "The way leads south."
-        }
-      ],
-      "map": {
-        "x": 63,
-        "y": 7
-      }
-    },
-    {
       "id": "ylsrim-sand-room",
-      "name": "A sandy desert outside of Ylsrim",
-      "description": "a sandy desert outside of Ylsrim. The air is quiet here, carrying the faint chill of the surrounding passage. Sun-baked passages open east and down.",
-      "lookText": "a sandy desert outside of Ylsrim.",
+      "name": "A Sandy Desert Outside Ylsrim",
+      "description": "Rolling, windswept dunes stretching beneath the blinding sun. Footprints wash away quickly in the moving grit.",
+      "lookText": "Rolling, windswept dunes stretching beneath the blinding sun. Footprints wash away quickly in the moving grit.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "sandy",
@@ -559,7 +625,9 @@ export const ylsrim: Area = {
         "ylsrim"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "sand-viper"
+      ],
       "exits": [
         {
           "to": "ylsrim-kaliid7",
@@ -586,9 +654,9 @@ export const ylsrim: Area = {
     },
     {
       "id": "ylsrim-sand-hole",
-      "name": "A dark hole in the sand",
-      "description": "You are in a very dark, sandy hole in the desert. A dusty doorway leads up.",
-      "lookText": "You are in a very dark, sandy hole in the desert.",
+      "name": "A Dark Hole in the Sand",
+      "description": "A collapsed natural sinkhole that cuts through the surface crust into cool, hollow caliche bedrock. Shaded from the heat.",
+      "lookText": "A collapsed natural sinkhole that cuts through the surface crust into cool, hollow caliche bedrock. Shaded from the heat.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "dark",
@@ -596,8 +664,12 @@ export const ylsrim: Area = {
         "the",
         "sand"
       ],
-      "objects": [],
-      "mobs": [],
+      "objects": [
+        "smuggler-trunk"
+      ],
+      "mobs": [
+        "dune-bandit"
+      ],
       "exits": [
         {
           "to": "ylsrim-sand-room",
@@ -607,15 +679,81 @@ export const ylsrim: Area = {
           ],
           "description": "The way leads up.",
           "easy": true
+        },
+        {
+          "to": "ylsrim-pit-tunnel",
+          "label": "east",
+          "keywords": [
+            "east",
+            "gladiator tunnel"
+          ],
+          "description": "The way east leads to the Gladiator Tunnel."
         }
       ],
       "map": {
         "x": 66,
         "y": 9
       }
+    },
+    {
+      "id": "ylsrim-pit-tunnel",
+      "name": "The Gladiator Tunnel",
+      "description": "A low, vaulted subterranean passage reinforced with rough-hewn tamarisk timbers. Runs beneath the foundation of Kaliid Road, serving as a staging chute directly into the sunken arena.",
+      "lookText": "A low, vaulted subterranean passage reinforced with rough-hewn tamarisk timbers. Runs beneath the foundation of Kaliid Road, serving as a staging chute directly into the sunken arena.",
+      "keywords": [
+        "gladiator tunnel"
+      ],
+      "objects": [
+        "tamarisk-timbers"
+      ],
+      "mobs": [
+        "dune-bandit~2"
+      ],
+      "exits": [
+        {
+          "to": "ylsrim-sand-hole",
+          "label": "west",
+          "keywords": [
+            "west",
+            "dark hole in the sand"
+          ],
+          "description": "The way west leads to a Dark Hole in the Sand."
+        },
+        {
+          "to": "ylsrim-arena-pit",
+          "label": "east",
+          "keywords": [
+            "east",
+            "sunken sand-pit"
+          ],
+          "description": "The way east leads to the Sunken Sand-Pit."
+        }
+      ],
+      "map": {
+        "x": 67,
+        "y": 9
+      }
     }
   ],
   "objects": [
+    {
+      "id": "oasis-well",
+      "name": "Oasis Well",
+      "shortName": "well",
+      "description": "A deep stone cistern under saffron awnings. A good place to rest.",
+      "keywords": [
+        "well",
+        "cistern",
+        "basin",
+        "water"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "restful": 2
+    },
     {
       "id": "ylsrim-tower-stargate",
       "name": "Stargate",
@@ -629,6 +767,23 @@ export const ylsrim: Area = {
         "take"
       ],
       "itemId": "ylsrim-stargate"
+    },
+    {
+      "id": "roshd-ledger",
+      "name": "Sign-in Ledger",
+      "shortName": "ledger",
+      "description": "Names, weights and bouts. A yellowed newspaper clipping dated March 1961, all sports scores, is folded inside.",
+      "keywords": [
+        "ledger",
+        "slate",
+        "clipping",
+        "newspaper"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true
     },
     {
       "id": "ylsrim-fighter-cask",
@@ -648,6 +803,93 @@ export const ylsrim: Area = {
         "open": false
       },
       "itemId": "ylsrim-cask"
+    },
+    {
+      "id": "crimson-sand",
+      "name": "Crimson Sand",
+      "shortName": "sand",
+      "description": "Fine red sand over bedrock that hums. Balconies of shouting spectators look down.",
+      "keywords": [
+        "sand",
+        "balconies",
+        "floor"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true
+    },
+    {
+      "id": "courier-box",
+      "name": "Courier Box",
+      "shortName": "box",
+      "description": "An iron-banded courier box set into the alley wall.",
+      "keywords": [
+        "box",
+        "courier"
+      ],
+      "actions": [
+        "examine",
+        "open",
+        "close"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "state": {
+        "open": false
+      },
+      "contents": [
+        "twin-draught"
+      ]
+    },
+    {
+      "id": "smuggler-trunk",
+      "name": "Smuggler's Trunk",
+      "shortName": "trunk",
+      "description": "A trunk tucked behind a rock overhang.",
+      "keywords": [
+        "trunk",
+        "smuggler's"
+      ],
+      "actions": [
+        "examine",
+        "open",
+        "close",
+        "pick_lock",
+        "unlock",
+        "attack"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "state": {
+        "locked": true,
+        "open": false,
+        "hp": 16
+      },
+      "hp": 16,
+      "difficulty": "average",
+      "breakDifficulty": "average",
+      "contents": [
+        "silver-purse",
+        "good-draught"
+      ]
+    },
+    {
+      "id": "tamarisk-timbers",
+      "name": "Tamarisk Timbers",
+      "shortName": "timbers",
+      "description": "Rough-hewn props holding up the road overhead.",
+      "keywords": [
+        "timbers",
+        "props",
+        "tunnel"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true
     }
   ]
 };

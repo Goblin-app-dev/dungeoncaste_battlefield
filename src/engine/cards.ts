@@ -20,7 +20,7 @@ export const ACHIEVEMENT_CHANCE = 10;
 export const CARDS_FOUND = 'cards-found';
 
 /** Percent chance that a kill leaves a card (pip or royal). */
-export const CARD_DROP: Record<MobRank, number> = { training: 0, normal: 1, 'mini-boss': 12, boss: 100 };
+export const CARD_DROP: Record<MobRank, number> = { training: 0, normal: 1, 'mini-boss': 30, boss: 100 };
 
 /** Worked out from the kill count, so it never shifts the draws fights use. */
 export function dropsCard(state: GameState, rank: MobRank): boolean {
@@ -36,8 +36,8 @@ const ROYAL_CHANCE = 10;
 export const ROYAL_CHANCE_BY_RANK: Record<MobRank, number> = {
   training: 2,
   normal: 10,
-  'mini-boss': 45,
-  boss: 80,
+  'mini-boss': 50,
+  boss: 40,
 };
 
 /** How many achievements have triggered at the level the player is on. */

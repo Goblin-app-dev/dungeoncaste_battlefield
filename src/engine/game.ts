@@ -1,3 +1,5 @@
+import { quests } from '../data/quests';
+import { ALTARS, claimQuests, questLog } from './quests';
 import { lockedCards, unlocksLeft } from '../models/royals';
 import {
   EQUIP_SLOTS,
@@ -54,6 +56,8 @@ import { markTried, sweepObject } from './search';
 import { listGear, purse, shopsHere, trade } from './shop';
 import { talk } from './talk';
 import { runWord } from './commands';
+
+const wanted = new Set(quests.flatMap((quest) => quest.stages.flatMap((stage) => stage.seen ?? [])));
 
 export interface Game {
   world: World;
@@ -437,6 +441,16 @@ function takeTurn(game: Game, typed: string): TurnResult {
     return since(state, before);
   }
 
+  if (parsed.kind === 'quests') {
+    if (parsed.claim && ALTARS.includes(state.locationId)) {
+      const paid = claimQuests(game.world, state);
+      for (const line of paid.length ? paid : ['The altar has nothing waiting for you.']) sayAsGuide(state, line);
+    } else {
+      for (const line of questLog(state)) sayAsGuide(state, line);
+      if (parsed.claim) sayAsGuide(state, 'Quest rewards are claimed at the temple altar.');
+    }
+    return since(state, before);
+  }
   if (parsed.kind === 'guide') {
     for (const line of guide(game.world, state, parsed.setting)) sayAsGuide(state, line);
     return since(state, before);
@@ -543,7 +557,11 @@ function takeTurn(game: Game, typed: string): TurnResult {
   if (!inCombat(game.world, state)) settleSpirit(state);
   countKills(game, foes, level);
   if (execution.ok && request.action.id === 'take') recoverCorpse(state, named);
-  if (request.action.id === 'offer' && execution.tier === 'success') tally(state, 'offered');
+  if (request.action.id === 'offer' && execution.tier === 'success') {
+    tally(state, 'offered');
+    for (const line of claimQuests(game.world, state)) sayAsGuide(state, line);
+  }
+  if (request.action.id === 'examine' && execution.ok && named && wanted.has(named.id)) tally(state, `seen:${named.id}`);
   claimFirsts(game.world, state, done, game.records);
   settleCards(game.world, state);
   tickWorld(game.world, state);

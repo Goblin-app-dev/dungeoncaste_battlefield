@@ -90,8 +90,8 @@ describe('storage adapters', () => {
     const game = playedGame();
     await saveGame(adapter, game.world, game.state);
 
-    const loaded = await loadGame(adapter, world);
-    const resumed = { world, state: loaded!.state };
+    const loaded = await loadGame(adapter, game.world);
+    const resumed = { world: game.world, state: loaded!.state };
     const turn = playTurn(resumed, 'look');
     expect(turn.execution?.ok).toBe(true);
     expect(turn.entries.some((entry) => entry.text.includes('Chest, armor, hearth'))).toBe(true);

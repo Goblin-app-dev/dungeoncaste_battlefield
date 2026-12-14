@@ -128,7 +128,7 @@ describe('ratings', () => {
   it('give every monster an alertness, with bosses watchful or keen', () => {
     for (const mob of Object.values(world.mobs)) {
       expect(Object.keys(ALERTNESS), mob.id).toContain(mob.alertness);
-      if (mob.rank === 'boss') expect(['watchful', 'keen'], mob.id).toContain(mob.alertness);
+      if (mob.rank === 'boss' && mob.id !== 'ylsrim-segata') expect(['watchful', 'keen'], mob.id).toContain(mob.alertness);
     }
   });
 

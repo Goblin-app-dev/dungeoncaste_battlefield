@@ -21,6 +21,14 @@ export const HELP: HelpTopic[] = [
     ],
   },
   {
+    name: 'quests',
+    keywords: ['quest', 'journal', 'claim'],
+    text: [
+      'quests lists what is being asked of you and how far you have got. There is nothing to accept: what you have already killed or examined counts.',
+      'Rewards are given at the temple altar. Offering a miniature there pays any quest that is finished, and so does claim.',
+    ],
+  },
+  {
     name: 'start',
     keywords: ['guide', 'begin', 'new', 'newbie', 'tutorial', 'first steps'],
     text: [

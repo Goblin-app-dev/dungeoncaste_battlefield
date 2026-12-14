@@ -216,6 +216,7 @@ const sources: MobSource[] = [
     roomText: 'The Null-Sweeper vinegaroon holds the middle of the vault.',
     level: 1,
     rank: 'training',
+    prize: 'mini-boss',
     type: 'beast',
     hostility: 'peaceful',
     alertness: 'ordinary',
@@ -244,6 +245,7 @@ const sources: MobSource[] = [
     skills: ['Rusted Cleave'],
     deathText: 'The skeleton comes apart and the bones settle into the grass.',
     loot: ['rusty-blade'],
+    twins: 4,
   },
   {
     id: 'zombie',
@@ -263,6 +265,7 @@ const sources: MobSource[] = [
     alertness: 'dull',
     deathText: 'The zombie folds up and does not get back down.',
     loot: ['gravedigger-gloves', 'grave-mould'],
+    twins: 5,
   },
   {
     id: 'ghoul',
@@ -542,7 +545,7 @@ const sources: MobSource[] = [
     alertness: 'keen',
     attributes: { might: 5, precision: 9, agility: 12, endurance: 4, wits: 7, resolve: 5 },
     skills: ['Strike'],
-    twins: 1,
+    twins: 4,
     deathText: 'The scout falls, still holding its place with one finger.',
     loot: ['goblin-hood'],
   },
@@ -562,7 +565,7 @@ const sources: MobSource[] = [
     skills: ['Black Arrow'],
     hostility: 'hostile',
     alertness: 'ordinary',
-    twins: 1,
+    twins: 6,
     deathText: 'The bow goes off as it falls, and somewhere a tree says thud.',
     loot: ['goblin-bow'],
   },
@@ -583,6 +586,7 @@ const sources: MobSource[] = [
     hostility: 'hostile',
     alertness: 'ordinary',
     deathText: 'The drummer stops. The drum takes a little longer.',
+    twins: 1,
   },
   {
     id: 'plains-worg',
@@ -600,7 +604,7 @@ const sources: MobSource[] = [
     skills: ['Worrying Bite', 'Savage Bite'],
     hostility: 'hostile',
     alertness: 'watchful',
-    twins: 1,
+    twins: 4,
     deathText: 'The worg snaps at the air, and then the air wins.',
     loot: ['worg-collar'],
   },
@@ -622,6 +626,7 @@ const sources: MobSource[] = [
     alertness: 'ordinary',
     deathText: 'The lieutenant falls at attention.',
     loot: ['lieutenants-cuirass'],
+    twins: 1,
   },
   {
     id: 'jagged-wyvern',
@@ -652,7 +657,7 @@ const sources: MobSource[] = [
       'The man is obviously an outlaw, and has no qualms about slashing you into little bits. The horse has no qualms either, and no head. His mantle hangs straight down whichever way he rides. He raises his brimmed helm, and there is only more dark under it.',
     roomText: 'A dark horseman is here, quite still, on his black steed.',
     level: 8,
-    rank: 'normal',
+    rank: 'mini-boss',
     type: 'horror',
     attributes: { might: 11, precision: 12, agility: 8, endurance: 7, wits: 7, resolve: 6 },
     skills: ['Riding Cut'],
@@ -717,7 +722,7 @@ const sources: MobSource[] = [
     alertness: 'ordinary',
     attributes: { might: 6, precision: 12, agility: 15, endurance: 5, wits: 6, resolve: 4 },
     skills: ['Venomous Strike'],
-    twins: 1,
+    twins: 2,
     deathText: 'The snake ties itself in a knot and does not undo it.',
     loot: ['snakeskin-wrap'],
   },
@@ -926,7 +931,7 @@ const sources: MobSource[] = [
       'He wears a wreath of oak leaves to show he is a leader, and carries a heavy cudgel to show he is a warrior. You wonder how good he is at both. He has put himself between you and the sickroom. "Not them," he says, in your language, and he has plainly practised it. "Not again."',
     roomText: 'The orc chief gets up from an armchair, and goes on getting up.',
     level: 11,
-    rank: 'mini-boss',
+    rank: 'boss',
     type: 'brute',
     attributes: { might: 15, precision: 10, agility: 6, endurance: 12, wits: 7, resolve: 10 },
     skills: ['Rusted Cleave', 'Dead Weight'],
@@ -966,7 +971,7 @@ const sources: MobSource[] = [
       'It sits up on the operating table and undoes the last strap by itself. It has been made out of eleven others, and they do not agree. The stitches are very neat. The number 212 is inked on every part of it, in case of loss.',
     roomText: 'Something numbered 212 swings its legs off the table.',
     level: 12,
-    rank: 'normal',
+    rank: 'mini-boss',
     type: 'horror',
     attributes: { might: 15, precision: 14, agility: 10, endurance: 13, wits: 5, resolve: 6 },
     skills: ['Crushing Legs', 'Frenzy'],
@@ -1623,237 +1628,6 @@ const sources: MobSource[] = [
   },
 
   // Gnome Village.
-  {
-    "id": "gnome-village-1500",
-    "twins": 2,
-    "name": "A gnome child",
-    "shortName": "gnome child",
-    "keywords": [
-      "child",
-      "gnome"
-    ],
-    "description": "The little tyke looks so innocent playing with his boomerang that you just want to pick him up and hug him. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The little tyke looks so innocent playing with his boomerang that you just want to pick him up and hug him. It watches the way closely, alert for intruders.",
-    "roomText": "A gnome child is playing around here.",
-    "level": 5,
-    "rank": "normal",
-    "type": "marksman",
-    "attributes": {
-      "might": 6,
-      "precision": 9,
-      "agility": 14,
-      "endurance": 2,
-      "wits": 5,
-      "resolve": 6
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "A gnome child collapses and moves no more.",
-    "loot": [
-      "gnome-village-1502"
-    ]
-  },
-  {
-    "id": "gnome-village-1501",
-    "twins": 2,
-    "name": "A gnome woman",
-    "shortName": "gnome woman",
-    "keywords": [
-      "woman",
-      "gnome"
-    ],
-    "description": "The woman is short and gnarled, but acts like a woman several times her beauty. She's starting to look pretty attractive to you... Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The woman is short and gnarled, but acts like a woman several times her beauty. She's starting to look pretty attractive to you...",
-    "roomText": "A gnome woman is standing here, trying to look beautiful.",
-    "level": 6,
-    "rank": "normal",
-    "type": "skirmisher",
-    "attributes": {
-      "might": 6,
-      "precision": 11,
-      "agility": 14,
-      "endurance": 2,
-      "wits": 6,
-      "resolve": 6
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "A gnome woman collapses and moves no more.",
-    "loot": []
-  },
-  {
-    "id": "gnome-village-1502",
-    "twins": 2,
-    "name": "A gnome man",
-    "shortName": "gnome man",
-    "keywords": [
-      "man",
-      "gnome"
-    ],
-    "description": "This is a prime example of a gnome. He looks short and weak, but at the same time an intelligent creature who could outsmart you. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "This is a prime example of a gnome. He looks short and weak, but at the same time an intelligent creature who could outsmart you.",
-    "roomText": "A gnome man is walking here, on his way to work.",
-    "level": 6,
-    "rank": "normal",
-    "type": "skirmisher",
-    "attributes": {
-      "might": 6,
-      "precision": 11,
-      "agility": 14,
-      "endurance": 2,
-      "wits": 6,
-      "resolve": 6
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "A gnome man collapses and moves no more.",
-    "loot": [
-      "gnome-village-1503"
-    ]
-  },
-  {
-    "id": "gnome-village-1503",
-    "twins": 2,
-    "name": "A gnome scientist",
-    "shortName": "gnome scientist",
-    "keywords": [
-      "scientist",
-      "gnome"
-    ],
-    "description": "You see a gnome who is lost deep into some invention that he is about to make. His hair is white, but he looks fairly strong. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "You see a gnome who is lost deep into some invention that he is about to make. His hair is white, but he looks fairly strong.",
-    "roomText": "A scientist wanders around deep in thought.",
-    "level": 6,
-    "rank": "normal",
-    "type": "hexer",
-    "attributes": {
-      "might": 6,
-      "precision": 11,
-      "agility": 14,
-      "endurance": 2,
-      "wits": 6,
-      "resolve": 6
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "A gnome scientist collapses and moves no more.",
-    "loot": [
-      "gnome-village-1511",
-      "gnome-village-1514"
-    ]
-  },
-  {
-    "id": "gnome-village-1505",
-    "name": "The chief gnome",
-    "shortName": "chief gnome",
-    "keywords": [
-      "chief",
-      "gnome"
-    ],
-    "description": "The Chief looks like he could whap you hard. He looks not only powerful but wise and resourceful. You better not mess with him.",
-    "shortLook": "The Chief looks like he could whap you hard. He looks not only powerful but wise and resourceful.",
-    "roomText": "A powerful looking gnome stands here wearing ornate clothes.",
-    "level": 8,
-    "rank": "normal",
-    "type": "skirmisher",
-    "attributes": {
-      "might": 7,
-      "precision": 12,
-      "agility": 17,
-      "endurance": 1,
-      "wits": 7,
-      "resolve": 7
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "The chief gnome collapses and moves no more.",
-    "loot": [
-      "gnome-village-1508",
-      "gnome-village-1509",
-      "gnome-village-1510"
-    ]
-  },
-  {
-    "id": "gnome-village-1504",
-    "twins": 1,
-    "name": "A gnome guard",
-    "shortName": "gnome guard",
-    "keywords": [
-      "guard",
-      "gnome"
-    ],
-    "description": "This is a well trained gnome. He might not have a lot of strength but he makes up for it with his weapons skill. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "This is a well trained gnome. He might not have a lot of strength but he makes up for it with his weapons skill.",
-    "roomText": "A gnome guard stands here guarding something.",
-    "level": 7,
-    "rank": "normal",
-    "type": "sentinel",
-    "attributes": {
-      "might": 8,
-      "precision": 5,
-      "agility": 1,
-      "endurance": 18,
-      "wits": 5,
-      "resolve": 11
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "A gnome guard collapses and moves no more.",
-    "loot": [
-      "gnome-village-1500",
-      "gnome-village-1506",
-      "gnome-village-1507",
-      "gnome-village-1504"
-    ]
-  },
-  {
-    "id": "gnome-village-1508",
-    "name": "A field mouse",
-    "shortName": "field mouse",
-    "keywords": [
-      "mouse",
-      "field"
-    ],
-    "description": "The Mouse is a cute little creature. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The Mouse is a cute little creature. It watches the way closely, alert for intruders.",
-    "roomText": "A small mouse runs across your foot.",
-    "level": 5,
-    "rank": "normal",
-    "type": "beast",
-    "attributes": {
-      "might": 14,
-      "precision": 6,
-      "agility": 5,
-      "endurance": 10,
-      "wits": 1,
-      "resolve": 6
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "A field mouse collapses and moves no more.",
-    "loot": []
-  },
 
   // Ylsrim.
   {
@@ -2027,7 +1801,7 @@ const sources: MobSource[] = [
     "shortLook": "Stocky and strongly built, this legendary master of martial arts helps train fighters to become the very best they can be, so that they may fulfill their duty. Segata Sanshiro specializes in melee (unarmed) combat.",
     "roomText": "Segata Sanshiro is here.",
     "level": 10,
-    "rank": "normal",
+    "rank": "boss",
     "type": "brute",
     "attributes": {
       "might": 19,
@@ -2074,7 +1848,8 @@ const sources: MobSource[] = [
     "hostility": "hostile",
     "alertness": "ordinary",
     "deathText": "The Yeti collapses and moves no more.",
-    "loot": []
+    "loot": [],
+    twins: 1,
   },
   {
     "id": "blizzard-pass-seamas",
@@ -2087,7 +1862,7 @@ const sources: MobSource[] = [
     "shortLook": "Seamas the Leprechaun eyes you cautiously, an evil grin upon his face. It watches the way closely, alert for intruders.",
     "roomText": "Seamas the Leprechaun eyes you cautiously, an evil grin upon his face.",
     "level": 9,
-    "rank": "normal",
+    "rank": "mini-boss",
     "type": "skirmisher",
     "attributes": {
       "might": 7,
@@ -2279,7 +2054,7 @@ const sources: MobSource[] = [
     "shortLook": "You can't tell which kind of elemental it is, maybe it's a bit o' all of them? It watches the way closely, alert for intruders.",
     "roomText": "The elemental guardian of the canyon.",
     "level": 13,
-    "rank": "normal",
+    "rank": "mini-boss",
     "type": "sentinel",
     "attributes": {
       "might": 2,
@@ -2298,7 +2073,8 @@ const sources: MobSource[] = [
     "loot": [
       "elemental-canyon-9211",
       "elemental-canyon-9212"
-    ]
+    ],
+    twins: 1,
   },
   {
     "id": "elemental-canyon-9207",
@@ -2436,7 +2212,7 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9203",
-    "twins": 5,
+    "twins": 7,
     "name": "A tiny elemental",
     "shortName": "tiny elemental",
     "keywords": [
@@ -2755,7 +2531,8 @@ const sources: MobSource[] = [
     "deathText": "A dust cloud collapses and moves no more.",
     "loot": [
       "elemental-canyon-9225"
-    ]
+    ],
+    twins: 1,
   },
   {
     "id": "elemental-canyon-9226",
@@ -2769,7 +2546,7 @@ const sources: MobSource[] = [
     "shortLook": "As you look you see what seems to be a face and almost a humanoid figure somehow trapped in the fire. It watches the way closely, alert for intruders.",
     "roomText": "The Blue Flame burns mysteriously here.",
     "level": 14,
-    "rank": "normal",
+    "rank": "mini-boss",
     "type": "horror",
     "attributes": {
       "might": 23,
@@ -2800,7 +2577,7 @@ const sources: MobSource[] = [
     "shortLook": "A humanoid figure seems to be trapped in the field of the Magneto. It watches the way closely, alert for intruders.",
     "roomText": "The Magneto considers zapping you for the heck of it.",
     "level": 13,
-    "rank": "normal",
+    "rank": "mini-boss",
     "type": "hexer",
     "attributes": {
       "might": 22,
@@ -2832,7 +2609,7 @@ const sources: MobSource[] = [
     "shortLook": "Rare herbs are rumored to grow only in the canyon. It watches the way closely, alert for intruders.",
     "roomText": "An alchemist wanders by in search of magical herbs.",
     "level": 12,
-    "rank": "normal",
+    "rank": "mini-boss",
     "type": "hexer",
     "attributes": {
       "might": 21,
@@ -3221,7 +2998,7 @@ const sources: MobSource[] = [
     level: 5,
     rank: 'normal',
     type: 'beast',
-    twins: 1,
+    twins: 3,
     attributes: { might: 10, precision: 7, agility: 8, endurance: 10, wits: 2, resolve: 5 },
     skills: ['Savage Bite'],
     hostility: 'wary',
@@ -3241,7 +3018,7 @@ const sources: MobSource[] = [
     level: 5,
     rank: 'normal',
     type: 'skirmisher',
-    twins: 1,
+    twins: 2,
     attributes: { might: 7, precision: 10, agility: 12, endurance: 4, wits: 5, resolve: 4 },
     skills: ['Venomous Strike'],
     hostility: 'hostile',
@@ -3346,6 +3123,941 @@ const sources: MobSource[] = [
     alertness: 'watchful',
     deathText: 'The Brine-Maw thrashes once against the black arch, then slips lifeless beneath the settling foam.',
     loot: ['saltreach-gaff', 'tide-warden-cloak', 'pearl-ring', 'sea-pearl'],
+  },
+  {
+    "id": "watch-recruit",
+    "name": "a Watch Recruit",
+    "shortName": "recruit",
+    "keywords": [
+      "recruit",
+      "watch"
+    ],
+    "shortLook": "A young recruit of the Watch in a padded coat, holding a blunted blade the wrong way round, then the right way. The straps of the borrowed jerkin keep slipping.",
+    "description": "A young recruit of the Watch in a padded coat, holding a blunted blade the wrong way round, then the right way. The straps of the borrowed jerkin keep slipping. The recruit counts under their breath between swings.",
+    "roomText": "A Watch Recruit is here.",
+    "level": 2,
+    "rank": "training",
+    "type": "brute",
+    "attributes": {
+      "might": 4,
+      "precision": 4,
+      "agility": 2,
+      "endurance": 14,
+      "wits": 2,
+      "resolve": 10
+    },
+    "skills": ["Strike"],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "\"Yield! Well struck.\" The recruit taps out and steps off the sand.",
+    twins: 1,
+  },
+  {
+    "id": "watch-shieldbearer",
+    "name": "a Watch Shieldbearer",
+    "shortName": "shieldbearer",
+    "keywords": [
+      "shieldbearer",
+      "watch"
+    ],
+    "shortLook": "A broad guard behind a practice kite shield, content to let you hit it all day. The rim is notched all the way round.",
+    "description": "A broad guard behind a practice kite shield, content to let you hit it all day. The rim is notched all the way round. Only the eyes show over the boss, and they are patient.",
+    "roomText": "A Watch Shieldbearer is here.",
+    "level": 2,
+    "rank": "training",
+    "type": "sentinel",
+    "attributes": {
+      "might": 4,
+      "precision": 4,
+      "agility": 2,
+      "endurance": 14,
+      "wits": 2,
+      "resolve": 10
+    },
+    "skills": ["Strike"],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "The shieldbearer lowers the shield and yields."
+  },
+  {
+    "id": "watch-pikeman",
+    "name": "a Watch Pikeman",
+    "shortName": "pikeman",
+    "keywords": [
+      "pikeman",
+      "watch"
+    ],
+    "shortLook": "A lean guard with a long ashwood pike, who keeps you exactly as far off as they like. The butt of the pike rests in a well-worn hollow.",
+    "description": "A lean guard with a long ashwood pike, who keeps you exactly as far off as they like. The butt of the pike rests in a well-worn hollow. The point never stops tracking your chest.",
+    "roomText": "A Watch Pikeman is here.",
+    "level": 2,
+    "rank": "training",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 4,
+      "precision": 4,
+      "agility": 2,
+      "endurance": 14,
+      "wits": 2,
+      "resolve": 10
+    },
+    "skills": ["Strike"],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "The pikeman grounds the pike and yields."
+  },
+  {
+    "id": "tower-crow",
+    "name": "a tower crow",
+    "shortName": "crow",
+    "keywords": [
+      "crow",
+      "tower"
+    ],
+    "shortLook": "A crow the size of a cat, watching you with a bright, unblinking eye. One eye is bright and the other is milk white.",
+    "description": "A crow the size of a cat, watching you with a bright, unblinking eye. One eye is bright and the other is milk white. It hops sideways along the stone, keeping the good eye on you.",
+    "roomText": "A tower crow is here.",
+    "level": 2,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 6,
+      "precision": 4,
+      "agility": 10,
+      "endurance": 4,
+      "wits": 4,
+      "resolve": 8
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The tower crow goes down and does not get up.",
+    twins: 2,
+  },
+  {
+    "id": "rust-hound",
+    "name": "a rust-hound",
+    "shortName": "hound",
+    "keywords": [
+      "hound",
+      "rust"
+    ],
+    "shortLook": "A mangy hound with teeth like old iron, the colour of the casks it noses among. Orange flakes fall from its jaw as it pants.",
+    "description": "A mangy hound with teeth like old iron, the colour of the casks it noses among. Orange flakes fall from its jaw as it pants. It smells of old iron left out in the rain.",
+    "roomText": "A rust-hound is here.",
+    "level": 2,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 8,
+      "precision": 6,
+      "agility": 7,
+      "endurance": 4,
+      "wits": 5,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The rust-hound goes down and does not get up.",
+    twins: 1,
+  },
+  {
+    "id": "warden-echo",
+    "name": "a warden echo",
+    "shortName": "echo",
+    "keywords": [
+      "echo",
+      "warden"
+    ],
+    "shortLook": "A heavy-shouldered shape in salt-stained Watch mail, dragging a notched broadsword across the stone. It stands its watch a beat behind the living.",
+    "description": "A heavy-shouldered shape in salt-stained Watch mail, dragging a notched broadsword across the stone. It stands its watch a beat behind the living. When it turns, the wall shows through its shoulder.",
+    "roomText": "A warden echo is here.",
+    "level": 3,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 6,
+      "precision": 7,
+      "agility": 7,
+      "endurance": 9,
+      "wits": 3,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The warden echo goes down and does not get up."
+  },
+  {
+    "id": "hollow-bell-warden",
+    "name": "the Hollow Bell-Warden",
+    "shortName": "bell-warden",
+    "keywords": [
+      "bell-warden",
+      "hollow",
+      "bell",
+      "warden"
+    ],
+    "shortLook": "A towering Warden in dented plate, motionless under the great bell until a boot touches the top step. A low note comes from somewhere inside its chest.",
+    "description": "A towering Warden in dented plate, motionless under the great bell until a boot touches the top step. A low note comes from somewhere inside its chest. The belfry stones hum whenever it shifts its weight.",
+    "roomText": "the Hollow Bell-Warden is here.",
+    "level": 5,
+    "rank": "mini-boss",
+    "type": "sentinel",
+    "attributes": {
+      "might": 10,
+      "precision": 10,
+      "agility": 12,
+      "endurance": 5,
+      "wits": 8,
+      "resolve": 3
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Hollow Bell-Warden goes down and does not get up."
+  },
+  {
+    "id": "goblin-skirmisher",
+    "name": "a goblin skirmisher",
+    "shortName": "skirmisher",
+    "keywords": [
+      "skirmisher",
+      "goblin"
+    ],
+    "shortLook": "A goblin that moves in step with the others, which goblins do not do. It will not hold still long enough to be counted.",
+    "description": "A goblin that moves in step with the others, which goblins do not do. It will not hold still long enough to be counted. A bundle of short javelins rattles on its back.",
+    "roomText": "A goblin skirmisher is here.",
+    "level": 6,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 6,
+      "precision": 10,
+      "agility": 13,
+      "endurance": 5,
+      "wits": 8,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The goblin skirmisher goes down and does not get up.",
+    twins: 1,
+  },
+  {
+    "id": "gnome-skirmisher",
+    "name": "a gnome skirmisher",
+    "shortName": "skirmisher",
+    "keywords": [
+      "skirmisher",
+      "gnome"
+    ],
+    "shortLook": "A gnome in copper-stitched leathers, quick on the planks and not pleased to see you. Soot rings both eyes where goggles sat.",
+    "description": "A gnome in copper-stitched leathers, quick on the planks and not pleased to see you. Soot rings both eyes where goggles sat. It keeps checking a spring knife that does not need checking.",
+    "roomText": "A gnome skirmisher is here.",
+    "level": 6,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 6,
+      "precision": 10,
+      "agility": 13,
+      "endurance": 5,
+      "wits": 8,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The gnome skirmisher goes down and does not get up.",
+    "loot": [
+      "gnome-village-1502"
+    ],
+    twins: 2,
+  },
+  {
+    "id": "clockwork-sentry",
+    "name": "a clockwork sentry",
+    "shortName": "sentry",
+    "keywords": [
+      "sentry",
+      "clockwork"
+    ],
+    "shortLook": "A waist-high sentry of brass and wire behind its own ward, with a capture net coiled in one arm. Its key turns slowly between its shoulders.",
+    "description": "A waist-high sentry of brass and wire behind its own ward, with a capture net coiled in one arm. Its key turns slowly between its shoulders. Every few paces it stops, clicks, and looks again.",
+    "roomText": "A clockwork sentry is here.",
+    "level": 6,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 9,
+      "precision": 8,
+      "agility": 6,
+      "endurance": 7,
+      "wits": 6,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The clockwork sentry goes down and does not get up.",
+    "loot": [
+      "gnome-village-1503"
+    ],
+    twins: 8,
+  },
+  {
+    "id": "gnome-tinker-hexer",
+    "name": "a gnome tinker-hexer",
+    "shortName": "hexer",
+    "keywords": [
+      "hexer",
+      "gnome",
+      "tinker"
+    ],
+    "shortLook": "A tinker muttering over a sparking coil. Every spell is spoken aloud.",
+    "description": "A tinker muttering over a sparking coil. Every spell is spoken aloud. The words it mutters come out slightly before its lips move.",
+    "roomText": "A gnome tinker-hexer is here.",
+    "level": 6,
+    "rank": "normal",
+    "type": "hexer",
+    "attributes": {
+      "might": 7,
+      "precision": 6,
+      "agility": 5,
+      "endurance": 9,
+      "wits": 8,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The gnome tinker-hexer goes down and does not get up.",
+    "loot": [
+      "gnome-village-1511",
+      "gnome-village-1514"
+    ],
+    twins: 6,
+  },
+  {
+    "id": "field-mouse",
+    "name": "a field mouse",
+    "shortName": "mouse",
+    "keywords": [
+      "mouse",
+      "field"
+    ],
+    "shortLook": "A field mouse as big as a badger, and it has friends. It is far too bold for something so small.",
+    "description": "A field mouse as big as a badger, and it has friends. It is far too bold for something so small. Its whiskers shake while it decides about you.",
+    "roomText": "A field mouse is here.",
+    "level": 5,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 10,
+      "precision": 8,
+      "agility": 8,
+      "endurance": 5,
+      "wits": 3,
+      "resolve": 2
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The field mouse goes down and does not get up.",
+    twins: 4,
+  },
+  {
+    "id": "mouse-king",
+    "name": "the Mouse-King",
+    "shortName": "mouse-king",
+    "keywords": [
+      "mouse-king",
+      "mouse",
+      "king"
+    ],
+    "shortLook": "A mouse the size of a pony under a crown of bent spoons, watching you very carefully. The smaller mice will not look at it.",
+    "description": "A mouse the size of a pony under a crown of bent spoons, watching you very carefully. The smaller mice will not look at it. It grooms one paw and never takes its eyes off you.",
+    "roomText": "the Mouse-King is here.",
+    "level": 7,
+    "rank": "mini-boss",
+    "type": "beast",
+    "attributes": {
+      "might": 12,
+      "precision": 10,
+      "agility": 10,
+      "endurance": 7,
+      "wits": 5,
+      "resolve": 4
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Mouse-King goes down and does not get up.",
+    "loot": [
+      "gnome-village-1508",
+      "gnome-village-1509",
+      "gnome-village-1510"
+    ]
+  },
+  {
+    "id": "chief-tinker-pipwick",
+    "name": "Chief Tinker Pipwick",
+    "shortName": "pipwick",
+    "keywords": [
+      "pipwick",
+      "chief",
+      "tinker"
+    ],
+    "shortLook": "The chief tinker, ink to the wrists, standing over drawings of a wall across the shaft. \"Help me break the Bore-Golem and brick it up before whatever watches the roads notices we are still here.\"",
+    "description": "The chief tinker, ink to the wrists, standing over drawings of a wall across the shaft. \"Help me break the Bore-Golem and brick it up before whatever watches the roads notices we are still here.\" The blueprints at his belt are stained with tea and grease.",
+    "roomText": "Chief Tinker Pipwick is here.",
+    "level": 7,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 8,
+      "precision": 7,
+      "agility": 6,
+      "endurance": 10,
+      "wits": 9,
+      "resolve": 11
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "Chief Tinker Pipwick goes down and does not get up."
+  },
+  {
+    "id": "corrupted-bore-golem",
+    "name": "the Corrupted Bore-Golem",
+    "shortName": "golem",
+    "keywords": [
+      "golem",
+      "corrupted",
+      "bore"
+    ],
+    "shortLook": "A boring machine that has stood up: a drill for one arm, steam venting from every joint. The ground shakes each time the drill spins up.",
+    "description": "A boring machine that has stood up: a drill for one arm, steam venting from every joint. The ground shakes each time the drill spins up. Black oil weeps from the rivets along its spine.",
+    "roomText": "the Corrupted Bore-Golem is here.",
+    "level": 8,
+    "rank": "boss",
+    "type": "brute",
+    "attributes": {
+      "might": 11,
+      "precision": 12,
+      "agility": 8,
+      "endurance": 7,
+      "wits": 7,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Corrupted Bore-Golem goes down and does not get up.",
+    "loot": [
+      "gnome-village-1500",
+      "gnome-village-1506",
+      "gnome-village-1507",
+      "gnome-village-1504"
+    ]
+  },
+  {
+    "id": "sand-viper",
+    "name": "a sand-viper",
+    "shortName": "viper",
+    "keywords": [
+      "viper",
+      "sand"
+    ],
+    "shortLook": "A pale viper that is all but sand until it moves. Only the eyes and two small horns sit above the grit.",
+    "description": "A pale viper that is all but sand until it moves. Only the eyes and two small horns sit above the grit. The sand moves a moment before it does.",
+    "roomText": "A sand-viper is here.",
+    "level": 7,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 7,
+      "precision": 11,
+      "agility": 9,
+      "endurance": 6,
+      "wits": 1,
+      "resolve": 1
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The sand-viper goes down and does not get up."
+  },
+  {
+    "id": "dune-bandit",
+    "name": "a dune-bandit",
+    "shortName": "bandit",
+    "keywords": [
+      "bandit",
+      "dune"
+    ],
+    "shortLook": "A lean bandit wrapped to the eyes, waiting in the shade. Sun has cracked both lips below the wrap.",
+    "description": "A lean bandit wrapped to the eyes, waiting in the shade. Sun has cracked both lips below the wrap. A curved knife rides low on one hip.",
+    "roomText": "A dune-bandit is here.",
+    "level": 8,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 8,
+      "precision": 12,
+      "agility": 15,
+      "endurance": 7,
+      "wits": 10,
+      "resolve": 8
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The dune-bandit goes down and does not get up.",
+    twins: 1,
+  },
+  {
+    "id": "kael",
+    "name": "Kael the Dune-Dancer",
+    "shortName": "kael",
+    "keywords": [
+      "kael"
+    ],
+    "shortLook": "A dancer with twin scimitars who is never quite where you look. The footing sand hardly stirs where they step.",
+    "description": "A dancer with twin scimitars who is never quite where you look. The footing sand hardly stirs where they step. Kael watches your feet and not your blade.",
+    "roomText": "Kael the Dune-Dancer is here.",
+    "level": 7,
+    "rank": "mini-boss",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 7,
+      "precision": 11,
+      "agility": 14,
+      "endurance": 6,
+      "wits": 9,
+      "resolve": 7
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "Kael the Dune-Dancer goes down and does not get up."
+  },
+  {
+    "id": "desert-cutthroat",
+    "name": "a desert cutthroat",
+    "shortName": "cutthroat",
+    "keywords": [
+      "cutthroat",
+      "desert"
+    ],
+    "shortLook": "One of Kael's cutthroats, circling to your blind side. A necklace of other people’s buckles clinks softly.",
+    "description": "One of Kael's cutthroats, circling to your blind side. A necklace of other people’s buckles clinks softly. The smile arrives well before the knife.",
+    "roomText": "A desert cutthroat is here.",
+    "level": 7,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 7,
+      "precision": 11,
+      "agility": 14,
+      "endurance": 6,
+      "wits": 9,
+      "resolve": 7
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "The desert cutthroat goes down and does not get up.",
+    twins: 1,
+  },
+  {
+    "id": "bramm",
+    "name": "Bramm the Brass-Ox",
+    "shortName": "bramm",
+    "keywords": [
+      "bramm"
+    ],
+    "shortLook": "A huge man behind a tower shield, in heavy ring-mail, with a spiked mace. The shield has a name scratched into it.",
+    "description": "A huge man behind a tower shield, in heavy ring-mail, with a spiked mace. The shield has a name scratched into it. Bramm plants both boots and waits for you to come to it.",
+    "roomText": "Bramm the Brass-Ox is here.",
+    "level": 8,
+    "rank": "mini-boss",
+    "type": "sentinel",
+    "attributes": {
+      "might": 11,
+      "precision": 10,
+      "agility": 8,
+      "endurance": 9,
+      "wits": 8,
+      "resolve": 8
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "Bramm the Brass-Ox goes down and does not get up."
+  },
+  {
+    "id": "pit-pikeman",
+    "name": "a pit pikeman",
+    "shortName": "pikeman",
+    "keywords": [
+      "pikeman",
+      "pit"
+    ],
+    "shortLook": "A pikeman holding the line beside the Brass-Ox. Old blood has darkened the grip.",
+    "description": "A pikeman holding the line beside the Brass-Ox. Old blood has darkened the grip. The long point circles lazily, looking for a way in.",
+    "roomText": "A pit pikeman is here.",
+    "level": 8,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 11,
+      "precision": 10,
+      "agility": 8,
+      "endurance": 9,
+      "wits": 8,
+      "resolve": 8
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "The pit pikeman goes down and does not get up.",
+    twins: 1,
+  },
+  {
+    "id": "zahara",
+    "name": "Zahara of the Glass Kiln",
+    "shortName": "zahara",
+    "keywords": [
+      "zahara"
+    ],
+    "shortLook": "A slight woman with glass-scarred hands, murmuring behind her guards. The air bends a little around both hands.",
+    "description": "A slight woman with glass-scarred hands, murmuring behind her guards. The air bends a little around both hands. Every third word Zahara speaks, the lamps dip.",
+    "roomText": "Zahara of the Glass Kiln is here.",
+    "level": 9,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 10,
+      "precision": 9,
+      "agility": 8,
+      "endurance": 12,
+      "wits": 11,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "Zahara of the Glass Kiln goes down and does not get up."
+  },
+  {
+    "id": "kiln-guard",
+    "name": "a kiln-guard",
+    "shortName": "kiln-guard",
+    "keywords": [
+      "kiln-guard",
+      "kiln",
+      "guard"
+    ],
+    "shortLook": "A guard whose whole work is standing between you and Zahara. The brick dust never quite washes off.",
+    "description": "A guard whose whole work is standing between you and Zahara. The brick dust never quite washes off. Heat shimmers from the plates across the chest.",
+    "roomText": "A kiln-guard is here.",
+    "level": 8,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 11,
+      "precision": 10,
+      "agility": 8,
+      "endurance": 9,
+      "wits": 8,
+      "resolve": 8
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "The kiln-guard goes down and does not get up.",
+    twins: 1,
+  },
+  {
+    "id": "dojo-disciple",
+    "name": "a dojo disciple",
+    "shortName": "disciple",
+    "keywords": [
+      "disciple",
+      "dojo"
+    ],
+    "shortLook": "A young monk in a plain wrap, bowing before and after. The knuckles are wrapped in clean linen.",
+    "description": "A young monk in a plain wrap, bowing before and after. The knuckles are wrapped in clean linen. A slow breath goes in, and the stance settles.",
+    "roomText": "A dojo disciple is here.",
+    "level": 9,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 9,
+      "precision": 13,
+      "agility": 16,
+      "endurance": 8,
+      "wits": 11,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "peaceful",
+    "alertness": "ordinary",
+    "deathText": "The dojo disciple goes down and does not get up.",
+    twins: 1,
+  },
+  {
+    "id": "ice-stalker",
+    "name": "an ice-stalker",
+    "shortName": "stalker",
+    "keywords": [
+      "stalker",
+      "ice"
+    ],
+    "shortLook": "A lean white hunter that you see only once it has started moving. No breath clouds in front of its face.",
+    "description": "A lean white hunter that you see only once it has started moving. No breath clouds in front of its face. The snow barely takes its prints.",
+    "roomText": "an ice-stalker is here.",
+    "level": 9,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 9,
+      "precision": 13,
+      "agility": 16,
+      "endurance": 8,
+      "wits": 11,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The ice-stalker goes down and does not get up.",
+    twins: 3,
+  },
+  {
+    "id": "frost-wraith",
+    "name": "a frost-wraith",
+    "shortName": "wraith",
+    "keywords": [
+      "wraith",
+      "frost"
+    ],
+    "shortLook": "A shape of blown snow with a voice, and the voice is cold. Rime creeps over whatever it passes.",
+    "description": "A shape of blown snow with a voice, and the voice is cold. Rime creeps over whatever it passes. Your own breath drifts toward it and does not come back.",
+    "roomText": "A frost-wraith is here.",
+    "level": 10,
+    "rank": "normal",
+    "type": "hexer",
+    "attributes": {
+      "might": 11,
+      "precision": 10,
+      "agility": 9,
+      "endurance": 13,
+      "wits": 12,
+      "resolve": 14
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The frost-wraith goes down and does not get up.",
+    twins: 3,
+  },
+  {
+    "id": "crevasse-golem",
+    "name": "a crevasse golem",
+    "shortName": "golem",
+    "keywords": [
+      "golem",
+      "crevasse"
+    ],
+    "shortLook": "Blue ice stacked like a man, grinding as it stands up. Something dark is frozen deep in its chest.",
+    "description": "Blue ice stacked like a man, grinding as it stands up. Something dark is frozen deep in its chest. Splinters break from its joints and ring on the floor.",
+    "roomText": "A crevasse golem is here.",
+    "level": 10,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 13,
+      "precision": 12,
+      "agility": 10,
+      "endurance": 11,
+      "wits": 10,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The crevasse golem goes down and does not get up."
+  },
+  {
+    "id": "vale-prowler",
+    "name": "a vale prowler",
+    "shortName": "prowler",
+    "keywords": [
+      "prowler",
+      "vale"
+    ],
+    "shortLook": "A long grey cat of the warm valley, very fast through the leaves. The tip of its tail never stops moving.",
+    "description": "A long grey cat of the warm valley, very fast through the leaves. The tip of its tail never stops moving. Wet leaves close behind it without a sound.",
+    "roomText": "A vale prowler is here.",
+    "level": 10,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 15,
+      "precision": 13,
+      "agility": 13,
+      "endurance": 10,
+      "wits": 8,
+      "resolve": 7
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The vale prowler goes down and does not get up.",
+    twins: 2,
+  },
+  {
+    "id": "orc-forager",
+    "name": "an orc forager",
+    "shortName": "forager",
+    "keywords": [
+      "forager",
+      "orc"
+    ],
+    "shortLook": "An orc with a felling axe, out gathering, and pleased to gather you. A sack of roots and bones swings at one hip.",
+    "description": "An orc with a felling axe, out gathering, and pleased to gather you. A sack of roots and bones swings at one hip. The axe edge is bright from constant honing.",
+    "roomText": "an orc forager is here.",
+    "level": 10,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 13,
+      "precision": 13,
+      "agility": 10,
+      "endurance": 10,
+      "wits": 7,
+      "resolve": 7
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "The orc forager goes down and does not get up.",
+    twins: 3,
+  },
+  {
+    "id": "rime-archon",
+    "name": "the Rime-Bound Archon",
+    "shortName": "archon",
+    "keywords": [
+      "archon",
+      "rime"
+    ],
+    "shortLook": "A tall figure sheathed in rime before the four stone reliefs, with the floor humming under it. The four reliefs glow one after another as it moves.",
+    "description": "A tall figure sheathed in rime before the four stone reliefs, with the floor humming under it. The four reliefs glow one after another as it moves. Frost climbs your boots while it decides.",
+    "roomText": "the Rime-Bound Archon is here.",
+    "level": 12,
+    "rank": "boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 15,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 11,
+      "wits": 11,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Rime-Bound Archon goes down and does not get up."
+  },
+  {
+    "id": "elemental-dragon",
+    "name": "the Elemental Dragon",
+    "shortName": "dragon",
+    "keywords": [
+      "dragon",
+      "elemental"
+    ],
+    "shortLook": "A dragon that breathes cinder, sleet, stone and lightning by turns, fed by the four lines that run under it. Its scales change colour from one line to the next.",
+    "description": "A dragon that breathes cinder, sleet, stone and lightning by turns, fed by the four lines that run under it. Its scales change colour from one line to the next. When it breathes in, every trough in the caldera dims.",
+    "roomText": "the Elemental Dragon is here.",
+    "level": 14,
+    "rank": "boss",
+    "type": "brute",
+    "attributes": {
+      "might": 20,
+      "precision": 15,
+      "agility": 5,
+      "endurance": 20,
+      "wits": 0,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Elemental Dragon goes down and does not get up."
   },
 ];
 

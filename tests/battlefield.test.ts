@@ -431,7 +431,7 @@ describe('the ground a fight is fought on', () => {
     const game = graveyard();
     const plate = (areaTitle: string) =>
       Object.values(game.world.locations).find((room) => room.area === areaTitle)!.terrain;
-    expect(plate('the graveyard')).toBe('ruins');
+    expect(game.world.locations['graveyard-road']!.terrain).toBe('ruins');
     expect(plate('Midgaard')).toBe('street');
     expect(plate('Calibration Wing 10023')).toBe('dungeon');
     expect(plate('the sewers')).toBe('dungeon');

@@ -1,21 +1,21 @@
 import type { Area } from '../../models/types';
 
-/** Blizzard Pass. */
+/** The pass, the switchbacks and the thawed valley, as the Area 11 design document lays them out. */
 export const blizzardPass: Area = {
   "title": "Blizzard Pass",
   "terrain": "snow",
-  "way": "from the crossroads on the plains",
   "levels": [
     9,
     12
   ],
-  "level": 9,
+  "way": "from the crossroads on the plains",
+  "level": 10,
   "rooms": [
     {
       "id": "blizzard-pass-pass",
       "name": "Blizzard Pass",
-      "description": "Deep snow crunches underfoot as a narrow mountain track climbs above the snowline. Far behind you, the track drops back out toward the green plains of Midgaard; ahead, tall cloud-veiled peaks close in around the pass running north and south. High up on the sheer cliff, a single weathered window overlooks the snows.",
-      "lookText": "Deep snow crunches underfoot as a narrow mountain track climbs above the snowline.",
+      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
+      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
       "ambience": "A raw mountain gale whistles down the pass, stinging your face with sleet.",
       "keywords": [
         "blizzard",
@@ -24,6 +24,15 @@ export const blizzardPass: Area = {
       "objects": [],
       "mobs": [],
       "exits": [
+        {
+          "to": "plains-cross",
+          "label": "out",
+          "keywords": [
+            "out",
+            "back"
+          ],
+          "description": "The steep snow-dusted track descends out of the mountains toward the plains."
+        },
         {
           "to": "blizzard-pass-blizzard",
           "label": "north",
@@ -39,15 +48,6 @@ export const blizzardPass: Area = {
             "south"
           ],
           "description": "The way leads south."
-        },
-        {
-          "to": "plains-cross",
-          "label": "out",
-          "keywords": [
-            "out",
-            "back"
-          ],
-          "description": "The steep snow-dusted track descends out of the mountains toward the plains."
         }
       ],
       "map": {
@@ -57,15 +57,17 @@ export const blizzardPass: Area = {
     },
     {
       "id": "blizzard-pass-blizzard",
-      "name": "Blizzard",
-      "description": "You are lost in a blizzard, almost blinded by the driving snows. The howling icy wind sends huge clouds of snow whistling across the plain totally obscuring your view. Drifting snows extend east, south, and west.",
-      "lookText": "You are lost in a blizzard, almost blinded by the driving snows.",
+      "name": "The Blizzard",
+      "description": "A blinding wall of whiteout snowfall. Without active orientation, navigational cues repeat indefinitely.",
+      "lookText": "A blinding wall of whiteout snowfall.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "blizzard"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "ice-stalker"
+      ],
       "exits": [
         {
           "to": "blizzard-pass-crevasse",
@@ -98,10 +100,146 @@ export const blizzardPass: Area = {
       }
     },
     {
+      "id": "blizzard-pass-gate",
+      "name": "The Gate of Sorcerers",
+      "description": "Twin ancient stone pillars bound together by unnatural rime-crusted ice lattices.",
+      "lookText": "Twin ancient stone pillars bound together by unnatural rime-crusted ice lattices.",
+      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "keywords": [
+        "gate",
+        "sorcerers"
+      ],
+      "objects": [],
+      "mobs": [
+        "frost-wraith"
+      ],
+      "exits": [
+        {
+          "to": "blizzard-pass-blizzard",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south."
+        }
+      ],
+      "map": {
+        "x": 68,
+        "y": 9
+      }
+    },
+    {
+      "id": "blizzard-pass-crevasse",
+      "name": "The Crevasse",
+      "description": "A jagged precipice overlooking a deep glacial trench. Disorienting gusts swirl continuously over the edge.",
+      "lookText": "A jagged precipice overlooking a deep glacial trench.",
+      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "keywords": [
+        "crevasse"
+      ],
+      "objects": [],
+      "mobs": [
+        "ice-stalker~2"
+      ],
+      "exits": [
+        {
+          "to": "blizzard-pass-blizzard",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north."
+        },
+        {
+          "to": "blizzard-pass-bottom",
+          "label": "down",
+          "keywords": [
+            "down"
+          ],
+          "description": "The way leads down.",
+          "easy": true
+        }
+      ],
+      "map": {
+        "x": 70,
+        "y": 9
+      }
+    },
+    {
+      "id": "blizzard-pass-bottom",
+      "name": "The Crevasse Bottom",
+      "description": "Blue-tinted glacial trench floor carpeted with packed snow, angling east toward ancient subterranean masonries.",
+      "lookText": "Blue-tinted glacial trench floor carpeted with packed snow, angling east toward ancient subterranean masonries.",
+      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "keywords": [
+        "crevasse",
+        "bottom"
+      ],
+      "objects": [],
+      "mobs": [
+        "crevasse-golem"
+      ],
+      "exits": [
+        {
+          "to": "blizzard-pass-crevasse",
+          "label": "up",
+          "keywords": [
+            "up",
+            "crevasse",
+            "climb"
+          ],
+          "description": "A rough handhold-lined ledge climbs back up out of the crevasse."
+        },
+        {
+          "to": "blizzard-pass-elemental",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The way leads east."
+        }
+      ],
+      "map": {
+        "x": 71,
+        "y": 9
+      }
+    },
+    {
+      "id": "blizzard-pass-elemental",
+      "name": "The Elemental Temple",
+      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
+      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
+      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "keywords": [
+        "elemental",
+        "temple"
+      ],
+      "objects": [
+        "blizzard-pass-elemental-talisman"
+      ],
+      "mobs": [
+        "rime-archon"
+      ],
+      "exits": [
+        {
+          "to": "blizzard-pass-bottom",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west."
+        }
+      ],
+      "map": {
+        "x": 72,
+        "y": 9
+      }
+    },
+    {
       "id": "blizzard-pass-pass2",
       "name": "The Pass",
-      "description": "You are following the pass as it runs north and south through the mountains. Heavy drifts have buried a small cave mouth in the cliffside.",
-      "lookText": "You are following the pass as it runs north and south through the mountains.",
+      "description": "Ascent along a narrow snowy trail winding past a snow-drifted cavern opening.",
+      "lookText": "Ascent along a narrow snowy trail winding past a snow-drifted cavern opening.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
@@ -135,95 +273,20 @@ export const blizzardPass: Area = {
       }
     },
     {
-      "id": "blizzard-pass-crevasse",
-      "name": "Crevasse",
-      "description": "You are standing on the edge of a deep crevasse looking down into darkness. Heavy snow is falling all around you partially hiding the distant mountains in clouds of whiteness. The snows extend north, south, and west, while the sheer crevasse bars the far edge. You could clamber down into the crevasse, though getting back out looks difficult.",
-      "lookText": "You are standing on the edge of a deep crevasse looking down into darkness.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
-      "keywords": [
-        "crevasse"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "blizzard-pass-blizzard",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "The way leads north."
-        },
-        {
-          "to": "blizzard-pass-blizzard",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "The way leads south."
-        },
-        {
-          "to": "blizzard-pass-blizzard",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "The way leads west."
-        },
-        {
-          "to": "blizzard-pass-bottom",
-          "label": "down",
-          "keywords": [
-            "down"
-          ],
-          "description": "The way leads down.",
-          "easy": true
-        }
-      ],
-      "map": {
-        "x": 70,
-        "y": 9
-      }
-    },
-    {
-      "id": "blizzard-pass-gate",
-      "name": "Gate of Sorcerers",
-      "description": "You are outside The Gate of Sorcerers. Its mighty pillars tower up around you, shielding you from the worst of the snow that is falling and from some of the icy winds. The ancient arched gateway between the pillars is sealed shut with ice, leaving only the snowy track back south.",
-      "lookText": "You are outside The Gate of Sorcerers.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
-      "keywords": [
-        "gate",
-        "sorcerers"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "blizzard-pass-blizzard",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "The way leads south."
-        }
-      ],
-      "map": {
-        "x": 68,
-        "y": 9
-      }
-    },
-    {
       "id": "blizzard-pass-n-pass",
-      "name": "Narrow Pass",
-      "description": "You are trudging along a gloomy narrow pass pelted with snow while the icy wind feels like daggers stabbing into your unprotected flesh. The pass continues north and south.",
-      "lookText": "You are trudging along a gloomy narrow pass pelted with snow while the icy wind feels like daggers stabbing into your unprotected flesh.",
+      "name": "The Narrow Pass",
+      "description": "Sheer vertical switchback flanked by frosted rock chimneys where crosswinds create dangerous footholds.",
+      "lookText": "Sheer vertical switchback flanked by frosted rock chimneys where crosswinds create dangerous footholds.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "narrow",
         "pass"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "ice-stalker~3",
+        "frost-wraith~2"
+      ],
       "exits": [
         {
           "to": "blizzard-pass-pass2",
@@ -248,54 +311,19 @@ export const blizzardPass: Area = {
       }
     },
     {
-      "id": "blizzard-pass-bottom",
-      "name": "Crevasse Bottom",
-      "description": "You are at the bottom of the crevasse. Daylight, and a great deal of snow, comes through the top of the crevasse. A single man-made passage leads east into a strange temple.",
-      "lookText": "You are at the bottom of the crevasse.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
-      "keywords": [
-        "crevasse",
-        "bottom"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "blizzard-pass-elemental",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "The way leads east."
-        },
-        {
-          "to": "blizzard-pass-crevasse",
-          "label": "up",
-          "keywords": [
-            "up",
-            "crevasse",
-            "climb"
-          ],
-          "description": "A rough handhold-lined ledge climbs back up out of the crevasse."
-        }
-      ],
-      "map": {
-        "x": 71,
-        "y": 9
-      }
-    },
-    {
       "id": "blizzard-pass-pass3",
-      "name": "The Pass",
-      "description": "You are trudging along the pass. The wind here whips around in a circular pattern, almost veiling a narrow ravine leading eastwards. The pass continues north and south.",
-      "lookText": "You are trudging along the pass.",
+      "name": "The Pass Fork",
+      "description": "A broader junction buffeted by divergent winds, dividing the route toward the eastern ridge and southern decline.",
+      "lookText": "A broader junction buffeted by divergent winds, dividing the route toward the eastern ridge and southern decline.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
         "pass"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "blizzard-pass-yeti~2"
+      ],
       "exits": [
         {
           "to": "blizzard-pass-n-pass",
@@ -328,39 +356,10 @@ export const blizzardPass: Area = {
       }
     },
     {
-      "id": "blizzard-pass-elemental",
-      "name": "Elemental Temple",
-      "description": "You are in the Temple Of The Elements, surrounded by decorations depicting Earth, Air, Fire and Water. This strange icy place gives off a feeling of unbalance and growing evil. There is a blinking construction sign here. A cold trail leads west.",
-      "lookText": "You are in the Temple Of The Elements, surrounded by decorations depicting Earth, Air, Fire and Water.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
-      "keywords": [
-        "elemental",
-        "temple"
-      ],
-      "objects": [
-        "blizzard-pass-elemental-talisman"
-      ],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "blizzard-pass-bottom",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "The way leads west."
-        }
-      ],
-      "map": {
-        "x": 72,
-        "y": 9
-      }
-    },
-    {
       "id": "blizzard-pass-ravine",
-      "name": "Ravine",
-      "description": "You are on a path climbing up a narrow ravine towards the crumbling remains of a snow shrouded temple. Snow-drifted tracks run east and west.",
-      "lookText": "You are on a path climbing up a narrow ravine towards the crumbling remains of a snow shrouded temple.",
+      "name": "The Ravine",
+      "description": "Sheltered alpine cut that shields travelers from upper drafts, lined with hardy mountain flora.",
+      "lookText": "Sheltered alpine cut that shields travelers from upper drafts, lined with hardy mountain flora.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "ravine"
@@ -368,16 +367,10 @@ export const blizzardPass: Area = {
       "objects": [
         "blizzard-pass-ravine-wintergreen"
       ],
-      "mobs": [],
+      "mobs": [
+        "ice-stalker~4"
+      ],
       "exits": [
-        {
-          "to": "blizzard-pass-snow-temple",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "The way leads east."
-        },
         {
           "to": "blizzard-pass-pass3",
           "label": "west",
@@ -385,6 +378,14 @@ export const blizzardPass: Area = {
             "west"
           ],
           "description": "The way leads west."
+        },
+        {
+          "to": "blizzard-pass-snow-temple",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The way leads east."
         }
       ],
       "map": {
@@ -393,17 +394,60 @@ export const blizzardPass: Area = {
       }
     },
     {
+      "id": "blizzard-pass-snow-temple",
+      "name": "The Snow Temple",
+      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
+      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
+      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "keywords": [
+        "snow",
+        "temple"
+      ],
+      "objects": [
+        "blizzard-pass-snow-temple-pick",
+        "temple-brazier",
+        "surveyor-halv"
+      ],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "blizzard-pass-ravine",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west."
+        },
+        {
+          "to": "blizzard-pass-bridge",
+          "label": "down",
+          "keywords": [
+            "down",
+            "humpbacked bridge"
+          ],
+          "easy": true,
+          "description": "The way down leads to the Humpbacked Bridge."
+        }
+      ],
+      "map": {
+        "x": 71,
+        "y": 13
+      }
+    },
+    {
       "id": "blizzard-pass-s-pass",
-      "name": "Southern Pass",
-      "description": "You are trudging down the pass. The towering mountains, their heads cloaked in snow, seem to leer down at you as your feet crunch into the fresh, deep and rather cold snow. The pass continues north and south.",
-      "lookText": "You are trudging down the pass.",
+      "name": "The Southern Pass",
+      "description": "Exposed ledge overlooking a sheer drop. The air here begins to fluctuate between biting cold and sudden warm thermal currents.",
+      "lookText": "Exposed ledge overlooking a sheer drop.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "southern",
         "pass"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "frost-wraith~3"
+      ],
       "exits": [
         {
           "to": "blizzard-pass-pass3",
@@ -428,39 +472,10 @@ export const blizzardPass: Area = {
       }
     },
     {
-      "id": "blizzard-pass-snow-temple",
-      "name": "Snow Temple",
-      "description": "You are in the snowy ruins of an ancient temple. The view from here is stunning and very picturesque but the lashing snow and icy wind are enough to dissuade you from sightseeing. A cold trail leads west.",
-      "lookText": "You are in the snowy ruins of an ancient temple.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
-      "keywords": [
-        "snow",
-        "temple"
-      ],
-      "objects": [
-        "blizzard-pass-snow-temple-pick"
-      ],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "blizzard-pass-ravine",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "The way leads west."
-        }
-      ],
-      "map": {
-        "x": 71,
-        "y": 13
-      }
-    },
-    {
       "id": "blizzard-pass-e-pass",
-      "name": "The End Of The Pass",
-      "description": "You are at the southern end of the pass. The snow gives way rapidly to a pleasant autumn sun, its gentle beams filling the whole vista with a shimmering beautiful golden hue. Tracks lead North, and East.",
-      "lookText": "You are at the southern end of the pass.",
+      "name": "The End of the Pass",
+      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
+      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
@@ -495,8 +510,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-valley",
       "name": "The Valley",
-      "description": "You are in a green and fair valley amidst the gently murmuring oaks. The sun shines gently through the trees sending dancing, golden beams rippling across the shadowy grass while midges dance between the branches. One particularly large oak tree rises above the glade, while trails lead east, south, and west.",
-      "lookText": "You are in a green and fair valley amidst the gently murmuring oaks.",
+      "description": "Broad meadow enclosed by rustling oak and pine branches, bathed in sheltered thermal valley warmth.",
+      "lookText": "Broad meadow enclosed by rustling oak and pine branches, bathed in sheltered thermal valley warmth.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
@@ -505,8 +520,18 @@ export const blizzardPass: Area = {
       "objects": [
         "blizzard-pass-valley-stick"
       ],
-      "mobs": [],
+      "mobs": [
+        "vale-prowler"
+      ],
       "exits": [
+        {
+          "to": "blizzard-pass-e-pass",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west."
+        },
         {
           "to": "blizzard-pass-bridge",
           "label": "east",
@@ -522,14 +547,6 @@ export const blizzardPass: Area = {
             "south"
           ],
           "description": "The way leads south."
-        },
-        {
-          "to": "blizzard-pass-e-pass",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "The way leads west."
         }
       ],
       "map": {
@@ -540,8 +557,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-bridge",
       "name": "The Humpbacked Bridge",
-      "description": "You are standing on a crumbling humpbacked bridge looking over the side down onto a wide but shallow stream. The sun sparkles gently off the ripples as the stream passes across pebbles and rocks and the fish swim between them. You hear the faint roar of a waterfall somewhere downstream. You can cross west off the bridge or follow the stream southwards.",
-      "lookText": "You are standing on a crumbling humpbacked bridge looking over the side down onto a wide but shallow stream.",
+      "description": "Arched masonry spanning a brisk mountain stream fed by melting rime. The ice chute from the Snow Temple terminates into the embankment here.",
+      "lookText": "Arched masonry spanning a brisk mountain stream fed by melting rime.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
@@ -552,20 +569,20 @@ export const blizzardPass: Area = {
       "mobs": [],
       "exits": [
         {
-          "to": "blizzard-pass-stream",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "The way leads south."
-        },
-        {
           "to": "blizzard-pass-valley",
           "label": "west",
           "keywords": [
             "west"
           ],
           "description": "The way leads west."
+        },
+        {
+          "to": "blizzard-pass-stream",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south."
         }
       ],
       "map": {
@@ -574,17 +591,48 @@ export const blizzardPass: Area = {
       }
     },
     {
+      "id": "blizzard-pass-stream",
+      "name": "The Stream Bank",
+      "description": "Silted gravel shore beside the bridge foundations where thermal energies warp the water surface.",
+      "lookText": "Silted gravel shore beside the bridge foundations where thermal energies warp the water surface.",
+      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "keywords": [
+        "stream",
+        "bank"
+      ],
+      "objects": [],
+      "mobs": [
+        "blizzard-pass-seamas"
+      ],
+      "exits": [
+        {
+          "to": "blizzard-pass-bridge",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north."
+        }
+      ],
+      "map": {
+        "x": 71,
+        "y": 16
+      }
+    },
+    {
       "id": "blizzard-pass-woods",
-      "name": "In The Woods",
-      "description": "You are in the woods. The great trees cast green shadows across the flowers and undergrowth as they sway peacefully in the wind. You can walk in any direction. Snow-drifted tracks run north, east and south.",
-      "lookText": "You are in the woods.",
+      "name": "In the Woods",
+      "description": "Dense amber forest where unseasonal frost patches cling to the northern bark of massive oak trunks.",
+      "lookText": "Dense amber forest where unseasonal frost patches cling to the northern bark of massive oak trunks.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
         "woods"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "orc-forager"
+      ],
       "exits": [
         {
           "to": "blizzard-pass-valley",
@@ -617,47 +665,29 @@ export const blizzardPass: Area = {
       }
     },
     {
-      "id": "blizzard-pass-stream",
-      "name": "Stream Bank",
-      "description": "You stand on a quiet grassy stream bank. The water burbles gently past you, shaded by the thick trees and bushes which grow along the bank. Towering oaks cast dark shimmering shadows across the almost mirror-like rippling water which flickers in the light. Dense undergrowth blocks the far bank, leaving only the path north.",
-      "lookText": "You stand on a quiet grassy stream bank.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
-      "keywords": [
-        "stream",
-        "bank"
-      ],
-      "objects": [],
-      "mobs": [
-        "blizzard-pass-seamas"
-      ],
-      "exits": [
-        {
-          "to": "blizzard-pass-bridge",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "The way leads north."
-        }
-      ],
-      "map": {
-        "x": 71,
-        "y": 16
-      }
-    },
-    {
       "id": "blizzard-pass-waterfall",
       "name": "The Waterfall",
-      "description": "You are in a secluded clearing beside a waterfall which sprays cool water gently over you. Several paths diverge here, leading south, east and west.",
-      "lookText": "You are in a secluded clearing beside a waterfall which sprays cool water gently over you.",
+      "description": "A mist-shrouded cataract plunging into a rocky basin. The spray freezes in mid-air before splashing as warm water into the pool.",
+      "lookText": "A mist-shrouded cataract plunging into a rocky basin.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
         "waterfall"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "frost-wraith~4",
+        "vale-prowler~2"
+      ],
       "exits": [
+        {
+          "to": "blizzard-pass-woods",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west."
+        },
         {
           "to": "blizzard-pass-r-land",
           "label": "east",
@@ -673,14 +703,6 @@ export const blizzardPass: Area = {
             "south"
           ],
           "description": "The way leads south."
-        },
-        {
-          "to": "blizzard-pass-woods",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "The way leads west."
         }
       ],
       "map": {
@@ -689,49 +711,23 @@ export const blizzardPass: Area = {
       }
     },
     {
-      "id": "blizzard-pass-shady",
-      "name": "Shady Clearing",
-      "description": "You are in a shady clearing surrounded by proud and mighty oaks. The oaks are surrounded by hollies and thick bushes, while creepers and weeds girdle their ancient trunks. The only route from the clearing is a single path winding north, worn into a deep rut by the passing of endless footsteps.",
-      "lookText": "You are in a shady clearing surrounded by proud and mighty oaks.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
-      "keywords": [
-        "shady",
-        "clearing"
-      ],
-      "objects": [
-        "blizzard-pass-shady-garland",
-        "blizzard-pass-shady-scimitar"
-      ],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "blizzard-pass-woods",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "The way leads north."
-        }
-      ],
-      "map": {
-        "x": 70,
-        "y": 17
-      }
-    },
-    {
       "id": "blizzard-pass-r-land",
       "name": "Rough Land",
-      "description": "You are on a patch of rough land beside an old, overgrown quarry. Thorns and rubble choke the other trails, leaving only the path back west.",
-      "lookText": "You are on a patch of rough land beside an old, overgrown quarry.",
+      "description": "Broken quarry mounds strewn with abandoned wooden scaffolding and an ancient village marker.",
+      "lookText": "Broken quarry mounds strewn with abandoned wooden scaffolding and an ancient village marker.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "rough",
         "land"
       ],
       "objects": [
-        "blizzard-pass-r-land-branch-village"
+        "blizzard-pass-r-land-branch-village",
+        "quarry-coffer"
       ],
-      "mobs": [],
+      "mobs": [
+        "orc-forager~2",
+        "orc-forager~3"
+      ],
       "exits": [
         {
           "to": "blizzard-pass-waterfall",
@@ -749,16 +745,18 @@ export const blizzardPass: Area = {
     },
     {
       "id": "blizzard-pass-grassy",
-      "name": "Grassy Clearing",
-      "description": "You are in a grassy clearing beside a crystal clear, spring-fed pool that reflects the swaying trees above. A sandy path leads north alongside the burbling stream.",
-      "lookText": "You are in a grassy clearing beside a crystal clear, spring-fed pool that reflects the swaying trees above.",
+      "name": "A Grassy Clearing",
+      "description": "A tranquil, spring-fed meadow ringed by tall grasses.",
+      "lookText": "A tranquil, spring-fed meadow ringed by tall grasses.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "grassy",
         "clearing"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "vale-prowler~3"
+      ],
       "exits": [
         {
           "to": "blizzard-pass-waterfall",
@@ -767,10 +765,60 @@ export const blizzardPass: Area = {
             "north"
           ],
           "description": "The way leads north."
+        },
+        {
+          "to": "blizzard-pass-shady",
+          "label": "west",
+          "keywords": [
+            "west",
+            "shady clearing"
+          ],
+          "description": "The way west leads to a Shady Clearing."
         }
       ],
       "map": {
         "x": 72,
+        "y": 17
+      }
+    },
+    {
+      "id": "blizzard-pass-shady",
+      "name": "A Shady Clearing",
+      "description": "Sheltered grove surrounded by ancient holly and late-autumn brush, tucked quietly beneath the ridge overhang.",
+      "lookText": "Sheltered grove surrounded by ancient holly and late-autumn brush, tucked quietly beneath the ridge overhang.",
+      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "keywords": [
+        "shady",
+        "clearing"
+      ],
+      "objects": [
+        "blizzard-pass-shady-garland",
+        "blizzard-pass-shady-scimitar"
+      ],
+      "mobs": [
+        "orc-forager~4"
+      ],
+      "exits": [
+        {
+          "to": "blizzard-pass-woods",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north."
+        },
+        {
+          "to": "blizzard-pass-grassy",
+          "label": "east",
+          "keywords": [
+            "east",
+            "grassy clearing"
+          ],
+          "description": "The way east leads to a Grassy Clearing."
+        }
+      ],
+      "map": {
+        "x": 70,
         "y": 17
       }
     }
@@ -819,6 +867,45 @@ export const blizzardPass: Area = {
       "itemId": "blizzard-pass-pick"
     },
     {
+      "id": "temple-brazier",
+      "name": "Temple Brazier",
+      "shortName": "brazier",
+      "description": "An unquenchable brazier. A brittle March 1961 newspaper clipping is tucked in the niche behind it. A good place to rest.",
+      "keywords": [
+        "brazier",
+        "niche",
+        "clipping",
+        "fire"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "restful": 2
+    },
+    {
+      "id": "surveyor-halv",
+      "name": "Surveyor Halv",
+      "shortName": "halv",
+      "description": "A frost-bearded surveyor leans on an ice pick. Their eyes never leave the pass. \"The thaw down there is not weather,\" they say. \"Three anchors hold it open.\"",
+      "keywords": [
+        "halv",
+        "surveyor"
+      ],
+      "actions": [
+        "examine",
+        "listen"
+      ],
+      "kind": "npc",
+      "fixed": true,
+      "responses": {
+        "listen": "\"Gate, stream, waterfall. Three anchors. Then the temple.\""
+      },
+      "topics": [],
+      "shortLook": "A frost-bearded surveyor leans on an ice pick. Their eyes never leave the pass."
+    },
+    {
       "id": "blizzard-pass-valley-stick",
       "name": "Stick",
       "shortName": "stick",
@@ -832,6 +919,54 @@ export const blizzardPass: Area = {
         "take"
       ],
       "itemId": "blizzard-pass-stick"
+    },
+    {
+      "id": "blizzard-pass-r-land-branch-village",
+      "name": "Branch",
+      "shortName": "branch",
+      "description": "A burning branch has been left here.",
+      "keywords": [
+        "branch",
+        "village",
+        "stick"
+      ],
+      "actions": [
+        "examine",
+        "take"
+      ],
+      "itemId": "blizzard-pass-branch-village"
+    },
+    {
+      "id": "quarry-coffer",
+      "name": "Quarry Coffer",
+      "shortName": "coffer",
+      "description": "A locked coffer among the scaffolding.",
+      "keywords": [
+        "coffer",
+        "quarry"
+      ],
+      "actions": [
+        "examine",
+        "open",
+        "close",
+        "pick_lock",
+        "unlock",
+        "attack"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "state": {
+        "locked": true,
+        "open": false,
+        "hp": 16
+      },
+      "hp": 16,
+      "difficulty": "average",
+      "breakDifficulty": "average",
+      "contents": [
+        "fat-purse",
+        "good-draught"
+      ]
     },
     {
       "id": "blizzard-pass-shady-garland",
@@ -861,22 +996,6 @@ export const blizzardPass: Area = {
         "take"
       ],
       "itemId": "blizzard-pass-scimitar"
-    },
-    {
-      "id": "blizzard-pass-r-land-branch-village",
-      "name": "Branch",
-      "shortName": "branch",
-      "description": "A burning branch has been left here.",
-      "keywords": [
-        "branch",
-        "village",
-        "stick"
-      ],
-      "actions": [
-        "examine",
-        "take"
-      ],
-      "itemId": "blizzard-pass-branch-village"
     }
   ]
 };

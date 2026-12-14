@@ -89,6 +89,7 @@ export type ParseResult =
   | { kind: 'help'; about: string; raw: string }
   | { kind: 'word'; verb: WordVerb; rest: string; raw: string }
   | { kind: 'guide'; setting?: string; raw: string }
+  | { kind: 'quests'; claim: boolean; raw: string }
   | { kind: 'talk'; who: string; about?: string; raw: string }
   | { kind: 'train'; id?: AttributeId | SkillId; points: number; raw: string }
   | { kind: 'learn'; id?: ArtId; trade?: true; raw: string }
@@ -608,6 +609,8 @@ export function parseCommand(input: string, world: World, state: GameState): Par
   if (banking) {
     return { kind: 'bank', verb: banking[1] as BankVerb, words: banking[2] ?? '', raw };
   }
+  if (spoken === 'quests' || spoken === 'quest' || spoken === 'journal') return { kind: 'quests', claim: false, raw };
+  if (spoken === 'claim') return { kind: 'quests', claim: true, raw };
   const guiding = GUIDE.exec(spoken);
   if (guiding) return { kind: 'guide', setting: guiding[1], raw };
   const traveling = TRAVEL.exec(spoken);

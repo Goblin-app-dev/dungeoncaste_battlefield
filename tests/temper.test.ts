@@ -32,7 +32,8 @@ describe('temper', () => {
   it('is set on every monster, and bosses are hostile', () => {
     for (const mob of Object.values(world.mobs)) {
       expect(['peaceful', 'wary', 'hostile'], mob.id).toContain(mob.hostility);
-      if (mob.rank === 'boss') expect(mob.hostility, mob.id).toBe('hostile');
+      // The arena champion waits in his hall until a bout is asked of him.
+      if (mob.rank === 'boss' && mob.id !== 'ylsrim-segata') expect(mob.hostility, mob.id).toBe('hostile');
       if (mob.rank === 'training') expect(mob.hostility, mob.id).toBe('peaceful');
     }
   });

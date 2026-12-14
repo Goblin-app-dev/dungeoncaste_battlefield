@@ -138,6 +138,14 @@ export const rarityClass = (item: ItemDefinition | undefined): string =>
 /** Every piece made so far, by name, so that a name met in the log can be read for what it is. */
 export const MADE = new Map<string, ItemDefinition>();
 
+/** A piece of this level and rarity: the first at or after the seed, so the same seed always finds the same one. */
+export function pieceOf(level: number, seed: number, rarity: Rarity): string {
+  for (;; seed += 1) {
+    const id = genId(level, seed);
+    if (rarityOf(generate(id)!) === rarity) return id;
+  }
+}
+
 export function generate(id: string): ItemDefinition | undefined {
   const match = /^gen(2?):(\d+):(\d+)$/.exec(id);
   if (!match) return undefined;

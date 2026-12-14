@@ -1,6 +1,6 @@
 import { SPIRIT_SHARE_PER_BEAT, draughtShare, maxSpirit } from '../models/rework';
 import { offWeapon } from '../models/gear';
-import { genId } from './gearGen';
+import { genId, pieceOf } from './gearGen';
 import { ARTS, type ArtId, type ArtOp } from '../data/combatSkills';
 import { ART_PREFIX, artBlock, tierOf, twoHandPenalty, usable } from './artFight';
 import {
@@ -21,6 +21,7 @@ import type {
   InventoryEntry,
   ItemDefinition,
   MobDefinition,
+  MobRank,
   MobId,
   MobSkill,
   MobState,
@@ -894,9 +895,15 @@ function skillTimes(state: GameState, mob: MobState, skill: ActiveSkill): number
 const lootDraw = (state: GameState, place: number) => drawAt(state.seed, place + (state.tally.kills ?? 0));
 
 /** One kill in five leaves a piece of gear made for the monster's level. */
+/** How often a mini-boss or boss leaves a fabled piece on top of its rare one. */
+export const FABLED_CHANCE: Partial<Record<MobRank, number>> = { 'mini-boss': 0.15, boss: 0.3 };
+
 function gearFrom(state: GameState, def: MobDefinition): string[] {
-  if (lootDraw(state, 9_000_000) >= 0.2) return [];
-  return [genId(def.level, 1 + Math.floor(lootDraw(state, 7_000_000) * 1e6))];
+  const seed = 1 + Math.floor(lootDraw(state, 7_000_000) * 1e6);
+  const fabled = FABLED_CHANCE[def.prize ?? def.rank];
+  if (fabled === undefined) return lootDraw(state, 9_000_000) >= 0.2 ? [] : [genId(def.level, seed)];
+  const bonus = lootDraw(state, 9_000_000) < fabled ? [pieceOf(def.level, seed + 500_000, 'legendary')] : [];
+  return [pieceOf(def.level, seed, 'rare'), ...bonus];
 }
 
 /** Loot is unique: a respawned mob does not drop what the world already holds. */
@@ -1359,7 +1366,7 @@ export function takeSpoils(
       personalText ? ` You take ${personalText}.` : ''
     }${dropText ? ` It drops ${dropText} on the ground.` : ''}`,
     // Experience comes from giving the miniature to the temple.
-    effects: dropsCard(state, def.rank) ? [{ type: 'findCard', rank: def.rank }] : [],
+    effects: dropsCard(state, def.prize ?? def.rank) ? [{ type: 'findCard', rank: def.prize ?? def.rank }] : [],
   };
 }
 

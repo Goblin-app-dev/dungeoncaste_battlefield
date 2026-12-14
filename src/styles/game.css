@@ -10108,6 +10108,38 @@ html.no-anim *::after {
   color: var(--rarity-legendary) !important;
 }
 
+/* The outline round a piece of equipment is the colour of its name. */
+.exchange__icon.gear {
+  border-radius: 6px;
+}
+.item-tile:has(.gear--common),
+.pd-slot:has(.gear--common),
+.art__loot-tile:has(.gear--common),
+.battlefield__loot:has(.gear--common),
+.item-card__icon.gear--common,
+.shop-log__icon.gear--common,
+.exchange__icon.gear--common {
+  border: 1px solid var(--rarity-common);
+}
+.item-tile:has(.gear--rare),
+.pd-slot:has(.gear--rare),
+.art__loot-tile:has(.gear--rare),
+.battlefield__loot:has(.gear--rare),
+.item-card__icon.gear--rare,
+.shop-log__icon.gear--rare,
+.exchange__icon.gear--rare {
+  border: 1px solid var(--rarity-rare);
+}
+.item-tile:has(.gear--legendary),
+.pd-slot:has(.gear--legendary),
+.art__loot-tile:has(.gear--legendary),
+.battlefield__loot:has(.gear--legendary),
+.item-card__icon.gear--legendary,
+.shop-log__icon.gear--legendary,
+.exchange__icon.gear--legendary {
+  border: 1px solid var(--rarity-legendary);
+}
+
 /* ---- Combat skills on the character tab ---- */
 .arts-list {
   margin: 0;

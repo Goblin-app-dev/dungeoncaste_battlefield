@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { itemIconUrl } from '../data/itemIcons';
+import { rarityOf } from '../engine/gearGen';
 import type { EquipSlot, ItemDefinition, ItemId, SkillId } from '../models/types';
 
 export type IconKind =
@@ -358,5 +359,7 @@ interface ItemIconProps {
 
 /** Painted WebP icon for an item definition, falling back to its monochrome SVG icon. */
 export function ItemIcon({ item, size = 28, className }: ItemIconProps) {
-  return <ItemIconById itemId={item.id} fallback={iconForItem(item)} size={size} className={className} />;
+  // Equipment wears its rarity round the icon, in the colour of its name.
+  const gear = item.slot ? `gear gear--${rarityOf(item)}` : '';
+  return <ItemIconById itemId={item.id} fallback={iconForItem(item)} size={size} className={[className, gear].filter(Boolean).join(' ') || undefined} />;
 }

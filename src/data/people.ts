@@ -45,22 +45,22 @@ export const people: GameObject[] = [
     description:
       'A thin scholar with ink to the elbows. The cheeks are hollow and the eyes are sharp, and the cards on the table are squared to its edge. "Number cards, bought and sold. LIST shows what I have today, then BUY one or SELL me yours. Bring me five you do not need and I will TRADE FOR the very one you want, for a fee."',
     keywords: ['scholar', 'table', 'merchant', 'shop'],
-    greeting: '"Number cards, bought and sold. Do not bend them. They remember it."',
+    greeting: '"Number cards, bought and sold. Keep your thumbs off the corners—they log every crease."',
     topics: [
       {
         name: 'cards',
         keywords: ['card', 'deck', 'suits', 'suit'],
-        says: '"Four suits, and each one changes a different thing about you. The dead carry them. I have asked the dead why, and they were as surprised as I was."',
+        says: '"Four suits—Wind, Water, Earth, Fire—and each one bends a different rule of this place. The dead carry them because the system drops whatever it can\'t file."',
       },
       {
         name: 'royal cards',
         keywords: ['royal', 'royals', 'jack', 'queen', 'king', 'court'],
-        says: '"I do not sell royals. They choose who finds them, and they were people once. Look at the faces. One of them blinks."',
+        says: '"Jacks, Queens, Kings—you earn three locks at five, fifteen, and twenty-five, in any order you like. Only one Aura runs at a time until fifty, so pick your stance before you step through an arch. And no, I don\'t sell Royals; they were people before they were portraits."',
       },
       {
         name: 'the count',
         keywords: ['count', 'counting', 'number', 'numbers', '10023'],
-        says: '"I am counting how many times this has been built. I was at ten thousand and twenty-three when you came in. Please do not make me start again."',
+        says: '"I\'m counting how many builds this square has survived. Ten thousand and twenty-three when you walked up the steps. Please don\'t interrupt."',
       },
     ],
     shop: { cards: true },
@@ -74,17 +74,17 @@ export const people: GameObject[] = [
     description:
       'An old priest in a plain grey robe is wiping the altar with a cloth. The cloth comes away clean every time. She has burns on both hands, long healed, in the pattern of a grate. She does not look at the statue, and she stands so that it cannot see her face.',
     keywords: ['ashlin', 'mother ashlin', 'mother', 'priest', 'priestess', 'cleric'],
-    greeting: '"You have the look of someone who has woken up in the fountain. Or who will."',
+    greeting: '"You have the look of someone who just walked out of the Wing—or woke up cold in the fountain."',
     topics: [
       {
         name: 'miniatures',
         keywords: ['miniature', 'offering', 'box', 'experience', 'offerings'],
-        says: '"Whatever you kill leaves a small likeness of itself. Put it on my altar, and you will learn what it knew. Or eat it, and be mended. I would not do that twice in front of me."',
+        says: '"Whatever you collapse leaves a hard little likeness of its leaked code. Set it in the cradle and let the glass read it—it\'ll pull the leaked code out for Experience. Never try to swallow one—that\'s old superstition, and the machine knows the difference."',
       },
       {
         name: 'death',
         keywords: ['die', 'dying', 'dead', 'dies', 'waking'],
-        says: '"You will die. Then you will wake by the fountain, cold and nearly empty, in the clothes you fell in. Your pack stays where you dropped it, so go back for it. I have seen it ten thousand times. Nobody has ever told me what they saw between."',
+        says: '"If you fall out there, you\'ll wake by the fountain with your pulse reset and your pack waiting where you dropped. I\'ve watched it ten thousand times. Nobody remembers the half-second in between."',
       },
       {
         name: 'the fountain',
@@ -94,7 +94,7 @@ export const people: GameObject[] = [
       {
         name: 'the hum',
         keywords: ['hum', 'humming', 'noise', 'sound'],
-        says: '"You hear it too? Good. Most of them cannot. It stopped once, for as long as a breath, and when it came back the statue was holding something different."',
+        says: '"You hear the floor humming too? Good. Most of the city tunes it out. It stopped once for half a breath—and when it came back, the terminal in the square was two feet to the left."',
       },
     ],
     responses: { listen: 'She is praying, very quietly, for the thing under the altar to stay asleep.' },
@@ -107,12 +107,12 @@ export const people: GameObject[] = [
     description:
       'Somebody in a patched green coat has covered a table with maps. Every one is of the same country, and no two agree. They have a pen behind each ear and a third in their hand. The newest map has wet ink, and a small cross where you are standing.',
     keywords: ['corvane', 'mapmaker', 'maps', 'map', 'cartographer'],
-    greeting: '"Sit. Do not lean on the sea, it is still wet. Where are you going, and how strong are you?"',
+    greeting: '"Sit, and keep your elbows off the coastline—the ink\'s still wet. Where are you headed?"',
     topics: [
       {
         name: 'near roads',
         keywords: ['near', 'watchtower', 'graveyard', 'arachnos', 'haon-dor', 'forest', 'road', 'roads'],
-        says: '"Start in the training yard. West of the temple square, is the old watchtower, then the graveyard, and past the graves the spiders of Arachnos. Out of the west gate is the light side of Haon-Dor. That is enough for your first six levels."',
+        says: '"Drill with Brannoc\'s Watch south of the market first, then take the West Road to the Watchtower or the Ring arches for Graveyard and Arachnos up to level six. After that: Miden\'Nir at five, Sewers at seven, Orcs at nine, Mines at eleven, Dwarves at thirteen, Thalos at fifteen, Deepcity at seventeen."',
       },
       {
         name: 'middle roads',
@@ -127,7 +127,7 @@ export const people: GameObject[] = [
       {
         name: 'the maps',
         keywords: ['maps', 'change', 'changes', 'changed', 'wrong'],
-        says: '"They were all correct when I drew them. The sea used to be in the north. I went to bed, and I got up, and I was the only one who remembered a beach."',
+        says: '"Every map on this table was accurate when I drew it. The sea used to be north, and Cuba wasn\'t a smoking annex. I went to sleep, woke up, and nobody else remembered the old shoreline."',
       },
     ],
     responses: { listen: 'Scratch, scratch. Then a pause, and the sound of something being crossed out.' },
@@ -140,22 +140,27 @@ export const people: GameObject[] = [
     description:
       'A broad, grey soldier leans on a practice post with both arms folded. They have already decided how you will lose. One knee is bound in leather, and one ear is gone. The sand around their boots is the only sand in the yard that is not raked.',
     keywords: ['brannoc', 'sergeant', 'sergeant brannoc', 'trainer', 'soldier'],
-    greeting: '"Feet apart. No, apart. Ask me something useful and I will pretend I did not see that."',
+    greeting: '"Feet apart. No, wider. You just crawled out of 10023 with fresh Pip ink on your slate. This is the Midgaard City Watch garrison drill yard—step into the ring with my recruits and test that new steel before I decide how you\'re going to die."',
     topics: [
+      {
+        name: 'skills',
+        keywords: ["skills","pip"],
+        says: '"At Pip, you finally earn your first real trick—Cleave, Pierce, Bash, Parry, whatever fits your hands. Put them to work sparring against my Watch Shield-Bearers and Pikemen. Crack a kite shield with Cleave or slip past a spear with Parry before you try those stunts on the graveyard dead. And don\'t spend Spirit like water in the wrong fight, or you\'ll stand there swinging bare knuckles."',
+      },
       {
         name: 'stats',
         keywords: ['stat', 'might', 'precision', 'agility', 'endurance', 'wits', 'resolve', 'points', 'train'],
-        says: '"Might hits hard. Precision hits at all, and opens locks. Agility is not being there. Endurance is still standing afterward, and mending sooner. Wits finds the weak place, and whatever is hidden. Resolve keeps your spirit up. You get points each level. Spend them. They are no good to a corpse."',
+        says: '"Might breaks guards and keeps you standing in a shove. Precision lands the blow, picks tumblers, and cracks armor once you\'re sharp enough. Agility keeps you off the floor and lets you cross the sand faster. Endurance packs bone and shrugs off bleed or poison. Wits reads the room, spots traps, and lands nasty hits. Resolve holds your Spirit deep and keeps your head clear. Neglect any one of them too far and the Yard\'s ledger marks you Broken—and half your work stops counting."',
       },
       {
         name: 'sizing up',
         keywords: ['consider', 'size', 'sizing', 'lore', 'difficulty', 'odds'],
-        says: '"CONSIDER a thing before you hit it. If you know your lore you will learn more than if you do not. If it is far above you, walk away. That is a skill too, and I have buried people who never learned it."',
+        says: '"Heavy plate soaks blows; light blades let you carry two; polearms keep teeth off your chest. Half the good iron you pull off dead things comes wrapped in static until your Lore catches up—if you can\'t read it, take it north to the sage in Market Square and haggle the fee down."',
       },
       {
         name: 'stealth',
         keywords: ['sneak', 'hide', 'quiet', 'unseen', 'stealth'],
-        says: '"Some of them come straight at you. Step in quietly and they may not look up, and then the first blow is yours. Make a noise and that is that."',
+        says: '"Nothing in this yard swings first, which makes it good for learning quiet feet. Slip behind something dull or distracted and hit it from the blind side—an Ambush breaks its stride before it even turns around. Just don\'t try it on something watchful without checking the trail first."',
       },
       {
         name: 'gear',
@@ -165,10 +170,10 @@ export const people: GameObject[] = [
       {
         name: 'the sand',
         keywords: ['sand', 'rake', 'raked'],
-        says: '"I do not rake it. I have never seen anybody rake it. I stood here all one night to find out, and I blinked."',
+        says: '"I don\'t rake it. Nobody rakes it. I stood by that post all night once to catch who was resetting the lines—and I only blinked. Just like my recruits: they take a thrashing, yield on the sand, and stand back up without a single bruise on their ribs. None of them ever transfer, graduate, or walk through that gate to market. Keep your head down, fill your miniatures, and don\'t ask what happens when they finally let you \'graduate\' at fifty."',
       },
     ],
-    responses: { listen: '"Again," says the sergeant, to nobody, and a post shakes as if it had been struck.' },
+    responses: { listen: '"Again," a flat voice says from nowhere at all, and the nearest practice post shudders as if a heavy blade just bit into it.' },
   }),
   person({
     id: 'weaponsmith',
@@ -178,17 +183,17 @@ export const people: GameObject[] = [
     description:
       'A young weaponsmith is looking down the edge of a blade with one eye shut. She has a burn for every sword in the room. Her hair is tied up with wire, and her apron has stopped more than sparks. "LIST, then BUY. If you have a better one already, SELL me the other, and do not tell me where you got it."',
     keywords: ['ilse', 'weaponsmith', 'smith'],
-    greeting: '"Point it away from me, please. Now, what do you want it to do?"',
+    greeting: '"Keep the edge pointed down. What reach and weight are you looking for?"',
     topics: [
       {
         name: 'weapons',
         keywords: ['weapon', 'sword', 'blade', 'blades', 'swords'],
-        says: '"A better blade for each few levels, up to a little past your own. Mine are honest. The ones you find on the dead have tricks in them, and some have opinions."',
+        says: '"Light blades if you\'re training Dual Wield, one-handers if you want a shield for Turtle, or reach and bows to keep teeth off your ribs. Mine are honest Common and Uncommon steel—what you pull off corpses comes wrapped in static until your Lore catches up."',
       },
       {
         name: 'the empty hook',
         keywords: ['hook', 'tag', 'empty hook', 'empty'],
-        says: '"That one is yours. I made it. I remember making it, and I remember you paying. But you have never been in here, have you? So I left the hook."',
+        says: '"That hook? Made a blade for you months ago. Remembered your grip, your weight, everything. Funny thing is, you hadn\'t arrived yet."',
       },
     ],
     shop: { slots: ['weapon'] },
@@ -202,12 +207,12 @@ export const people: GameObject[] = [
     description:
       'An old armourer with enormous forearms is beating a dent out of a helmet. The dent is in the shape of teeth. He has made more suits of armor in his life than you have ever seen. "LIST, and I will show you what will fit. BUY it, wear it, and come back and tell me where it broke."',
     keywords: ['tam', 'old tam', 'armourer', 'armorer'],
-    greeting: '"Hold still. Broad in the shoulder, short in the patience. I have something for that."',
+    greeting: '"Plate, mail, or leather—and shields built to take a Cleave without folding."',
     topics: [
       {
         name: 'armor',
         keywords: ['armour', 'soak', 'shield', 'helmet', 'plate', 'mail'],
-        says: '"Each piece takes a share of every blow. Cover all of yourself before you spend it all on one fine chest. Nobody was ever saved by an excellent chest and bare legs."',
+        says: '"Heavy armor and shields soak physical blows, unless a Brute stacks sunder on you or a Pike pierces straight through. Keep your Endurance up and don\'t let one stat rot—nobody wants the Yard calling them Broken."',
       },
       {
         name: 'the teeth',
@@ -226,8 +231,13 @@ export const people: GameObject[] = [
     description:
       'A tall storekeeper stands behind the counter with a slightly impatient look. They know where everything is, and that some of it has moved. A tape measure hangs round their neck, and a bunch of keys that fit nothing in this shop. "Boots, gloves, rings, whatever goes on the end of you. LIST, BUY, VALUE, SELL. It is all on the note."',
     keywords: ['pell', 'outfitter', 'grocer', 'storekeeper', 'shopkeeper'],
-    greeting: '"If you break it, you have bought it. If it was already broken, you have also bought it."',
+    greeting: '"Draughts by the tier, packs by the strap, and a clean lens if your Lore isn\'t sharp enough to read what you looted."',
     topics: [
+      {
+        name: 'identify',
+        keywords: ["identify","haggling"],
+        says: '"Uncommon and Rare drops come off mobs scrambled—call it static. If your Lore can\'t crack it, lay it under my lens. Coin talks, and a sharp tongue with Haggling trims my fee."',
+      },
       {
         name: 'small things',
         keywords: ['rings', 'ring', 'boots', 'gloves', 'trinkets', 'trinket', 'small'],
@@ -236,7 +246,7 @@ export const people: GameObject[] = [
       {
         name: 'draughts',
         keywords: ['draught', 'potion', 'potions', 'bottle', 'bottles', 'mending'],
-        says: '"Drink one when it is going badly. Do not drink two together, or you will see both of them again. And buy the one for your own level. The thin stuff does nothing for a thick skin."',
+        says: '"Minor, Standard, and Greater—Health, Spirit, or Combined. They scale to your own pool now, not flat sips, though your gut still needs a breather between bottles."',
       },
       {
         name: 'the monocle',
@@ -263,8 +273,13 @@ export const people: GameObject[] = [
     description:
       'A fat, kind baker wipes flour from his face with one hand. Under the flour there are a great many scars. He moves two sacks at once and does not seem to notice them. Over the oven hangs a very good axe, and it has been used to cut dough.',
     keywords: ['hob', 'baker'],
-    greeting: '"Good morning! It is always good morning in here. I have stopped asking."',
+    greeting: '"Fresh loaves, warm danishes—eat before you march so your wounds knit faster between fights."',
     topics: [
+      {
+        name: 'ovens',
+        keywords: ["ovens"],
+        says: '"The ovens tick like they\'re cooling, even when the fire\'s banked. Same rhythm as the fountain, if you listen long enough."',
+      },
       {
         name: 'rumours',
         keywords: ['rumour', 'rumors', 'rumor', 'gossip', 'news'],
@@ -286,32 +301,15 @@ export const people: GameObject[] = [
   }),
   person({
     id: 'teller',
-    name: 'Tansy the Teller',
-    shortName: 'tansy',
-    shortLook: 'A broad woman in a green visor sits on an iron strongbox in the middle of the market. She has not got up since you came in.',
-    description:
-      'A broad woman in a green visor sits on an iron strongbox in the middle of the market. She has not got up since you came in, and the paving has worn round her boots. A ledger lies open on her knees, and she writes in it without looking down. "DEPOSIT, WITHDRAW, BALANCE. I do not lend, I do not borrow, and I do not stand up."',
-    keywords: ['tansy', 'teller', 'bank', 'banker', 'strongbox', 'ledger'],
-    greeting: '"What I have, I keep. What you have, you could lose by teatime. Think about it."',
-    topics: [
-      {
-        name: 'the bank',
-        keywords: ['bank', 'money', 'deposit', 'withdraw', 'strongbox', 'box'],
-        says: '"You die, and your purse lies where you fell. Everybody here has walked back for a purse. Mine stays under me. DEPOSIT what you are not spending, and WITHDRAW it when you are."',
-      },
-      {
-        name: 'the ledger',
-        keywords: ['ledger', 'book', 'names', 'accounts'],
-        says: '"There are more names in this than there are people in the city. Their money is all here, to the coin. I ask after them, and I am told there was never anybody called that. But I counted it in."',
-      },
-      {
-        name: 'the statue',
-        keywords: ['statue', 'worm'],
-        says: '"It faced the other way when I sat down. I have never seen it turn, and I have never looked away. So you tell me."',
-      },
-    ],
+    topics: [],
+    name: 'Bank Terminal',
+    shortName: 'terminal',
+    shortLook: "A beige-and-steel computer terminal is bolted to a cracked limestone plinth, humming softly among the cobbles. A green light blinks beside the slot.",
+    description: "A beige-and-steel computer terminal is bolted to a cracked limestone plinth, humming softly among the cobbles. A green light blinks beside the slot. The keys are worn bright where thumbs have pressed them.",
+    keywords: ['terminal', 'bank', 'teller', 'bank terminal', 'vault', 'computer', 'ledger'],
+    greeting: '[ASSET_VAULT // NODE 10023 READY. PLACE COIN OR EQUIPMENT ON SCANNER TRAY.]',
     teller: true,
-    responses: { listen: 'Coins are being counted under her. She is not counting them.' },
+    responses: { listen: 'A steady hum, and now and then a click as if something were being filed.' },
   }),
   person({
     id: 'old-warden',
@@ -321,12 +319,22 @@ export const people: GameObject[] = [
     description:
       'A very old woman in a warden\'s coat has the corner table and her back to the wall. She has set out nine cups. Seven are full and untouched, and the dust has been wiped from their rims. Her eyes are clouded, but they follow you exactly.',
     keywords: ['edda', 'warden', 'old woman', 'old warden', 'woman'],
-    greeting: '"Sit, but not there. Somebody sits there."',
+    greeting: '"Sit, just not in that chair. Seven of my nine are still spoken for."',
     topics: [
+      {
+        name: 'sovereign',
+        keywords: ["sovereign"],
+        says: '"Everyone talks about level fifty like it\'s a pardon. Ask yourself why nobody who reaches Sovereign ever walks back down these stairs."',
+      },
+      {
+        name: 'revision',
+        keywords: ["revision"],
+        says: '"Seven of my company were \'revised\' out of the ledger. Nobody in the street remembers their names, so I keep nine cups full. As long as I remember, the patch isn\'t finished."',
+      },
       {
         name: 'the watchtower',
         keywords: ['watchtower', 'tower', 'watch', 'wardens', 'bell'],
-        says: '"We were never watching for an army. Look which way the windows face. The tower watches Midgaard, to see if it changes, and the bell was to wake people who had begun to forget."',
+        says: '"The Watchtower wasn\'t built to watch for bandits. Look which way the arrow slits face—they point inward at Midgaard, watching for when the walls get patched."',
       },
       {
         name: 'the others',
@@ -354,8 +362,13 @@ export const people: GameObject[] = [
     description:
       'The innkeeper looks real, well, dirty. He is wiping a glass with something that was once a smaller rag. He likes to keep his customers happy, and he keeps a club under the bar for the others. The glass is getting darker.',
     keywords: ['filthy', 'innkeeper', 'bartender', 'barkeep', 'landlord'],
-    greeting: '"It is clean where it counts. Do not ask me where it counts."',
+    greeting: '"Ale\'s thin, grease is thick, and rooms are paid up front in coin that rings true."',
     topics: [
+      {
+        name: 'cellar',
+        keywords: ["cellar"],
+        says: '"The trapdoor out back stays barred. Smugglers and sewer rats try scratching their way up from the sludge, but I keep a bar across the hasp."',
+      },
       {
         name: 'trouble',
         keywords: ['trouble', 'fight', 'work', 'job', 'gold', 'money', 'credits'],
@@ -369,10 +382,10 @@ export const people: GameObject[] = [
       {
         name: 'the old woman',
         keywords: ['edda', 'old woman', 'woman', 'warden', 'corner'],
-        says: '"She was here when I bought the place. She was here in the painting of the place. Pays for nine, every night, in coins with a king on them I never heard of."',
+        says: '"Old Edda pays with crowns stamped with faces no king in the chronicles ever had. Terminal in Market Square spits \'em back out as unregistered geometry, but the silver weighs real enough in my pocket."',
       },
     ],
-    responses: { listen: 'Squeak, squeak, goes the rag, and something under the floor squeaks back.' },
+    responses: { listen: 'The innkeeper rubs a rag in a relentless circle over a knot in the counter that never fades or dries.' },
   }),
   person({
     id: 'west-guard',
@@ -382,20 +395,20 @@ export const people: GameObject[] = [
     description:
       'A big, trustworthy cityguard stands by the west gate with a spear. The spear is pointed at the forest. There are pine needles in his collar, and he keeps brushing them off. He has been on duty for longer than one shift, and no one has come to say so.',
     keywords: ['osric', 'guard', 'cityguard', 'west guard'],
-    greeting: '"Going out? Say your name on the way past. Say it again when you come back, the same one."',
+    greeting: '"State your designation and destination. The West Gate opens onto Haon-Dor road, and the timber doesn\'t care if you\'re fresh out of the Wing."',
     topics: [
       {
         name: 'haon-dor',
         keywords: ['forest', 'haon-dor', 'haon', 'woods', 'trees', 'west'],
-        says: '"This side of the forest is light enough. Wolves, boar, a bear that bears a grudge. Three levels will do, and six will do better. Keep to the trail, and if the trail moves, stand still until it stops."',
+        says: '"Level three to six country. Stay on the marked trail unless you have weapons that can cut through brambles and Beasts without chipping."',
       },
       {
         name: 'the names',
         keywords: ['name', 'names'],
-        says: '"A woodcutter came in last week and gave me his name. Good man, I have known him for years. Only, the real one had come in an hour before."',
+        says: '"Four woodcutters crossed this threshold this morning. All four had the same birthmark, the same scar under the chin, and answered to \'Tad.\' The roster says it\'s standard clerical error, but the ink didn\'t smudge itself."',
       },
     ],
-    responses: { listen: '"Pine, pine, oak, pine," the guard is muttering. "Pine, pine, oak, oak. No."' },
+    responses: { listen: 'Osric turns a leaf on his clipboard with an irritated snap of the wood, muttering names under his breath while glancing between the road and the parchment.' },
   }),
   person({
     id: 'east-guard',
@@ -405,8 +418,13 @@ export const people: GameObject[] = [
     description:
       'A cityguard sits on an upturned bucket by the east gate, sharpening a sword. She has been counting arrows in the gate, and has run out of fingers. The arrows are small and badly made, and all of them hit. Her boots are the only clean thing in sight.',
     keywords: ['maerwyn', 'guard', 'cityguard', 'east guard'],
-    greeting: '"Road is open. That is not the same as safe."',
+    greeting: '"Mind your boots along the sill. The eastern plains start where the cobbles stop."',
     topics: [
+      {
+        name: 'miden-nir',
+        keywords: ["miden-nir"],
+        says: '"Miden\'Nir plains run from five to eight. Gnolls and scrub hunters. Don\'t cross without at least one Royal card locked into your stance."',
+      },
       {
         name: 'goblins',
         keywords: ['goblin', "miden'nir", 'midennir', 'plains', 'arrows', 'east'],
@@ -420,10 +438,10 @@ export const people: GameObject[] = [
       {
         name: 'the smoke',
         keywords: ['smoke', 'fire', 'line'],
-        says: '"It goes up straight and stops, always at the same height. An archer of ours put an arrow up there once, for a joke. We heard it hit something."',
+        says: '"Look above the farmsteads past the crossing. The smoke rises forty cubits, flattens out against nothing, and smears sideways like lard on a hot griddle. Something up there isn\'t letting it through."',
       },
     ],
-    responses: { listen: 'The whetstone goes up the blade, and up, and up. It never seems to come down.' },
+    responses: { listen: 'A hollow rush of wind buffets the archway, whistling with a steady, synthetic resonance like air rushing past an intake manifold.' },
   }),
   person({
     id: 'gleaner',
@@ -433,17 +451,17 @@ export const people: GameObject[] = [
     description:
       'Somebody small in a great many coats is sorting rubbish into piles. The piles are labelled with the names of years. Some of the years have not happened. A lantern hangs from their belt, and they keep themselves between you and the grate.',
     keywords: ['moss', 'gleaner', 'beggar', 'ragpicker'],
-    greeting: '"Mind the tall pile. That is next spring."',
+    greeting: '"Don\'t kick the middens. Everything has its batch year, and I just finished sorting the seventies."',
     topics: [
       {
         name: 'the sewers',
         keywords: ['sewer', 'sewers', 'grate', 'down', 'pipes'],
-        says: '"Seven levels before you climb down there, and ten before you are comfortable. The small things run from the big things, and the big things run from the one that keeps the valves."',
+        says: '"The iron grate behind pile \'2031\' drains straight down to the muck. Level seven delvers go down there to hunt vermin; garbage goes down there to dissolve."',
       },
       {
         name: 'the rubbish',
         keywords: ['rubbish', 'refuse', 'garbage', 'trash', 'piles', 'years', 'heap'],
-        says: '"When the world is changed, the old bits have to go somewhere. They go here. I found a door last week, and a song, and a whole Tuesday. People say they never lost them."',
+        says: '"Whenever the overseers rewrite an asset, the scraped off bits tumble down here. Found a fruit basket logo with a horn behind it yesterday; found a gentleman\'s monocle frame the day before. Neither existed in Midgaard\'s history books, yet here they sit."',
       },
       {
         name: 'the eye',
@@ -451,7 +469,7 @@ export const people: GameObject[] = [
         says: '"He had a gold rim on it, and he looked through it at the sky, and he said, ah, I see. Then he was not there, and then he had never been. But you remember him. That is what is wrong with you. That is why you are here."',
       },
     ],
-    responses: { listen: '"Keep. Keep. Never happened. Keep," says the gleaner.' },
+    responses: { listen: 'Rustling paper and tin shavings sift softly down a heap marked \'1996\', settling into heaps with a faint electrical click.' },
   }),
   person({
     id: 'caged-scribe',

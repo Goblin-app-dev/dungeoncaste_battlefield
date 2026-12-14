@@ -309,6 +309,8 @@ export interface MobDefinition {
   roomText: string;
   level: number;
   rank: MobRank;
+  /** Paid out as this rank, for one that must fight more gently than it pays. */
+  prize?: MobRank;
   /** Which of the seven archetypes gives it its armour and type skills; training dummies have none. */
   type?: ArchetypeId;
   /** Percent of weapon damage its hide or armour turns aside. */
@@ -591,6 +593,8 @@ export interface Character {
   spiritMax?: number;
   /** Gear somebody was paid to identify. Known in full for good, whatever the Lore. */
   identified?: ItemId[];
+  /** Quests already paid for. */
+  questsDone?: string[];
   /** When First Aid was last used. */
   aidedAt?: number;
   arts?: Partial<Record<string, number>>;

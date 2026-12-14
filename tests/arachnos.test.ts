@@ -10,12 +10,12 @@ import { fromSaveFile, toSaveFile } from '@/storage/save';
 describe('arachnos', () => {
   it('opens off the gravel road, east into the mist', () => {
     const game = towerGame();
-    game.state.locationId = 'graveyard-road';
+    game.state.locationId = 'cemetery-e';
 
     const turned = playTurn(game, 'go east');
     expect(turned.moved).toBe(true);
     expect(game.state.locationId).toBe('arachnos-edge');
-    expect(turned.entries.map((entry) => entry.text)).toContain('The Edge of the Web-Forest');
+    expect(turned.entries.map((entry) => entry.text)).toContain('Web-Forest Edge');
     expect(validateWorld(world)).toEqual([]);
   });
 

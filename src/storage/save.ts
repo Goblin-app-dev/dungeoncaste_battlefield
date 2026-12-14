@@ -67,6 +67,7 @@ function hydrateEquipment(world: World, character: Character): Character['equipm
 function settled(world: World, saved: Character): Character {
   const base = {
     ...saved,
+    inventory: saved.inventory.filter((entry) => world.items[entry.itemId]),
     attributes: saved.attributes.precision === undefined ? evenStats() : saved.attributes,
   };
   const character = { ...base, equipment: hydrateEquipment(world, base) };

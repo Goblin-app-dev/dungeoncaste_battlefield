@@ -106,7 +106,7 @@ describe('number cards', () => {
   it('drop rarely from normal kills and give bosses a strong chance at royal cards', () => {
     expect(CARD_DROP.normal).toBeLessThanOrEqual(5);
     expect(CARD_DROP.boss).toBe(100);
-    expect(ROYAL_CHANCE_BY_RANK.boss).toBeGreaterThanOrEqual(50);
+    expect(ROYAL_CHANCE_BY_RANK.boss).toBe(40);
 
     let normalDrops = 0;
     let bossRoyals = 0;
@@ -120,7 +120,7 @@ describe('number cards', () => {
       if (card && /^(jack|queen|king) of /.test(card)) bossRoyals += 1;
     }
     expect(normalDrops).toBeLessThan(20);
-    expect(bossRoyals).toBeGreaterThan(100);
+    expect(bossRoyals).toBeGreaterThan(60);
   });
 });
 
@@ -181,7 +181,7 @@ describe('achievements', () => {
     expect(state.achievements).toEqual([]);
     state.visited.push('graveyard-north');
     settleCards(world, state);
-    expect(state.achievements).toEqual(['found:the graveyard']);
+    expect(state.achievements).toEqual(['found:The Western Marches']);
     recordKill(world, state, 'queen-spider', undefined);
     state.character.level = 10;
     settleCards(world, state);
