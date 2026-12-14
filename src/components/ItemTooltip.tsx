@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { rarityClass } from '../engine/gearGen';
 import { gearText } from '../engine/describe';
 import { gearChanges } from '../engine/gearStats';
@@ -22,8 +23,8 @@ interface ItemTooltipProps {
 export function ItemTooltip({ world, state, hover }: ItemTooltipProps) {
   const { item, x, y } = hover;
   const trouble = item.slot ? wearTrouble(state.character, item) : undefined;
-  const changes = item.slot && !trouble ? gearChanges(world, state, [item]) : [];
-  const does = item.slot ? gearText(item) : goodsText(state, item);
+  const changes = item.slot && !trouble ? gearChanges(world, state, [known(item)]) : [];
+  const does = item.slot ? gearText(known(item)) : goodsText(state, item);
   const tone = toneForItem(item);
 
   // Clamp near viewport edges so tooltip never clips off-screen.
@@ -38,7 +39,7 @@ export function ItemTooltip({ world, state, hover }: ItemTooltipProps) {
     >
       <div className="item-tooltip__head">
         <ItemIcon item={item} size={24} className="item-tile__icon" />
-        <strong className={rarityClass(item)}>{item.name}</strong>
+        <strong className={rarityClass(item)}>{known(item).name}</strong>
         {item.level ? <span className="faint item-tooltip__lv">Lv {item.level}</span> : null}
       </div>
       {does && <p className="item-tooltip__does">{does}</p>}

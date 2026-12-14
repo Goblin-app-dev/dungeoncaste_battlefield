@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { rarityClass } from '../engine/gearGen';
 import { useMemo } from 'react';
 import { combatNumbers, gearChanges, tenth } from '../engine/gearStats';
@@ -90,7 +91,7 @@ export function InventoryPane({
     if (!item) return [];
     const g = guards(item);
     if (!g.soak && !g.evasion) return [];
-    return [{ slot, name: item.shortName, soak: g.soak, evasion: g.evasion }];
+    return [{ slot, name: known(item).shortName, soak: g.soak, evasion: g.evasion }];
   });
   const attrHit = tenth(precision * 0.6);
   const otherHit = tenth(nums.toHit - attrHit);
@@ -186,7 +187,7 @@ export function InventoryPane({
                       .join(' ')}
                     title={
                       item
-                        ? `${SLOT_LABELS[slot]}: ${item.name} (${gearText(item)}) — drag to Pack or double-click to unequip`
+                        ? `${SLOT_LABELS[slot]}: ${known(item).name} (${gearText(known(item))}) — drag to Pack or double-click to unequip`
                         : `${SLOT_LABELS[slot]}: empty — drag matching gear here`
                     }
                     onPointerDown={
@@ -197,7 +198,7 @@ export function InventoryPane({
                               kind: 'equipped',
                               slot,
                               itemId: item.id,
-                              label: item.shortName,
+                              label: known(item).shortName,
                               icon: iconForItem(item),
                               tone: toneForItem(item),
                             })(event);
@@ -357,7 +358,7 @@ export function InventoryPane({
                 {shield ? (
                   <>
                     <div className="sum-pop__row">
-                      <span>[SHIELD] {shield.item.name}</span>
+                      <span>[SHIELD] {known(shield.item).name}</span>
                       <strong>{shield.of} max</strong>
                     </div>
                     <div className="sum-pop__row">
@@ -441,8 +442,8 @@ export function InventoryPane({
                       type="button"
                       className={`item-tile item-tile--${tone}${trouble ? ' is-locked' : ''}`}
                       title={[
-                        item.name,
-                        item.slot ? gearText(item) : (goodsText(state, item) ?? 'misc'),
+                        known(item).name,
+                        item.slot ? gearText(known(item)) : (goodsText(state, item) ?? 'misc'),
                         sellPrice(item) > 0 ? `Worth ${money(sellPrice(item))}` : '',
                         trouble ? `Cannot wear: ${trouble}` : 'Click to inspect · Right-click or double-click to equip · Drag to slot or player',
                       ]
@@ -457,7 +458,7 @@ export function InventoryPane({
                                 kind: 'pack',
                                 itemId: item.id,
                                 qty,
-                                label: item.shortName,
+                                label: known(item).shortName,
                                 icon: iconForItem(item),
                                 tone,
                                 slot: placesFor(item)[0],
@@ -492,7 +493,7 @@ export function InventoryPane({
                       {qty > 1 && <span className="item-tile__qty">×{qty}</span>}
                       {bound && <span className="item-tile__bound" title="Outcaste-bound">B</span>}
                       <ItemIcon item={item} size={52} className="item-tile__icon" />
-                      <span className={`item-tile__label ${rarityClass(item)}`}>{item.shortName}</span>
+                      <span className={`item-tile__label ${rarityClass(item)}`}>{known(item).shortName}</span>
                     </button>
                   );
                 })}

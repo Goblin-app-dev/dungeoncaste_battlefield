@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { ARTS, ART_IDS } from '../data/combatSkills';
 import { tierOf, usable } from '../engine/artFight';
 import { useEffect, useState } from 'react';
@@ -317,7 +318,7 @@ export function ActionPanel({
             </label>
           )}
           {shield && (
-            <span className="fight-panel__shield" title={`${shield.item.name}: ${shield.left}/${shield.of}`}>
+            <span className="fight-panel__shield" title={`${known(shield.item).name}: ${shield.left}/${shield.of}`}>
               Shield {shield.left}/{shield.of}
             </span>
           )}

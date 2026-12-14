@@ -153,7 +153,21 @@ export type ShieldSize = 'small' | 'medium' | 'large';
 /** How far a weapon reaches across the battlefield grid. */
 export type RangeType = 'melee' | 'reach' | 'missile';
 
+/** One extra a piece of gear carries, and the word it lends the name. */
+export interface ItemTrait {
+  word?: string;
+  stat?: AttributeId;
+  skill?: SkillId;
+  soak?: boolean;
+  evasion?: boolean;
+}
+
 export interface ItemDefinition {
+  /** Made gear only: its extras in the order Lore reads them, and its plain name. */
+  traits?: ItemTrait[];
+  base?: string;
+  /** Kept on a partly read copy, so its colour does not give way. */
+  rarity?: 'common' | 'rare' | 'legendary';
   id: ItemId;
   name: string;
   shortName: string;

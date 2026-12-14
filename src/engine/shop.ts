@@ -1,5 +1,6 @@
 import { draughtShare } from '../models/rework';
 import { addItem, inventoryQty, removeItem, spareQty } from '../models/character';
+import { asKnown, loreOf } from './lore';
 import { COINS, buyPrice, money, sellPrice } from '../models/gear';
 
 /** Percent a haggler shaves off a price, or adds to what they are given. */
@@ -73,7 +74,7 @@ function counted(asked: string): [number, string] {
 
 export function listGear(world: World, state: GameState, keeper: GameObject): string {
   const stock = shopStock(world, state, keeper).map(
-    (item) => `${item.name} (${goodsText(state, item) ?? gearText(item)}), ${money(asks(state, item))}`,
+    (item) => `${item.name} (${goodsText(state, item) ?? gearText(asKnown(item, loreOf(world, state.character)))}), ${money(asks(state, item))}`,
   );
   return `${keeper.name} has: ${stock.join('; ')}.`;
 }

@@ -1,3 +1,4 @@
+import { knownName } from '../engine/lore';
 import { GENERATED_NAME, nameRarity, rarityClass } from '../engine/gearGen';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { skillIconSrc } from '../data/skillIcons';
@@ -213,7 +214,7 @@ export function NarrativeLog({
           if (rarity !== 'common') {
             out.push(
               <span key={`r-${idx}-${iIdx}`} className={`rarity-${rarity}`}>
-                {piece}
+                {piece === piece.toLowerCase() ? knownName(piece).toLowerCase() : knownName(piece)}
               </span>,
             );
             return;

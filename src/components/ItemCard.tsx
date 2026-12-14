@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { rarityClass } from '../engine/gearGen';
 import { gearText } from '../engine/describe';
 import { gearChanges } from '../engine/gearStats';
@@ -25,15 +26,15 @@ export function ItemCard({ world, state, item, onCommand, onClose }: ItemCardPro
   const inPlace = place ? world.items[character.equipment[place] ?? ''] : undefined;
   const carried = character.inventory.some((entry) => entry.itemId === item.id);
   const trouble = item.slot ? wearTrouble(character, item) : undefined;
-  const rows = item.slot && !trouble ? gearChanges(world, state, worn ? [item.slot] : [item]) : [];
+  const rows = item.slot && !trouble ? gearChanges(world, state, worn ? [item.slot] : [known(item)]) : [];
   const goods = goodsText(state, item);
-  const does = item.slot ? gearText(item) : goods;
+  const does = item.slot ? gearText(known(item)) : goods;
 
   return (
     <Dialog className="item-card" labelledBy="item-card-title" onClose={onClose}>
       <div className="item-card__head">
         <ItemIcon item={item} size={44} className="item-card__icon" />
-        <h2 id="item-card-title" className={rarityClass(item)}>{item.name}</h2>
+        <h2 id="item-card-title" className={rarityClass(item)}>{known(item).name}</h2>
       </div>
       <p>{item.description}</p>
       {does && (

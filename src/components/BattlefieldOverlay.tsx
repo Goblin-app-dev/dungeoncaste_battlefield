@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   PLAYER_UNIT,
@@ -295,7 +296,7 @@ export function BattlefieldOverlay({
     const item = world.items[entry.itemId];
     const spot = spots[index];
     if (!item || !spot) return null;
-    const label = entry.qty > 1 ? `${item.name} x${entry.qty}` : item.name;
+    const label = entry.qty > 1 ? `${known(item).name} x${entry.qty}` : known(item).name;
     return (
       <button
         key={entry.itemId}

@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { ARTS, ART_IDS } from '../data/combatSkills';
 import { usable } from '../engine/artFight';
 import { unlocksLeft, whyNotLearn, TRADE_LEVEL, whyNotTrade } from '../models/arts';
@@ -506,7 +507,7 @@ export function CharacterPanel({
                   </div>
                   {shield && (
                     <div className="attributes__row">
-                      <dt>Shield ({shield.item.shortName})</dt>
+                      <dt>Shield ({known(shield.item).shortName})</dt>
                       <dd>
                         {shield.left} / {shield.of}
                       </dd>

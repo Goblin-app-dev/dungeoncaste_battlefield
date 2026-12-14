@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { useState } from 'react';
 import { banked, savings } from '../engine/bank';
 import { purse } from '../engine/shop';
@@ -46,7 +47,7 @@ export function BankForm({ world, state, guild, onCommand }: BankFormProps) {
             if (!item) return null;
             return (
               <button key={itemId} type="button" onClick={() => say(`${verb} ${item.shortName}`)}>
-                {verb} {item.name}
+                {verb} {known(item).name}
                 {qty > 1 && ` (of ${qty})`}
               </button>
             );

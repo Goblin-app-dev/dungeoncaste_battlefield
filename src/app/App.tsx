@@ -1,3 +1,4 @@
+import { loreOf, readAs } from '../engine/lore';
 import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
@@ -135,6 +136,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     pauseRecords,
   } = session;
   const { world, state } = game;
+  // Item names and bonuses are drawn as this character can read them.
+  readAs(loreOf(world, state.character));
 
   const [panelTab, setPanelTab] = useState<PanelTab>('character');
   const [characterOpen, setCharacterOpen] = useState(false);

@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { useState, type DragEvent } from 'react';
 import { COINS, money } from '../models/gear';
 import { spareQty } from '../models/character';
@@ -94,7 +95,7 @@ export function TradeForm({ world, state, name, onCommand }: TradeFormProps) {
                   type="button"
                   draggable
                   className={`exchange__tile item-tile--${tone}${isSel ? ' is-selected' : ''}`}
-                  title={isCoins ? `Drag to give CR (${money(spare)})` : `Drag ${item.name} to trade or give`}
+                  title={isCoins ? `Drag to give CR (${money(spare)})` : `Drag ${known(item).name} to trade or give`}
                   onDragStart={onDragStart(item.id)}
                   onClick={() => stageEntry(entry)}
                 >
@@ -103,7 +104,7 @@ export function TradeForm({ world, state, name, onCommand }: TradeFormProps) {
                   ) : (
                     <ItemIcon item={item} size={44} className="exchange__icon" />
                   )}
-                  <span className="exchange__name">{isCoins ? money(spare) : item.shortName}</span>
+                  <span className="exchange__name">{isCoins ? money(spare) : known(item).shortName}</span>
                   {!isCoins && spare > 1 && <span className="item-tile__qty">×{spare}</span>}
                 </button>
               );
@@ -139,7 +140,7 @@ export function TradeForm({ world, state, name, onCommand }: TradeFormProps) {
                 ) : (
                   <ItemIcon item={currentStaged.item} size={34} />
                 )}
-                <strong>{isMoney ? 'CR Coins' : currentStaged.item.name}</strong>
+                <strong>{isMoney ? 'CR Coins' : known(currentStaged.item).name}</strong>
               </div>
               <div className="exchange__fields">
                 <label>

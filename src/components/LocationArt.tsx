@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { healthState } from '../engine/describe';
 import type { MenuWho } from '../engine/menu';
@@ -254,8 +255,8 @@ export function LocationArt({
                   type="button"
                   className={`art__loot-tile item-tile--${tone}`}
                   disabled={disabled}
-                  aria-label={`Take ${item.name}${qty > 1 ? ` (×${qty})` : ''}`}
-                  title={`${item.name} — click to take, or drag onto You or an ally`}
+                  aria-label={`Take ${known(item).name}${qty > 1 ? ` (×${qty})` : ''}`}
+                  title={`${known(item).name} — click to take, or drag onto You or an ally`}
                   onPointerDown={
                     pickUp && !disabled
                       ? (event) => {
@@ -264,7 +265,7 @@ export function LocationArt({
                             kind: 'ground',
                             itemId: item.id,
                             qty,
-                            label: item.shortName,
+                            label: known(item).shortName,
                             icon: iconForItem(item),
                             tone,
                           })(event);

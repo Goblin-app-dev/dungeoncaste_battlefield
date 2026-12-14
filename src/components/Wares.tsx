@@ -1,3 +1,4 @@
+import { known } from '../engine/lore';
 import { useState, type DragEvent } from 'react';
 import { describeCard } from '../engine/cards';
 import { TRADE_CARDS, cardPrice, ownsCard, scholarStock, tradeCards, tradeFee } from '../engine/deck';
@@ -172,7 +173,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       ]
                         .filter(Boolean)
                         .join(' ')}
-                      title={`${item.name} — ${money(price)}${wearTrouble(state.character, item) ? ' (above level)' : ''}\nDrag to Your Pack to buy, or click for options`}
+                      title={`${known(item).name} — ${money(price)}${wearTrouble(state.character, item) ? ' (above level)' : ''}\nDrag to Your Pack to buy, or click for options`}
                       onDragStart={onDragStart('shop', item)}
                       onDragEnd={() => setDropZone(null)}
                       onMouseEnter={(e) => setHoverItem({ item, x: e.clientX, y: e.clientY })}
@@ -189,7 +190,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                         </span>
                       )}
                       <ItemIcon item={item} size={46} className="exchange__icon" />
-                      <span className="exchange__name">{item.shortName}</span>
+                      <span className="exchange__name">{known(item).shortName}</span>
                       <span className="exchange__price">{money(price)}</span>
                     </button>
                   );
@@ -223,7 +224,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       type="button"
                       draggable
                       className={`exchange__tile item-tile--${tone}${isSel ? ' is-selected' : ''}`}
-                      title={`${item.name} — sell for ${money(price)}\nDrag to ${keeper.name} to sell, or click for options`}
+                      title={`${known(item).name} — sell for ${money(price)}\nDrag to ${keeper.name} to sell, or click for options`}
                       onDragStart={onDragStart('pack', item)}
                       onDragEnd={() => setDropZone(null)}
                       onMouseEnter={(e) => setHoverItem({ item, x: e.clientX, y: e.clientY })}
@@ -233,7 +234,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       onDoubleClick={() => onCommand(`sell ${item.name.toLowerCase()}`)}
                     >
                       <ItemIcon item={item} size={46} className="exchange__icon" />
-                      <span className="exchange__name">{item.shortName}</span>
+                      <span className="exchange__name">{known(item).shortName}</span>
                       <span className="exchange__price">{money(price)}</span>
                     </button>
                   );
@@ -250,8 +251,8 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
           <div className="exchange__bar-info">
             <ItemIcon item={selected.item} size={26} />
             <div>
-              <strong>{selected.item.name}</strong>
-              <span className="faint"> · {goodsText(state, selected.item) ?? gearText(selected.item)}</span>
+              <strong>{known(selected.item).name}</strong>
+              <span className="faint"> · {goodsText(state, selected.item) ?? gearText(known(selected.item))}</span>
             </div>
           </div>
           <div className="exchange__bar-actions">

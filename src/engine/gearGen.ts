@@ -7,8 +7,6 @@ import type { AttributeId, ItemDefinition, SkillId } from '../models/types';
 /** White, blue and orange, each rarer than the last. */
 export type Rarity = 'common' | 'rare' | 'legendary';
 export const RARITIES: Rarity[] = ['common', 'rare', 'legendary'];
-/** What each rarity adds to the Lore rating an item asks for. */
-export const RARITY_LORE: Record<Rarity, number> = { common: 0, rare: 20, legendary: 50 };
 /** Of a hundred drops, how many are each rarity, and how many modifiers each may roll. */
 const ODDS = [75, 21, 4];
 const MODIFIERS: [number, number][] = [[0, 0], [1, 2], [3, 4]];
@@ -85,6 +83,7 @@ function stream(seed: number): (most: number) => number {
 export const genId = (level: number, seed: number): string => `gen:${level}:${seed}`;
 
 export function rarityOf(item: ItemDefinition): Rarity {
+  if (item.rarity) return item.rarity;
   const count =
     Object.keys(item.stats ?? {}).length +
     Object.keys(item.bonus ?? {}).length +
@@ -97,9 +96,8 @@ export function rarityOf(item: ItemDefinition): Rarity {
 export const rarityClass = (item: ItemDefinition | undefined): string =>
   !item?.slot || rarityOf(item) === 'common' ? '' : `rarity-${rarityOf(item)}`;
 
-/** The Lore rating needed to know a rare or better find for what it is. */
-export const loreNeeded = (item: ItemDefinition): number =>
-  rarityOf(item) === 'common' ? 0 : (item.level ?? 1) + RARITY_LORE[rarityOf(item)];
+/** Every piece made so far, by name, so that a name met in the log can be read for what it is. */
+export const MADE = new Map<string, ItemDefinition>();
 
 export function generate(id: string): ItemDefinition | undefined {
   const match = /^gen:(\d+):(\d+)$/.exec(id);
@@ -143,6 +141,7 @@ export function generate(id: string): ItemDefinition | undefined {
     );
     const affix = pool[roll(pool.length)]!;
     used.push(affix.word);
+    item.traits = [...(item.traits ?? []), { word: affix.word, stat: affix.stat, skill: affix.skill, soak: affix.soak, evasion: affix.evasion }];
     if (affix.stat) item.stats = { ...item.stats, [affix.stat]: 1 + Math.floor(level / 10) + roll(2) };
     if (affix.skill) item.bonus = { ...item.bonus, [affix.skill]: 3 + Math.floor(level / 5) + roll(3) };
     if (affix.soak) item.soak = 2 + Math.floor(level / 10);
@@ -153,6 +152,9 @@ export function generate(id: string): ItemDefinition | undefined {
   // A legendary piece says so in its name, so it can be told apart wherever only the name is written.
   item.name = [affixes >= 3 ? 'Fabled' : '', front, base.name, back].filter(Boolean).join(' ');
   item.shortName = item.name.toLowerCase();
+  item.base = base.name;
+  // Of two that share a name, the harder to read speaks for it.
+  if ((MADE.get(item.shortName)?.level ?? 0) <= level) MADE.set(item.shortName, item);
   item.keywords = [...item.keywords, item.shortName];
   item.description = `A ${base.name.toLowerCase()} made for someone of level ${level}. ${affixes === 0 ? 'Plain work.' : 'Somebody took trouble over it.'}`;
   return item;
