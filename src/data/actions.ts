@@ -1240,7 +1240,8 @@ const disarm: ActionDefinition = {
   needsTarget: true,
   checkFor: (target, world) => {
     const object = target?.ref.type === 'object' ? world.objects[target.ref.id] : undefined;
-    return object?.trap ? object.trap : undefined;
+    // Traps answer to Disarm, whatever they were written with.
+    return object?.trap ? { ...object.trap, skill: 'disarm' as const } : undefined;
   },
   outcomes: { success: { tier: 'success', text: 'You work the mechanism loose.' } },
   resolve: (ctx) => {

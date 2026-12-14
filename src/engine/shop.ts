@@ -1,6 +1,11 @@
 import { draughtShare } from '../models/rework';
 import { addItem, inventoryQty, removeItem, spareQty } from '../models/character';
 import { COINS, buyPrice, money, sellPrice } from '../models/gear';
+
+/** Percent a haggler shaves off a price, or adds to what they are given. */
+const haggled = (state: GameState) => Math.min(20, state.character.skills.haggling ?? 0);
+const asks = (state: GameState, item: ItemDefinition) => Math.round(buyPrice(item) * (1 - haggled(state) / 100));
+const offers = (state: GameState, item: ItemDefinition) => Math.round(sellPrice(item) * (1 + haggled(state) / 100));
 import type { GameObject, GameState, ItemDefinition, World } from '../models/types';
 import { visibleObjects } from '../models/world';
 import { draughtPercent } from './combat';
@@ -68,7 +73,7 @@ function counted(asked: string): [number, string] {
 
 export function listGear(world: World, state: GameState, keeper: GameObject): string {
   const stock = shopStock(world, state, keeper).map(
-    (item) => `${item.name} (${goodsText(state, item) ?? gearText(item)}), ${money(buyPrice(item))}`,
+    (item) => `${item.name} (${goodsText(state, item) ?? gearText(item)}), ${money(asks(state, item))}`,
   );
   return `${keeper.name} has: ${stock.join('; ')}.`;
 }
@@ -93,7 +98,7 @@ export function trade(world: World, state: GameState, verb: TradeVerb, asked: st
   if (verb === 'buy') {
     const item = named(words, keepers.flatMap((keeper) => shopStock(world, state, keeper)));
     if (typeof item === 'string') return item || `Nobody here sells "${words}". Type list to see what there is.`;
-    const price = buyPrice(item) * count;
+    const price = asks(state, item) * count;
     if (purse(state) < price) return `The price of ${each} ${item.shortName} is ${money(price)}, and you have ${money(purse(state))}.`;
     removeItem(character, COINS, price);
     addItem(character, item.id, count);
@@ -107,7 +112,7 @@ export function trade(world: World, state: GameState, verb: TradeVerb, asked: st
   if (verb === 'sell' && character.inventory.some((entry) => entry.itemId === item.id && entry.outcasteBound)) {
     return 'Outcaste-bound items can only be kept in your personal vault or destroyed.';
   }
-  const price = sellPrice(item) * count;
+  const price = offers(state, item) * count;
   if (price === 0) return `Nobody here would give you anything for the ${item.shortName}.`;
   if (verb === 'value') return `You would get ${money(price)} here for ${each} ${item.shortName}.`;
   if (spareQty(character, item) < 1) return `You are using the ${item.shortName}. Remove it first.`;

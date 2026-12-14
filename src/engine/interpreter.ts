@@ -673,7 +673,7 @@ export function parseCommand(input: string, world: World, state: GameState): Par
   }
 
   // TRAIN MIGHT, TRAIN MIGHT 3. The first letters of a stat will do.
-  const training = normalized.match(/^train(?: ([a-z]+))?(?: (?:by )?([0-9]+))?$/);
+  const training = normalized.replace(/\bfirst ?aid\b/, 'firstaid').match(/^train(?: ([a-z]+))?(?: (?:by )?([0-9]+))?$/);
   if (training) {
     const [, name, points] = training;
     // Tidying the words would turn -3 into 3.

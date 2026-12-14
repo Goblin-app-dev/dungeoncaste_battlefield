@@ -70,6 +70,29 @@ export function Icon({ kind, size = 20, className }: IconProps) {
             <path d="M12 16.4V18" />
           </>
         );
+      case 'disarm':
+        return (
+          <>
+            <path d="M4 15h16" />
+            <path d="m6 15 2-5 2 5 2-5 2 5 2-5 2 5" />
+          </>
+        );
+      case 'haggling':
+        return (
+          <>
+            <circle cx="9" cy="9" r="5" />
+            <circle cx="15" cy="15" r="5" />
+          </>
+        );
+      case 'firstaid':
+        return <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" />;
+      case 'tracking':
+        return (
+          <>
+            <ellipse cx="8" cy="8" rx="2.5" ry="4" />
+            <ellipse cx="16" cy="15" rx="2.5" ry="4" />
+          </>
+        );
       case 'perception':
         return (
           <>

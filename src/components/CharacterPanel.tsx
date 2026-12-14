@@ -83,11 +83,26 @@ const SKILL_ACTIONS: Record<TrainableSkill, { summary: string; actions: { cmd: s
     ],
   },
   lockpicking: {
-    summary: 'Steady hands for opening locks quietly and rendering traps harmless.',
+    summary: 'Steady hands for opening locks quietly.',
     actions: [
       { cmd: 'pick lock', note: 'Open locked doors and chests without a key or noise.' },
-      { cmd: 'disarm', note: 'Disable spotted traps on containers or doors before opening or breaking them.' },
     ],
+  },
+  disarm: {
+    summary: 'Taking the teeth out of a trap before it closes.',
+    actions: [{ cmd: 'disarm', note: 'Disable spotted traps on containers or doors before opening or breaking them.' }],
+  },
+  haggling: {
+    summary: 'Paying less and getting more: 2% for each point, to 20%.',
+    actions: [{ cmd: 'buy / sell', note: 'Better prices from shopkeepers.' }],
+  },
+  firstaid: {
+    summary: 'Binding your own wounds between fights.',
+    actions: [{ cmd: 'bandage', note: 'Recover a fifth of your health or more, out of a fight.' }],
+  },
+  tracking: {
+    summary: 'Reading what is in the next rooms from what it left behind.',
+    actions: [{ cmd: 'tracks', note: 'Name the monsters next door, with their level.' }],
   },
   perception: {
     summary: 'Reading faint signs and keeping a quarry’s trail through wild ground.',

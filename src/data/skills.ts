@@ -13,6 +13,10 @@ export const SKILLS: SkillId[] = [
   'perception',
   'stealth',
   'lore',
+  'disarm',
+  'haggling',
+  'firstaid',
+  'tracking',
   'combat',
 ];
 
@@ -23,6 +27,10 @@ export const SKILL_ATTRIBUTES: Record<SkillId, AttributeId> = {
   perception: 'wits',
   stealth: 'agility',
   lore: 'wits',
+  disarm: 'precision',
+  haggling: 'wits',
+  firstaid: 'resolve',
+  tracking: 'wits',
   combat: 'precision',
 };
 
@@ -32,6 +40,10 @@ export const SKILL_LABELS: Record<SkillId, string> = {
   perception: 'Perception',
   stealth: 'Stealth',
   lore: 'Lore',
+  disarm: 'Disarm',
+  haggling: 'Haggling',
+  firstaid: 'First Aid',
+  tracking: 'Tracking',
   combat: 'Combat',
 };
 

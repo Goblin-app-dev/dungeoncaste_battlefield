@@ -35,6 +35,10 @@ export function createCharacter(options: CharacterOptions = {}): Character {
     perception: 0,
     stealth: 0,
     lore: 0,
+    disarm: 0,
+    haggling: 0,
+    firstaid: 0,
+    tracking: 0,
     combat: 0,
     ...options.skills,
   };
@@ -56,7 +60,7 @@ export function createCharacter(options: CharacterOptions = {}): Character {
 }
 
 /** The everyday skills, which points can go into. Fighting is not one. */
-export const TRAINABLE = ['lockpicking', 'stealth', 'perception', 'athletics', 'lore'] as const;
+export const TRAINABLE = ['lockpicking', 'stealth', 'perception', 'athletics', 'lore', 'disarm', 'haggling', 'firstaid', 'tracking'] as const;
 
 /** One skill point a level, the first included, less what has been spent. */
 export function skillPointsLeft(character: Character): number {
@@ -85,7 +89,7 @@ export function skillModifier(world: World, character: Character, skill: SkillId
   const attribute = SKILL_ATTRIBUTES[skill];
   let total =
     attributeValue(world, character, attribute) * CHECK_PERCENT +
-    character.skills[skill] +
+    (character.skills[skill] ?? 0) +
     gearSkill(world, character, skill);
   for (const effect of character.effects) {
     total += effect.modifiers?.skills?.[skill] ?? 0;

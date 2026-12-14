@@ -1,6 +1,6 @@
 import { areaLines } from '../data/areas/list';
 import { TERRAIN_LABELS } from '../data/battlefield-terrain';
-import { addItem, EQUIP_SLOTS, inventoryQty, removeItem, SKILL_LABELS } from '../models/character';
+import { addItem, EQUIP_SLOTS, inventoryQty, removeItem, SKILL_LABELS, skillModifier } from '../models/character';
 import { COINS, equipSlotFor, guards, money, shieldHolds, stealthCost, tooHeavy, weaponDamage } from '../models/gear';
 import { ATTRIBUTE_LABELS } from '../models/stats';
 import type { AttributeId, GameObject, GameState, ItemDefinition, SkillId, World } from '../models/types';
@@ -14,20 +14,20 @@ import { rouse, slipIn } from './notice';
 import { shopsHere, shopStock } from './shop';
 import { collectTargets, itemToTarget } from './targets';
 import { mentionOf } from './around';
-import { din } from './din';
+import { din, mobIdsIn } from './din';
 import { resolveTarget } from './keywords';
 import { log } from './state';
 
 /** The small commands: looking about, taking stock, and the postures. None of them needs a thing's own say. */
 
 export const WORD_VERBS = [
-  'peek', 'scan', 'dig', 'compare', 'areas', 'affects', 'stand', 'kneel', 'pray', 'light', 'extinguish', 'rescue', 'split', 'jokerbind', 'handle', 'stealth', 'cancel',
+  'peek', 'scan', 'dig', 'compare', 'areas', 'affects', 'stand', 'kneel', 'pray', 'light', 'extinguish', 'rescue', 'split', 'jokerbind', 'handle', 'stealth', 'cancel', 'bandage', 'tracks',
   'grid', 'step',
 ] as const;
 export type WordVerb = (typeof WORD_VERBS)[number];
 
 const SPELLINGS: Record<string, WordVerb> = {
-  peer: 'peek', excavate: 'dig', aff: 'affects', ignite: 'light', douse: 'extinguish', hide: 'stealth', sneak: 'stealth', stop: 'cancel',
+  peer: 'peek', excavate: 'dig', aff: 'affects', ignite: 'light', douse: 'extinguish', hide: 'stealth', sneak: 'stealth', stop: 'cancel', firstaid: 'bandage', first: 'bandage',
 };
 
 /** "peer north" and the like, if that is what was typed. */
@@ -324,6 +324,37 @@ function jokerbind(world: World, state: GameState, rest: string): string {
   return `You burn a Joker over the ${item.name}. It binds permanently to ${state.character.name} (Outcaste-bound: personal vault or destroy only).`;
 }
 
+/** Turns that pass before a wound can be dressed again. */
+const AID_REST = 4;
+
+/** FIRST AID: a fifth of your health back, more with practice, between fights. */
+function bandage(world: World, state: GameState): string {
+  const { character } = state;
+  if (!character.skills.firstaid) return 'You have not trained First Aid. Put a skill point into it first.';
+  if (inCombat(world, state)) return 'Not in the middle of a fight.';
+  if (character.hp.current >= character.hp.max) return 'You are not hurt.';
+  const now = state.now ?? state.turn;
+  if (character.aidedAt !== undefined && now - character.aidedAt < AID_REST) return 'Your dressings are still fresh. Give them a moment.';
+  character.aidedAt = now;
+  const percent = Math.min(50, 20 + 0.5 * skillModifier(world, character, 'firstaid'));
+  const mended = Math.min(character.hp.max - character.hp.current, Math.round((character.hp.max * percent) / 100));
+  character.hp.current += mended;
+  return `You bind your wounds and recover ${mended}. You have ${character.hp.current} of ${character.hp.max}.`;
+}
+
+/** TRACKS: what is in the rooms next door. */
+function tracks(world: World, state: GameState): string {
+  if (!state.character.skills.tracking) return 'You have not trained Tracking. Put a skill point into it first.';
+  const found = visibleExits(world, state, state.locationId).flatMap((exit) => {
+    const mobs = mobIdsIn(world, state, exit.to)
+      .filter((id) => state.mobs[id]?.alive && !state.mobs[id]?.dormant)
+      .map((id) => world.mobs[id]!)
+      .map((mob) => `${mob.name} (level ${mob.level}${mob.rank === 'boss' || mob.rank === 'mini-boss' ? `, ${mob.rank}` : ''})`);
+    return mobs.length ? [`${exit.label}: ${joinList(mobs)}`] : [];
+  });
+  return found.length ? `The signs say. ${found.join('. ')}.` : 'Nothing has left a sign next door.';
+}
+
 /** STEALTH: toggle moving unseen on or off. */
 function toggleStealth(world: World, state: GameState, rest: string): string {
   const arg = rest.trim().toLowerCase();
@@ -486,6 +517,10 @@ export function runWord(world: World, state: GameState, verb: WordVerb, rest: st
         return handle(world, state, rest);
       case 'stealth':
         return toggleStealth(world, state, rest);
+      case 'bandage':
+        return bandage(world, state);
+      case 'tracks':
+        return tracks(world, state);
       case 'cancel':
         return cancelAction(state);
       case 'step':

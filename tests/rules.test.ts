@@ -322,8 +322,8 @@ describe('check previews', () => {
     game.state.objectStates['strongbox'] = { trapSeen: true };
 
     const disarm = previewCheck(game.world, game.state, 'disarm strongbox');
-    expect(disarm?.skill).toBe('lockpicking');
-    expect(disarm).toMatchObject({ difficulty: 'average', chance: taskChance(game.world, game.state.character, 'lockpicking', 'average', 1) });
+    expect(disarm?.skill).toBe('disarm');
+    expect(disarm).toMatchObject({ difficulty: 'average', chance: taskChance(game.world, game.state.character, 'disarm', 'average', 1) });
     expect(disarm?.reason).toContain('needle');
   });
 });

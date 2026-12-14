@@ -20,6 +20,10 @@ export type SkillId =
   | 'perception'
   | 'stealth'
   | 'lore'
+  | 'disarm'
+  | 'haggling'
+  | 'firstaid'
+  | 'tracking'
   | 'combat';
 
 export type EquipSlot =
@@ -550,6 +554,8 @@ export interface Character {
   /** Combat skills bought with level unlocks: the highest tier of each. */
   /** The most spirit, worked out whenever gear, stats or level change. */
   spiritMax?: number;
+  /** When First Aid was last used. */
+  aidedAt?: number;
   arts?: Partial<Record<string, number>>;
   /** Unlocks given up for stat points. */
   traded?: number;
