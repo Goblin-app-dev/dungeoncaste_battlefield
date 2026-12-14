@@ -758,12 +758,8 @@ export interface GameState {
     /** The beat any skill can be used after. */
     rested?: number;
     dodge?: boolean;
-    /** Blows that may still be turned aside, and until which beat. */
-    parry?: { left: number; riposte: boolean; until: number };
     /** Percent taken off harm while behind a shield, and until which beat. */
     turtle?: { block: number; until: number };
-    /** Last beat of being harder to hit, from the Dodge skill. */
-    evade?: number;
     /** Foes made to come for this player, and the last beat it holds. */
     taunts?: Partial<Record<MobId, number>>;
     /** States monsters have left on the player. */

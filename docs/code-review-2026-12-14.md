@@ -54,3 +54,32 @@ The bot plays badly (no draughts, fires whatever skill is ready), so treat death
 - The Might and Endurance build died in 42 of 95 fights against monsters one level below it, against about 1 in 6 for the Agility and Precision builds.
 - More Tracking points add nothing: one point does all it can.
 - Generated gear came out near its intended mix (75 white, 21 blue, 4 orange): 66 to 75% white across the four builds.
+
+## Eight careers from level 1 to 50
+
+`node scripts/play.mjs tests/career.play.ts` runs eight builds, three times each, against a foe of their
+own level made from real monsters' skills, with `tests/fixtures/tactician.ts` choosing each move. Share of
+fights won:
+
+| Build | 1-10 | 11-20 | 21-30 | 31-40 | 41-50 | All |
+| --- | --- | --- | --- | --- | --- | --- |
+| Even | 59 | 75 | 93 | 95 | 98 | 83 |
+| Might | 66 | 73 | 92 | 96 | 93 | 84 |
+| Agility | 60 | 77 | 91 | 91 | 94 | 82 |
+| Precision | 57 | 66 | 88 | 86 | 89 | 77 |
+| Might and Endurance | 56 | 61 | 80 | 83 | 89 | 73 |
+| Wits | 56 | 58 | 78 | 79 | 86 | 71 |
+| Endurance | 55 | 53 | 82 | 77 | 91 | 70 |
+| Resolve | 53 | 52 | 76 | 79 | 89 | 68 |
+
+- Fights get much easier after level 20. Monsters are weighed against a random character without royal
+  cards or chosen gear, so a developed one pulls well ahead.
+- Combat skills never go critical from Wits, so late on a plain blow rivals them.
+- Push, Taunt and Dual Wield were never worth a beat alone, or need a friend or a second blade.
+- `heal` is refused in a fight unless a hearts card gives it.
+
+Parry and Dodge are now passives. Over 1500 fights of plain attacks each, rank 3 of Dodge adds about 10
+points of win rate and rank 3 of Parry 9 to 16.
+
+When two of a monster's skills come due together it now picks the one worth more, counting healing only
+while hurt. Letting a skipped skill fire later was tried and dropped: it made monsters much harder.

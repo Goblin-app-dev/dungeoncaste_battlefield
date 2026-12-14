@@ -26,7 +26,7 @@ describe('combat skills in a fight', () => {
     const game = fighter('cleave', 'pierce');
     expect(said(playTurn(game, 'cleave').entries)).toContain('needs a slashing weapon');
     game.state.character.spirit = 3;
-    expect(said(playTurn(game, 'pierce').entries)).toContain('Pierce needs 8 spirit');
+    expect(said(playTurn(game, 'pierce').entries)).toContain('Pierce needs 12 spirit');
     game.state.character.spirit = 100;
     expect(said(playTurn(game, 'pierce').entries)).toContain('You ready Pierce.');
   });
@@ -46,17 +46,25 @@ describe('combat skills in a fight', () => {
 });
 
 describe('defensive skills', () => {
-  it('Parry turns blows aside some of the time', () => {
+  it('Parry turns blows aside some of the time, with nothing typed', () => {
     const game = fighter('parry');
+    game.state.character.arts = { parry: 3 };
     let text = '';
-    for (let beat = 0; beat < 60 && !text.includes('You parry'); beat += 1) {
-      playTurn(game, 'parry');
-      game.state.character.spirit = 100;
+    for (let beat = 0; beat < 300 && !text.includes('You parry'); beat += 1) {
       game.state.character.hp.current = 500;
+      for (const mob of Object.values(game.state.mobs)) if (mob.alive) mob.hp = 200;
       combatRound(game);
       text = said(game.state.log.slice(-8));
     }
     expect(text).toContain('You parry');
+  });
+
+  it('Parry and Dodge are always at work, and cost no beat or spirit', () => {
+    for (const art of ['parry', 'dodge'] as const) {
+      const game = fighter(art);
+      expect(said(playTurn(game, art).entries), art).toContain('always at work');
+      expect(game.state.healing).toBeUndefined();
+    }
   });
 
   it('Turtle needs a shield', () => {

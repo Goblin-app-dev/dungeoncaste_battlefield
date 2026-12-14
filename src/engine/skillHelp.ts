@@ -10,7 +10,7 @@ import { maxSpirit } from '../models/rework';
 import { ATTRIBUTE_LABELS } from '../models/stats';
 import type { GameState, SkillId, World } from '../models/types';
 import { LEVEL_PERCENT, taskChance } from './chance';
-import { EVADE, contestChance, playerDamage } from './combat';
+import { contestChance, playerDamage } from './combat';
 import { AID_REST, bandagePercent } from './commands';
 import { combatNumbers, tenth } from './gearStats';
 import { loreForTrait } from './lore';
@@ -134,12 +134,12 @@ function opNumbers(world: World, state: GameState, op: ArtOp): [string, string][
   if (op.op === 'apply' && op.effect === 'ward') return [['Ward on you', `${Math.round(character.hp.max * 0.1)} (10% of your health)`]];
   if (op.op === 'apply') return [[`${op.chance ? `${op.chance}% chance of` : 'Applies'} ${op.effect}`, `${op.beats} beat${op.beats === 1 ? '' : 's'}`]];
   if (op.op === 'push') return [['Pushes', `${op.squares} square${op.squares === 1 ? '' : 's'}${op.wallStaggers ? '; a wall or body staggers' : ''}`]];
-  if (op.op === 'evade') return [['Foes’ chance to hit you', `−${EVADE}% for ${op.beats} beat${op.beats === 1 ? '' : 's'}`]];
+  if (op.op === 'evade') return [['Foes’ chance to hit you', `−${op.percent}%, always`]];
   if (op.op === 'parry') {
     const agility = attributeValue(world, character, 'agility');
     return [
-      ['Blows it can turn (adjacent foes)', `${op.blows}${op.riposte ? ', each answered with a blow' : ''}`],
-      ['Chance to turn each', `${contestChance(agility, agility)}% if Agility is equal, ±2% a point (10–90%)`],
+      ['Chance to turn each blow from beside you', `${Math.round(contestChance(agility, agility) * op.share)}% if Agility is equal (${Math.round(10 * op.share)}–${Math.round(90 * op.share)}%)`],
+      ...(op.riposte ? [['Riposte', 'Each blow turned is answered with one of yours'] as [string, string]] : []),
     ];
   }
   if (op.op === 'brace') return [['Damage blocked', `${op.block}% for ${op.rooted} beat, and you cannot move`]];

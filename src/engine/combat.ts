@@ -335,7 +335,7 @@ function friendNamed(state: GameState, word: string): string | undefined {
 }
 
 /** Why a Royal Skill cannot be used from where the player stands, or nothing. */
-function royalSkillBlock(
+export function royalSkillBlock(
   world: World,
   state: GameState,
   skill: ActiveSkill,
@@ -917,15 +917,12 @@ function lootFrom(world: World, state: GameState, def: MobDefinition): string[] 
   });
 }
 
-/** Taken off a monster's chance to hit while the Dodge skill holds. */
-export const EVADE = 25;
-
 /** A combat skill, asked for by name: it takes the next beat. */
 export function planArt(world: World, state: GameState, id: ArtId, who?: string): string {
   const art = ARTS[id];
   const tier = tierOf(state, id);
   if (!tier) return `You have not learned ${art.name}. Type learn ${art.name.toLowerCase()}.`;
-  if ('passive' in art) return `${art.name} works by itself once you wield a second light blade.`;
+  if ('passive' in art) return `${art.name} is always at work: there is nothing to type.`;
   if (!usable(id)) return `${art.name} is learned, but cannot be used in a fight yet.`;
   if (!inCombat(world, state)) return `${art.name} is for a fight. Attack something first.`;
   const wait = Math.max(0, (fightOf(state).ready[art.name] ?? 0) - fightOf(state).beat - 1);
@@ -1025,21 +1022,13 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
     // What a skill does to yourself needs no foe.
     const def = world.mobs[mobId]!;
     const mob = state.mobs[mobId]!;
-    if (op.op === 'parry') {
-      fightOf(state).parry = { left: op.blows, riposte: Boolean(op.riposte), until: fightOf(state).beat };
-      said.push({ tier: 'success', text: `${name}: you stand ready to turn ${op.blows === 1 ? 'a blow' : 'two blows'} aside.` });
-      continue;
-    }
+    // Passive: they work in the foes' swings, not on a beat of your own.
+    if (op.op === 'parry' || op.op === 'evade') continue;
     if (op.op === 'brace') {
       fightOf(state).turtle = { block: op.block, until: fightOf(state).beat + op.rooted - 1 };
       const own = state.battlefield?.units[PLAYER_UNIT];
       if (own) own.move = 0;
       said.push({ tier: 'success', text: `${name}: you get down behind your shield.` });
-      continue;
-    }
-    if (op.op === 'evade') {
-      fightOf(state).evade = fightOf(state).beat + op.beats - 1;
-      said.push({ tier: 'success', text: `${name}: you are harder to hit.` });
       continue;
     }
     if (!mob.alive) continue;
@@ -1354,21 +1343,32 @@ export function peekMobSkill(state: GameState, def: MobDefinition, mob: MobState
   const hushed = hasTag(state, mob, 'silenced');
   const beats = (mob.beats ?? 0) + 1;
   const spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
-  const skill = def.skills.find((each) => !(hushed && each.vocal) && beats % each.every === 0 && spirit >= each.cost);
+  const skill = chosenSkill(def, mob, beats, spirit, hushed);
   if (!skill) return undefined;
   // Do not promise a blow the monster cannot land from where it stands.
   if (!canUseMonsterSkill(state.battlefield, def.id, skill.name, PLAYER_UNIT)) return undefined;
   return skill.name;
 }
 
-/** A silenced monster can still do what needs no voice. */
-/** The skill whose beat this is, if the mob has the spirit and the reach for it. */
+/**
+ * The skill a monster picks from those whose beat this is: the one worth most now. A bite that heals
+ * counts for its healing only while the monster is hurt. A silenced monster can still do what needs no voice.
+ */
+function chosenSkill(def: MobDefinition, mob: MobState, beats: number, spirit: number, hushed: boolean): MobSkill | undefined {
+  const hurt = 1 - mob.hp / def.hp;
+  const worth = (skill: MobSkill) => skill.power * (1 + (skill.aim ?? 0) / 100) * (1 + 2 * (skill.heals ?? 0) * hurt);
+  return def.skills
+    .filter((each) => !(hushed && each.vocal) && beats % each.every === 0 && spirit >= each.cost)
+    .sort((one, other) => worth(other) - worth(one))[0];
+}
+
+/** The skill to use this beat, if the mob has the spirit and the reach for it. */
 function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkill | undefined {
   mob.beats = (mob.beats ?? 0) + 1;
   mob.spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
   const { beats, spirit } = mob;
   const hushed = hasTag(state, mob, 'silenced');
-  const skill = def.skills.find((each) => !(hushed && each.vocal) && beats % each.every === 0 && spirit >= each.cost);
+  const skill = chosenSkill(def, mob, beats, spirit, hushed);
   if (!skill) return undefined;
 
   const battlefield = state.battlefield;
@@ -1454,7 +1454,8 @@ export function mobSwings(
       }
     }
     const using = skill ? ` uses ${skill.name} and` : '';
-    const dodging = fight.evade !== undefined && fight.evade >= fight.beat ? EVADE : 0;
+    const evading = tierOf(state, 'dodge')?.does[0];
+    const dodging = evading?.op === 'evade' ? evading.percent : 0;
     const chance = Math.max(5, Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0)) - dodging);
     const result = swing(state, chance);
     if (result === 'miss') {
@@ -1462,11 +1463,12 @@ export function mobSwings(
       continue;
     }
     const beside = !state.battlefield || distanceBetween(state.battlefield, def.id, PLAYER_UNIT) === 1;
-    if (fight.parry && fight.parry.left > 0 && fight.parry.until >= fight.beat && beside) {
-      fight.parry.left -= 1;
-      if (happens(state, contestChance(attributeValue(world, state.character, 'agility'), def.attributes.agility))) {
+    const parrying = tierOf(state, 'parry')?.does[0];
+    if (parrying?.op === 'parry' && beside) {
+      const chance = contestChance(attributeValue(world, state.character, 'agility'), def.attributes.agility) * parrying.share;
+      if (happens(state, chance)) {
         log(state, 'success', `You parry ${def.name}.`, 'aid');
-        if (fight.parry.riposte) {
+        if (parrying.riposte) {
           const done = harm(foe, plainBlow(world, state) * (1 - mobArmour(state, def, mob) / 100), 1);
           if (done > 0) log(state, 'success', `Your riposte takes ${done} from the ${def.shortName}.`, 'you');
         }

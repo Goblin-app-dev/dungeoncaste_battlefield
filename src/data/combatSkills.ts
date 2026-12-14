@@ -24,8 +24,10 @@ export type ArtOp =
   /** Attacker's stat against the target's; what follows happens only if the attacker wins. */
   | { op: 'contest'; stat: ArtStat; bonus: number; then: ArtOp[]; otherwise?: ArtOp[] }
   | { op: 'push'; squares: number; wallStaggers?: boolean }
-  | { op: 'evade'; beats: number }
-  | { op: 'parry'; blows: number; riposte?: boolean }
+  /** Passive: percent off every foe's chance to hit you. */
+  | { op: 'evade'; percent: number }
+  /** Passive: share of an even Agility contest at which a blow from beside you is turned. */
+  | { op: 'parry'; share: number; riposte?: boolean }
   | { op: 'brace'; block: number; rooted: number }
   /** Passive: what is taken off both hands' chance to hit. */
   | { op: 'twoHands'; penalty: number };
@@ -150,19 +152,19 @@ export const ARTS = {
     ],
   },
   parry: {
-    name: 'Parry', group: 'defence', wait: 3, target: 'self',
+    name: 'Parry', group: 'defence', wait: 0, passive: true, target: 'self',
     tiers: [
-      tier(10, 'May turn one blow aside.', { op: 'parry', blows: 1 }),
-      tier(12, 'May turn two.', { op: 'parry', blows: 2 }),
-      tier(15, 'And answers with a blow.', { op: 'parry', blows: 2, riposte: true }),
+      tier(0, 'May turn aside a blow from beside you.', { op: 'parry', share: 0.08 }),
+      tier(0, 'Turns them more often.', { op: 'parry', share: 0.12 }),
+      tier(0, 'Oftener still, and answers with a blow.', { op: 'parry', share: 0.14, riposte: true }),
     ],
   },
   dodge: {
-    name: 'Dodge', group: 'defence', wait: 4, target: 'self',
+    name: 'Dodge', group: 'defence', wait: 0, passive: true, target: 'self',
     tiers: [
-      tier(12, 'Harder to hit for a beat.', { op: 'evade', beats: 1 }),
-      tier(12, 'For two.', { op: 'evade', beats: 2 }),
-      tier(13, 'For three.', { op: 'evade', beats: 3 }),
+      tier(0, 'Always a little harder to hit.', { op: 'evade', percent: 2 }),
+      tier(0, 'Harder to hit.', { op: 'evade', percent: 4 }),
+      tier(0, 'Much harder to hit.', { op: 'evade', percent: 6 }),
     ],
   },
   turtle: {

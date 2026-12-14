@@ -527,7 +527,7 @@ export function ActionPanel({
           {target && state.unseen === state.locationId && !state.combat && (
             <button type="button" className="hotbar__btn" disabled={disabled} title="Strike before you are seen" onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}>
               <span className="hotbar__name">Ambush</span>
-              <span className="hotbar__meta">8</span>
+              <span className="hotbar__meta">12</span>
             </button>
           )}
 
