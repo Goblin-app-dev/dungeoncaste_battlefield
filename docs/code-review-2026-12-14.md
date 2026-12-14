@@ -1,0 +1,56 @@
+# Review and play test, 14 December 2026
+
+## Fixed
+
+| What was wrong | Effect on a player |
+| --- | --- |
+| Trained points were not counted for Haggling, First Aid and Tracking, and left out of Meditation and Stealth figures | Spending points did nothing |
+| Trip 1 promised to slow a foe; nothing read the state | No slow |
+| Monsters' Hush silenced the player; nothing checked it | Shouted skills still worked |
+| Two generated items of one base share a name | "wear halberd" answered "Halberd or Halberd?" and could not be done |
+| Two map pins named a room with no pin position | Nothing visible |
+| 118 unused style selectors (682 lines) and one dead function | None; less to read |
+
+Still to know about the naming fix: the inventory sends names, so clicking a weaker copy of a same-named item wears the best one.
+
+## Found, not fixed
+
+**Repeated code** (worth one shared piece each):
+- Window dragging and resizing is written again in `BattlefieldOverlay`, `DockablePanel`, `WorldMap` and `CharacterPanel`.
+- `useCardDrag` and `useItemDrag` share their pointer handling.
+- Smaller repeats: `CharacterSelect` and `SignIn`; `Minimap` with itself and with `WorldMap`; `ActionPanel` around lines 870 and 888; `battlefield.ts` around lines 376 and 431; `Wares` around lines 192 and 236.
+
+**Too big to read easily:** `App.tsx` (2000 lines), `combat.ts` (1600), `game.css` (10,000), `realm.ts` (1270).
+
+**Small things:**
+- `ItemDefinition.weight` is set on items and never read.
+- Seven potion pictures in `public/images/items` are used by nothing.
+- Lint checks are switched off in 14 places, mostly in `App.tsx`.
+- One `any` in `CommandInput.tsx`.
+
+**Leaks and safety:** nothing found. Listeners and timers that need removing are removed, the save timer lives as long as the server, the socket limits message size, and there is no `eval` or raw HTML.
+
+## Play test
+
+Area "It Happened on a Tuesday" (`tests/fixtures/tuesday.ts`), test only, never in the game. Run with:
+
+```
+node scripts/play.mjs tests/tuesday.play.ts   # four builds to level 12
+node scripts/play.mjs tests/sweep.play.ts     # every combat and card skill
+node scripts/play.mjs tests/group.play.ts     # talk, group, give, split
+```
+
+- All four builds reached level 12. No crash, no broken number, no unfinished fight.
+- All combat skills at every rank and all 24 card skills fire and charge their cost.
+- Grouping, say, emote, tell, reply, gossip, group talk, leader, kick, disband, give, split and shared kill rewards behaved.
+- Every generated base and rarity can be put on and taken off with no lasting change.
+
+## Balance observations, for the owner to decide
+
+The bot plays badly (no draughts, fires whatever skill is ready), so treat death rates as a hint only.
+
+- Spirit comes back at 8% a beat, so skills costing 8 to 10 (Cleave, Pierce, Sweep) are close to free.
+- Many first-rank skills cost no spirit at all.
+- The Might and Endurance build died in 42 of 95 fights against monsters one level below it, against about 1 in 6 for the Agility and Precision builds.
+- More Tracking points add nothing: one point does all it can.
+- Generated gear came out near its intended mix (75 white, 21 blue, 4 orange): 66 to 75% white across the four builds.
