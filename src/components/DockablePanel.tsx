@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useCallback, useRef, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ResizeHandles, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
 
 interface DockablePanelProps {
@@ -68,6 +68,9 @@ export function resetAllDockablePanels(): void {
   window.dispatchEvent(new CustomEvent('watchtower-layout-reset'));
 }
 
+/** What a docked panel offers its contents: popping it out from a window row of their own. */
+export const DockContext = createContext<{ title: string; undock: () => void; claim: () => () => void } | null>(null);
+
 /**
  * Wraps any major screen section (Room Scene, Command Panel, Text Entry, Story Log)
  * so it sits cleanly docked by default, or can be undocked into an OS-style floating window
@@ -102,6 +105,15 @@ export function DockablePanel({
     },
   });
 
+  /** The docked panel on the page, so that popping it out leaves it where it is. */
+  const docked = useRef<HTMLDivElement>(null);
+  /** How many things inside have taken the pop-out button into their own window row. */
+  const [claims, setClaims] = useState(0);
+  const claim = useCallback(() => {
+    setClaims((count) => count + 1);
+    return () => setClaims((count) => count - 1);
+  }, []);
+
   useEffect(() => {
     const onReset = () => {
       setUndocked(false);
@@ -116,7 +128,9 @@ export function DockablePanel({
 
   const toggleUndock = () => {
     const nextUndocked = !undocked;
-    const clamped = clampWindowRect(rect, minWidth, minHeight);
+    const here = nextUndocked ? docked.current?.getBoundingClientRect() : undefined;
+    const from = here?.width ? { x: here.left, y: here.top, w: here.width, h: here.height } : rect;
+    const clamped = clampWindowRect(from, minWidth, minHeight);
     if (nextUndocked) win.bringToFront();
     setUndocked(nextUndocked);
     setMinimized(false);
@@ -128,7 +142,8 @@ export function DockablePanel({
 
   if (!undocked) {
     return (
-      <div className={`dockable dockable--docked ${className}`.trim()} style={dockedStyle}>
+      <div ref={docked} className={`dockable dockable--docked ${className}`.trim()} style={dockedStyle}>
+        {claims === 0 && (
         <button
           type="button"
           className="dockable__pop-btn"
@@ -138,7 +153,8 @@ export function DockablePanel({
         >
           ⧉
         </button>
-        {children}
+        )}
+        <DockContext.Provider value={{ title, undock: toggleUndock, claim }}>{children}</DockContext.Provider>
       </div>
     );
   }

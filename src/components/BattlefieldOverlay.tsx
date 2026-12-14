@@ -1,5 +1,6 @@
 import { known } from '../engine/lore';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { DockContext } from './DockablePanel';
 import {
   PLAYER_UNIT,
   enemiesOnField,
@@ -117,6 +118,9 @@ export function BattlefieldOverlay({
 
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
+  const dock = useContext(DockContext);
+  const claimDock = dock?.claim;
+  useEffect(() => claimDock?.(), [claimDock]);
 
   const blows = useCombatFx({
     mobs: fxMobs ?? [],
@@ -583,6 +587,11 @@ export function BattlefieldOverlay({
           </button>
         )}
         <div className="win-controls battlefield__controls" role="group" aria-label="Battlefield window controls">
+          {dock && !maximized && (
+            <button type="button" className="win-btn" title={`Undock ${dock.title}`} aria-label={`Undock ${dock.title}`} onClick={dock.undock}>
+              ⧉
+            </button>
+          )}
           <button
             type="button"
             className="win-btn"
