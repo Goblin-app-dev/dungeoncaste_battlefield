@@ -6,6 +6,11 @@ over it. Progress saves in the browser, and the app installs as a PWA.
 
 This is v1, a test. Start with `HANDOFF.md`.
 
+## Screenshots of every screen
+
+**For UI work, start here: [docs/ui-screens/README.md](docs/ui-screens/README.md).** It has a picture of each screen in
+`docs/ui-screens/`, what is on it, and the layout problems noticed.
+
 ## Run it
 
 ```bash
