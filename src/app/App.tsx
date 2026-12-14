@@ -307,6 +307,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const unexamined = objects.filter((object) => !hasTried(state, 'examine', object.id));
   const lesson = guideStep(world, state);
   const tips = useSeenTips(character.name);
+  /** Put off until the next visit. */
+  const [skippedTips, setSkippedTips] = useState<string[]>([]);
   // One thing at a time for someone new, and room to read the story.
   const hints = fighting
     ? []
@@ -583,7 +585,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   // One pop-up at a time: the story first, then a card, then a tip.
   const prologue =
     ready && !fresh && !makingNew && !woken && state.turn === 0 && state.locationId === world.arrival && state.visited.length === 1;
-  const tip = ready && !fresh && !makingNew && !prologue && !newCard && !fighting ? dueTip(world, state, tips.seen) : undefined;
+  const tip = ready && !fresh && !makingNew && !prologue && !newCard && !fighting ? dueTip(world, state, new Set([...tips.seen, ...skippedTips])) : undefined;
 
   // Click-to-pathfind on the Room Map: walk multi-room paths step-by-step, pausing if combat begins.
   const travelTo = (locationId: string) => {
@@ -1854,6 +1856,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           key={tip.id}
           tip={tip}
           onClose={() => tips.see(tip.id)}
+          onSkip={() => setSkippedTips((ids) => [...ids, tip.id])}
           onOff={() => handleCommand('guide off')}
         />
       )}

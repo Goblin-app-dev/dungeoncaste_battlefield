@@ -1,0 +1,81 @@
+DUNGEONCASTE: PARTS OF GENERATED ITEM NAMES (for icons)
+
+A name is built as:  [Fabled] [Prefix] Item [Suffix]
+Example:             Fabled Keen Longsword of the Bear
+
+
+WHAT TO DRAW
+------------
+Needed:    22 pictures, one for each item type below.
+Optional:  22 more, a richer "fabled" version of each.
+Not needed: a picture for every prefix and suffix (that is over 1,000 pictures).
+           Rarity is already shown by the name's colour.
+
+Format:    square, 512x512 or larger, PNG, one object, centred,
+           transparent or plain black background, no text, no frame.
+Style:     black, white and grey charcoal and ink wash, to match the new interface.
+File name: the one given beside each item (fabled: add -fabled, e.g. dagger-fabled.png).
+
+
+ITEM TYPES (22)
+---------------
+Weapons
+  Dagger            dagger.png          short blade
+  Shortsword        shortsword.png      short straight sword
+  Longsword         longsword.png       one-and-a-half-hand sword
+  Greatsword        greatsword.png      very long two-handed sword
+  Mace              mace.png            flanged or knobbed club
+  Warhammer         warhammer.png       heavy war hammer
+  Spear             spear.png           long spear (reach)
+  Halberd           halberd.png         axe blade and spike on a pole (reach)
+  Shortbow          shortbow.png        small bow (ranged)
+  Crossbow          crossbow.png        crossbow (ranged)
+
+Head
+  Hood              hood.png            cloth or leather hood (light)
+  Helm              helm.png            steel helmet (heavy)
+
+Body
+  Jerkin            jerkin.png          leather jacket (light)
+  Hauberk           hauberk.png         chain mail shirt (medium)
+  Cuirass           cuirass.png         steel breastplate (heavy)
+
+Arms
+  Sleeves           sleeves.png         pair of mail or plated sleeves (medium)
+
+Legs
+  Leggings          leggings.png        cloth or leather leggings (light)
+  Greaves           greaves.png         steel shin and leg plates (heavy)
+
+Feet
+  Boots             boots.png           pair of boots
+
+Shields
+  Buckler           buckler.png         small round shield
+  Heater Shield     heater-shield.png   medium flat-topped shield
+  Tower Shield      tower-shield.png    tall full-body shield
+
+
+PREFIXES (6)                what it gives
+------------
+  Keen          Combat
+  Quiet         Stealth
+  Nimble        Evasion (weapons only; armour and shields already guard by their kind)
+  Stout         Soak (weapons only)
+  Sharp-Eyed    Perception
+  Thief's       Lockpicking
+
+
+SUFFIXES (6)
+------------
+  of the Bear   Might
+  of the Hawk   Precision
+  of the Cat    Agility
+  of the Ox     Endurance
+  of the Fox    Wits
+  of the Oak    Resolve
+
+
+RARITY WORD
+-----------
+  Fabled        legendary pieces only (the top 4 in 100 drops)

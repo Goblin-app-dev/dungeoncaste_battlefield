@@ -33,7 +33,8 @@ export function useSeenTips(name: string) {
   };
 }
 
-export function TipPopup({ tip, onClose, onOff }: { tip: Tip; onClose: () => void; onOff: () => void }) {
+export function TipPopup(props: { tip: Tip; onClose: () => void; onSkip: () => void; onOff: () => void }) {
+  const { tip, onClose, onSkip, onOff } = props;
   return (
     <Dialog className="tip-popup" labelledBy="tip-title" onClose={onClose}>
       <h2 id="tip-title">{tip.title}</h2>
@@ -43,6 +44,10 @@ export function TipPopup({ tip, onClose, onOff }: { tip: Tip; onClose: () => voi
       <div className="dialog__actions">
         <button type="button" className="is-primary" autoFocus onClick={onClose}>
           Got it
+        </button>
+        {/* Put off: it is offered again another day. */}
+        <button type="button" onClick={onSkip}>
+          Skip
         </button>
         <button type="button" onClick={onOff}>
           No more tips

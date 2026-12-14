@@ -15,8 +15,27 @@ export function Title({ onAwaken }: { onAwaken: () => void }) {
   const [credits, setCredits] = useState(false);
   const awaken = useRef<HTMLButtonElement>(null);
   useEffect(() => awaken.current?.focus(), []);
+  useEffect(() => {
+    const wake = (event: KeyboardEvent) => {
+      // Shortcuts, moving about with Tab, and the credits' own buttons are left alone.
+      if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+      if (['Shift', 'Control', 'Alt', 'Meta', 'Tab', 'CapsLock', 'Escape'].includes(event.key) || /^F\d+$/.test(event.key)) return;
+      if (event.target instanceof Element && event.target.closest('.title__credits')) return;
+      event.preventDefault();
+      onAwaken();
+    };
+    window.addEventListener('keydown', wake);
+    return () => window.removeEventListener('keydown', wake);
+  }, [onAwaken]);
   return (
-    <main className="title">
+    <div
+      className="title-stage"
+      onClick={(event) => {
+        if (!(event.target as Element).closest('.title__credits')) onAwaken();
+      }}
+    >
+      <img className="title-stage__bg" src="/images/title-gate.jpg" alt="" aria-hidden="true" />
+      <main className="title">
       <h1 className="title__banner" aria-label="DungeonCaste">
         <pre aria-hidden="true">{BANNER}</pre>
       </h1>
@@ -35,8 +54,9 @@ export function Title({ onAwaken }: { onAwaken: () => void }) {
         [ System override: containment protocol active ]
         <br />[ Assigned wing: calibration wing 10023 ]
       </p>
-      <button ref={awaken} type="button" className="title__awaken" onClick={onAwaken}>
-        Press [Enter] to awaken…
+      {/* The press is heard by the stage around it. */}
+      <button ref={awaken} type="button" className="title__awaken">
+        Press any key or click to awaken…
       </button>
       <footer className="title__credits">
         {(credits ? CREDITS : CREATORS).map((line) => (
@@ -54,6 +74,7 @@ export function Title({ onAwaken }: { onAwaken: () => void }) {
           </span>
         </p>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }
