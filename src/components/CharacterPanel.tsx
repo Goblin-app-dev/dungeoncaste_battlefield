@@ -1,3 +1,6 @@
+import { ARTS, ART_IDS } from '../data/combatSkills';
+import { usable } from '../engine/artFight';
+import { unlocksLeft, whyNotLearn } from '../models/arts';
 import { useState, type CSSProperties } from 'react';
 import { ResizeHandles, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
 import {
@@ -642,6 +645,37 @@ export function CharacterPanel({
                 </tbody>
               </table>
             </div>
+
+            <section className="etched-frame" aria-labelledby="arts-heading">
+              <h3 id="arts-heading">Combat skills</h3>
+              <p className="faint">
+                {unlocksLeft(character)} unlock{unlocksLeft(character) === 1 ? '' : 's'} to spend. One comes with every level.
+              </p>
+              <ul className="arts-list">
+                {ART_IDS.map((id) => {
+                  const held = character.arts?.[id] ?? 0;
+                  const no = whyNotLearn(character, id);
+                  return (
+                    <li key={id} className="arts-list__row">
+                      <span className="arts-list__name">
+                        {ARTS[id].name} <small className="faint">{held}/3{usable(id) ? '' : ' · not in fights yet'}</small>
+                      </span>
+                      <span className="faint">{ARTS[id].tiers[Math.min(2, held)]!.says}</span>
+                      <button
+                        type="button"
+                        className="skills-table__train"
+                        aria-label={`Learn ${ARTS[id].name}`}
+                        title={no ?? `Learn ${ARTS[id].name} ${held + 1}`}
+                        disabled={state.combat || Boolean(no)}
+                        onClick={() => onCommand(`learn ${ARTS[id].name.toLowerCase()}`)}
+                      >
+                        +
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
 
             {/* Hover / click skill detail card listing ONLY wired in-game actions */}
             <section className="etched-frame skill-detail" aria-live="polite" aria-label={`${SKILL_LABELS[selectedSkill]} details`}>

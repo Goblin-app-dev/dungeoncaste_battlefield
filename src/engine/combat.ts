@@ -894,8 +894,21 @@ function contest(world: World, state: GameState, mobId: MobId, stat: 'might' | '
 
 function artOps(world: World, state: GameState, mobId: MobId, name: string, ops: ArtOp[], said: ActionOutcome[]): void {
   for (const op of ops) {
+    // What a skill does to yourself needs no foe.
     const def = world.mobs[mobId]!;
     const mob = state.mobs[mobId]!;
+    if (op.op === 'parry') {
+      fightOf(state).parry = { left: op.blows, riposte: Boolean(op.riposte), until: fightOf(state).beat };
+      said.push({ tier: 'success', text: `${name}: you stand ready to turn ${op.blows === 1 ? 'a blow' : 'two blows'} aside.` });
+      continue;
+    }
+    if (op.op === 'brace') {
+      fightOf(state).turtle = { block: op.block, until: fightOf(state).beat + op.rooted - 1 };
+      const own = state.battlefield?.units[PLAYER_UNIT];
+      if (own) own.move = 0;
+      said.push({ tier: 'success', text: `${name}: you get down behind your shield.` });
+      continue;
+    }
     if (op.op === 'evade') {
       fightOf(state).evade = fightOf(state).beat + op.beats - 1;
       said.push({ tier: 'success', text: `${name}: you are harder to hit.` });
@@ -952,7 +965,7 @@ function useArt(world: World, state: GameState, id: ArtId): ActionOutcome {
   fight.ready[art.name] = fight.beat + art.wait + 1;
   const said: ActionOutcome[] = [];
   if (art.target === 'self') {
-    for (const op of tier.does) if (op.op === 'evade') artOps(world, state, '', art.name, [op], said);
+    artOps(world, state, '', art.name, tier.does, said);
   } else {
     const target = strikeTarget(world, state);
     if (!target) return { tier: 'neutral', text: 'There is nothing left to fight.' };
@@ -1309,9 +1322,24 @@ export function mobSwings(
       log(state, 'narrative', skill ? `${def.name}${using} misses.` : `${def.name} swings at you and misses.`, 'miss');
       continue;
     }
+    const beside = !state.battlefield || distanceBetween(state.battlefield, def.id, PLAYER_UNIT) === 1;
+    if (fight.parry && fight.parry.left > 0 && fight.parry.until >= fight.beat && beside) {
+      fight.parry.left -= 1;
+      const chance = 50 + 2 * (attributeValue(world, state.character, 'agility') - def.attributes.agility);
+      if (happens(state, Math.min(90, Math.max(10, chance)))) {
+        log(state, 'success', `You parry ${def.name}.`, 'aid');
+        if (fight.parry.riposte) {
+          const done = harm(foe, plainBlow(world, state), 1);
+          if (done > 0) log(state, 'success', `Your riposte takes ${done} from the ${def.shortName}.`, 'you');
+        }
+        continue;
+      }
+    }
+    const braced = fight.turtle && fight.turtle.until >= fight.beat ? 1 - fight.turtle.block / 100 : 1;
     const full = whole(
       state,
       'taken',
+      braced *
       between(state, def.damage) *
         (skill?.power ?? 1) *
         (result === 'critical' ? 2 : 1) *

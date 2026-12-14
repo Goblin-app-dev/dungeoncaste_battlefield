@@ -6,7 +6,7 @@ import type { GameState, ItemDefinition, World } from '../models/types';
 export const ART_PREFIX = 'art:';
 
 /** The ops the fight can carry out so far; a skill with any other cannot be used yet. */
-const READY: ArtOp['op'][] = ['strike', 'apply', 'contest', 'push', 'evade'];
+const READY: ArtOp['op'][] = ['strike', 'apply', 'contest', 'push', 'evade', 'parry', 'brace'];
 const runs = (ops: ArtOp[]): boolean =>
   ops.every((op) => READY.includes(op.op) && (op.op !== 'contest' || runs([...op.then, ...(op.otherwise ?? [])])));
 

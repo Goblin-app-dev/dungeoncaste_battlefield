@@ -44,3 +44,22 @@ describe('combat skills in a fight', () => {
     expect(said(playTurn(game, 'push').entries)).not.toContain('You ready');
   });
 });
+
+describe('defensive skills', () => {
+  it('Parry turns blows aside some of the time', () => {
+    const game = fighter('parry');
+    let text = '';
+    for (let beat = 0; beat < 60 && !text.includes('You parry'); beat += 1) {
+      playTurn(game, 'parry');
+      game.state.character.spirit = 100;
+      game.state.character.hp.current = 500;
+      combatRound(game);
+      text = said(game.state.log.slice(-8));
+    }
+    expect(text).toContain('You parry');
+  });
+
+  it('Turtle needs a shield', () => {
+    expect(said(playTurn(fighter('turtle'), 'turtle').entries)).toContain('needs a shield');
+  });
+});

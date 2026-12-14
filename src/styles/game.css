@@ -10715,3 +10715,18 @@ html.no-anim *::after {
 .rarity-legendary .item-tile__label {
   color: var(--rarity-legendary) !important;
 }
+
+/* ---- Combat skills on the character tab ---- */
+.arts-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arts-list__row {
+  display: grid;
+  grid-template-columns: minmax(7rem, auto) 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
