@@ -1,6 +1,9 @@
 import { asKnown } from '../src/engine/lore';
 import { describe, expect, it } from 'vitest';
 import { RARITIES, generate, genId, rarityOf } from '../src/engine/gearGen';
+import { createGame, playTurn } from '../src/engine/game';
+import { combatNumbers } from '../src/engine/gearStats';
+import { addItem } from '../src/models/character';
 
 const many = Array.from({ length: 600 }, (_, seed) => generate(genId(1 + (seed % 24), seed))!);
 
@@ -34,5 +37,49 @@ describe('generated gear', () => {
     expect(asKnown(fine, fine.level! + 20).traits).toHaveLength(1);
     expect(asKnown(fine, 500)).toBe(fine);
     expect(asKnown(plain, 0)).toBe(plain);
+  });
+});
+
+describe('generated gear that shares a name', () => {
+  it('can still be worn by that name: the best usable first, and taken off again', () => {
+    const game = createGame({ seed: 2 });
+    const { character } = game.state;
+    character.level = 5;
+    const made = (level: number) => {
+      for (let seed = 1; ; seed += 1) if (game.world.items[genId(level, seed)]?.name === 'Hood') return genId(level, seed);
+    };
+    const [low, high, tooHigh] = [made(2), made(5), made(9)];
+    for (const id of [low, high, tooHigh]) addItem(character, id);
+    playTurn(game, 'wear hood');
+    expect(character.equipment.head).toBe(high);
+    playTurn(game, 'remove hood');
+    expect(character.equipment.head).toBeNull();
+    playTurn(game, 'drop hood');
+    expect(character.inventory.map((entry) => entry.itemId)).not.toContain(low);
+  });
+});
+
+describe('putting generated gear on and off', () => {
+  it('changes nothing for good, whatever the base and rarity', () => {
+    const seen = new Set<string>();
+    for (let seed = 1; seed < 4000 && seen.size < 66; seed += 1) {
+      const id = genId(10, seed);
+      const item = generate(id)!;
+      const sort = `${item.keywords[0]} ${rarityOf(item)}`;
+      if (seen.has(sort)) continue;
+      seen.add(sort);
+      const game = createGame({ seed: 3 });
+      const { character } = game.state;
+      character.level = 12;
+      // Empty hands, so that wearing it displaces nothing.
+      for (const slot of Object.keys(character.equipment)) character.equipment[slot as 'head'] = null;
+      addItem(character, id);
+      const before = JSON.stringify([combatNumbers(game.world, game.state), character.equipment]);
+      playTurn(game, `wear ${item.name.toLowerCase()}`);
+      expect(Object.values(character.equipment), item.name).toContain(id);
+      playTurn(game, `remove ${item.name.toLowerCase()}`);
+      expect(JSON.stringify([combatNumbers(game.world, game.state), character.equipment]), item.name).toBe(before);
+    }
+    expect(seen.size).toBeGreaterThan(55);
   });
 });

@@ -233,8 +233,10 @@ export function resolveTarget<T extends Matchable>(
     // The thing called "armor" beats the cavity that only mentions it.
     const spoken = tokenize(query).join(' ');
     const called = tied.filter((entry) => entry.candidate.shortName?.toLowerCase() === spoken);
-    const [only] = called;
-    if (only && called.length === 1) {
+    // Several that go by exactly the same name are no choice to make: the first will do.
+    const named = tied.filter((entry) => entry.candidate.name.toLowerCase() === spoken);
+    const [only] = named.length > 0 ? named : called;
+    if (only && (named.length > 0 || called.length === 1)) {
       return { status: 'match', target: only.candidate, score: only.score, matchedKeyword: only.matchedKeyword };
     }
     return { status: 'ambiguous', candidates: tied.map((entry) => entry.candidate), query };

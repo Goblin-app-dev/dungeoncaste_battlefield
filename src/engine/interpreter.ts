@@ -504,6 +504,26 @@ function splitInstrument(rest: string): { targetPart: string; instrument?: strin
  * The same item can be in the pack and on the floor. TAKE means the one on the
  * floor; every other verb means the one in hand.
  */
+/**
+ * Of two things going by one name, which is meant: to put on, the best the character can use and
+ * is not already wearing; to take off, the one worn; for anything else, the least of them.
+ */
+function bestFirst(targets: Target[], actionId: string, world: World, state: GameState): Target[] {
+  const { equipment, level } = state.character;
+  const worn = new Set(Object.values(equipment));
+  const rank = ({ ref }: Target): number => {
+    const item = world.items[ref.id]!;
+    const on = worn.has(ref.id);
+    const its = item.level ?? 1;
+    if (actionId === 'remove') return on ? 1 : 0;
+    if (actionId === 'wear' || actionId === 'wield') return on || its > level ? -its : 100 + its;
+    return (on ? 0 : 100) - its;
+  };
+  const items = targets.filter((target) => target.ref.type === 'item').sort((one, other) => rank(other) - rank(one));
+  let next = 0;
+  return targets.map((target) => (target.ref.type === 'item' ? items[next++]! : target));
+}
+
 function preferCopies(targets: Target[], actionId: string): Target[] {
   const onGround = (target: Target) => target.ref.locationId !== undefined;
   return targets.filter((target) => {
@@ -759,7 +779,7 @@ export function parseCommand(input: string, world: World, state: GameState): Par
     return { kind: 'action', request: { action: match.action, direction: 'a tree' }, raw };
   }
   let { action } = match;
-  const targets = preferCopies(everything, action.id);
+  const targets = bestFirst(preferCopies(everything, action.id), action.id, world, state);
 
   if ((action.id === 'eat' || action.id === 'offer') && ANY_MINIATURE.test(rest.trim())) {
     return { kind: 'action', request: { action, all: true }, raw };
