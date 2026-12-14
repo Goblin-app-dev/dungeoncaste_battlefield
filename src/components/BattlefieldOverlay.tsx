@@ -17,7 +17,7 @@ import {
 import { skillsReady } from '../engine/royalFight';
 import type { LiveMob } from '../engine/combat';
 import { handWeapon } from '../models/gear';
-import { plateFor } from '../data/battlefield-terrain';
+import { fitFor, plateFor } from '../data/battlefield-terrain';
 import type { GameState, World } from '../models/types';
 import { useCombatFx, type FxFriend, type FxMob, type HitFx } from '../app/useCombatFx';
 import { menuFor } from '../engine/menu';
@@ -529,6 +529,7 @@ export function BattlefieldOverlay({
     ? supportSkills.filter((skill) => canUseRoyalSkill(bf, PLAYER_UNIT, skill, chosenFriend.id))
     : [];
   const move = activePos?.move ?? 0;
+  const fit = fitFor(plateFor(bf.terrain));
 
   return (
     <div
@@ -605,12 +606,20 @@ export function BattlefieldOverlay({
       {!minimized && (
       <div className="battlefield__frame">
         <div
-          className={plateFor(bf.terrain).includes('-grid.') ? 'battlefield__board is-fitted' : 'battlefield__board'}
+          className={fit ? 'battlefield__board is-fitted' : 'battlefield__board'}
           style={
             {
               aspectRatio: `${bf.cols} / ${bf.rows}`,
               '--bf-cols': bf.cols,
               '--bf-rows': bf.rows,
+              ...(fit && {
+                '--fit-left': `${fit.left * 100}%`,
+                '--fit-top': `${fit.top * 100}%`,
+                '--fit-width': `${fit.width * 100}%`,
+                '--fit-height': `${fit.height * 100}%`,
+                '--fit-across': 1 / fit.width,
+                '--fit-down': 1 / fit.height,
+              }),
             } as CSSProperties
           }
         >

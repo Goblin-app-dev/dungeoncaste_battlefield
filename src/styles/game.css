@@ -10565,17 +10565,15 @@ html.no-anim *::after {
 
 /* ---- The board: the ink plates, lit and fitted ---- */
 /* A fitted plate's drawn tiles are the squares, and its walls stand outside them. */
-.battlefield__board.is-fitted {
-  margin-block: 2.6rem 1.6rem;
-}
 .battlefield__board.is-fitted .battlefield__plate {
-  left: -5.25%;
-  top: -8.96%;
+  left: var(--fit-left);
+  top: var(--fit-top);
   right: auto;
   bottom: auto;
-  width: 110.5%;
-  height: 117.9%;
+  width: var(--fit-width);
+  height: var(--fit-height);
   max-width: none;
+  max-height: none;
   opacity: 1;
 }
 .battlefield__board.is-fitted .battlefield__grid { border: 0; }
@@ -10682,6 +10680,6 @@ html.no-anim *::after {
 
 /* Room for the walls that stand outside the squares. */
 .battlefield__board.is-fitted {
-  width: min(90cqw, calc(84cqh * var(--bf-cols) / var(--bf-rows)));
-  height: min(84cqh, calc(90cqw * var(--bf-rows) / var(--bf-cols)));
+  width: min(calc(98cqw * var(--fit-across)), calc(98cqh * var(--fit-down) * var(--bf-cols) / var(--bf-rows)));
+  height: min(calc(98cqh * var(--fit-down)), calc(98cqw * var(--fit-across) * var(--bf-rows) / var(--bf-cols)));
 }
