@@ -64,7 +64,7 @@ once a beat, for the room. This is the largest server change in the whole plan.
 4. Archetypes, assigned to every entry in `data/mobs.ts` (about 90), with `buildMobKit`.
 5. Shared skills and monster skills, added alongside the player skills as each one is built.
 
-This replaces slices 1 and 4 in `skills-rework-review.md`; the player skills follow step 3.
+This replaces slices 1 and 4 in `archive/skills-rework-review.md`; the player skills follow step 3.
 
 ## Decided
 

@@ -117,7 +117,7 @@ function opNumbers(world: World, state: GameState, op: ArtOp): [string, string][
     return [
       [
         `Damage${op.hits ? ` (each of ${op.hits} blows)` : ''}: ${Math.round(op.share * 100)}% of a weapon blow${op.perStat ? ` + ${op.perStat[1]} × ${ATTRIBUTE_LABELS[op.perStat[0]]}` : ''}`,
-        `${hit(low)}–${hit(high)} before armour; critical doubles`,
+        `${hit(low)}–${hit(high)} before armour; critical doubles, as often as a plain blow`,
       ],
       ...(op.accuracy ? [['Accuracy', `+${op.accuracy}% to hit`] as [string, string]] : []),
       ...(op.armour ? [['Armour ignored', pct(op.armour * 100)] as [string, string]] : []),

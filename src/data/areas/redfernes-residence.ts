@@ -854,7 +854,7 @@ export const redfernesResidence: Area = {
     {
       "id": "redfernes-residence-7910-7910",
       "name": "A wooden chest",
-      "shortName": "a wooden chest",
+      "shortName": "wooden chest",
       "description": "A wooden chest stands in the corner.",
       "keywords": [
         "chest"

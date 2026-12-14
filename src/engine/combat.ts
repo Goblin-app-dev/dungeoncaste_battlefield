@@ -1034,7 +1034,9 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
     if (!mob.alive) continue;
     if (op.op === 'strike') {
       for (let blow = 0; blow < (op.hits ?? 1) && mob.alive; blow += 1) {
-        const rolled = swing(state, Math.min(95, playerHitChance(world, state, def) + (op.accuracy ?? 0)));
+        const landed = swing(state, Math.min(95, playerHitChance(world, state, def) + (op.accuracy ?? 0)));
+        // A combat skill goes critical as often as a plain blow, so Wits is worth the same to both.
+        const rolled = landed === 'hit' && happens(state, extraCritical(world, state, mob)) ? 'critical' : landed;
         if (rolled === 'miss') {
           said.push({ tier: 'failure', tone: 'miss', text: `${name} misses the ${def.shortName}.` });
           continue;
@@ -1049,10 +1051,13 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
             (1 - mobArmour(state, def, mob, op.armour) / 100),
         );
         mob.hp -= Math.min(mob.hp, damage);
+        const critical = rolled === 'critical';
+        if (critical && hasRoyal(state, 'king of spades')) addTags(state, mob, { bleed: 3 }, plainBlow(world, state));
+        const tier = critical ? 'critical-success' : 'success';
         said.push(
           mob.hp > 0
-            ? { tier: 'success', tone: 'you', text: `${name} hits the ${def.shortName} for ${damage}. It has ${mob.hp} left.` }
-            : named(name, fell(world, state, mobId, 'success')),
+            ? { tier, tone: critical ? 'crit' : 'you', text: `${name} ${critical ? 'critically ' : ''}hits the ${def.shortName} for ${damage}. It has ${mob.hp} left.` }
+            : named(name, fell(world, state, mobId, tier)),
         );
       }
     } else if (op.op === 'apply' && op.effect === 'taunted') {

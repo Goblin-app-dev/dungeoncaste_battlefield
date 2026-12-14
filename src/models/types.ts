@@ -668,6 +668,8 @@ export interface LogEntry {
   at: number;
   /** Written while a fight was running, so it belongs in the combat scroll. */
   combat?: boolean;
+  /** Said by the guide, on its own channel. */
+  guide?: boolean;
   tone?: LogTone;
   /** Sent to the page once and never saved, such as a temporary password. */
   once?: boolean;

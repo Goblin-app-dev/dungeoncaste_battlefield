@@ -1,11 +1,14 @@
-import { hasItem, miniatureXp } from '../models/character';
+import { attributeValue, hasItem, miniatureXp } from '../models/character';
 import { NUMBER_CARDS } from '../models/cards';
 import { xpForLevel } from '../models/progression';
-import { statsLeft } from '../models/stats';
-import type { GameState, LocationId, World } from '../models/types';
+import { areas } from '../data/areas';
+import { unlocksLeft } from '../models/arts';
+import { ATTRIBUTE_LABELS, statsLeft } from '../models/stats';
+import type { AttributeId, GameState, LocationId, World } from '../models/types';
 import { itemsInside } from '../models/world';
 import { inCombat, mobsHere } from './combat';
 import { findJack } from './cards';
+import { helpOn } from '../data/help';
 import { hasTried, markTried } from './search';
 import { wayTo } from './way';
 
@@ -163,16 +166,80 @@ function nextCommand(world: World, state: GameState, room: LocationId, command: 
   return state.resting ? undefined : 'rest';
 }
 
-/** GUIDE, GUIDE OFF and GUIDE ON. */
-export function guide(world: World, state: GameState, setting?: string): string {
-  if (setting === 'off') {
-    state.guide = 'off';
-    return 'You will find your own way. Type guide on to have it back.';
+/** What is waiting to be spent, or nothing. */
+export function unspent(state: GameState): string | undefined {
+  const { character } = state;
+  const points = statsLeft(character.attributes, character.level, character.traded);
+  const unlocks = unlocksLeft(character);
+  const waiting = [
+    ...(points > 0 ? [`${points} stat point${points === 1 ? '' : 's'} (type train and a stat, such as train might)`] : []),
+    ...(unlocks > 0 ? [`${unlocks} combat skill unlock${unlocks === 1 ? '' : 's'} (see the Skills tab)`] : []),
+  ];
+  return waiting.length > 0 ? `You have ${waiting.join(' and ')} to spend.` : undefined;
+}
+
+type Area = (typeof areas)[number];
+
+/** How to get to an area from here, in words. */
+function route(world: World, state: GameState, area: Area): string {
+  if (area.rooms.some((room) => room.id === state.locationId)) return 'You are there now.';
+  const way = area.rooms.map((room) => wayTo(world, state, room.id)).find(Boolean);
+  return `It is ${area.way}.${way ? ` Start with: go ${way}.` : ''}`;
+}
+
+const span = ([low, high]: [number, number]) => (low === high ? `level ${low}` : `levels ${low} to ${high}`);
+
+/** The areas HELP AREAS gives away that this world has and that hold monsters. */
+const known = (world: World) =>
+  areas.filter((area) => area.way && area.rooms.some((room) => world.locations[room.id]) && area.rooms.some((room) => room.mobs?.length));
+
+/** What to do now, for someone past the first lessons. */
+function advice(world: World, state: GameState): string[] {
+  const { character } = state;
+  const said: string[] = [];
+  const points = unspent(state);
+  if (points) said.push(points);
+  if (miniatureXp(world, character) > 0) {
+    said.push('You carry miniatures. Offer them at the temple altar: that is the only way to gain experience.');
   }
-  if (setting === 'on') delete state.guide;
+  if (character.hp.current < character.hp.max * 0.5) said.push('You are badly hurt. Type rest before you fight again.');
+  const fit = known(world)
+    .filter((area) => area.levels[0] <= character.level && character.level <= area.levels[1])
+    .sort((a, b) => b.levels[0] - a.levels[0])
+    .slice(0, 2);
+  if (fit.length === 0) said.push('I know of no hunting ground made for your level. Type help areas, and take the highest.');
+  for (const area of fit) said.push(`Hunt in ${area.title}, ${span(area.levels)}. ${route(world, state, area)}`);
+  return said;
+}
+
+/** Answers a question from the areas, the character and the help pages. */
+function answer(world: World, state: GameState, asked: string): string[] {
+  const words = asked.toLowerCase().replace(/[?!.,]/g, '');
+  const area = known(world).find((each) => words.includes(each.title.toLowerCase().replace(/^the /, '')));
+  if (area) return [`${area.title}, ${span(area.levels)}. ${route(world, state, area)}`];
+  if (/\b(next|now|where|what should|stuck|go)\b/.test(words)) return advice(world, state);
+  if (/\b(point|points|unspent|spend|train)\b/.test(words)) {
+    return [unspent(state) ?? 'You have nothing waiting to be spent. You get more with each level.'];
+  }
+  const stat = (Object.keys(ATTRIBUTE_LABELS) as AttributeId[]).find((id) => words.split(/\s+/).includes(id));
+  // The longest word that has a page, so "how do I rest" finds rest and not a filler word.
+  const topic = [words, ...words.split(/\s+/).filter((word) => word.length > 2).sort((a, b) => b.length - a.length)]
+    .map((word) => helpOn(word))
+    .find(Boolean);
+  const own = stat ? [`Your ${ATTRIBUTE_LABELS[stat]} is ${attributeValue(world, state.character, stat)}.`] : [];
+  if (topic) return [...topic.text, ...own];
+  return own.length > 0 ? own : ['I do not know that one. Ask me what to do next, about an area by name, or about a word in help.'];
+}
+
+/** GUIDE, GUIDE OFF, GUIDE ON and GUIDE with a question. */
+export function guide(world: World, state: GameState, asked?: string): string[] {
+  if (asked === 'off') {
+    state.guide = 'off';
+    return ['You will find your own way. Type guide on to have it back.'];
+  }
+  if (asked === 'on') delete state.guide;
+  else if (asked) return answer(world, state, asked);
   const step = guideStep(world, state);
-  if (step) return `${step.number} of ${step.of}: ${step.text}${step.command ? ` Next: ${step.command}.` : ''}`;
-  return state.guide === 'off'
-    ? 'The guide is off. Type guide on to have it back.'
-    : 'You know the way by now. Type help for anything else, and help areas for where to go.';
+  if (step) return [`${step.number} of ${step.of}: ${step.text}${step.command ? ` Next: ${step.command}.` : ''}`];
+  return advice(world, state);
 }

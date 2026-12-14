@@ -35,7 +35,7 @@ function parseShopList(text: string): ParsedShopList | null {
   return items.length > 0 ? { keeper, purse, items } : null;
 }
 
-export type ScrollFilter = 'all' | 'battle' | 'chat';
+export type ScrollFilter = 'all' | 'battle' | 'chat' | 'guide';
 
 export interface InlineKeyword {
   word: string;
@@ -150,7 +150,8 @@ export function NarrativeLog({
 
   const filtered = useMemo(() => {
     if (filter === 'battle') return entries.filter((entry) => entry.combat);
-    if (filter === 'chat') return entries.filter((entry) => entry.kind === 'chat' || entry.kind === 'system');
+    if (filter === 'chat') return entries.filter((entry) => !entry.guide && (entry.kind === 'chat' || entry.kind === 'system'));
+    if (filter === 'guide') return entries.filter((entry) => entry.guide);
     return entries;
   }, [entries, filter]);
 
@@ -308,6 +309,7 @@ export function NarrativeLog({
             ['all', 'All'],
             ['battle', 'Battle'],
             ['chat', 'Chat'],
+            ['guide', 'Guide'],
           ] as const
         ).map(([id, label]) => (
           <button

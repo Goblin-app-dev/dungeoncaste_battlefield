@@ -49,7 +49,7 @@ import { disturbs, joinIn, makeNoise, rouse, slipIn } from './notice';
 import { mendPlayer } from './recovery';
 import { helpOn, helpText } from '../data/help';
 import { bank, savings } from './bank';
-import { guide } from './guide';
+import { guide, unspent } from './guide';
 import { markTried, sweepObject } from './search';
 import { listGear, purse, shopsHere, trade } from './shop';
 import { talk } from './talk';
@@ -314,7 +314,24 @@ function startTravel(world: World, state: GameState, place: string): string {
   return `You set out for ${dest.title}.`;
 }
 
+/** A line on the guide's own channel. */
+function sayAsGuide(state: GameState, line: string): void {
+  log(state, 'system', `Guide: ${line}`).guide = true;
+}
+
 export function playTurn(game: Game, typed: string): TurnResult {
+  const { state } = game;
+  const { level } = state.character;
+  const before = state.log.length;
+  const result = takeTurn(game, typed);
+  // A new level brings points, and they are easily forgotten.
+  const points = state.character.level > level && state.guide !== 'off' ? unspent(state) : undefined;
+  if (!points) return result;
+  sayAsGuide(state, points);
+  return { ...result, entries: [...result.entries, ...state.log.slice(Math.max(before, state.log.length - 1))] };
+}
+
+function takeTurn(game: Game, typed: string): TurnResult {
   const { state } = game;
   const { level } = state.character;
   const input = /^(?:!|again|repeat)$/i.test(typed.trim())
@@ -421,7 +438,7 @@ export function playTurn(game: Game, typed: string): TurnResult {
   }
 
   if (parsed.kind === 'guide') {
-    log(state, 'system', guide(game.world, state, parsed.setting));
+    for (const line of guide(game.world, state, parsed.setting)) sayAsGuide(state, line);
     return since(state, before);
   }
 

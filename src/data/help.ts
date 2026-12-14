@@ -24,6 +24,7 @@ export const HELP: HelpTopic[] = [
     name: 'start',
     keywords: ['guide', 'begin', 'new', 'newbie', 'tutorial', 'first steps'],
     text: [
+      'guide says what to do next and where to hunt. guide and a question, such as guide what does wits do, answers it. It speaks on its own channel, under Guide in the scroll.',
       'Kill something, carry the miniature it leaves to the temple, and offer it on the altar. That is how you gain experience: a kill alone teaches nothing. Enough experience is a level, and a level gives points to spend on stats.',
       'A new character wakes in Calibration Wing 10023. Open the crate, go north, and offer what the bugs leave on the altar at the far end. Dying there only puts you back in the first cell. If you know the game already, recall takes you straight to the fountain.',
       'A bar above the command box shows what to do first. Type guide to be told again, and guide off to be left alone. When you have done it all, talk to the scholar in the temple, who has a jack for you. Right-click anyone, or press and hold, to see what you can do about them.',

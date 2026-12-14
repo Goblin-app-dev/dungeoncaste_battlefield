@@ -8,6 +8,8 @@ This is **v1, a test**. Keep it lean; bigger redesigns go in `docs/v2-lessons.md
 
 | Doc | What |
 | --- | --- |
+| `docs/README.md` | Every document, and which are old |
+| `docs/design-plan.md` | Where the game is going |
 | `docs/art-direction.md` | How pictures and interface should look |
 | `docs/multiplayer.md` | How the shared world, talking, groups and guilds work |
 | `docs/v2-lessons.md` | What v1 taught, and what was borrowed from older MUDs |
@@ -35,22 +37,19 @@ All of these listen on this computer only.
 
 Working, tested, and playable end to end.
 
-- **139 rooms in 15 areas**, from level 1 to 20. New characters wake in `calib-cell`; everyone else's recall and death lead to
-  `temple-square`:
+- **308 rooms and 214 monsters in 23 areas.** Monsters run from level 1 to 20; the level cap is 50. New characters
+  wake in `calib-cell`; everyone else's recall and death lead to `temple-square`. Each area's title, level range and
+  way in are at the top of its file in `src/data/areas`.
 
-  | Area (`src/data/areas`) | Levels | Way in |
-  | --- | --- | --- |
-  | `calibration` | 1 | Where new characters wake. Left north through its gate, or by `recall`; never entered again |
-  | `midgaard`, `streets`, `training` | 1 | The city, its shops and the training yard |
-  | `watchtower`, `graveyard`, `arachnos` | 1 to 5 | `temple-square`, west |
-  | `haondor` | 3 to 6 | `west-gate`, west |
-  | `midennir` | 5 to 8 | `east-gate`, east. `plains-cross` leads on to three more |
-  | `sewers` | 7 to 10 | `dump`, down |
-  | `orcs` | 9 to 12 | `miden-hq`, south |
-  | `mines` | 11 to 14 | `plains-cross`, north |
-  | `dwarves` | 13 to 16 | `mine-end`, east |
-  | `thalos` | 15 to 18 | `plains-cross`, east |
-  | `deepcity` | 17 to 20 | `thalos-bath`, down |
+  | Levels | Areas |
+  | --- | --- |
+  | 1 | Calibration Wing, Midgaard and its streets, training yard |
+  | 1 to 5 | watchtower, graveyard, web-forest |
+  | 3 to 8 | Haon-Dor, Saltreach, plains and Miden'Nir, Gnome Village |
+  | 7 to 12 | sewers, Ylsrim, orcs, Blizzard Pass |
+  | 11 to 16 | old mines, Elemental Canyon, dwarves, Redferne's Residence |
+  | 15 to 20 | Thalos, Tower of the Sorcerer, the city below, Keep of Mahn-Tor |
+
 - `portal: true` on an exit keeps it off the map's lines and `scan`, and lists it after the walking ways. The owner
   means to rework the real map later.
 - **Calibration Wing 10023** (`data/areas/calibration.ts`, from the owner's design): `world.arrival` is where new characters start,
@@ -63,10 +62,10 @@ Working, tested, and playable end to end.
 - **The borrowed text has a licence** (`public/licence/circlemud.txt`): credits on the opening screen and by `credits`
   (`src/data/credits.ts`), and nobody may ever be charged for the game. Keep all three.
 - **`tests/journey.test.ts` plays whole lives to level 20 by typing.** If it fails, a player is stuck somewhere.
-- **931 tests across 53 files**, `tsc --noEmit` silent, `npm run build` clean.
+- **About 1350 tests across 78 files**, `tsc --noEmit` silent, `npm run build` clean.
 - **Save schema** `SAVE_VERSION = 2` (`src/storage/save.ts`); older versions are refused and
   the player starts fresh.
-- **Service worker** `public/sw.js`, `VERSION = 'v65'`. Bump by one on every build that
+- **Service worker** `public/sw.js`, `VERSION = 'v137'`. Bump by one on every build that
   ships, or returning players keep the old bundle.
 - **Art**: pictures are drawn one at a time, about 12 minutes each (`node scripts/generate-art.mjs <id>`), and most of the new ones are
   still to come. Until then `STAND_INS` and `roomLike` in `src/data/portraits.ts` lend a likeness. A picture's own file always comes first.
@@ -261,8 +260,7 @@ src/
 server/       realm.ts (the shared world and its beat, no sockets), listen.ts (WebSocket), page.ts (hands out the built game), accounts.ts, store.ts, keeper.ts (ban, mute, kick and the rest), social/ (channels, groups, guilds, trade)
 scripts/      generate-art.mjs — offline room illustrations; balance.mjs — how hard every monster is; stats.mjs — what each stat is worth; import-area.mjs — an area file into `src/data`
 public/       manifest.webmanifest, sw.js, icons/, images/rooms/, images/mobs/
-tests/        504 tests; world.test.ts pins the location count (21) and the inspector's
-              orphan/unused-action counts
+tests/        vitest; *.play.ts are play-testing bots, run with `node scripts/play.mjs <file>`
 ```
 
 The engine is pure: `playTurn(game, input)` takes a `Game`, mutates its `state`, and returns a
@@ -380,16 +378,12 @@ size and the onlookers shrink. No CSS filter: `art/finish.mjs` sets the tones.
 - An account has a name, a password and up to six characters (`server/accounts.ts`). The owner's live game runs from this computer: the server listens
   locally only. A Cloudflare quick tunnel can give it a public link: see "One address" in `docs/multiplayer.md`.
 
-### Handover to the next coder (2026-12-08)
+### Publishing
 
-The owner is moving the coding to someone else; Claude stays on as editor. Next in the owner's order: a review of the
-whole code by Antigravity, whose results the owner brings back.
-
-**Publishing.** The live game runs from the main folder on port 12001 behind a Cloudflare tunnel and serves its `dist`.
-The owner and their brother play on it: never push, rebuild there or restart without the owner's go-ahead for that
-publish. `origin/main` is what is live. The scripts are in `scripts/publish/` and `docs/antigravity-handoff.md` says how to
-use them, how to run the tests and how to host a private copy: run `loadcheck.mjs` on a copy of `server-data/realm.json`
-first, then `deploy.sh <clean committed worktree>`. Raise `VERSION` in `public/sw.js` when pictures change.
+The live game runs from the main folder on port 12001 behind a Cloudflare tunnel and serves its `dist`. The owner and
+their brother play on it: never push, rebuild there or restart without the owner's go-ahead for that publish.
+`origin/main` is what is live. The scripts are in `scripts/publish/`, and `docs/antigravity-handoff.md` says how to
+use them. Raise `VERSION` in `public/sw.js` when the build changes what players see.
 
 **Testing in a browser.** In development the page connects to port 12001, which is the live game. Build, and serve
 from your own server on another port with `WATCHTOWER_PORT` and `WATCHTOWER_REALM` set to a throwaway file.

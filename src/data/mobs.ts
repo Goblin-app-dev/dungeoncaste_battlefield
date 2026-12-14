@@ -1626,7 +1626,7 @@ const sources: MobSource[] = [
     "id": "gnome-village-1500",
     "twins": 2,
     "name": "A gnome child",
-    "shortName": "a gnome child",
+    "shortName": "gnome child",
     "keywords": [
       "child",
       "gnome"
@@ -1659,7 +1659,7 @@ const sources: MobSource[] = [
     "id": "gnome-village-1501",
     "twins": 2,
     "name": "A gnome woman",
-    "shortName": "a gnome woman",
+    "shortName": "gnome woman",
     "keywords": [
       "woman",
       "gnome"
@@ -1690,7 +1690,7 @@ const sources: MobSource[] = [
     "id": "gnome-village-1502",
     "twins": 2,
     "name": "A gnome man",
-    "shortName": "a gnome man",
+    "shortName": "gnome man",
     "keywords": [
       "man",
       "gnome"
@@ -1723,7 +1723,7 @@ const sources: MobSource[] = [
     "id": "gnome-village-1503",
     "twins": 2,
     "name": "A gnome scientist",
-    "shortName": "a gnome scientist",
+    "shortName": "gnome scientist",
     "keywords": [
       "scientist",
       "gnome"
@@ -1756,7 +1756,7 @@ const sources: MobSource[] = [
   {
     "id": "gnome-village-1505",
     "name": "The chief gnome",
-    "shortName": "the chief gnome",
+    "shortName": "chief gnome",
     "keywords": [
       "chief",
       "gnome"
@@ -1791,7 +1791,7 @@ const sources: MobSource[] = [
     "id": "gnome-village-1504",
     "twins": 1,
     "name": "A gnome guard",
-    "shortName": "a gnome guard",
+    "shortName": "gnome guard",
     "keywords": [
       "guard",
       "gnome"
@@ -1826,7 +1826,7 @@ const sources: MobSource[] = [
   {
     "id": "gnome-village-1508",
     "name": "A field mouse",
-    "shortName": "a field mouse",
+    "shortName": "field mouse",
     "keywords": [
       "mouse",
       "field"
@@ -1858,7 +1858,7 @@ const sources: MobSource[] = [
   {
     "id": "ylsrim-traveler",
     "name": "A traveler",
-    "shortName": "a traveler",
+    "shortName": "traveler",
     "keywords": [
       "traveler"
     ],
@@ -2049,7 +2049,7 @@ const sources: MobSource[] = [
   {
     "id": "blizzard-pass-yeti",
     "name": "The Yeti",
-    "shortName": "the yeti",
+    "shortName": "yeti",
     "keywords": [
       "yeti"
     ],
@@ -2110,7 +2110,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9201",
     "twins": 2,
     "name": "The mountain climber",
-    "shortName": "the mountain climber",
+    "shortName": "mountain climber",
     "keywords": [
       "mountain",
       "climber",
@@ -2144,7 +2144,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9236",
     "twins": 4,
     "name": "A little imp",
-    "shortName": "a little imp",
+    "shortName": "little imp",
     "keywords": [
       "imp"
     ],
@@ -2173,7 +2173,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9238",
     "name": "The elixir vendor",
-    "shortName": "the elixir vendor",
+    "shortName": "elixir vendor",
     "keywords": [
       "vendor"
     ],
@@ -2204,7 +2204,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9202",
     "name": "The cyclops",
-    "shortName": "the cyclops",
+    "shortName": "cyclops",
     "keywords": [
       "cyclops"
     ],
@@ -2237,7 +2237,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9205",
     "twins": 3,
     "name": "A small elemental",
-    "shortName": "a small elemental",
+    "shortName": "small elemental",
     "keywords": [
       "small",
       "elemental"
@@ -2269,7 +2269,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9204",
     "name": "The elemental guardian",
-    "shortName": "the elemental guardian",
+    "shortName": "elemental guardian",
     "keywords": [
       "elemental",
       "guardian"
@@ -2303,7 +2303,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9207",
     "twins": 1,
     "name": "A large elemental",
-    "shortName": "a large elemental",
+    "shortName": "large elemental",
     "keywords": [
       "large",
       "elemental"
@@ -2337,7 +2337,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9232",
     "twins": 1,
     "name": "A rainbow warrior",
-    "shortName": "a rainbow warrior",
+    "shortName": "rainbow warrior",
     "keywords": [
       "rainbow",
       "warrior"
@@ -2370,7 +2370,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9206",
     "twins": 1,
     "name": "A medium elemental",
-    "shortName": "a medium elemental",
+    "shortName": "medium elemental",
     "keywords": [
       "medium",
       "elemental"
@@ -2403,7 +2403,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9216",
     "name": "A small snowflake",
-    "shortName": "a small snowflake",
+    "shortName": "small snowflake",
     "keywords": [
       "snowflake",
       "snow",
@@ -2437,7 +2437,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9203",
     "twins": 5,
     "name": "A tiny elemental",
-    "shortName": "a tiny elemental",
+    "shortName": "tiny elemental",
     "keywords": [
       "tiny",
       "elemental"
@@ -2470,7 +2470,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9223",
     "twins": 2,
     "name": "A particle",
-    "shortName": "a particle",
+    "shortName": "particle",
     "keywords": [
       "particle",
       "elemental"
@@ -2503,7 +2503,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9222",
     "twins": 1,
     "name": "An elemental mist",
-    "shortName": "an elemental mist",
+    "shortName": "elemental mist",
     "keywords": [
       "mist",
       "elemental"
@@ -2534,7 +2534,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9231",
     "twins": 1,
     "name": "An elemental magician",
-    "shortName": "an elemental magician",
+    "shortName": "elemental magician",
     "keywords": [
       "magician"
     ],
@@ -2566,7 +2566,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9220",
     "twins": 2,
     "name": "A lava beast",
-    "shortName": "a lava beast",
+    "shortName": "lava beast",
     "keywords": [
       "lava",
       "elemental"
@@ -2599,7 +2599,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9233",
     "twins": 1,
     "name": "An illusionist",
-    "shortName": "an illusionist",
+    "shortName": "illusionist",
     "keywords": [
       "illusionist"
     ],
@@ -2629,7 +2629,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9219",
     "twins": 2,
     "name": "A small blob of acid",
-    "shortName": "a small blob of acid",
+    "shortName": "small blob of acid",
     "keywords": [
       "acid",
       "blob",
@@ -2661,7 +2661,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9217",
     "twins": 2,
     "name": "A small rock",
-    "shortName": "a small rock",
+    "shortName": "small rock",
     "keywords": [
       "pebble",
       "rock",
@@ -2697,7 +2697,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9221",
     "name": "A mud monster",
-    "shortName": "a mud monster",
+    "shortName": "mud monster",
     "keywords": [
       "mud",
       "elemental"
@@ -2727,7 +2727,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9224",
     "name": "A dust cloud",
-    "shortName": "a dust cloud",
+    "shortName": "dust cloud",
     "keywords": [
       "dust",
       "elemental"
@@ -2759,7 +2759,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9226",
     "name": "The Blue Flame",
-    "shortName": "the blue flame",
+    "shortName": "blue flame",
     "keywords": [
       "blue",
       "flame"
@@ -2791,7 +2791,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9227",
     "name": "The Magneto",
-    "shortName": "the magneto",
+    "shortName": "magneto",
     "keywords": [
       "magneto"
     ],
@@ -2823,7 +2823,7 @@ const sources: MobSource[] = [
     "id": "elemental-canyon-9234",
     "twins": 1,
     "name": "An alchemist",
-    "shortName": "an alchemist",
+    "shortName": "alchemist",
     "keywords": [
       "alchemist"
     ],
@@ -2855,7 +2855,7 @@ const sources: MobSource[] = [
   {
     "id": "elemental-canyon-9214",
     "name": "A puddle",
-    "shortName": "a puddle",
+    "shortName": "puddle",
     "keywords": [
       "water",
       "puddle",
@@ -2891,7 +2891,7 @@ const sources: MobSource[] = [
   {
     "id": "redfernes-residence-7900",
     "name": "The Grand Knight of paladins",
-    "shortName": "the grand knight of paladins",
+    "shortName": "grand knight of paladins",
     "keywords": [
       "grand",
       "knight",
@@ -2926,7 +2926,7 @@ const sources: MobSource[] = [
   {
     "id": "sorcerer-tower-wraith",
     "name": "The Wraith",
-    "shortName": "the wraith",
+    "shortName": "wraith",
     "keywords": [
       "wraith"
     ],
@@ -3018,7 +3018,7 @@ const sources: MobSource[] = [
   {
     "id": "mahn-tor-2300",
     "name": "The Dark Ethereal Knight",
-    "shortName": "the dark ethereal knight",
+    "shortName": "dark ethereal knight",
     "keywords": [
       "knight",
       "ethereal",
@@ -3053,7 +3053,7 @@ const sources: MobSource[] = [
   {
     "id": "mahn-tor-2304",
     "name": "The Weeping Willow",
-    "shortName": "the weeping willow",
+    "shortName": "weeping willow",
     "keywords": [
       "weeping",
       "willow",
@@ -3087,7 +3087,7 @@ const sources: MobSource[] = [
     "id": "mahn-tor-2303",
     "twins": 3,
     "name": "The Rock Toad",
-    "shortName": "the rock toad",
+    "shortName": "rock toad",
     "keywords": [
       "toad",
       "rock"
@@ -3117,7 +3117,7 @@ const sources: MobSource[] = [
   {
     "id": "mahn-tor-2301",
     "name": "The Old Treant",
-    "shortName": "the old treant",
+    "shortName": "old treant",
     "keywords": [
       "treant",
       "tree"
@@ -3147,7 +3147,7 @@ const sources: MobSource[] = [
   {
     "id": "mahn-tor-2302",
     "name": "The Cave Dweller",
-    "shortName": "the cave dweller",
+    "shortName": "cave dweller",
     "keywords": [
       "dweller",
       "cave",
@@ -3179,7 +3179,7 @@ const sources: MobSource[] = [
     "id": "mahn-tor-2305",
     "twins": 2,
     "name": "The Mistling",
-    "shortName": "the mistling",
+    "shortName": "mistling",
     "keywords": [
       "mist",
       "mistling"

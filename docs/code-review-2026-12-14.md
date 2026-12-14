@@ -83,3 +83,30 @@ points of win rate and rank 3 of Parry 9 to 16.
 
 When two of a monster's skills come due together it now picks the one worth more, counting healing only
 while hurt. Letting a skipped skill fire later was tried and dropped: it made monsters much harder.
+
+## Areas walked
+
+`node scripts/play.mjs tests/areas.play.ts` walks Gnome Village, Ylsrim, Blizzard Pass, Elemental Canyon, the Keep
+of Mahn-Tor, Redferne's Residence and the Tower of the Sorcerer: every exit, everything named, every monster.
+
+- Fixed: monster names began with "a" or "the" (84 monsters), so fights read "the the cave dweller".
+- Open: Gnome Village, Elemental Canyon and Mahn-Tor (90 rooms) have nothing to examine.
+- Open: Blizzard Pass, Redferne's Residence and the Tower of the Sorcerer have very few monsters.
+
+## Combat skills go critical with Wits
+
+Their strikes now go critical as often as a plain blow. Share of fights won in the career runs, levels 1 to 50,
+against the same made-up foes (this replaces the table above, measured before the monster change was narrowed):
+
+| Build | Before | After |
+| --- | --- | --- |
+| Might | 84 | 84 |
+| Even | 82 | 84 |
+| Agility | 81 | 84 |
+| Precision | 78 | 81 |
+| Wits | 73 | 79 |
+| Endurance | 70 | 74 |
+| Might and Endurance | 70 | 73 |
+| Resolve | 69 | 70 |
+
+Resolve is still the weakest. Late levels got slightly easier still.

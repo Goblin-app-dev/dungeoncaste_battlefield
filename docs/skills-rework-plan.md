@@ -1,7 +1,7 @@
 # Skills & Progression Rework: implementation plan
 
 From "DungeonCaste — Skills & Progression Rework Plan (2)", 13 December 2026. It replaces the coding plan in
-`skills-rework-review.md`. No code for it has been written.
+`archive/skills-rework-review.md`. Parts are built: see `src/data/combatSkills.ts`.
 
 ## One idea that shrinks the work
 

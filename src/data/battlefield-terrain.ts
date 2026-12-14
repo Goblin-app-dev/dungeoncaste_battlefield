@@ -19,7 +19,7 @@ export const TERRAIN_LABELS: Record<TerrainId, string> = {
 };
 
 /**
- * The plate each ground is drawn on, from `battlefield_map_assignments`: one image
+ * The plate each ground is drawn on, from `docs/archive/battlefield-map-assignments.txt`: one image
  * per terrain, laid under the squares while a fight runs. The plates are pencil on
  * white paper, so the board inverts them and the paper becomes the dark ground.
  */

@@ -633,7 +633,7 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-fighter-cask",
       "name": "A wooden cask",
-      "shortName": "a wooden cask",
+      "shortName": "wooden cask",
       "description": "A large wooden cask for containing fluids.",
       "keywords": [
         "cask",

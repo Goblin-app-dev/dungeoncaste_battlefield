@@ -1,6 +1,6 @@
 # To-do list
 
-Last updated 2026-12-09. The owner picks; the owner decides game rules.
+Last updated 2026-12-14. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
 
 ## Completed (ready to commit)
 
@@ -72,6 +72,10 @@ Last updated 2026-12-09. The owner picks; the owner decides game rules.
 - [ ] Remove the ring of portals, now that the map travels? The map's text for Midgaard names it.
 
 ## Next
+
+- [x] In-game guide, first version: `guide` and `guide <question>`, on its own channel. Built into the game, no language model.
+- [ ] Quests and a quest log.
+- [ ] Areas and monsters for levels 21 to 50.
 
 - [ ] Review of the whole code by Antigravity. The owner runs it and brings the results.
 - [ ] Check on a real phone that a fight shows properly.

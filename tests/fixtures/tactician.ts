@@ -28,8 +28,9 @@ export function decide(game: Game, allowed: ArtId[]): string | undefined {
   const average = (low + high) / 2;
   const sure = playerHitChance(world, state, def) / 100;
   const armour = mobArmour(state, def, mob) / 100;
-  // A plain blow goes critical with Wits; a combat skill's blow does not.
-  const plain = average * sure * (1 - armour) * (1 + insight(world, state) / 100);
+  // Plain blows and combat skills alike go critical with Wits.
+  const keen = 1 + insight(world, state) / 100;
+  const plain = average * sure * (1 - armour) * keen;
   const theirs = mobHitChance(world, state, def) / 100;
   const incoming = theirs * ((def.damage[0] + def.damage[1]) / 2);
   const { hp } = character;
@@ -48,7 +49,7 @@ export function decide(game: Game, allowed: ArtId[]): string | undefined {
         const chance = Math.min(0.95, sure + (op.accuracy ?? 0) / 100);
         const extra = op.perStat ? attributeValue(world, character, op.perStat[0]) * op.perStat[1] : 0;
         const through = 1 - armour * (1 - (op.armour ?? 0));
-        dealt += (op.hits ?? 1) * chance * (average * op.share + extra) * through;
+        dealt += (op.hits ?? 1) * chance * (average * op.share + extra) * through * keen;
       } else if (op.op === 'apply' && (op.effect === 'stagger' || op.effect === 'unconscious')) {
         if (!down) saved += incoming * ((op.chance ?? 100) / 100);
       } else if (op.op === 'apply' && op.effect === 'bleed') dealt += plain * 0.3;

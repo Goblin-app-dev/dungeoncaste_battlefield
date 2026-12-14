@@ -4,7 +4,8 @@ A browser text-adventure (litRPG) built with React 19, TypeScript and Vite. You 
 commands in a MUD-style log; every room has a black-and-white ink plate with mob portraits laid
 over it. Progress saves in the browser, and the app installs as a PWA.
 
-This is v1, a test. Start with `HANDOFF.md`.
+This is v1, a test. Start with `HANDOFF.md` (the codebase). The plan is in `docs/design-plan.md`, and every document
+is listed in `docs/README.md`.
 
 ## Screenshots of every screen
 
