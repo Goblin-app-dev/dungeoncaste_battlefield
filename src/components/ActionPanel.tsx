@@ -523,6 +523,13 @@ export function ActionPanel({
             <span className="hotbar__meta">switch weapons</span>
           </button>
 
+          {target && state.unseen === state.locationId && !state.combat && (
+            <button type="button" className="hotbar__btn" disabled={disabled} title="Strike before you are seen" onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}>
+              <span className="hotbar__name">Ambush</span>
+              <span className="hotbar__meta">8</span>
+            </button>
+          )}
+
           {ART_IDS.filter((id) => state.character.arts?.[id] && usable(id) && !('passive' in ARTS[id])).map((id) => (
             <button
               key={id}

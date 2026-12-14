@@ -18,7 +18,7 @@ import { money } from '../models/gear';
 import { casteTitle } from '../models/caste';
 import { asPercent } from './chance';
 import { train } from './train';
-import { learnText } from '../models/arts';
+import { learnText, tradeUnlock, whyNotTrade } from '../models/arts';
 import { planArt } from './combat';
 import { joinList } from './describe';
 import { longLookOf, shortLook, shortLookOf } from './looks';
@@ -439,7 +439,12 @@ export function playTurn(game: Game, typed: string): TurnResult {
   }
 
   if (parsed.kind === 'learn') {
-    log(state, 'system', state.combat ? 'Not in the middle of a fight.' : learnText(state.character, parsed.id));
+    const said = state.combat
+      ? 'Not in the middle of a fight.'
+      : parsed.trade
+        ? (whyNotTrade(state.character) ?? (tradeUnlock(state.character), 'You give up an unlock for a stat point.'))
+        : learnText(state.character, parsed.id);
+    log(state, 'system', said);
     return since(state, before);
   }
 

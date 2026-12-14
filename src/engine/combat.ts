@@ -87,6 +87,7 @@ import {
   refreshBeatBattlefield,
   removeBattlefieldUnit,
   beginBattlefield,
+  stageAmbush,
   stepUnitAway,
   stepUnitCloser,
 } from './battlefield';
@@ -922,6 +923,72 @@ export function planArt(world: World, state: GameState, id: ArtId, who?: string)
   return `You ready ${art.name}.`;
 }
 
+/** Spirit an ambush costs. */
+const AMBUSH_SPIRIT = 8;
+
+/**
+ * AMBUSH opens a fight from stealth that nothing has seen through: half as much
+ * again, more for Stealth, a quarter better to go critical, and the foe is left
+ * bleeding and staggered. It cannot be done once a fight is running.
+ */
+export function ambush(world: World, state: GameState, mobId: MobId): ActionOutcome {
+  const def = world.mobs[mobId];
+  const mob = state.mobs[mobId];
+  if (!def || !mob?.alive) return { tier: 'failure', text: 'There is nothing there to ambush.' };
+  if (inCombat(world, state)) return { tier: 'failure', text: 'An ambush opens a fight, and this one has begun.' };
+  if (state.unseen !== state.locationId) {
+    return { tier: 'failure', text: 'You have been seen. Type stealth, and come in unnoticed.' };
+  }
+  if (playerSpirit(state) < AMBUSH_SPIRIT) return { tier: 'failure', text: `Ambush needs ${AMBUSH_SPIRIT} spirit.` };
+  state.character.spirit = playerSpirit(state) - AMBUSH_SPIRIT;
+  delete state.unseen;
+  mob.engaged = true;
+  state.combat = true;
+  state.combatTarget = mobId;
+  const ranged = handWeapon(world, state.character)?.rangeType === 'missile';
+  stageAmbush(world, state, mobId, ranged);
+  const rolled = swing(state, playerHitChance(world, state, def));
+  if (rolled === 'miss') {
+    return { tier: 'failure', tone: 'miss', text: `You ${ranged ? 'shoot' : 'swing'} at the ${def.shortName} and miss.` };
+  }
+  const critical = rolled === 'critical' || happens(state, extraCritical(world, state, mob, undefined) + 25);
+  const share = 1.5 + skillModifier(world, state.character, 'stealth') * 0.005;
+  const damage = whole(
+    state,
+    'done',
+    between(state, playerDamage(world, state)) * share * (critical ? 2 : 1) * (1 + damageBonus(world, state, mob) / 100),
+  );
+  mob.hp -= Math.min(mob.hp, damage);
+  if (mob.hp <= 0) return named('Ambush', fell(world, state, mobId, critical ? 'critical-success' : 'success'));
+  addTags(state, mob, { bleed: 3, prone: 1 }, plainBlow(world, state));
+  return {
+    tier: critical ? 'critical-success' : 'success',
+    tone: critical ? 'crit' : 'you',
+    text: `Ambush! You ${critical ? 'critically ' : ''}hit the ${def.shortName} for ${damage}. It is bleeding and staggered, with ${mob.hp} left.`,
+  };
+}
+
+/**
+ * TAUNT makes a foe come for you, against its Resolve. The second tier calls a
+ * second foe, and the third every foe in the room.
+ */
+function taunt(world: World, state: GameState, mobId: MobId, beats: number, said: ActionOutcome[]): void {
+  const rank = state.character.arts?.taunt ?? 1;
+  const others = mobsHere(world, state).map((mob) => mob.id).filter((id) => id !== mobId);
+  const called = [mobId, ...others.slice(0, rank >= 3 ? others.length : rank - 1)];
+  const fight = fightOf(state);
+  for (const id of called) {
+    const def = world.mobs[id]!;
+    const chance = Math.min(90, Math.max(10, 60 + 2 * (attributeValue(world, state.character, 'resolve') - def.attributes.resolve)));
+    if (!happens(state, chance)) {
+      said.push({ tier: 'failure', tone: 'miss', text: `The ${def.shortName} ignores your taunt.` });
+      continue;
+    }
+    fight.taunts = { ...fight.taunts, [id]: fight.beat + beats };
+    said.push({ tier: 'success', text: `The ${def.shortName} comes for you.` });
+  }
+}
+
 /** Stat against stat: even odds when matched, two in the hundred for each point between. */
 function contest(world: World, state: GameState, mobId: MobId, stat: 'might' | 'agility', bonus: number): boolean {
   const theirs = world.mobs[mobId]!.attributes[stat];
@@ -974,6 +1041,12 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
             : named(name, fell(world, state, mobId, 'success')),
         );
       }
+    } else if (op.op === 'apply' && op.effect === 'taunted') {
+      taunt(world, state, mobId, op.beats, said);
+    } else if (op.op === 'apply' && op.effect === 'ward') {
+      const ward = Math.round(state.character.hp.max * 0.1);
+      gainWard(state, ward);
+      said.push({ tier: 'success', text: `You brace behind a ward of ${ward}.` });
     } else if (op.op === 'apply') {
       if (op.to === 'self' || (op.chance !== undefined && !happens(state, op.chance))) continue;
       const tag = op.effect === 'stagger' || op.effect === 'unconscious' ? 'prone' : op.effect === 'bleed' || op.effect === 'marked' ? op.effect : undefined;

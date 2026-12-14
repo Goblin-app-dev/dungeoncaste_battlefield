@@ -88,7 +88,7 @@ const RULES: Rule[] = [
   },
   {
     id: 'points',
-    when: (_, state) => state.character.level > 1 && statsLeft(state.character.attributes, state.character.level) > 0,
+    when: (_, state) => state.character.level > 1 && statsLeft(state.character.attributes, state.character.level, state.character.traded) > 0,
     tip: () => ({
       title: 'A new level',
       lines: ['You have points to spend. Use the + buttons on the Character tab, or type train and a stat.'],

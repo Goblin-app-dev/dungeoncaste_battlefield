@@ -8,7 +8,7 @@ import type { AttributeId, GameState, SkillId, World } from '../models/types';
 const points = (count: number) => `${count} point${count === 1 ? '' : 's'}`;
 
 const statsUnspent = ({ character }: GameState): string => {
-  const left = statsLeft(character.attributes, character.level);
+  const left = statsLeft(character.attributes, character.level, character.traded);
   return left > 0 ? `You have ${points(left)} to spend: type train and a stat.` : '';
 };
 
@@ -61,7 +61,7 @@ export function train(world: World, state: GameState, id: AttributeId | SkillId 
   const stat = id as AttributeId;
   const label = ATTRIBUTE_LABELS[stat];
   if (state.combat) return 'Not in the middle of a fight.';
-  const left = statsLeft(attributes, level);
+  const left = statsLeft(attributes, level, state.character.traded);
   if (left === 0) return 'You have no points to spend. Each level brings more.';
   const most = statMost(level);
   if (attributes[stat] >= most) return `${label} is ${attributes[stat]}, the most it can be at level ${level}.`;

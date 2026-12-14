@@ -605,6 +605,34 @@ export function ensureBattlefield(world: World, state: GameState, focus?: MobId)
   return battlefield;
 }
 
+/**
+ * An ambush sets its own ground: the foe is caught in the middle. In melee the
+ * attacker is beside it; with a missile weapon, mid-way along the top or bottom.
+ */
+export function stageAmbush(world: World, state: GameState, focus: MobId, ranged: boolean): void {
+  resetBattlefield(state);
+  const battlefield = ensureBattlefield(world, state, focus);
+  const player = battlefield.units[PLAYER_UNIT];
+  const foe = battlefield.units[focus];
+  if (!player || !foe) return;
+  const col = Math.floor((battlefield.cols - 1) / 2);
+  const row = Math.floor((battlefield.rows - 1) / 2);
+  delete battlefield.units[PLAYER_UNIT];
+  delete battlefield.units[focus];
+  // Outwards from the middle, to the first square anyone can stand on.
+  const nearest = (to: Cell) =>
+    Array.from({ length: battlefield.rows }, (_, r) => Array.from({ length: battlefield.cols }, (_, c) => ({ col: c, row: r })))
+      .flat()
+      .sort((a, b) => Math.hypot(a.col - to.col, a.row - to.row) - Math.hypot(b.col - to.col, b.row - to.row));
+  const middle = freeCell(battlefield, nearest({ col, row }))!;
+  place(battlefield, focus, 'monster', middle, foe.move);
+  const edge = state.seed % 2 === 0 ? 0 : battlefield.rows - 1;
+  const spot = ranged
+    ? freeCell(battlefield, nearest({ col, row: edge }))
+    : freeCell(battlefield, cellsAway(battlefield, battlefield.units[focus]!, 1));
+  if (spot) place(battlefield, PLAYER_UNIT, 'player', spot, player.move);
+}
+
 /** Squares a grid left standing from the last fight, so the next one opens on clean ground. */
 export function resetBattlefield(state: GameState): void {
   const battlefield = state.battlefield;

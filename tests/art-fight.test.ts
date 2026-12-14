@@ -80,3 +80,59 @@ describe('dual wield', () => {
     expect(text).toMatch(/Your (chipped )?dagger (takes|misses)/);
   });
 });
+
+describe('ambush', () => {
+  const unseen = () => {
+    const game = createGame({ seed: 3, startAt: 'graveyard-road' });
+    game.state.character.hp = { current: 500, max: 500 };
+    game.state.unseen = game.state.locationId;
+    return game;
+  };
+
+  it('opens a fight with the foe in the middle and you beside it', () => {
+    const game = unseen();
+    playTurn(game, 'ambush skeleton');
+    const { units } = game.state.battlefield!;
+    const [me, foe] = [units.player!, units.skeleton!];
+    expect(Math.max(Math.abs(me.col - foe.col), Math.abs(me.row - foe.row))).toBe(1);
+    expect(foe.col).toBeGreaterThanOrEqual(3);
+    expect(foe.col).toBeLessThanOrEqual(6);
+    expect(game.state.unseen).toBeUndefined();
+  });
+
+  it('puts a bow at the middle of a long edge', () => {
+    const game = unseen();
+    game.state.character.readied = 'ranged';
+    playTurn(game, 'ambush skeleton');
+    const { units, rows } = game.state.battlefield!;
+    expect([0, rows - 1]).toContain(units.player!.row);
+    expect(Math.abs(units.player!.col - units.skeleton!.col)).toBeLessThanOrEqual(1);
+  });
+
+  it('is refused once you have been seen', () => {
+    const game = createGame({ seed: 3, startAt: 'graveyard-road' });
+    expect(said(playTurn(game, 'ambush skeleton').entries)).toMatch(/You have been seen|this one has begun/);
+  });
+});
+
+describe('taunt and trading', () => {
+  it('makes the foe come for you', () => {
+    const game = createGame({ seed: 5, startAt: 'graveyard-road' });
+    game.state.character.level = 20;
+    game.state.character.attributes.resolve = 40;
+    game.state.character.hp = { current: 500, max: 500 };
+    playTurn(game, 'learn taunt');
+    playTurn(game, 'attack skeleton');
+    game.state.mobs.skeleton!.hp = 500;
+    playTurn(game, 'taunt');
+    combatRound(game);
+    expect(game.state.fight?.taunts?.skeleton).toBeGreaterThanOrEqual(game.state.fight!.beat);
+  });
+
+  it('gives a stat point for an unlock from level 25', () => {
+    const game = createGame({ seed: 5 });
+    game.state.character.level = 25;
+    playTurn(game, 'trade unlock');
+    expect(game.state.character.traded).toBe(1);
+  });
+});

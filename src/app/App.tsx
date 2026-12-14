@@ -526,7 +526,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   if (character.fed && character.fed.beats > 0) {
     selfStatuses.push({ label: `Fed ×${character.fed.times}`, tone: 'good', title: `Faster healing (${character.fed.beats} beats left)` });
   }
-  const statPts = statsLeft(character.attributes, character.level);
+  const statPts = statsLeft(character.attributes, character.level, character.traded);
   const skillPts = skillPointsLeft(character);
   const waitingCards = state.heldCards?.length ?? 0;
   const badgeParts = [

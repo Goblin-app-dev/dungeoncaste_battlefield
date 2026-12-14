@@ -64,8 +64,8 @@ export function evenStats(level = 1): Stats {
 }
 
 /** Points not yet spent. */
-export function statsLeft(stats: Stats, level = 1): number {
-  return Math.max(0, pointsAt(level) - ATTRIBUTES.reduce((total, id) => total + stats[id], 0));
+export function statsLeft(stats: Stats, level = 1, traded = 0): number {
+  return Math.max(0, pointsAt(level) + traded - ATTRIBUTES.reduce((total, id) => total + stats[id], 0));
 }
 
 /** Whether a new character may have these. A page can send anything. */

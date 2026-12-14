@@ -38,6 +38,7 @@ import { exitGate } from '../engine/rules';
 import { insideText, isSearched, searchObject, sweepQueue } from '../engine/search';
 import { stepsFor } from '../engine/suggest';
 import {
+  ambush,
   attackMob,
   attackWith,
   closeAndStrike,
@@ -1372,6 +1373,25 @@ const charge: ActionDefinition = {
   },
 };
 
+const ambushing: ActionDefinition = {
+  id: 'ambush',
+  label: 'Ambush',
+  verbs: ['ambush', 'backstab'],
+  needsTarget: true,
+  check: { skill: 'stealth' },
+  checkReason: 'Only what has not seen you can be taken by surprise.',
+  outcomes: {
+    success: { tier: 'success', text: 'You strike from nowhere.' },
+    failure: { tier: 'failure', text: 'You miss.' },
+    'critical-success': { tier: 'critical-success', text: 'A perfect strike.' },
+    'critical-failure': { tier: 'critical-failure', text: 'You stumble.' },
+  },
+  resolve: (ctx) =>
+    ctx.target?.ref.type === 'mob'
+      ? ambush(ctx.world, ctx.state, ctx.target.ref.id)
+      : { tier: 'failure', text: 'Ambush what?' },
+};
+
 const attack: ActionDefinition = {
   id: 'attack',
   label: 'Attack',
@@ -1657,6 +1677,7 @@ export const actionLibrary: ActionDefinition[] = [
   climbLike('climb', 'Climb', ['climb', 'scale']),
   climbLike('descend', 'Descend', ['descend', 'clamber down']),
   follow,
+  ambushing,
   attack,
   charge,
   cut,

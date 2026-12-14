@@ -122,7 +122,7 @@ const LESSONS: Lesson[] = [
         : ['Reach level 2. Fight, rest when you are hurt, and offer what they leave.', ...prey(world, state)],
   },
   {
-    done: (state) => statsLeft(state.character.attributes, state.character.level) === 0,
+    done: (state) => statsLeft(state.character.attributes, state.character.level, state.character.traded) === 0,
     task: (_, state) => ['You have points to spend. Use the + buttons on the Character tab, or type train and a stat.', state.locationId, 'character'],
   },
   {

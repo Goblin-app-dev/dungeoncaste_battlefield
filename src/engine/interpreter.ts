@@ -91,7 +91,7 @@ export type ParseResult =
   | { kind: 'guide'; setting?: string; raw: string }
   | { kind: 'talk'; who: string; about?: string; raw: string }
   | { kind: 'train'; id?: AttributeId | SkillId; points: number; raw: string }
-  | { kind: 'learn'; id?: ArtId; raw: string }
+  | { kind: 'learn'; id?: ArtId; trade?: true; raw: string }
   | { kind: 'art'; id: ArtId; who?: string; raw: string }
   | { kind: 'travel'; place: string; raw: string }
   | {
@@ -478,7 +478,7 @@ function allowedActionsFor(target: Target, world: World): string[] {
   }
   if (target.ref.type === 'exit') return [...new Set([...universal, 'move', 'flee'])];
   if (target.ref.type === 'mob') {
-    return [...new Set([...universal, 'attack', 'charge', 'consider', 'examine', 'listen'])];
+    return [...new Set([...universal, 'ambush', 'attack', 'charge', 'consider', 'examine', 'listen'])];
   }
   if (target.ref.type === 'location') {
     return [...new Set([...universal, 'look', 'search', 'listen', 'take'])];
@@ -552,6 +552,7 @@ function fitting(words: string, action: ActionDefinition, targets: Target[], wor
 /** LEARN, and the names of skills the player has bought. An unbought name is left to mean what it always did. */
 function parseArt(spoken: string, state: GameState, raw: string): ParseResult | undefined {
   if (spoken === 'learn') return { kind: 'learn', raw };
+  if (spoken === 'trade unlock') return { kind: 'learn', trade: true, raw };
   const learning = spoken.startsWith('learn ') ? artNamed(spoken.slice(6).trim()) : undefined;
   if (learning) return { kind: 'learn', id: learning, raw };
   const id = ART_IDS.find((each) => {

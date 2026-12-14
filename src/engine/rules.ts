@@ -494,7 +494,7 @@ export function canRun(
 
   if (target?.ref.type === 'mob') {
     const allowed =
-      action.universal || action.id === 'attack' || action.id === 'charge' || action.id === 'consider';
+      action.universal || action.id === 'ambush' || action.id === 'attack' || action.id === 'charge' || action.id === 'consider';
     if (!allowed) {
       const mob = world.mobs[target.ref.id];
       return { ok: false, reason: `You cannot ${action.verbs[0]} the ${mob?.shortName ?? 'thing'}.` };

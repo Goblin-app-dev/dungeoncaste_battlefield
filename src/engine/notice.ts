@@ -17,7 +17,7 @@ import { whyAttacks } from './temper';
  */
 
 /** Things done quietly enough. An attack is not, but it gets its first blow in. */
-const QUIET: ActionId[] = ['look', 'examine', 'consider', 'listen', 'move', 'climb', 'descend', 'wait', 'attack'];
+const QUIET: ActionId[] = ['ambush', 'look', 'examine', 'consider', 'listen', 'move', 'climb', 'descend', 'wait', 'attack'];
 
 const watchers = (world: World, state: GameState): LiveMob[] =>
   mobsHere(world, state).filter((mob) => whyAttacks(mob.def, { engaged: mob.state.engaged }) === 'sight');

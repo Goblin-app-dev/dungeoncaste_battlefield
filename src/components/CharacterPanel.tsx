@@ -1,6 +1,6 @@
 import { ARTS, ART_IDS } from '../data/combatSkills';
 import { usable } from '../engine/artFight';
-import { unlocksLeft, whyNotLearn } from '../models/arts';
+import { unlocksLeft, whyNotLearn, TRADE_LEVEL, whyNotTrade } from '../models/arts';
 import { useState, type CSSProperties } from 'react';
 import { ResizeHandles, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
 import {
@@ -129,7 +129,7 @@ export function CharacterPanel({
 }: CharacterPanelProps) {
   const character: Character = state.character;
   const progress = levelProgress(character);
-  const pointsLeft = statsLeft(character.attributes, character.level);
+  const pointsLeft = statsLeft(character.attributes, character.level, character.traded);
   const skillPts = skillPointsLeft(character);
   const waitingCards = state.heldCards?.length ?? 0;
   const tabBadge: Partial<Record<PanelTab, number>> = {
@@ -651,6 +651,11 @@ export function CharacterPanel({
               <p className="faint">
                 {unlocksLeft(character)} unlock{unlocksLeft(character) === 1 ? '' : 's'} to spend. One comes with every level.
               </p>
+              {character.level >= TRADE_LEVEL && (
+                <button type="button" disabled={state.combat || Boolean(whyNotTrade(character))} onClick={() => onCommand('trade unlock')}>
+                  Trade an unlock for a stat point
+                </button>
+              )}
               <ul className="arts-list">
                 {ART_IDS.map((id) => {
                   const held = character.arts?.[id] ?? 0;

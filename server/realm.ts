@@ -898,6 +898,19 @@ export class Realm {
     const fight = this.fights.get(mobId);
     if (!target || !fight) return target;
     const harm = (player: Player) => fight.dealt.get(player) ?? 0;
+    // Somebody's taunt holds it, whoever has done it more harm.
+    const taunter = this.ableToFight(room, mobId, fight).find((each) => {
+      const own = each.state.fight;
+      return own?.taunts?.[mobId] !== undefined && own.taunts[mobId]! >= own.beat;
+    });
+    if (taunter) {
+      if (taunter !== target) {
+        fight.target = taunter;
+        this.tell(taunter, `The ${this.world.mobs[mobId]!.shortName} turns on you!`, 'harm');
+        this.tellRoom(room, `The ${this.world.mobs[mobId]!.shortName} turns on ${taunter.name}!`, [taunter]);
+      }
+      return taunter;
+    }
     const worst = this.ableToFight(room, mobId, fight).reduce((most, each) => (harm(each) > harm(most) ? each : most), target);
     const def = this.world.mobs[mobId]!;
     if (worst === target || !happens(target.state, TURN_PERCENT[def.rank])) return target;

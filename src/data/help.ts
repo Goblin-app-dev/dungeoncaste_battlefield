@@ -88,13 +88,14 @@ export const HELP: HelpTopic[] = [
   },
   {
     name: 'fighting',
-    keywords: ['attack', 'charge', 'aim', 'kill', 'fight', 'combat', 'consider', 'flee', 'wimpy', 'autoflee', 'stealth', 'sneak', 'hide', 'cancel', 'stop'],
+    keywords: ['attack', 'ambush', 'backstab', 'charge', 'aim', 'kill', 'fight', 'combat', 'consider', 'flee', 'wimpy', 'autoflee', 'stealth', 'sneak', 'hide', 'cancel', 'stop'],
     text: [
       'consider <foe> tells you how it would go. kill <foe> starts the fight, and it then runs by itself, a blow each beat. In a fight, a click or tap on a foe opens what you can do to it: attack it, charge it, aim at it, or consider it.',
       'The field is ten squares wide and twelve deep, with you on the west wall. A beat gives you Move, and a step costs one; drag a portrait to a lit square, or press step north. Each weapon has a reach: melee needs the next square, reach covers two, and a bow needs two or more, so it must step back to shoot.',
       'charge <foe> walks you into reach and swings in the same breath. If the Move you have will not carry you there, you close as far as it allows and the blow waits for the next beat.',
       'Right-click anyone in the picture, or press and hold, for what you can do: on a foe that includes your strongest skills. The menu key or Shift+F10 opens it too. attack <foe> with <skill> opens a fight with that skill. cancel clears a queued skill or draught before the beat lands.',
       'stealth (or hide, sneak) toggles moving quietly on or off so you can slip into rooms unseen past hostile foes, as long as you wear no heavy armour.',
+      'ambush <foe> opens a fight from stealth that nothing has seen through: a much harder blow that leaves it bleeding and staggered. In melee you start beside it in the middle of the field; with a bow, at the middle of a long side. It costs 8 spirit.',
       'flee gets you out, if it works. wimpy 30 makes you run by yourself at 30% health. Begin with foes below your own level, or bring somebody.',
     ],
   },

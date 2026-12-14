@@ -727,6 +727,8 @@ export interface GameState {
     turtle?: { block: number; until: number };
     /** Last beat of being harder to hit, from the Dodge skill. */
     evade?: number;
+    /** Foes made to come for this player, and the last beat it holds. */
+    taunts?: Partial<Record<MobId, number>>;
     /** What else happens when that next blow is turned aside. */
     aside?: { quick?: boolean };
     reflect?: number;
