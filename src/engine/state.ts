@@ -80,6 +80,9 @@ export function createGameState(world: World, options: CreateStateOptions = {}):
     if (item?.slot && !state.character.equipment[placesFor(item)[0]!]) equipItem(world, state.character, item);
   }
 
+  // The starting clothes add to health, and nobody starts the game hurt.
+  state.character.hp.current = state.character.hp.max;
+
   if (!options.silent) {
     log(state, 'location', location.name);
     log(state, 'narrative', location.description);

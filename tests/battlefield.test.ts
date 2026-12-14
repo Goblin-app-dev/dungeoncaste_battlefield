@@ -498,6 +498,7 @@ describe('the ground a fight is fought on', () => {
 describe('reaching a target', () => {
   it('says a melee blow cannot cross the room, and does not walk the grid for you', () => {
     const game = graveyard();
+    game.state.character.equipment.ranged = null;
     ensureBattlefield(game.world, game.state);
     expect(checkPlayerTargetReach(game.world, game.state, 'skeleton')).toEqual({
       ok: false,

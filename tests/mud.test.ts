@@ -68,17 +68,23 @@ describe('dropped items', () => {
 });
 
 describe('equipment commands', () => {
-  it('start the game with the dagger and cloak in use', () => {
+  it('start the game with the dagger, bow and clothes in use', () => {
     const { state } = towerGame();
     expect(state.character.equipment.weapon).toBe('dagger');
-    expect(state.character.equipment.neck).toBe('traveler-cloak');
+    expect(state.character.equipment.ranged).toBe('short-bow');
+    expect(state.character.equipment.body).toBe('t-shirt');
+    expect(state.character.equipment.legs).toBe('jeans');
+    expect(state.character.equipment.feet).toBe('athletic-shoes');
     expect(state.character.equipment.trinket).toBeNull();
   });
 
   it('keeps on what an older save wore in the "armor" slot', () => {
     const { state } = towerGame();
+    state.character.inventory.push({ itemId: 'traveler-cloak', qty: 1 });
+    state.character.equipment.neck = 'traveler-cloak';
     const file = JSON.parse(JSON.stringify(toSaveFile(state)));
-    file.state.character.equipment = { weapon: 'dagger', armor: 'traveler-cloak', trinket: null };
+    const { neck: _neck, ...rest } = state.character.equipment;
+    file.state.character.equipment = { ...rest, armor: 'traveler-cloak' };
     expect(fromSaveFile(world, file)!.state.character.equipment).toEqual(state.character.equipment);
   });
 
@@ -88,10 +94,10 @@ describe('equipment commands', () => {
     expect(game.state.character.equipment.weapon).toBeNull();
     playTurn(game, 'wield dagger');
     expect(game.state.character.equipment.weapon).toBe('dagger');
-    playTurn(game, 'take off cloak');
-    expect(game.state.character.equipment.neck).toBeNull();
-    playTurn(game, 'put on cloak');
-    expect(game.state.character.equipment.neck).toBe('traveler-cloak');
+    playTurn(game, 'take off shirt');
+    expect(game.state.character.equipment.body).toBeNull();
+    playTurn(game, 'put on shirt');
+    expect(game.state.character.equipment.body).toBe('t-shirt');
     expect(say(game, 'wear tinderbox')).toContain('not something you wear');
   });
 
@@ -99,6 +105,8 @@ describe('equipment commands', () => {
     const game = towerGame();
     const { state } = game;
     expect(playerDamage(world, state)).toEqual([3, 6]);
+    applyEffects([{ type: 'addItem', itemId: 'traveler-cloak' }], world, state);
+    playTurn(game, 'wear cloak');
     const dressed = playerDefence(world, state);
 
     playTurn(game, 'remove dagger');

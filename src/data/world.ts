@@ -44,7 +44,7 @@ function handled(object: GameObject): GameObject {
 export const worldInput: WorldInput = {
   startLocation: 'temple-square',
   arrival: 'calib-cell',
-  startingItems: ['dagger', 'traveler-cloak', 'tinderbox'],
+  startingItems: ['dagger', 'short-bow', 't-shirt', 'jeans', 'athletic-shoes', 'tinderbox'],
   locations: areas.flatMap(({ level, levels, title, sheltered, noWander, terrain, rooms }) =>
     rooms.map((room) =>
       mannered({ level, levels, area: title, ...(sheltered ? { sheltered } : {}), ...(noWander ? { noWander } : {}), ...(terrain ? { terrain } : {}), ...room }),

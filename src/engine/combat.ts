@@ -724,7 +724,7 @@ function readyFor(world: World, state: GameState, mobId: MobId): void {
   if (character.readied ? distance !== 1 : !character.equipment.ranged || distance < 2) return;
   swapWeapons(world, character);
   const inHand = handWeapon(world, character);
-  log(state, 'system', inHand ? `You ready the ${inHand.shortName}.` : 'You put the bow away and raise your fists.');
+  log(state, 'system', inHand ? `You ready the ${inHand.shortName}.` : 'You put your ranged weapon away and raise your fists.');
 }
 
 function strikeTarget(world: World, state: GameState): LiveMob | undefined {

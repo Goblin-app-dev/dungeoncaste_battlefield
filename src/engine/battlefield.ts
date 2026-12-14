@@ -559,10 +559,12 @@ function syncUnits(
     if (!live.includes(id) || unit?.dying) delete battlefield.units[id];
   }
 
-  // The foe the fight opened on starts within reach of the weapon in hand; the rest hold the far side.
+  // A foe opened on in melee starts beside the player; with a ranged weapon in hand, it and the
+  // rest hold the far side, as far off as the grid allows.
   const player = battlefield.units[PLAYER_UNIT];
-  if (focus && player && live.includes(focus) && !battlefield.units[focus]) {
-    const inReach = cellsAway(battlefield, player, weaponRange(world, state) === 'missile' ? 2 : 1);
+  const range = weaponRange(world, state);
+  if (range !== 'missile' && focus && player && live.includes(focus) && !battlefield.units[focus]) {
+    const inReach = cellsAway(battlefield, player, 1);
     const beside = freeCell(battlefield, inReach);
     if (beside) place(battlefield, focus, 'monster', beside, mobMove(world.mobs[focus]));
   }

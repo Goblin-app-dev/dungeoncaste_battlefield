@@ -45,7 +45,7 @@ describe('equipment', () => {
   });
 
   it('changes health by its Endurance, and cannot be used to heal', () => {
-    const item = gear.find((each) => each.stats?.endurance)!;
+    const item = gear.find((each) => each.stats?.endurance && each.source !== 'starter')!;
     const character = createCharacter({ attributes: evenStats() });
     character.level = item.level!;
     character.hp = { max: fullHealth(world, character), current: 5 };

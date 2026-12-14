@@ -33,7 +33,7 @@ describe('stats', () => {
     const attributes = { ...evenStats(), endurance: 15, wits: 0, resolve: 0 };
     const { character } = createGame({ character: { name: 'Ann', attributes } }).state;
     expect(character.attributes).toEqual(attributes);
-    expect(character.hp).toEqual({ current: healthAt(1, 15), max: healthAt(1, 15) });
+    expect(character.hp).toEqual({ current: healthAt(1, 16), max: healthAt(1, 16) });
   });
 
   it('never fill up: the last level has points for about three in five', () => {
@@ -90,7 +90,7 @@ describe('stats', () => {
     playTurn(game, 'train endurance 5');
     playCard(world, game.state, '3 of hearts');
     expect(character.hp.max).toBe(fullHealth(world, character));
-    expect(character.hp.max).toBe(healthAt(8, 10 + 4 + 2));
+    expect(character.hp.max).toBe(healthAt(8, 10 + 4 + 2 + 1));
   });
 
   it('begin even for a character from when there were four', () => {

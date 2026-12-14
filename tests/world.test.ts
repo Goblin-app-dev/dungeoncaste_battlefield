@@ -83,7 +83,10 @@ describe('playthrough', () => {
     expect(game.state.locationId).toBe('gatehouse');
     expect(game.state.character.inventory.map((entry) => entry.itemId)).toEqual([
       'dagger',
-      'traveler-cloak',
+      'short-bow',
+      't-shirt',
+      'jeans',
+      'athletic-shoes',
       'tinderbox',
     ]);
     expect(texts(game, 'look').join(' ')).toContain('Ivy, rubble');

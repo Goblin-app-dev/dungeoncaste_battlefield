@@ -30,7 +30,8 @@ function wearing(...ids: string[]): Game {
 describe('armour', () => {
   it('has a kind on every piece, and none on what is not armour', () => {
     for (const item of items.filter((each) => each.slot)) {
-      if (ARMOUR.includes(item.slot!)) expect(item.kind, item.id).toBeDefined();
+      // Street clothes turn no blows: they give a stat and nothing else.
+      if (ARMOUR.includes(item.slot!) && item.source !== 'starter') expect(item.kind, item.id).toBeDefined();
       if (NOT_ARMOUR.includes(item.slot!)) expect(item.kind ?? item.size, item.id).toBeUndefined();
       if (item.slot === 'shield') expect(item.size, item.id).toBeDefined();
     }

@@ -1339,7 +1339,10 @@ const cut: ActionDefinition = {
       return { tier: 'failure', text: `There is nothing to cut on ${ctx.target.name.toLowerCase()}.` };
     }
     const blade = ctx.state.character.inventory.some(
-      (entry) => ctx.world.items[entry.itemId]?.slot === 'weapon',
+      (entry) => {
+        const item = ctx.world.items[entry.itemId];
+        return item?.slot === 'weapon' && item.rangeType !== 'missile';
+      },
     );
     if (!blade) return { tier: 'failure', text: 'You need an edge for that.' };
     if (stateOf(ctx, 'cut') === true) {

@@ -22,6 +22,7 @@ import type { GameState, World } from '../models/types';
 import { useCombatFx, type FxFriend, type FxMob, type HitFx } from '../app/useCombatFx';
 import { menuFor } from '../engine/menu';
 import { useBoardOptions } from '../app/boardOptions';
+import { useBoardAlerts } from '../app/useBoardAlerts';
 import { playerSpirit } from '../engine/combat';
 import { SPIRIT } from '../engine/foes';
 import { Portrait } from './Portrait';
@@ -123,6 +124,8 @@ export function BattlefieldOverlay({
     soundEnabled,
     active,
   });
+
+  const alerts = useBoardAlerts(state);
 
   const holdDrag = (next: DragState | null) => {
     dragRef.current = next;
@@ -324,6 +327,16 @@ export function BattlefieldOverlay({
       </button>
     );
   });
+
+  const self = bf.units[PLAYER_UNIT];
+  // Beside the token on a side that covers nobody, else just under it.
+  const taken = (step: number) => {
+    if (!self) return true;
+    const near = [self.col + step, self.col + 2 * step];
+    if (near.some((col) => col < 0 || col >= bf.cols)) return true;
+    return near.some((col) => Boolean(unitAt(bf, col, self.row)));
+  };
+  const side = !taken(1) ? 'right' : !taken(-1) ? 'left' : self && self.row >= bf.rows - 1 ? 'over' : 'under';
 
   const cells = [];
   for (let row = 0; row < bf.rows; row += 1) {
@@ -643,6 +656,22 @@ export function BattlefieldOverlay({
           <div className="battlefield__tokens">
             {loot}
             {tokens}
+            {self && alerts.length > 0 && (
+              <div
+                className={`battlefield__alerts is-${side}`}
+                role="status"
+                style={{
+                  left: `${((self.col + (side === 'right' ? 1 : side === 'left' ? 0 : 0.5)) / bf.cols) * 100}%`,
+                  top: `${((self.row + (side === 'under' ? 1 : side === 'over' ? -0.3 : 0.5)) / bf.rows) * 100}%`,
+                }}
+              >
+                {alerts.map((alert) => (
+                  <span key={alert.id} className={`battlefield__alert battlefield__alert--${alert.tone}`}>
+                    {alert.text}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

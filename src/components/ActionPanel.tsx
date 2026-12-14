@@ -509,6 +509,18 @@ export function ActionPanel({
             <span className="hotbar__meta">size it up</span>
           </button>
 
+          <button
+            type="button"
+            className="hotbar__btn"
+            disabled={disabled}
+            aria-pressed={state.character.readied === 'ranged'}
+            title="Switch between your melee set and your ranged weapon"
+            onClick={() => onCommand('swap')}
+          >
+            <span className="hotbar__name">{state.character.readied ? 'Ranged' : 'Melee'}</span>
+            <span className="hotbar__meta">switch weapons</span>
+          </button>
+
           {ways.length > 0 && (
             <button
               type="button"
@@ -634,6 +646,16 @@ export function ActionPanel({
           >
             <span className="dock-stance__dot" aria-hidden="true" />
             {state.stealth ? 'Stealth: On' : 'Stealth: Off'}
+          </button>
+          <button
+            type="button"
+            className="dock-stance"
+            disabled={disabled}
+            aria-pressed={state.character.readied === 'ranged'}
+            title="Switch between your melee set and your ranged weapon"
+            onClick={() => onCommand('swap')}
+          >
+            Weapon: {state.character.readied ? 'Ranged' : 'Melee'}
           </button>
           <AutoSettings state={state} onCommand={onCommand} />
         </div>

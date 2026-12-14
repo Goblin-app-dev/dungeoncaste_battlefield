@@ -187,7 +187,7 @@ describe('the clock', () => {
     // At 5 Endurance, 1.1 a beat standing, and ten times that resting by the fountain.
     expect(beats(10)).toBe(11);
     does('rest');
-    expect(beats(5)).toBe(55);
+    expect(beats(5)).toBe(56);
     does('look');
     expect(beats(10)).toBe(11);
   });

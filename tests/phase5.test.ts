@@ -51,7 +51,7 @@ describe('Phase 5 QoL and scan fixes', () => {
     const q = parseCommand('quaff draught', world, game.state);
     expect(q.kind === 'action' && q.request.action.id).toBe('drink');
 
-    const rem = parseCommand('rem cloak', world, game.state);
+    const rem = parseCommand('rem shirt', world, game.state);
     expect(rem.kind === 'action' && rem.request.action.id).toBe('remove');
   });
 });

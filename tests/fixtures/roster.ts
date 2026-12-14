@@ -20,6 +20,8 @@ const WORN = 60;
 function dress(game: Game, level: number, pick: (max: number) => number) {
   if (level === 1) return;
   const { state } = game;
+  // The starting bow is long left behind: kept, it would be drawn at every gap.
+  state.character.equipment.ranged = null;
   for (const slot of EQUIP_SLOTS) {
     if (slot === 'ring2' || slot === 'ranged') continue;
     const weapon = slot === 'weapon';
