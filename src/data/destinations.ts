@@ -37,8 +37,8 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'temple-square',
     hazard: 'Safe streets, temple fountain, and the Ring of Portals.',
     keywords: ['midgaard', 'temple', 'square', 'city', 'fountain', 'streets', 'market', 'lanes', 'training', 'yard', 'training yard'],
-    map: { x: 46.5, y: 40.5 },
-    connections: ['western-marches', 'sewers', 'haondor', 'midennir'],
+    map: { x: 41.0, y: 42.8 },
+    connections: ['western-marches', 'sewers', 'midennir'],
   },
   {
     id: 'western-marches',
@@ -46,8 +46,8 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'gatehouse',
     hazard: 'Watchtower, graveyard and web-forest: the dead, and worse in the webs.',
     keywords: ['western marches', 'marches', 'watchtower', 'tower', 'gatehouse', 'graveyard', 'graves', 'cemetery', 'arachnos', 'web-forest', 'web forest', 'webs', 'spiders'],
-    map: { x: 15.5, y: 21.0 },
-    connections: ['midgaard'],
+    map: { x: 24.0, y: 52.5 },
+    connections: ['midgaard', 'haondor'],
   },
   {
     id: 'haondor',
@@ -55,8 +55,8 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'haon-edge',
     hazard: 'Dense old forest with beasts, bandits, and tangled paths.',
     keywords: ['haon-dor', 'haondor', 'haon', 'forest'],
-    map: { x: 11.5, y: 63.0 },
-    connections: ['midgaard', 'saltreach'],
+    map: { x: 12.5, y: 36.0 },
+    connections: ['western-marches', 'saltreach'],
   },
   {
     id: 'saltreach',
@@ -64,7 +64,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'saltreach-verge',
     hazard: 'Rocky fishing village battling sea-monsters from the surf and sea-arch.',
     keywords: ['saltreach', 'village', 'coast', 'seaside', 'harbor', 'sea'],
-    map: { x: 22.5, y: 84.0 },
+    map: { x: 14.5, y: 24.8 },
     connections: ['haondor'],
   },
   {
@@ -73,7 +73,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'plains-cross',
     hazard: 'Open grassland prowled by goblin scouts and hill raiders.',
     keywords: ['plains', 'midennir', "miden'nir", 'crossroads'],
-    map: { x: 61.0, y: 49.0 },
+    map: { x: 61.0, y: 45.0 },
     connections: ['midgaard', 'mines', 'orcs', 'thalos', 'gnome-village', 'ylsrim', 'blizzard-pass'],
   },
   {
@@ -82,7 +82,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'gnome-entrance',
     hazard: 'Hillside gnome hamlet gone wrong: clockwork sentries, tinker-hexers and the Mouse-King.',
     keywords: ['gnome village', 'gnome', 'gnomes'],
-    map: { x: 70.0, y: 45.5 },
+    map: { x: 53.5, y: 28.5 },
     connections: ['midennir'],
   },
   {
@@ -91,7 +91,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'ylsrim-bazaar',
     hazard: 'Sun-baked desert bazaar town ringed by rough wilds and sand holes.',
     keywords: ['ylsrim', 'bazaar', 'oasis'],
-    map: { x: 86.0, y: 56.5 },
+    map: { x: 70.0, y: 22.5 },
     connections: ['midennir'],
   },
   {
@@ -100,7 +100,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'sewer-junction',
     hazard: 'Flooded brick tunnels with rats, slimes, and ambushes.',
     keywords: ['sewers', 'sewer', 'tunnels'],
-    map: { x: 46.0, y: 82.0 },
+    map: { x: 41.8, y: 53.6 },
     connections: ['midgaard'],
   },
   {
@@ -109,7 +109,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'blizzard-pass-pass',
     hazard: 'Snowbound alpine pass prowled by yetis and mountain hazards.',
     keywords: ['blizzard pass', 'blizzard', 'pass', 'snow'],
-    map: { x: 69.5, y: 15.0 },
+    map: { x: 90.0, y: 13.5 },
     connections: ['midennir'],
   },
   {
@@ -118,7 +118,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'orc-barrier',
     hazard: 'Fortified warcamp guarded by armed orc patrols.',
     keywords: ['orcs', 'orc', 'camp'],
-    map: { x: 62.0, y: 64.5 },
+    map: { x: 74.5, y: 49.5 },
     connections: ['midennir', 'elemental-canyon'],
   },
   {
@@ -127,7 +127,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'elemental-canyon-9201',
     hazard: 'Jagged rift crackling with fire, water, earth, and air elementals.',
     keywords: ['elemental canyon', 'elemental', 'canyon'],
-    map: { x: 68.5, y: 82.0 },
+    map: { x: 89.5, y: 54.8 },
     connections: ['orcs'],
   },
   {
@@ -136,7 +136,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'mine-path',
     hazard: 'Unstable shafts with tunnelers, cave-ins, and deep beasts.',
     keywords: ['mines', 'mine', 'shafts'],
-    map: { x: 38.5, y: 25.0 },
+    map: { x: 31.0, y: 73.9 },
     connections: ['midennir', 'dwarves', 'redfernes-residence'],
   },
   {
@@ -145,7 +145,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'redfernes-residence-7900',
     hazard: 'Chained cloud-top manor guarded by ancient wards and knights.',
     keywords: ["redferne's residence", 'redferne', 'residence', 'cloud', 'manor'],
-    map: { x: 53.5, y: 11.5 },
+    map: { x: 49.5, y: 70.1 },
     connections: ['mines'],
   },
   {
@@ -154,8 +154,8 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'dwarf-gate',
     hazard: 'Carved stone halls defended by armoured dwarven sentries.',
     keywords: ['dwarves', 'dwarf', 'kingdom'],
-    map: { x: 77.0, y: 24.5 },
-    connections: ['mines', 'sorcerer-tower', 'mahn-tor', 'trollmoore'],
+    map: { x: 42.5, y: 73.9 },
+    connections: ['mines', 'sorcerer-tower', 'mahn-tor'],
   },
   {
     id: 'sorcerer-tower',
@@ -163,7 +163,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'sorcerer-tower-base',
     hazard: 'Black arcane spire guarded by wraiths and the sorcerer Shazareth.',
     keywords: ['tower of the sorcerer', 'sorcerer', 'spire'],
-    map: { x: 85.5, y: 33.5 },
+    map: { x: 15.0, y: 66.0 },
     connections: ['dwarves'],
   },
   {
@@ -172,7 +172,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'desert-road',
     hazard: 'Sun-baked ruins and desert dunes with fierce guardians.',
     keywords: ['thalos', 'desert', 'ruins', 'sand'],
-    map: { x: 91.5, y: 70.5 },
+    map: { x: 53.5, y: 55.5 },
     connections: ['midennir', 'deepcity'],
   },
   {
@@ -181,14 +181,14 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'drow-entrance',
     hazard: 'Subterranean drow city of lethal spells and blades.',
     keywords: ['deepcity', 'deep city', 'city below', 'drow'],
-    map: { x: 89.5, y: 89.0 },
+    map: { x: 55.5, y: 64.5 },
     connections: ['thalos', 'gothic-temple'],
   },
   {
     id: 'gothic-temple',
     title: 'Gothic Temple',
     arrival: 'gothic-ledge',
-    hazard: 'A drowned church over the chasm, kept hot by naga and medusas who cannot bear the cold.',
+    hazard: 'A black church over the chasm, kept hot by naga and medusas who cannot bear the cold.',
     keywords: ['gothic temple', 'gothic', 'church', 'naga', 'medusa', 'medusas', 'gorgon'],
     map: { x: 63.5, y: 66 },
     connections: ['deepcity'],
@@ -199,8 +199,8 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'mahn-tor-2300',
     hazard: 'High mountain citadel of mists, old treants and a dark ethereal knight.',
     keywords: ['keep of mahn-tor', 'mahn-tor', 'mahn', 'keep'],
-    map: { x: 91.0, y: 11.5 },
-    connections: ['dwarves'],
+    map: { x: 54.0, y: 89.3 },
+    connections: ['dwarves', 'trollmoore'],
   },
   {
     id: 'trollmoore',
@@ -208,8 +208,8 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'trollmoore-verge',
     hazard: 'Mist-choked swamp and rolling hills stalked by roaming trolls, undead barrow-lords, and Boss Troll Ulgath.',
     keywords: ['trollmoore', 'moore', 'swamp', 'trolls', 'barrow'],
-    map: { x: 94.5, y: 24.5 },
-    connections: ['dwarves', 'waste'],
+    map: { x: 36.0, y: 90.0 },
+    connections: ['mahn-tor', 'waste'],
   },
   {
     id: 'waste',
@@ -217,7 +217,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'waste-threshold',
     hazard: 'Bleached wasteland stripped clean by failing code — hunt all 13 corrupted chimeras before the sector countdown hits zero.',
     keywords: ['the waste', 'waste', 'chimeras', 'purge'],
-    map: { x: 95.5, y: 16.5 },
+    map: { x: 57.5, y: 84.8 },
     connections: ['trollmoore', 'toymaker', 'pale-deep'],
   },
   {
@@ -226,7 +226,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'toymaker-dock',
     hazard: 'Runaway android dolls and a clanking workshop hijacked by knife-wielding prototype Chunky.',
     keywords: ['toymaker', 'warehouse', 'workshop', 'chunky', 'dolls'],
-    map: { x: 87.5, y: 18.0 },
+    map: { x: 75.0, y: 69.8 },
     connections: ['waste'],
   },
   {
@@ -235,7 +235,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'pale-descent',
     hazard: 'Subterranean mushroom forests of fire-vulnerable Pale Ones and a warded Sovereign flanked by 2 Cantors.',
     keywords: ['pale deep', 'pale', 'mushrooms', 'sovereign'],
-    map: { x: 95.0, y: 8.5 },
+    map: { x: 66.0, y: 80.6 },
     connections: ['waste', 'iron-front'],
   },
   {
@@ -244,7 +244,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'iron-front-crater',
     hazard: 'Shell-torn WWI No Man’s Land — silence 3 machine-gun bunkers to breach the tunnels to The Iron General.',
     keywords: ['iron front', 'front', 'wwi', 'bunkers', 'general'],
-    map: { x: 96.5, y: 40.0 },
+    map: { x: 75.0, y: 90.0 },
     connections: ['pale-deep', 'frostpeak'],
   },
   {
@@ -253,7 +253,7 @@ const ENTRIES: DestinationEntry[] = [
     arrival: 'frostpeak-ledge',
     hazard: 'Timed mountain-top giant fortress — fight through 3 keyed checkpoints to save Prisoner Astrid from Thrym.',
     keywords: ['frostpeak', 'citadel', 'giants', 'thrym'],
-    map: { x: 96.0, y: 52.0 },
+    map: { x: 91.5, y: 77.3 },
     connections: ['iron-front'],
   },
 ];
