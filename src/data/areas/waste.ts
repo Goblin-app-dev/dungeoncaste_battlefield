@@ -295,8 +295,8 @@ export const waste: Area = {
       name: 'The Glitching Ravine',
       terrain: 'canyon',
       description:
-        'Slick stone sewer-arches jut impossibly out of dry canyon walls here, dripping water that vanishes before it hits the dust. The stripped courtyard lies west, the fused bone-heap south, and the zero-sector core glows faintly to the southeast through a broken cleft.',
-      lookText: 'Dry canyon walls pierced by impossible sewer-arches dripping water that vanishes mid-air.',
+        "Arches of slick sewer brick jut out of the dry canyon walls, where no sewer could ever have been. The water that drips from them is gone before it meets the dust. A stripped courtyard lies west and a heap of fused bones south, and something glows faintly to the southeast, through a broken cleft.",
+      lookText: "Arches of slick sewer brick jut out of the dry canyon walls, where no sewer could ever have been. The water that drips from them is gone before it meets the dust.",
       ambience: 'Drops hiss into nothingness before reaching the ground.',
       keywords: ['ravine', 'glitching', 'canyon', 'arches'],
       objects: ['phantom-drips'],

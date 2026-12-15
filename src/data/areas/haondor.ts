@@ -110,8 +110,8 @@ export const haondor: Area = {
     {
       "id": "haon-path",
       "name": "A Small Path Through the Light Forest",
-      "description": "You are on a small path leading through the forest. The trees are tall and slender. Paths lead north and south.",
-      "lookText": "You are on a small path leading through the forest.",
+      "description": "You are on a small path through the light forest. Young trees stand tall and slender on either side, close enough to touch, and the light comes down green between them. The path runs north to a trail and south to a clearing.",
+      "lookText": "You are on a small path through the light forest. Young trees stand tall and slender on either side, close enough to touch, and the light comes down green between them.",
       "keywords": [
         "small path"
       ],

@@ -753,8 +753,8 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2331",
       "name": "The swampy path",
-      "description": "You tread lightly through the mirky water and sludge that makes up the path you follow. To the east, there is a thick wall of mist. You can see nothing within it. Harder ground rises to the north.",
-      "lookText": "You tread lightly through the mirky water and sludge that makes up the path you follow.",
+      "description": "You tread lightly along the path through murky water and sludge. To the east stands a thick wall of mist, and you can see nothing within it. Harder ground rises to the north.",
+      "lookText": "You tread lightly along the path through murky water and sludge. To the east stands a thick wall of mist, and you can see nothing within it.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
         "the",

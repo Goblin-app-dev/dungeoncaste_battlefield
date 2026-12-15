@@ -168,8 +168,8 @@ export const redfernesResidence: Area = {
     {
       "id": "redfernes-residence-7918",
       "name": "The Mighty Chain of Naris",
-      "description": "This place offers a splendid view of the WHOLE COUNTRY SIDE!!! A magnificent light shines upon you and the way up through the clouds is opened. Up there you can now see the Mansion of Naris, Residence of the Greater God Redferne. The chain beneath you seems to evaporate in the mustering clouds that surround you by now.",
-      "lookText": "This place offers a splendid view of the WHOLE COUNTRY SIDE!!!",
+      "description": "The whole countryside lies spread out below you, small and bright. A great light shines down through the clouds and opens the way up, to the Mansion of Naris, the Residence of the Greater God Redferne. Beneath you the chain is already fading into the cloud.",
+      "lookText": "The whole countryside lies spread out below you, small and bright. A great light shines down through the clouds and opens the way up, to the Mansion of Naris, the Residence of the Greater God Redferne.",
       "ambience": "High above the clouds, the hall hums with a strange, warm hush.",
       "keywords": [
         "the",
@@ -274,8 +274,8 @@ export const redfernesResidence: Area = {
     {
       "id": "redfernes-residence-7910",
       "name": "The Treasure room",
-      "description": "This place is gloomy. The only visible exit is west, through the oak door.",
-      "lookText": "This place is gloomy.",
+      "description": "The treasure room is darker and smaller than you had imagined. A wooden chest stands alone in the middle of the floor, with clear space all round it. The oak door to the west is the only way in, and the only way out.",
+      "lookText": "The treasure room is darker and smaller than you had imagined. A wooden chest stands alone in the middle of the floor, with clear space all round it.",
       "ambience": "High above the clouds, the hall hums with a strange, warm hush.",
       "keywords": [
         "the",

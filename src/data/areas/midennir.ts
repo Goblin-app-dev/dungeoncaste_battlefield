@@ -14,8 +14,8 @@ export const midennir: Area = {
     {
       "id": "plains-cross",
       "name": "The Grand Crossroads",
-      "description": "The intersection of old imperial arteries. In the center stands plains-sign, weathered by decades of salt winds and rain.",
-      "lookText": "The intersection of old imperial arteries.",
+      "description": "Two old imperial roads meet here, and nobody has mended either since the empire. A tall signpost stands at the centre, grey with weather, its arms pointing to more places than you knew there were. The wind comes across the plains with nothing to stop it.",
+      "lookText": "Two old imperial roads meet here, and nobody has mended either since the empire. A tall signpost stands at the centre, grey with weather, its arms pointing to more places than you knew there were.",
       "ambience": "The wind comes from all roads at once, carrying woodsmoke, cold snow-air, and warm desert dust.",
       "keywords": [
         "crossroads",
@@ -158,8 +158,8 @@ export const midennir: Area = {
     {
       "id": "watch-tower-ruin",
       "name": "The Fallen Signal Post",
-      "description": "A toppled timber signal tower half-swallowed by thorns and overgrowth.",
-      "lookText": "A toppled timber signal tower half-swallowed by thorns and overgrowth.",
+      "description": "A timber signal tower has come down across the thorns, and the thorns have taken it. One long observation beam still points at the sky. From here a fire could once be seen from Midgaard's east gate. Nobody lit one.",
+      "lookText": "A timber signal tower has come down across the thorns, and the thorns have taken it. One long observation beam still points at the sky.",
       "keywords": [
         "fallen signal post"
       ],
@@ -241,8 +241,8 @@ export const midennir: Area = {
     {
       "id": "inn-orchard",
       "name": "The Scorched Apple Orchard",
-      "description": "Rows of blackened apple trees bearing pale, unblemished, unbruised fruit amid charred earth.",
-      "lookText": "Rows of blackened apple trees bearing pale, unblemished, unbruised fruit amid charred earth.",
+      "description": "Rows of apple trees stand black and dead in scorched earth, and every one of them is heavy with fruit. The apples are pale, perfect and cold to the touch. No bird has been at them.",
+      "lookText": "Rows of apple trees stand black and dead in scorched earth, and every one of them is heavy with fruit. The apples are pale, perfect and cold to the touch.",
       "keywords": [
         "scorched apple orchard"
       ],
@@ -280,8 +280,8 @@ export const midennir: Area = {
     {
       "id": "canopy-walk",
       "name": "The Rope-Bridge Canopy",
-      "description": "Creaking braided goblin rope-bridges strung high within the forest canopy at archer perch elevation.",
-      "lookText": "Creaking braided goblin rope-bridges strung high within the forest canopy at archer perch elevation.",
+      "description": "Goblin rope-bridges sway between the high branches, braided from bark, hair and stolen harness. An archer up here could see the whole road and never be seen. The planks creak under your weight, which the goblins have certainly thought of.",
+      "lookText": "Goblin rope-bridges sway between the high branches, braided from bark, hair and stolen harness. An archer up here could see the whole road and never be seen.",
       "keywords": [
         "rope-bridge canopy"
       ],
@@ -436,8 +436,8 @@ export const midennir: Area = {
     {
       "id": "worg-den",
       "name": "The Briar Worg-Kennels",
-      "description": "Crude pens assembled from sharpened briars and reinforced split-rail timber fencing.",
-      "lookText": "Crude pens assembled from sharpened briars and reinforced split-rail timber fencing.",
+      "description": "Pens of sharpened briar and split rail crowd under the trees. The ground inside is trodden to paste and scattered with bones chewed to splinters. It stinks of wet fur, and the gates are tied from the outside with very good knots.",
+      "lookText": "Pens of sharpened briar and split rail crowd under the trees. The ground inside is trodden to paste and scattered with bones chewed to splinters.",
       "keywords": [
         "briar worg-kennels"
       ],
@@ -581,8 +581,8 @@ export const midennir: Area = {
     {
       "id": "wagon-graveyard",
       "name": "The Overturned Convoy",
-      "description": "Shattered Midgaard supply wagons pillaged and banked into a defensive barricade linking the Horseman trail with the southern mire.",
-      "lookText": "Shattered Midgaard supply wagons pillaged and banked into a defensive barricade linking the Horseman trail with the southern mire.",
+      "description": "Supply wagons from Midgaard have been tipped over and dragged into a wall across the trail. Torn sacks and broken wheels fill the gaps. One wagon still rests on its axle, and something square and iron is pinned under it.",
+      "lookText": "Supply wagons from Midgaard have been tipped over and dragged into a wall across the trail. Torn sacks and broken wheels fill the gaps.",
       "keywords": [
         "overturned convoy"
       ],
@@ -747,8 +747,8 @@ export const midennir: Area = {
     {
       "id": "mud-ford",
       "name": "The Sunken Timber Causeway",
-      "description": "Submerged corduroy logs bridging black stagnant water, forming an alternate western mountain approach.",
-      "lookText": "Submerged corduroy logs bridging black stagnant water, forming an alternate western mountain approach.",
+      "description": "A causeway of logs runs just under the surface of the black water. You cannot see it, only feel for it with your feet. The mountain rises to the south, and the goblins plainly use this way when they would rather not meet anyone.",
+      "lookText": "A causeway of logs runs just under the surface of the black water. You cannot see it, only feel for it with your feet.",
       "keywords": [
         "sunken timber causeway"
       ],
@@ -875,8 +875,8 @@ export const midennir: Area = {
     {
       "id": "cave-cistern",
       "name": "The Subterranean Cistern",
-      "description": "Second mountain entrance reached from the mud causeway; a dripping limestone basin leading into the inner halls.",
-      "lookText": "Second mountain entrance reached from the mud causeway; a dripping limestone basin leading into the inner halls.",
+      "description": "Water drips from the roof into a wide limestone basin, worn smooth by centuries of it. The daylight behind you ends at the mud causeway. Ahead, a tunnel runs east into the mountain, and you can hear marching feet to the south.",
+      "lookText": "Water drips from the roof into a wide limestone basin, worn smooth by centuries of it. The daylight behind you ends at the mud causeway.",
       "keywords": [
         "subterranean cistern"
       ],

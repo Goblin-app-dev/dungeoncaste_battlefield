@@ -14,8 +14,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-pass",
       "name": "Blizzard Pass",
-      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
-      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
+      "description": "The road from the crossroads climbs out of brown grass and into snow, all in the space of a few steps. Frozen crags hang overhead. Someone has cut a window in the cliff beside the road. North, the air is solid white. South, the pass goes on.",
+      "lookText": "The road from the crossroads climbs out of brown grass and into snow, all in the space of a few steps. Frozen crags hang overhead.",
       "ambience": "A raw mountain gale whistles down the pass, stinging your face with sleet.",
       "keywords": [
         "blizzard",
@@ -58,8 +58,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-blizzard",
       "name": "The Blizzard",
-      "description": "A blinding wall of whiteout snowfall. Without active orientation, navigational cues repeat indefinitely.",
-      "lookText": "A blinding wall of whiteout snowfall.",
+      "description": "Everything is white: the ground, the air, your own hands. You walk ten steps and find your own tracks in front of you. Keep hold of which way you came, because the snow will not help you.",
+      "lookText": "Everything is white: the ground, the air, your own hands. You walk ten steps and find your own tracks in front of you.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "blizzard"
@@ -102,8 +102,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-gate",
       "name": "The Gate of Sorcerers",
-      "description": "Twin ancient stone pillars bound together by unnatural rime-crusted ice lattices.",
-      "lookText": "Twin ancient stone pillars bound together by unnatural rime-crusted ice lattices.",
+      "description": "Two ancient pillars stand alone in the storm with nothing on either side of them. Between them hangs a lattice of ice, fine as lace, and no wind has broken it. The snow does not fall within an arm's length of the gate.",
+      "lookText": "Two ancient pillars stand alone in the storm with nothing on either side of them. Between them hangs a lattice of ice, fine as lace, and no wind has broken it.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "gate",
@@ -131,8 +131,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-crevasse",
       "name": "The Crevasse",
-      "description": "A jagged precipice overlooking a deep glacial trench. Disorienting gusts swirl continuously over the edge.",
-      "lookText": "A jagged precipice overlooking a deep glacial trench.",
+      "description": "The snow simply stops, and so does the ground. A blue-black crack drops away at your feet, deeper than the light goes. The wind swirls back over the edge and pushes at you from every side. There are handholds, going down.",
+      "lookText": "The snow simply stops, and so does the ground. A blue-black crack drops away at your feet, deeper than the light goes.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "crevasse"
@@ -168,8 +168,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-bottom",
       "name": "The Crevasse Bottom",
-      "description": "Blue-tinted glacial trench floor carpeted with packed snow, angling east toward ancient subterranean masonries.",
-      "lookText": "Blue-tinted glacial trench floor carpeted with packed snow, angling east toward ancient subterranean masonries.",
+      "description": "Walls of blue ice rise on both sides to a thin line of sky. The snow on the floor is packed hard, as if by feet. To the east the ice gives way to cut stone, the corner of something very old that the glacier has not managed to crush.",
+      "lookText": "Walls of blue ice rise on both sides to a thin line of sky. The snow on the floor is packed hard, as if by feet.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "crevasse",
@@ -207,8 +207,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-elemental",
       "name": "The Elemental Temple",
-      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
-      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
+      "description": "The glacier is the roof of this temple, and the light comes through it blue. Four great carvings cover the walls: a flame, a wave, a mountain and a whirlwind. The floor between them is worn in a ring. The only way out is west.",
+      "lookText": "The glacier is the roof of this temple, and the light comes through it blue. Four great carvings cover the walls: a flame, a wave, a mountain and a whirlwind.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "elemental",
@@ -238,8 +238,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-pass2",
       "name": "The Pass",
-      "description": "Ascent along a narrow snowy trail winding past a snow-drifted cavern opening.",
-      "lookText": "Ascent along a narrow snowy trail winding past a snow-drifted cavern opening.",
+      "description": "The trail narrows and climbs, with the rock on one side and white air on the other. It passes the mouth of a cave half filled with drifted snow. Something has been going in and out, and the prints are longer than your forearm.",
+      "lookText": "The trail narrows and climbs, with the rock on one side and white air on the other. It passes the mouth of a cave half filled with drifted snow.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
@@ -275,8 +275,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-n-pass",
       "name": "The Narrow Pass",
-      "description": "Sheer vertical switchback flanked by frosted rock chimneys where crosswinds create dangerous footholds.",
-      "lookText": "Sheer vertical switchback flanked by frosted rock chimneys where crosswinds create dangerous footholds.",
+      "description": "The pass squeezes between two chimneys of frosted rock and goes up in tight switchbacks. The wind comes through in gusts that could take you off your feet. You learn to wait for one to end and climb before the next.",
+      "lookText": "The pass squeezes between two chimneys of frosted rock and goes up in tight switchbacks. The wind comes through in gusts that could take you off your feet.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "narrow",
@@ -313,8 +313,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-pass3",
       "name": "The Pass Fork",
-      "description": "A broader junction buffeted by divergent winds, dividing the route toward the eastern ridge and southern decline.",
-      "lookText": "A broader junction buffeted by divergent winds, dividing the route toward the eastern ridge and southern decline.",
+      "description": "The pass opens out and divides. One way bends east toward a sheltered ravine, the other drops south along the open face of the mountain. Snow blows across both and fills your tracks behind you.",
+      "lookText": "The pass opens out and divides. One way bends east toward a sheltered ravine, the other drops south along the open face of the mountain.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
@@ -358,8 +358,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-ravine",
       "name": "The Ravine",
-      "description": "Sheltered alpine cut that shields travelers from upper drafts, lined with hardy mountain flora.",
-      "lookText": "Sheltered alpine cut that shields travelers from upper drafts, lined with hardy mountain flora.",
+      "description": "The walls of the ravine cut off the wind as if someone had shut a door. In the quiet, small hardy plants grow out of the rock, and wintergreen shows dark against the snow. A little temple stands at the eastern end.",
+      "lookText": "The walls of the ravine cut off the wind as if someone had shut a door. In the quiet, small hardy plants grow out of the rock, and wintergreen shows dark against the snow.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "ravine"
@@ -396,8 +396,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-snow-temple",
       "name": "The Snow Temple",
-      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
-      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
+      "description": "A small open temple of snow-covered stone clings to the mountainside. A brazier stands in the middle of it, and a surveyor has set up camp against one pillar, pick and all. At the back a chute of smooth ice drops away toward the valley. It looks like a one-way trip.",
+      "lookText": "A small open temple of snow-covered stone clings to the mountainside. A brazier stands in the middle of it, and a surveyor has set up camp against one pillar, pick and all.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "snow",
@@ -437,8 +437,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-s-pass",
       "name": "The Southern Pass",
-      "description": "Exposed ledge overlooking a sheer drop. The air here begins to fluctuate between biting cold and sudden warm thermal currents.",
-      "lookText": "Exposed ledge overlooking a sheer drop.",
+      "description": "The path is a ledge here, with a sheer drop beside it. Bitter cold comes down from the heights, and then, between one breath and the next, a wave of warm air comes up from below. The snow at the edge has begun to drip.",
+      "lookText": "The path is a ledge here, with a sheer drop beside it. Bitter cold comes down from the heights, and then, between one breath and the next, a wave of warm air comes up from below.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "southern",
@@ -474,8 +474,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-e-pass",
       "name": "The End of the Pass",
-      "description": "Snowline threshold leading directly up from the warmer plains crossroads. A weathered cliffside window overlooks the frozen crags above.",
-      "lookText": "Snowline threshold leading directly up from the warmer plains crossroads.",
+      "description": "The snow thins, turns to slush and gives way to wet green grass. Below you to the east lies a valley of oaks in full leaf, with warm mist over it. Behind you the pass is still deep in winter. There is no spring in between.",
+      "lookText": "The snow thins, turns to slush and gives way to wet green grass. Below you to the east lies a valley of oaks in full leaf, with warm mist over it.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
         "the",
@@ -510,8 +510,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-valley",
       "name": "The Valley",
-      "description": "Broad meadow enclosed by rustling oak and pine branches, bathed in sheltered thermal valley warmth.",
-      "lookText": "Broad meadow enclosed by rustling oak and pine branches, bathed in sheltered thermal valley warmth.",
+      "description": "A broad meadow lies between oaks and pines, as warm as early summer. Snow stands on the peaks all round and does not come down here. A humpbacked bridge crosses a stream to the east, and the woods begin to the south.",
+      "lookText": "A broad meadow lies between oaks and pines, as warm as early summer. Snow stands on the peaks all round and does not come down here.",
       "ambience": "Warm air rises off the meadow, and the oaks rustle over the grass.",
       "keywords": [
         "the",
@@ -593,8 +593,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-stream",
       "name": "The Stream Bank",
-      "description": "Silted gravel shore beside the bridge foundations where thermal energies warp the water surface.",
-      "lookText": "Silted gravel shore beside the bridge foundations where thermal energies warp the water surface.",
+      "description": "Silt and gravel slope down to the stream beside the footings of the bridge. Warm water and cold run side by side here without mixing, and the surface bends where they meet, so that the stones beneath seem to move.",
+      "lookText": "Silt and gravel slope down to the stream beside the footings of the bridge. Warm water and cold run side by side here without mixing, and the surface bends where they meet, so that the stones beneath seem to move.",
       "ambience": "The water shivers over the gravel, warm in one hand's breadth and cold in the next.",
       "keywords": [
         "stream",
@@ -622,8 +622,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-woods",
       "name": "In the Woods",
-      "description": "Dense amber forest where unseasonal frost patches cling to the northern bark of massive oak trunks.",
-      "lookText": "Dense amber forest where unseasonal frost patches cling to the northern bark of massive oak trunks.",
+      "description": "The leaves are amber and the ground is thick with them. It might be any autumn wood, but for the frost: it clings to the north side of every oak, hard as glass, in air that is quite warm.",
+      "lookText": "The leaves are amber and the ground is thick with them. It might be any autumn wood, but for the frost: it clings to the north side of every oak, hard as glass, in air that is quite warm.",
       "ambience": "Amber leaves drift down through the oaks, and frost ticks in the north-facing bark.",
       "keywords": [
         "the",
@@ -667,8 +667,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-waterfall",
       "name": "The Waterfall",
-      "description": "A mist-shrouded cataract plunging into a rocky basin. The spray freezes in mid-air before splashing as warm water into the pool.",
-      "lookText": "A mist-shrouded cataract plunging into a rocky basin.",
+      "description": "A waterfall drops out of the mist into a basin of rock. Halfway down the spray freezes and falls as ice. Then it meets the pool, which is warm, and melts again. The noise is like glass breaking, for ever.",
+      "lookText": "A waterfall drops out of the mist into a basin of rock. Halfway down the spray freezes and falls as ice.",
       "ambience": "The cataract roars, and frozen spray patters like hail into the warm pool.",
       "keywords": [
         "the",
@@ -713,8 +713,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-r-land",
       "name": "Rough Land",
-      "description": "Broken quarry mounds strewn with abandoned wooden scaffolding and an ancient village marker.",
-      "lookText": "Broken quarry mounds strewn with abandoned wooden scaffolding and an ancient village marker.",
+      "description": "Someone once quarried here and left in a hurry. The scaffolding still stands against the broken mounds of stone, and a coffer lies among the tools. An old marker names a village that is not on any map you have seen.",
+      "lookText": "Someone once quarried here and left in a hurry. The scaffolding still stands against the broken mounds of stone, and a coffer lies among the tools.",
       "ambience": "Loose scaffolding creaks in the valley breeze.",
       "keywords": [
         "rough",
@@ -746,8 +746,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-grassy",
       "name": "A Grassy Clearing",
-      "description": "A tranquil, spring-fed meadow ringed by tall grasses.",
-      "lookText": "A tranquil, spring-fed meadow ringed by tall grasses.",
+      "description": "A spring rises quietly in the middle of the clearing and keeps the grass green and tall all round it. The air is mild, and the only sound is water. It takes you a moment to notice how strange that feels.",
+      "lookText": "A spring rises quietly in the middle of the clearing and keeps the grass green and tall all round it. The air is mild, and the only sound is water.",
       "ambience": "Tall grass hisses in the warm wind, and the spring gurgles under it.",
       "keywords": [
         "grassy",
@@ -784,8 +784,8 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-shady",
       "name": "A Shady Clearing",
-      "description": "Sheltered grove surrounded by ancient holly and late-autumn brush, tucked quietly beneath the ridge overhang.",
-      "lookText": "Sheltered grove surrounded by ancient holly and late-autumn brush, tucked quietly beneath the ridge overhang.",
+      "description": "Ancient holly closes round a small grove under the overhang of the ridge. Somebody has hung a garland here and laid a scimitar beneath it, with care. It is a grave, or a promise.",
+      "lookText": "Ancient holly closes round a small grove under the overhang of the ridge. Somebody has hung a garland here and laid a scimitar beneath it, with care.",
       "ambience": "Holly leaves tick against the overhang, and the brush smells of late autumn.",
       "keywords": [
         "shady",
