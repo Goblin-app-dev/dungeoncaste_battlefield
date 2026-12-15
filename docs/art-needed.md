@@ -5,7 +5,7 @@ and run it again. Everything here plays with a stand-in picture until its own fi
 
 | What | How many | Size | Folder |
 | --- | --- | --- | --- |
-| Room pictures | 305 | 1024×416 | public/images/rooms/ |
+| Room pictures | 304 | 1024×416 | public/images/rooms/ |
 | Monster portraits | 157 | 640×640 | public/images/mobs/ |
 | People portraits | 9 | 640×640 | public/images/people/ |
 | Zone maps | 13 | 1536×1024 | public/images/maps/ |
@@ -146,7 +146,6 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `gothic-garden.jpg` — **The Garden of Statues.** A dead garden of black grass crowded with life-size stone people, caught running, shielding their faces and falling, none on a pedestal. One is a robed mage with an arm flung out. The pointed porch of a Gothic church stands behind them.
 - `gothic-yard.jpg` — **The Churchyard.** A small churchyard inside a spiked iron fence, its old headstones leaning together. Every grave has been dug open from below and holds a nest of ash with a coiled hollow pressed in it. One headstone is much taller than the rest.
 - `gothic-porch.jpg` — **The Temple Porch.** A deep Gothic church porch, pointed arches set one inside another. The great double doors are hung with three layers of stitched animal hides, and a bronze plaque is bolted to the wall beside them.
-- `gothic-nave.jpg` — **The Nave.** The long nave of a Gothic church with ribbed vaults. Two rows of iron braziers burn the broken pews, and long shed snakeskins hang from the gallery like banners.
 - `gothic-belfry.jpg` — **The Belfry.** The inside of a stone church spire with a huge bronze bell wrapped in blankets and tied with cord. Narrow window slits ring the wall, a sheaf of arrows stacked under each.
 - `gothic-crossing.jpg` — **The Crossing.** The crossing of a Gothic church, four enormous clustered pillars under a high vault. The floor between them is one big mosaic of hooded monks carrying a great ice stone, bordered by stiff snakes with women’s faces.
 - `gothic-baptistery.jpg` — **The Baptistery.** An eight-sided tiled chapel filled by a huge round marble font. A wood fire burns under the font, steam rolls off the water, and thin wet snake trails run over the rim and across the tiles.
@@ -436,14 +435,14 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 ### Gothic Temple
 
-- `naga-hatchling.jpg` — **A Naga Hatchling.** A young naga: a thick snake body with a round human child’s face on a scaled neck, smiling, two long fangs unfolding.
-- `naga-acolyte.jpg` — **A Naga Acolyte.** A naga priest: a thin young man’s bare torso in a torn fur-lined surplice on a thick grey snake body, a bundle of firewood under one arm and a curved knife in the other hand.
-- `naga-temple-guard.jpg` — **A Naga Temple Guard.** A massive naga warrior, snake from the waist down, plated to the throat in overlapping slate-like scales, holding a carved wooden church pew door as a shield. The scales on one shoulder are cracked.
-- `naga-cantor.jpg` — **The Naga Cantor.** An ancient white naga with a wrinkled human face and torso, singing with eyes shut, its long pale snake body coiled three times round a stone church pillar.
+- `naga-hatchling.jpg` — **A Naga Hatchling.** A young cobra-person covered all over in small wet scales. A wide flared cobra hood frames a round smiling scaled face with no nose, only two slits, big eyes with upright slit pupils, and two long thin fangs unfolding from the mouth. The neck is as thick as the head, the neck of a snake.
+- `naga-acolyte.jpg` — **A Naga Acolyte.** A lean cobra-person covered in dark grey scales, a wide flared cobra hood on each side of a narrow scaled snake face with slit eyes and a forked tongue. A torn fur-lined priest’s surplice hangs from scaled shoulders, and one clawed scaled hand holds up a curved knife.
+- `naga-temple-guard.jpg` — **A Naga Temple Guard.** A massive cobra-person, heavy wide hood flared, the blunt face of a pit viper with a broad jaw, slit eyes and fangs. Thick overlapping scales like roof slates armour the neck and shoulders, cracked across one shoulder. A carved wooden church door is held in front as a shield.
+- `naga-cantor.jpg` — **The Naga Cantor.** A very old white cobra-person, ragged pale hood flared wide, a wrinkled scaled snake face lifted in song with eyes closed, jaws stretched open far too wide to show two long fangs and a forked tongue. A long scaled snake’s neck rises out of a rotten choir robe.
 - `veiled-medusa.jpg` — **A Veiled Medusa.** A tall woman with smooth stone-like skin in a long grey veil, small snakes pushing at the cloth from inside. Her chalk-dusted hand lifts one corner of it.
 - `medusa-archer.jpg` — **A Medusa Archer.** A medusa with a head of alert snakes all looking different ways, wrapped in two coats and a blanket, drawing a horn bow with a stone-tipped arrow.
 - `medusa-sculptor.jpg` — **The Medusa Sculptor.** A heavily muscled medusa with snakes tied back in a kerchief, in a leather apron white with stone dust, a chisel in one hand and a large mallet in the other.
-- `naga-brood-warden.jpg` — **The Brood Warden.** A gigantic four-armed naga woman with a black ribbon tied on one arm, holding a long-handled copper warming pan in each hand, her enormous snake body coiled behind her round a heap of eggs.
+- `naga-brood-warden.jpg` — **The Brood Warden.** A gigantic cobra-woman with a huge flared hood patterned like a pair of eyes, a broad scaled face with slit pupils and bared fangs, four thick scaled arms, a black ribbon tied round one, two of her hands gripping long-handled round copper pans.
 - `gorgon-abbess.jpg` — **The Gorgon Abbess.** A stern gorgon in a black nun’s habit with a conductor’s baton raised, the snakes of her hair braided up into a crown. Her eyes are just opening.
 - `gorgon-queen.jpg` — **The Gorgon Queen.** A regal gorgon queen seated among small fires, heavy furs sliding from her shoulders, a hundred snakes rising from her head to stare at the viewer, and coils of her enormous snake body looped behind the throne.
 

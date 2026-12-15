@@ -617,12 +617,6 @@
     "folder": "rooms",
     "scene": "A deep Gothic church porch, pointed arches set one inside another. The great double doors are hung with three layers of stitched animal hides, and a bronze plaque is bolted to the wall beside them."
   },
-  "rooms/gothic-nave": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "The long nave of a Gothic church with ribbed vaults. Two rows of iron braziers burn the broken pews, and long shed snakeskins hang from the gallery like banners."
-  },
   "rooms/gothic-belfry": {
     "seed": 1,
     "kind": "room",
@@ -687,25 +681,25 @@
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A young naga: a thick snake body with a round human child’s face on a scaled neck, smiling, two long fangs unfolding."
+    "scene": "A young cobra-person covered all over in small wet scales. A wide flared cobra hood frames a round smiling scaled face with no nose, only two slits, big eyes with upright slit pupils, and two long thin fangs unfolding from the mouth. The neck is as thick as the head, the neck of a snake."
   },
   "mobs/naga-acolyte": {
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A naga priest: a thin young man’s bare torso in a torn fur-lined surplice on a thick grey snake body, a bundle of firewood under one arm and a curved knife in the other hand."
+    "scene": "A lean cobra-person covered in dark grey scales, a wide flared cobra hood on each side of a narrow scaled snake face with slit eyes and a forked tongue. A torn fur-lined priest’s surplice hangs from scaled shoulders, and one clawed scaled hand holds up a curved knife."
   },
   "mobs/naga-temple-guard": {
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A massive naga warrior, snake from the waist down, plated to the throat in overlapping slate-like scales, holding a carved wooden church pew door as a shield. The scales on one shoulder are cracked."
+    "scene": "A massive cobra-person, heavy wide hood flared, the blunt face of a pit viper with a broad jaw, slit eyes and fangs. Thick overlapping scales like roof slates armour the neck and shoulders, cracked across one shoulder. A carved wooden church door is held in front as a shield."
   },
   "mobs/naga-cantor": {
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "An ancient white naga with a wrinkled human face and torso, singing with eyes shut, its long pale snake body coiled three times round a stone church pillar."
+    "scene": "A very old white cobra-person, ragged pale hood flared wide, a wrinkled scaled snake face lifted in song with eyes closed, jaws stretched open far too wide to show two long fangs and a forked tongue. A long scaled snake’s neck rises out of a rotten choir robe."
   },
   "mobs/veiled-medusa": {
     "seed": 1,
@@ -729,7 +723,7 @@
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A gigantic four-armed naga woman with a black ribbon tied on one arm, holding a long-handled copper warming pan in each hand, her enormous snake body coiled behind her round a heap of eggs."
+    "scene": "A gigantic cobra-woman with a huge flared hood patterned like a pair of eyes, a broad scaled face with slit pupils and bared fangs, four thick scaled arms, a black ribbon tied round one, two of her hands gripping long-handled round copper pans."
   },
   "mobs/gorgon-abbess": {
     "seed": 1,

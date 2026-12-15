@@ -135,14 +135,14 @@ export const ROOM_BRIEFS = {
 /** Monsters and people. */
 export const FACE_BRIEFS = {
   // The Gothic Temple, monsters.
-  'naga-hatchling': 'A young naga: a thick snake body with a round human child’s face on a scaled neck, smiling, two long fangs unfolding.',
-  'naga-acolyte': 'A naga priest: a thin young man’s bare torso in a torn fur-lined surplice on a thick grey snake body, a bundle of firewood under one arm and a curved knife in the other hand.',
-  'naga-temple-guard': 'A massive naga warrior, snake from the waist down, plated to the throat in overlapping slate-like scales, holding a carved wooden church pew door as a shield. The scales on one shoulder are cracked.',
-  'naga-cantor': 'An ancient white naga with a wrinkled human face and torso, singing with eyes shut, its long pale snake body coiled three times round a stone church pillar.',
+  'naga-hatchling': 'A young cobra-person covered all over in small wet scales. A wide flared cobra hood frames a round smiling scaled face with no nose, only two slits, big eyes with upright slit pupils, and two long thin fangs unfolding from the mouth. The neck is as thick as the head, the neck of a snake.',
+  'naga-acolyte': 'A lean cobra-person covered in dark grey scales, a wide flared cobra hood on each side of a narrow scaled snake face with slit eyes and a forked tongue. A torn fur-lined priest’s surplice hangs from scaled shoulders, and one clawed scaled hand holds up a curved knife.',
+  'naga-temple-guard': 'A massive cobra-person, heavy wide hood flared, the blunt face of a pit viper with a broad jaw, slit eyes and fangs. Thick overlapping scales like roof slates armour the neck and shoulders, cracked across one shoulder. A carved wooden church door is held in front as a shield.',
+  'naga-cantor': 'A very old white cobra-person, ragged pale hood flared wide, a wrinkled scaled snake face lifted in song with eyes closed, jaws stretched open far too wide to show two long fangs and a forked tongue. A long scaled snake’s neck rises out of a rotten choir robe.',
   'veiled-medusa': 'A tall woman with smooth stone-like skin in a long grey veil, small snakes pushing at the cloth from inside. Her chalk-dusted hand lifts one corner of it.',
   'medusa-archer': 'A medusa with a head of alert snakes all looking different ways, wrapped in two coats and a blanket, drawing a horn bow with a stone-tipped arrow.',
   'medusa-sculptor': 'A heavily muscled medusa with snakes tied back in a kerchief, in a leather apron white with stone dust, a chisel in one hand and a large mallet in the other.',
-  'naga-brood-warden': 'A gigantic four-armed naga woman with a black ribbon tied on one arm, holding a long-handled copper warming pan in each hand, her enormous snake body coiled behind her round a heap of eggs.',
+  'naga-brood-warden': 'A gigantic cobra-woman with a huge flared hood patterned like a pair of eyes, a broad scaled face with slit pupils and bared fangs, four thick scaled arms, a black ribbon tied round one, two of her hands gripping long-handled round copper pans.',
   'gorgon-abbess': 'A stern gorgon in a black nun’s habit with a conductor’s baton raised, the snakes of her hair braided up into a crown. Her eyes are just opening.',
   'gorgon-queen': 'A regal gorgon queen seated among small fires, heavy furs sliding from her shoulders, a hundred snakes rising from her head to stare at the viewer, and coils of her enormous snake body looped behind the throne.',
   'dying-warden': 'A wounded knight in dented mail sitting against a rock with a shield across the knees, calm and tired. Everything below the waist has turned to cracked grey stone.',
