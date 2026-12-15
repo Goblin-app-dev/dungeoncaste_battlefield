@@ -307,7 +307,7 @@ export const STAND_INS: Record<string, string> = {
   'blizzard-pass-seamas': 'people/broken-nose',
   'elemental-canyon-9201': 'mobs/ghoul',
   'elemental-canyon-9236': 'mobs/ghoul',
-  'elemental-canyon-9238': 'mobs/ghoul',
+  'elixir-vendor': 'people/low-hood',
   'elemental-canyon-9202': 'mobs/ghoul',
   'elemental-canyon-9205': 'mobs/ghoul',
   'elemental-canyon-9204': 'mobs/ghoul',

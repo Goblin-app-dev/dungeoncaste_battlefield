@@ -527,4 +527,28 @@ export const people: GameObject[] = [
     ],
     responses: { listen: 'Nub is humming along, a third below, and it nearly sounds like a song.' },
   }),
+  person({
+    id: 'elixir-vendor',
+    name: 'The Elixir Vendor',
+    shortName: 'vendor',
+    shortLook: 'A weathered vendor leans against a stack of crates, a brass counter scale glinting beside him.',
+    description:
+      'A weathered vendor leans against a stack of crates among the cairns, a brass counter scale glinting beside him. Every bottle on the crates is stoppered with wax and stamped with the same small number. He watches the canyon, not you. "LIST, BUY, VALUE, SELL. Elixirs for the climb, and for what waits at the top."',
+    keywords: ['vendor', 'elixir vendor', 'elixirs', 'merchant'],
+    greeting: '"Up there the stone burns, freezes, pulls and screams, and the dragon drinks from all four. Buy before you climb. Nobody comes down to shop."',
+    topics: [
+      {
+        name: 'the leylines',
+        keywords: ['leyline', 'leylines', 'lines', 'four', 'dragon', 'ward'],
+        says: '"Four lines feed the caldera: flame, acid, the pull, and the storm. Each has a keeper. Cut the lines first, and the dragon\'s ward thins with every one you cut."',
+      },
+      {
+        name: 'the cyclops',
+        keywords: ['cyclops', 'cyclopi', 'anti-cyclops'],
+        says: '"One eye, and it never blinks. Keep moving, and keep something between you and that eye. Most who stood still are still up there."',
+      },
+    ],
+    shop: { goods: ['strong-draught', 'deep-draught', 'last-draught', 'twin-draught'] },
+    responses: { listen: 'The scale ticks once, though nothing is on it.' },
+  }),
 ];

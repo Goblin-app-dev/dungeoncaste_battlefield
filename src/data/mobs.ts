@@ -1945,39 +1945,7 @@ const sources: MobSource[] = [
     "alertness": "ordinary",
     "deathText": "A little imp collapses and moves no more.",
     "loot": []
-  },
-  {
-    "id": "elemental-canyon-9238",
-    "name": "The elixir vendor",
-    "shortName": "elixir vendor",
-    "keywords": [
-      "vendor"
-    ],
-    "description": "I WOULD NOT suggest you attack me! It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "I WOULD NOT suggest you attack me! It watches the way closely, alert for intruders.",
-    "roomText": "A vendor is willing to sell you elixirs.",
-    "level": 14,
-    "rank": "normal",
-    "type": "hexer",
-    "attributes": {
-      "might": 23,
-      "precision": 9,
-      "agility": 9,
-      "endurance": 17,
-      "wits": 2,
-      "resolve": 9
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "peaceful",
-    "alertness": "ordinary",
-    "deathText": "The elixir vendor collapses and moves no more.",
-    "loot": [
-      "elemental-canyon-9231"
-    ]
-  },
-  {
+  },  {
     "id": "elemental-canyon-9202",
     "name": "The cyclops",
     "shortName": "cyclops",
@@ -2568,14 +2536,14 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9227",
-    "name": "The Lodestone",
-    "shortName": "lodestone",
+    "name": "The Magneto",
+    "shortName": "magneto",
     "keywords": [
-      "lodestone"
+      "magneto"
     ],
-    "description": "A humanoid figure seems to be held in the pull of the Lodestone. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A humanoid figure seems to be held in the pull of the Lodestone. It watches the way closely, alert for intruders.",
-    "roomText": "The Lodestone hums, and every bit of iron on you leans toward it.",
+    "description": "A humanoid figure seems to be held in the pull of the Magneto. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
+    "shortLook": "A humanoid figure seems to be held in the pull of the Magneto. It watches the way closely, alert for intruders.",
+    "roomText": "The Magneto hums, and every bit of iron on you leans toward it.",
     "level": 13,
     "rank": "mini-boss",
     "type": "hexer",
@@ -2592,7 +2560,7 @@ const sources: MobSource[] = [
     ],
     "hostility": "peaceful",
     "alertness": "ordinary",
-    "deathText": "The Lodestone cracks across, and its pull lets go.",
+    "deathText": "The Magneto cracks across, and its pull lets go.",
     "loot": [
       "elemental-canyon-9230"
     ]
