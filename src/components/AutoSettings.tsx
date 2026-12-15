@@ -36,7 +36,7 @@ interface AutoSettingsProps {
 }
 
 /** Automated Commands: built-in HP thresholds + customizable IF / THEN combat rule builder. */
-export function AutoSettings({ state, onCommand }: AutoSettingsProps) {
+export function AutoSettings({ state, onCommand, compact = false }: AutoSettingsProps & { compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const title = useId();
   const charName = state.character.name;
@@ -113,9 +113,14 @@ export function AutoSettings({ state, onCommand }: AutoSettingsProps) {
 
   return (
     <div className="auto-settings">
-      <button type="button" className="auto-settings__open" onClick={() => setOpen(true)}>
-        Automated Commands
-        <span className="faint">{summaryText}</span>
+      <button
+        type="button"
+        className={compact ? 'utility-strip__toggle' : 'auto-settings__open'}
+        title={compact ? `Automated Commands: ${summaryText}` : undefined}
+        onClick={() => setOpen(true)}
+      >
+        {compact ? `Auto: ${summaryParts.length > 0 ? 'On' : 'Off'}` : 'Automated Commands'}
+        {!compact && <span className="faint">{summaryText}</span>}
       </button>
       {open && (
         <Dialog className="auto-settings auto-settings--wide" labelledBy={title} onClose={() => setOpen(false)}>

@@ -1052,13 +1052,13 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         const curIdx = mobs.findIndex((m) => m.id === state.combatTarget);
         const nextMob = mobs[(curIdx + 1) % mobs.length]!;
         handleMobClick(nextMob.def.shortName);
-      } else if (fighting && !characterOpen && key === 'h') {
+      } else if (!characterOpen && key === 'h') {
         const bestHeal = bestHealingDraught(world, state);
         if (bestHeal && character.hp.current < character.hp.max && draughtWait(state) === 0) {
           event.preventDefault();
           handleCommand(`drink ${bestHeal.name.toLowerCase()}`);
         }
-      } else if (fighting && !characterOpen && key === 's') {
+      } else if (!characterOpen && key === 's') {
         const spEntry = character.inventory.find(({ itemId }) => {
           const item = world.items[itemId];
           return Boolean(item?.draught && 'spirit' in item.draught);
@@ -1377,6 +1377,25 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           className="game__story"
           style={artHeight !== null ? ({ '--art-height': `${artHeight}px` } as CSSProperties) : undefined}
         >
+          <nav className="workspace-tabs" aria-label="Workspace">
+            {WORKSPACE_TABS.map(({ tab, label }) => {
+              const count = tab === 'character' ? statPts : tab === 'skills' ? skillPts : tab === 'cards' ? waitingCards : 0;
+              const active = tab === null ? !characterOpen : characterOpen && panelTab === tab;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  className={`workspace-tabs__tab${active ? ' is-active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => (tab === null ? setCharacterOpen(false) : openCharacter(tab))}
+                >
+                  {label}
+                  {count > 0 && <span className="workspace-tabs__count">{count}</span>}
+                </button>
+              );
+            })}
+          </nav>
+
           {!boardUp && (
             <>
           <DockablePanel
@@ -1387,6 +1406,38 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             minWidth={320}
             minHeight={180}
           >
+            <div className="stage-head">
+              <h2 className="stage-head__title">
+                {location.name}
+                {location.area && <span className="stage-head__area">{location.area}</span>}
+              </h2>
+              <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />
+              <div className="segmented" role="group" aria-label="Weapon stance">
+                {(['melee', 'ranged'] as const).map((stance) => {
+                  const on = (character.readied === 'ranged') === (stance === 'ranged');
+                  return (
+                    <button
+                      key={stance}
+                      type="button"
+                      className={on ? 'is-active' : ''}
+                      aria-pressed={on}
+                      disabled={state.gameOver}
+                      onClick={() => !on && handleCommand('swap')}
+                    >
+                      {stance === 'melee' ? 'Melee' : 'Ranged'}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="segmented" role="group" aria-label="Stage view">
+                <button type="button" className="is-active" aria-pressed>
+                  Scene
+                </button>
+                <button type="button" disabled title="The grid is laid over the room when a fight begins">
+                  Grid
+                </button>
+              </div>
+            </div>
             <LocationArt
               locationId={state.locationId}
               locationName={location.name}
@@ -1483,11 +1534,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             </div>
           )}
 
-          {!(boardUp && fighting) && (
+          {((boardUp && !fighting) || (state.corpse && state.corpse !== state.locationId)) && (
             <div className="game__exits-strip">
-              <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />
+              {boardUp && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
               <div className="game__exits-extras">
-                {objects.some((obj) => obj.actions.includes('offer')) && miniatureXp(world, character) > 0 && (
+                {boardUp && objects.some((obj) => obj.actions.includes('offer')) && miniatureXp(world, character) > 0 && (
                   <button
                     type="button"
                     className="game__offer-all"
@@ -2018,3 +2069,13 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     </div>
   );
 }
+
+/** One bar for every workspace, the same in a fight. Null is the stage itself. */
+const WORKSPACE_TABS: { tab: PanelTab | null; label: string }[] = [
+  { tab: null, label: 'Stage' },
+  { tab: 'character', label: 'Character' },
+  { tab: 'skills', label: 'Skills' },
+  { tab: 'cards', label: 'Deck' },
+  { tab: 'inventory', label: 'Inventory' },
+  { tab: 'map', label: 'Map' },
+];
