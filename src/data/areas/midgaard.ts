@@ -856,8 +856,8 @@ export const midgaard: Area = {
     {
       "id": "street-west",
       "name": "Main Street West",
-      "description": "You are on the main street passing through the City of Midgaard. South of here is the entrance to the armory, and the bakery is to the north. East of here is the market square.",
-      "lookText": "The armory is south and the bakery is north. Main Street runs east to the market and west toward the gate.",
+      "description": "You are on the main street passing through the City of Midgaard toward the West Gate. Stone arches to the south open onto the Midgaard Fighting Arena, and the market square lies east.",
+      "lookText": "Main Street runs east to the market and west toward the West Gate. The Midgaard Fighting Arena is south.",
       "ambience": "Warm bread on one side and hammering on the other.",
       "keywords": [
         "main street",
@@ -885,6 +885,17 @@ export const midgaard: Area = {
             "end of main street"
           ],
           "description": "You see Main Street, by the West Gate."
+        },
+        {
+          "to": "midgaard-arena",
+          "label": "south",
+          "keywords": [
+            "south",
+            "arena",
+            "pit",
+            "fighting"
+          ],
+          "description": "Stone arches open south into the sunken sands of the Midgaard Fighting Arena."
         }
       ],
       "map": {
@@ -1135,8 +1146,8 @@ export const midgaard: Area = {
     {
       "id": "street-east",
       "name": "Main Street East",
-      "description": "You are on the main street crossing through town. To the north is the general store, and the main street continues east. To the west you see and hear the market place.",
-      "lookText": "The general store is north. Main Street runs west to the market and east toward the gate.",
+      "description": "You are on the main street crossing through town toward the East Gate. To the north is the general store, a reeking alley south leads to the city dump, and the market place lies west.",
+      "lookText": "The general store is north, and the city dump is south. Main Street runs west to the market and east toward the gate.",
       "ambience": "Water runs somewhere under the cobbles, deeper than a drain should go.",
       "keywords": [
         "east street"
@@ -1161,6 +1172,17 @@ export const midgaard: Area = {
             "east end"
           ],
           "description": "You see Main Street, by the East Gate."
+        },
+        {
+          "to": "dump",
+          "label": "south",
+          "keywords": [
+            "south",
+            "dump",
+            "alley",
+            "refuse"
+          ],
+          "description": "A narrow alley leads south into the city dump."
         }
       ],
       "map": {
@@ -1252,7 +1274,7 @@ export const midgaard: Area = {
     {
       "id": "training-yard",
       "name": "The Training Yard",
-      "description": "The common square is fenced off and spread with pale, freshly raked sand, though no rake rests against any post. Oak practice posts stand in neat rows, every one hacked thin at the exact same neck height. An animal pen opens to the west, a gnawed grain store sits to the east, the market square lies north, and a gap in the south fence leads to the city dump.",
+      "description": "The common square is fenced off and spread with pale, freshly raked sand, though no rake rests against any post. Oak practice posts stand in neat rows, every one hacked thin at the exact same neck height. An animal pen opens to the west, the Watch Barracks lie to the east, and the market square is north.",
       "lookText": "The common square is fenced off and spread with pale, freshly raked sand, though no rake rests against any post.",
       "ambience": "The sand is freshly raked. There is no rake.",
       "keywords": [
@@ -1302,17 +1324,6 @@ export const midgaard: Area = {
             "watch barracks"
           ],
           "description": "The way east leads to the Watch Barracks."
-        },
-        {
-          "to": "dump",
-          "label": "south",
-          "keywords": [
-            "south",
-            "dump",
-            "gap",
-            "fence"
-          ],
-          "description": "A gap in the fence leads to the city dump."
         }
       ],
       "map": {
@@ -1436,9 +1447,9 @@ export const midgaard: Area = {
     {
       "id": "dump",
       "name": "The Dump",
-      "description": "The dump, shifted to the southeastern edge of the city where Midgaard drops its refuse. Through the garbage you can see a large junction of pipes leading down into the sewer system. North lies the training yard, and west rises the stone wall of the Midgaard Fighting Arena.",
-      "lookText": "Heaps of what the city did not want, a sewer grate leading down in the ground, and the Fighting Arena to the west.",
-      "ambience": "A heap settles. From the west comes the muffled roar of an arena crowd.",
+      "description": "The dump, shifted to the southeastern edge of the city where Midgaard drops its refuse. Through the garbage you can see a large junction of pipes leading down into the sewer system. North lies Main Street East.",
+      "lookText": "Heaps of what the city did not want, a sewer grate leading down in the ground, and Main Street East north.",
+      "ambience": "A heap settles. Water drips somewhere beneath the pipes.",
       "keywords": [
         "dump",
         "refuse"
@@ -1450,23 +1461,14 @@ export const midgaard: Area = {
       ],
       "exits": [
         {
-          "to": "training-yard",
+          "to": "street-east",
           "label": "north",
           "keywords": [
-            "north"
+            "north",
+            "street",
+            "main street"
           ],
-          "description": "You see the training yard."
-        },
-        {
-          "to": "midgaard-arena",
-          "label": "west",
-          "keywords": [
-            "west",
-            "arena",
-            "pit",
-            "fighting"
-          ],
-          "description": "Stone arches open west into the sunken sands of the Midgaard Fighting Arena."
+          "description": "You see Main Street East."
         },
         {
           "to": "sewer-junction",
@@ -1481,7 +1483,7 @@ export const midgaard: Area = {
         }
       ],
       "map": {
-        "x": 20,
+        "x": 21,
         "y": 10
       },
       "mobs": []
@@ -1492,8 +1494,8 @@ export const midgaard: Area = {
       "terrain": "ruins",
       "sheltered": false,
       "noWander": true,
-      "description": "A sunken oval pit of raked pale sand sits in the southwestern quarter of Midgaard, ringed by weathered limestone tiers and a heavy iron challenger's gate. A brass Arena Bell hangs beside the sand — pull it to face five progressively harder, level-matched waves with no rest between rounds for arena loot. East lies the city dump.",
-      "lookText": "A sunken sand-floored fighting arena ringed by limestone tiers and a brass challenger's bell.",
+      "description": "A sunken oval pit of raked pale sand sits in the southwestern quarter of Midgaard, ringed by weathered limestone tiers and a heavy iron challenger's gate. A brass Arena Bell hangs beside the sand — pull it to face five progressively harder, level-matched waves with no rest between rounds for arena loot. Stone arches north lead back out to Main Street.",
+      "lookText": "A sunken sand-floored fighting arena ringed by limestone tiers and a brass challenger's bell. Main Street is north.",
       "ambience": "Spectators murmur from the upper tiers, waiting for the brass bell to ring.",
       "keywords": [
         "arena",
@@ -1507,14 +1509,15 @@ export const midgaard: Area = {
       ],
       "exits": [
         {
-          "to": "dump",
-          "label": "east",
+          "to": "street-west",
+          "label": "north",
           "keywords": [
-            "east",
-            "dump",
+            "north",
+            "street",
+            "main street",
             "out"
           ],
-          "description": "The city dump lies back to the east."
+          "description": "Main Street lies back to the north."
         }
       ],
       "map": {

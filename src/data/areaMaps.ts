@@ -240,8 +240,8 @@ export const AREA_MAPS: Record<string, IllustratedAreaMap> = {
       'training-pen': { x: 40, y: 77 },
       'training-store': { x: 38, y: 86 },
       'training-barracks': { x: 61, y: 77 },
-      'midgaard-arena': { x: 35, y: 95 },
-      'dump': { x: 52, y: 95 },
+      'midgaard-arena': { x: 29, y: 74 },
+      'dump': { x: 71, y: 74 },
     },
   },
   'Calibration Wing 10023': {
