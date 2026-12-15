@@ -9,7 +9,7 @@
 export const ROOM_BRIEFS = {
   // The Gothic Temple, rooms.
   'gothic-ledge': 'A rock ledge as wide as a cart along the lip of a bottomless underground chasm. A rope bridge leaves from its far end toward a tall black Gothic church spire that rises out of the dark on the other side.',
-  'gothic-bridge': 'A long sagging bridge of planks and rope over a black chasm, seen from one end. A smooth groove is worn down the middle of every plank, and halfway across it swerves round a patch of frost. The black church stands at the far end.',
+  'gothic-bridge': 'A long sagging bridge of planks and rope over a black chasm, seen from one end. A smooth winding groove is worn down the middle of the planks, and a few planks halfway across are rimed with thin frost, their rope hung with small icicles. The black church stands at the far end.',
   'gothic-garden': 'A dead garden of black grass crowded with life-size stone people, caught running, shielding their faces and falling, none on a pedestal. One is a robed mage with an arm flung out. The pointed porch of a Gothic church stands behind them.',
   'gothic-yard': 'A small churchyard inside a spiked iron fence, its old headstones leaning together. Every grave has been dug open from below and holds a nest of ash with a coiled hollow pressed in it. One headstone is much taller than the rest.',
   'gothic-porch': 'A deep Gothic church porch, pointed arches set one inside another. The great double doors are hung with three layers of stitched animal hides, and a bronze plaque is bolted to the wall beside them.',
