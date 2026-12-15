@@ -60,7 +60,7 @@ function prey(world: World, state: GameState, rooms = YARD): [room: LocationId, 
 const CALIBRATION: Lesson[] = [
   {
     done: opened,
-    task: () => ['Open the crate. If you know this game already, type recall to leave for the city now.', 'calib-cell', 'open crate'],
+    task: () => ['Open the crate.', 'calib-cell', 'open crate'],
   },
   {
     done: (state) => state.character.equipment.weapon === PIPE || (!inCrate(state) && !hasItem(state.character, PIPE)),
