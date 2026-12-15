@@ -1093,5 +1093,10 @@
     "style": "v1",
     "seed": 1,
     "prompt": "gemini-generated"
+  },
+  "midgaard-arena": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "gemini-generated"
   }
 }

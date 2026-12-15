@@ -4,8 +4,6 @@ Every entry below plays with a stand-in picture today. The file name is where th
 
 ## Room pictures (1024×416, public/images/rooms/)
 
-### Midgaard
-- `midgaard-arena.jpg` — The Midgaard Fighting Arena: A sunken oval pit of raked pale sand sits in the southwestern quarter of Midgaard, ringed by weathered limestone tiers and a heavy iron challenger's gate. A brass Arena Bell hangs beside the sand.
 
 ### The Western Marches
 - `warden-alcove.jpg` — Wardens' Vigil Alcove: A recessed stone alcove behind a collapsed archway holds a small bronze brazier burning with steady, smokeless warmth. Seven empty pegs line the oak rack above a worn bench, each peg numbered cleanly beneath two remaining cloak hooks.

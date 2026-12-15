@@ -19,7 +19,7 @@ Updated: 2026-12-15. Tracks both **Functional Audit** (exits, locks/keys, hidden
 
 ### 2. Midgaard (L1–3) — `src/data/areas/midgaard.ts`
 - [x] **Functional**: 27/27 rooms, shops, arena waves, exits prose (`temple-altar`, `weapon-shop`, `general-store`, `bakery`, `grubby-back`, `training-barracks`, `dump`), `tests/midgaard.test.ts` fixed and passing.
-- [~] **Art**: 26/27 rooms (`inn-reception`, `grubby-back`, `grubby-cellar`, `training-barracks` finished; **1 room left**: `midgaard-arena`), 14/14 NPCs, 5/13 mobs (**8 mobs left**: `watch-recruit`, `watch-shieldbearer`, `watch-pikeman`, `arena-wave-1`..`arena-wave-5`).
+- [~] **Art**: 27/27 rooms (`midgaard-arena` finished), 14/14 NPCs, 5/13 mobs (**8 mobs left**: `watch-recruit`, `watch-shieldbearer`, `watch-pikeman`, `arena-wave-1`..`arena-wave-5`).
 
 ### 3. The Western Marches (L1–5) — `src/data/areas/watchtower.ts`
 - [x] **Functional**: 21/21 rooms, locks, hidden items, `hollow-spider` cocoon release, and all mobs verified end-to-end.
