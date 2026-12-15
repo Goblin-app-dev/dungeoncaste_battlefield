@@ -10,7 +10,7 @@ export const trollmoore: Area = {
   title: 'Trollmoore',
   terrain: 'water',
   levels: [21, 26],
-  way: 'east from the dwarven mountain gate, or through the Trollmoore portal',
+  way: 'east from the hills south of the Keep of Mahn-Tor, or through the Trollmoore portal',
   level: 23,
   rooms: [
     // --- ROLLING HILLS (5 rooms, roaming trolls) ---
@@ -19,8 +19,8 @@ export const trollmoore: Area = {
       name: 'The Cairn-Marked Verge',
       terrain: 'forest',
       description:
-        'A cold wind sweeps across low rolling hills of brown heather and exposed grey rock. A tall cairn of stacked slate marks the boundary where the mountain road ends and Trollmoore begins. Eastward the tussock ridge rises toward an ancient burial mound; southward a mud-rutted cart track drops toward the black mire.',
-      lookText: 'A tall slate cairn overlooks rolling heather hills sinking eastward into black peat bog.',
+        'A cold wind sweeps across low rolling hills of brown heather and exposed grey rock. A tall cairn of stacked slate marks the boundary where the track down from the hills below the Keep of Mahn-Tor ends and Trollmoore begins. Eastward the tussock ridge rises toward an ancient burial mound; southward a mud-rutted cart track drops toward the black mire. Westward the track climbs back into the hills below the Keep of Mahn-Tor.',
+      lookText: 'A tall slate cairn overlooks rolling heather hills sinking eastward into black peat bog. The track west climbs toward the Keep of Mahn-Tor.',
       ambience: 'Mist drags slowly over the heather, smelling of wet peat and iron.',
       keywords: ['verge', 'cairn', 'hills', 'trollmoore'],
       objects: ['moore-cairn'],

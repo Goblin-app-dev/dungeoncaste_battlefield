@@ -1030,7 +1030,7 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2319",
       "name": "The hills above the shoreline",
-      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind blows hard across the rocks here and they have been worn smooth with time. Looking around, you notice that you can safely climb down towards the shore. The hills themselves stretch towards the north. The rough summit you stand upon leads west along the shoreline.",
+      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind blows hard across the rocks here and they have been worn smooth with time. Looking around, you notice that you can safely climb down towards the shore. The hills themselves stretch towards the north. The rough summit you stand upon leads west along the shoreline. To the east a cold moorland track drops away into the mist, toward the heather hills and black bogs of Trollmoore.",
       "lookText": "You stand on a rocky summit overlooking a rough shoreline below.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
