@@ -1167,7 +1167,7 @@ export const elementalCanyon: Area = {
     },
     {
       "id": "elemental-canyon-9222",
-      "name": "The Magneto's Vault",
+      "name": "The Lodestone's Vault",
       "description": "Monolithic lodestone pillars surround an enormous stone chamber vibrating with a deep, low electrical thrum that rumbles in delvers' teeth. At the center rises a monolithic Earth Leyline Pylon bound in magnetic iron bands.",
       "lookText": "Monolithic lodestone pillars surround an enormous stone chamber vibrating with a deep, low electrical thrum that rumbles in delvers' teeth.",
       "ambience": "A dry crackle of static hangs in the canyon air.",

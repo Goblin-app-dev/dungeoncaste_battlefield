@@ -1791,15 +1791,15 @@ const sources: MobSource[] = [
   },
   {
     "id": "ylsrim-segata",
-    "name": "Segata Sanshiro",
-    "shortName": "segata sanshiro",
+    "name": "Master Hadrun of the Open Hand",
+    "shortName": "hadrun",
     "keywords": [
-      "segata",
-      "sanshiro"
+      "hadrun",
+      "master"
     ],
-    "description": "Stocky and strongly built, this legendary master of martial arts helps train fighters to become the very best they can be, so that they may fulfill their duty. Segata Sanshiro specializes in melee (unarmed) combat. For armed combat training, guildmaster Roshd is still the trainer.",
-    "shortLook": "Stocky and strongly built, this legendary master of martial arts helps train fighters to become the very best they can be, so that they may fulfill their duty. Segata Sanshiro specializes in melee (unarmed) combat.",
-    "roomText": "Segata Sanshiro is here.",
+    "description": "Stocky and strongly built, this legendary master of martial arts helps train fighters to become the very best they can be, so that they may fulfill their duty. Hadrun fights with open hands and nothing else. For armed combat training, guildmaster Roshd is still the trainer.",
+    "shortLook": "Stocky and strongly built, this legendary master of martial arts helps train fighters to become the very best they can be, so that they may fulfill their duty. Hadrun fights with open hands and nothing else.",
+    "roomText": "Master Hadrun stands at the edge of the sand, hands open, waiting.",
     "level": 10,
     "rank": "boss",
     "type": "brute",
@@ -1816,7 +1816,7 @@ const sources: MobSource[] = [
     ],
     "hostility": "peaceful",
     "alertness": "ordinary",
-    "deathText": "Segata Sanshiro collapses and moves no more.",
+    "deathText": "Master Hadrun goes down on one knee, bows to you, and moves no more.",
     "loot": []
   },
 
@@ -2568,14 +2568,14 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9227",
-    "name": "The Magneto",
-    "shortName": "magneto",
+    "name": "The Lodestone",
+    "shortName": "lodestone",
     "keywords": [
-      "magneto"
+      "lodestone"
     ],
-    "description": "A humanoid figure seems to be trapped in the field of the Magneto. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A humanoid figure seems to be trapped in the field of the Magneto. It watches the way closely, alert for intruders.",
-    "roomText": "The Magneto considers zapping you for the heck of it.",
+    "description": "A humanoid figure seems to be held in the pull of the Lodestone. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
+    "shortLook": "A humanoid figure seems to be held in the pull of the Lodestone. It watches the way closely, alert for intruders.",
+    "roomText": "The Lodestone hums, and every bit of iron on you leans toward it.",
     "level": 13,
     "rank": "mini-boss",
     "type": "hexer",
@@ -2592,7 +2592,7 @@ const sources: MobSource[] = [
     ],
     "hostility": "peaceful",
     "alertness": "ordinary",
-    "deathText": "The Magneto collapses and moves no more.",
+    "deathText": "The Lodestone cracks across, and its pull lets go.",
     "loot": [
       "elemental-canyon-9230"
     ]

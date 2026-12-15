@@ -328,7 +328,7 @@ export const quests: Quest[] = [
         ]
       },
       {
-        "text": "The championship: Segata Sanshiro and the disciples.",
+        "text": "The championship: Master Hadrun and the disciples.",
         "kill": [
           "ylsrim-segata",
           "dojo-disciple"
@@ -412,7 +412,7 @@ export const quests: Quest[] = [
     "giver": "The elixir vendor at the tombs says to cut the lines before facing what they feed.",
     "stages": [
       {
-        "text": "Defeat the Blue Flame, the Alchemist, the Magneto and the Tempest Guardian.",
+        "text": "Defeat the Blue Flame, the Alchemist, the Lodestone and the Tempest Guardian.",
         "kill": [
           "elemental-canyon-9226",
           "elemental-canyon-9234",
