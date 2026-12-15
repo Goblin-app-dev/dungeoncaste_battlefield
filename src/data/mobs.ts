@@ -2085,6 +2085,446 @@ const sources: MobSource[] = [
     "loot": []
   },
 
+  // Under Blizzard Pass.
+  {
+    "id": "blizzard-halls-hermit",
+    "name": "The Hermit",
+    "shortName": "hermit",
+    "keywords": [
+      "hermit"
+    ],
+    "shortLook": "A hungry, unwashed hermit sits on the only clean part of the floor, with a small bag held tight in both arms. He looks at you the way you would look at a sandwich.",
+    "description": "A hungry, unwashed hermit sits on the only clean part of the floor, with a small bag held tight in both arms. He looks at you the way you would look at a sandwich. He has not decided yet whether you are company or supper.",
+    "roomText": "A hungry, unwashed hermit sits here.",
+    "level": 12,
+    "rank": "normal",
+    "type": "hexer",
+    "attributes": {
+      "might": 4,
+      "precision": 9,
+      "agility": 7,
+      "endurance": 8,
+      "wits": 20,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The hermit sits down on his rubbish heap, and is hard to find again.",
+    "loot": [
+      "good-draught"
+    ]
+  },
+  {
+    "id": "blizzard-halls-gargoyle",
+    "twins": 1,
+    "name": "A Stone Gargoyle",
+    "shortName": "gargoyle",
+    "keywords": [
+      "gargoyle",
+      "stone gargoyle"
+    ],
+    "shortLook": "A squat stone thing with folded wings crouches here, as ugly as somebody could make it. It turns its head to keep you in view.",
+    "description": "A squat stone thing with folded wings crouches here, as ugly as somebody could make it. It turns its head to keep you in view. The grating noise that makes is the only warning you get.",
+    "roomText": "A stone gargoyle crouches here, watching.",
+    "level": 12,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 12,
+      "precision": 9,
+      "agility": 5,
+      "endurance": 20,
+      "wits": 5,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The gargoyle goes over backward and breaks into several ugly stones."
+  },
+  {
+    "id": "blizzard-halls-zombie-guard",
+    "twins": 4,
+    "name": "A Zombie Guardsman",
+    "shortName": "zombie guardsman",
+    "keywords": [
+      "zombie guardsman",
+      "guardsman",
+      "zombie",
+      "guard"
+    ],
+    "shortLook": "A guardsman stands to attention in a uniform that has lasted better than he has. Nobody ever told him he could stop.",
+    "description": "A guardsman stands to attention in a uniform that has lasted better than he has. Nobody ever told him he could stop. His eyes come round to you a moment after his sword does.",
+    "roomText": "A zombie guardsman stands at his post.",
+    "level": 13,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 20,
+      "precision": 10,
+      "agility": 6,
+      "endurance": 18,
+      "wits": 3,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The guardsman is finally relieved."
+  },
+  {
+    "id": "blizzard-halls-ghoul",
+    "name": "The Crypt Ghoul",
+    "shortName": "ghoul",
+    "keywords": [
+      "ghoul",
+      "crypt ghoul"
+    ],
+    "shortLook": "An evil-looking ghoul skulks among the drapes, on all fours and then not on all fours. Its mouth is too wide, and it is smiling all the way along.",
+    "description": "An evil-looking ghoul skulks among the drapes, on all fours and then not on all fours. Its mouth is too wide, and it is smiling all the way along. It has been very hungry and very patient.",
+    "roomText": "An evil-looking ghoul skulks in the shadows.",
+    "level": 13,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 6,
+      "precision": 10,
+      "agility": 9,
+      "endurance": 10,
+      "wits": 17,
+      "resolve": 14
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The ghoul folds up like a wet cloth."
+  },
+  {
+    "id": "blizzard-halls-bookworm",
+    "name": "A Giant Bookworm",
+    "shortName": "bookworm",
+    "keywords": [
+      "bookworm",
+      "worm",
+      "giant bookworm"
+    ],
+    "shortLook": "A pale worm as long as a rowing boat eases out between the shelves with a page in its mouth. It has eaten the whole library, and is none the wiser.",
+    "description": "A pale worm as long as a rowing boat eases out between the shelves with a page in its mouth. It has eaten the whole library, and is none the wiser. You must look to it like something with a hard cover and a soft middle.",
+    "roomText": "A giant bookworm eases out between the shelves.",
+    "level": 13,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 18,
+      "precision": 10,
+      "agility": 16,
+      "endurance": 14,
+      "wits": 2,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The bookworm bursts, and scraps of several hundred books snow down."
+  },
+  {
+    "id": "blizzard-halls-figure",
+    "name": "The Library Guardian",
+    "shortName": "library guardian",
+    "keywords": [
+      "library guardian",
+      "figure",
+      "guardian",
+      "magical figure"
+    ],
+    "shortLook": "A huge figure stands with folded arms between the two arches, and you can see the far wall through its chest. It was set here to keep people from stealing the books.",
+    "description": "A huge figure stands with folded arms between the two arches, and you can see the far wall through its chest. It was set here to keep people from stealing the books. Nobody has told it about the books.",
+    "roomText": "A huge magical figure stands on guard.",
+    "level": 14,
+    "rank": "mini-boss",
+    "type": "sentinel",
+    "attributes": {
+      "might": 13,
+      "precision": 10,
+      "agility": 6,
+      "endurance": 22,
+      "wits": 5,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The guardian bows, and goes out like a lamp.",
+    "loot": [
+      "blizzard-halls-guardian-band"
+    ]
+  },
+  {
+    "id": "blizzard-halls-bone-digger",
+    "twins": 1,
+    "name": "A Catacomb Digger",
+    "shortName": "catacomb digger",
+    "keywords": [
+      "catacomb digger",
+      "digger",
+      "skeleton",
+      "bones"
+    ],
+    "shortLook": "A skeleton in a leather apron is putting bones away on a shelf, longest at the bottom. It holds one up against your leg to see.",
+    "description": "A skeleton in a leather apron is putting bones away on a shelf, longest at the bottom. It holds one up against your leg to see. It seems you would go on the second shelf down.",
+    "roomText": "A skeleton is putting bones away here.",
+    "level": 13,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 20,
+      "precision": 10,
+      "agility": 6,
+      "endurance": 18,
+      "wits": 3,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The digger falls to pieces, and for once nobody puts them away."
+  },
+  {
+    "id": "blizzard-halls-bone-priest",
+    "twins": 1,
+    "name": "A Priest of the Broken Altar",
+    "shortName": "broken priest",
+    "keywords": [
+      "broken priest",
+      "priest",
+      "bone priest"
+    ],
+    "shortLook": "A tall dead man in rotted vestments turns round with his hands held out, as if you were late. He is still saying the service.",
+    "description": "A tall dead man in rotted vestments turns round with his hands held out, as if you were late. He is still saying the service. It has been going on for three hundred years, and you have walked in at the part with the knife.",
+    "roomText": "A long-dead priest is here, still saying the service.",
+    "level": 14,
+    "rank": "normal",
+    "type": "hexer",
+    "attributes": {
+      "might": 5,
+      "precision": 10,
+      "agility": 7,
+      "endurance": 9,
+      "wits": 22,
+      "resolve": 16
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The priest stops in the middle of a word, and the silence is wonderful."
+  },
+  {
+    "id": "blizzard-halls-prisoner",
+    "twins": 1,
+    "name": "A Forgotten Prisoner",
+    "shortName": "forgotten prisoner",
+    "keywords": [
+      "forgotten prisoner",
+      "prisoner",
+      "ghost"
+    ],
+    "shortLook": "A grey shape sits against the wall with its wrists held together, though there is no rope on them now. It has forgotten what it did.",
+    "description": "A grey shape sits against the wall with its wrists held together, though there is no rope on them now. It has forgotten what it did. It has decided that you are the one who remembers.",
+    "roomText": "The grey shape of a prisoner sits against the wall.",
+    "level": 13,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 6,
+      "precision": 10,
+      "agility": 9,
+      "endurance": 10,
+      "wits": 17,
+      "resolve": 14
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The grey shape pulls its wrists apart, looks surprised, and is gone."
+  },
+  {
+    "id": "blizzard-halls-slime",
+    "twins": 3,
+    "name": "A Wandering Slime",
+    "shortName": "slime",
+    "keywords": [
+      "slime",
+      "green slime"
+    ],
+    "shortLook": "A heap of green slime as high as your chest comes sliding over the stones, leaving them very clean. There is a boot inside it, and a spoon, and half a pair of spectacles.",
+    "description": "A heap of green slime as high as your chest comes sliding over the stones, leaving them very clean. There is a boot inside it, and a spoon, and half a pair of spectacles. It pulls itself up tall when it feels you move.",
+    "roomText": "A heap of green slime slides across the floor here.",
+    "level": 14,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 18,
+      "precision": 10,
+      "agility": 17,
+      "endurance": 16,
+      "wits": 2,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The slime loses its shape and runs away down the cracks."
+  },
+  {
+    "id": "blizzard-halls-ogre",
+    "twins": 2,
+    "name": "A Guardroom Ogre",
+    "shortName": "ogre",
+    "keywords": [
+      "ogre",
+      "large ogre"
+    ],
+    "shortLook": "A large ogre wanders past, looking for heads to break. He has been told not to break the ones in the guardroom, and it has been preying on his mind.",
+    "description": "A large ogre wanders past, looking for heads to break. He has been told not to break the ones in the guardroom, and it has been preying on his mind. Then he sees yours.",
+    "roomText": "A large ogre wanders past, looking for heads to break.",
+    "level": 14,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 21,
+      "precision": 10,
+      "agility": 6,
+      "endurance": 19,
+      "wits": 4,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The ogre comes down like a wardrobe.",
+    "loot": [
+      "good-draught"
+    ]
+  },
+  {
+    "id": "blizzard-halls-salamander",
+    "twins": 3,
+    "name": "A Fire Salamander",
+    "shortName": "salamander",
+    "keywords": [
+      "salamander",
+      "lizard"
+    ],
+    "shortLook": "A lizard the length of a horse climbs up out of the lava and shakes itself, like a dog out of a pond. Where the drops land, the stone smokes.",
+    "description": "A lizard the length of a horse climbs up out of the lava and shakes itself, like a dog out of a pond. Where the drops land, the stone smokes. It opens its mouth, and it is brighter inside than out.",
+    "roomText": "A fire salamander basks here in the heat.",
+    "level": 15,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 19,
+      "precision": 11,
+      "agility": 18,
+      "endurance": 15,
+      "wits": 2,
+      "resolve": 7
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The salamander cools from the tail up, and cracks."
+  },
+  {
+    "id": "blizzard-halls-storm-giant",
+    "name": "The Storm Giant",
+    "shortName": "storm giant",
+    "keywords": [
+      "storm giant",
+      "giant"
+    ],
+    "shortLook": "A giant snores in the corner of the cave with his beard spread over him like a blanket. Small lightning goes in and out of his nose.",
+    "description": "A giant snores in the corner of the cave with his beard spread over him like a blanket. Small lightning goes in and out of his nose. You could walk past him on tiptoe, and that is certainly what the sign would like you to do.",
+    "roomText": "A giant snores loudly in one corner.",
+    "level": 16,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 23,
+      "precision": 11,
+      "agility": 6,
+      "endurance": 21,
+      "wits": 4,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The giant turns over for the last time, and the crystals ring for a long while after.",
+    "loot": [
+      "blizzard-halls-storm-belt"
+    ]
+  },
+  {
+    "id": "blizzard-halls-riatha",
+    "name": "Riatha the Acolyte",
+    "shortName": "riatha",
+    "keywords": [
+      "riatha",
+      "acolyte",
+      "riatha the acolyte"
+    ],
+    "shortLook": "Riatha the Acolyte stands arrogantly in front of the fire, in red to the floor, and does not turn round at once. Every sorcerer in this mountain outranked her.",
+    "description": "Riatha the Acolyte stands arrogantly in front of the fire, in red to the floor, and does not turn round at once. Every sorcerer in this mountain outranked her. She has waited for all of them to die, one by one, and she is not going to start taking orders again now.",
+    "roomText": "Riatha the Acolyte stands arrogantly before you.",
+    "level": 16,
+    "rank": "boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 5,
+      "precision": 11,
+      "agility": 7,
+      "endurance": 10,
+      "wits": 24,
+      "resolve": 18
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Riatha falls back into her fire, and it goes out.",
+    "loot": [
+      "blizzard-halls-black-rod"
+    ]
+  },
+
   // Elemental Canyon.
   {
     "id": "elemental-canyon-9201",
@@ -3991,10 +4431,10 @@ const sources: MobSource[] = [
     "rank": "mini-boss",
     "type": "skirmisher",
     "attributes": {
-      "might": 16,
-      "precision": 30,
-      "agility": 35,
-      "endurance": 15,
+      "might": 18,
+      "precision": 28,
+      "agility": 30,
+      "endurance": 20,
       "wits": 9,
       "resolve": 9
     },

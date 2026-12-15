@@ -104,6 +104,11 @@ export const AREA_MAPS: Record<string, IllustratedAreaMap> = {
       'blizzard-pass-r-land': { x: 87, y: 76 },
       'blizzard-pass-grassy': { x: 83, y: 86 },
       'blizzard-pass-shady': { x: 87, y: 93 },
+      'blizzard-pass-woods2': { x: 94, y: 84 },
+      'blizzard-pass-woods3': { x: 91, y: 67 },
+      'blizzard-pass-store': { x: 89, y: 58 },
+      'blizzard-pass-training': { x: 88, y: 49 },
+      'blizzard-pass-practice': { x: 95, y: 47 },
     },
   },
   "Ylsrim": {

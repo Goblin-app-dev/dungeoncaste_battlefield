@@ -48,6 +48,15 @@ export const blizzardPass: Area = {
             "south"
           ],
           "description": "The way leads south."
+        },
+        {
+          "to": "blizzard-halls-window",
+          "label": "up",
+          "keywords": [
+            "up"
+          ],
+          "description": "The way leads up to the Cliff Window.",
+          "difficulty": "simple"
         }
       ],
       "map": {
@@ -736,6 +745,22 @@ export const blizzardPass: Area = {
             "west"
           ],
           "description": "The way leads west."
+        },
+        {
+          "to": "blizzard-pass-woods3",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north to in the Tall Woods."
+        },
+        {
+          "to": "blizzard-pass-woods2",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south to Deep in the Holly Woods."
         }
       ],
       "map": {
@@ -821,9 +846,207 @@ export const blizzardPass: Area = {
         "x": 70,
         "y": 17
       }
+    },
+    {
+      "id": "blizzard-pass-woods2",
+      "name": "Deep in the Holly Woods",
+      "level": 10,
+      "terrain": "forest",
+      "description": "The trees creak and whisper in the wind, and there is no path at all. Holly bars the way on three sides, as dense as a wall and a good deal sharper. You can push back north to the rough land.",
+      "lookText": "The trees creak and whisper in the wind, and there is no path at all. Holly bars the way on three sides, as dense as a wall and a good deal sharper.",
+      "ambience": "A blackbird scolds you from inside the holly.",
+      "keywords": [
+        "holly",
+        "woods"
+      ],
+      "objects": [],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "blizzard-pass-r-land",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north to Rough Land."
+        }
+      ],
+      "map": {
+        "x": 73,
+        "y": 17
+      }
+    },
+    {
+      "id": "blizzard-pass-woods3",
+      "name": "In the Tall Woods",
+      "level": 10,
+      "terrain": "forest",
+      "description": "Huge old trunks stand well apart here, with birds flitting between them and quarrelling about it. The rough land lies south. North through the trees you can see a painted sign and a thread of chimney smoke.",
+      "lookText": "Huge old trunks stand well apart here, with birds flitting between them and quarrelling about it. The rough land lies south.",
+      "ambience": "Birds flit from branch to branch, all talking at once.",
+      "keywords": [
+        "tall",
+        "woods"
+      ],
+      "objects": [],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "blizzard-pass-r-land",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south to Rough Land."
+        },
+        {
+          "to": "blizzard-pass-store",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north to the Woodside Store."
+        }
+      ],
+      "map": {
+        "x": 73,
+        "y": 15
+      }
+    },
+    {
+      "id": "blizzard-pass-store",
+      "name": "The Woodside Store",
+      "level": 10,
+      "terrain": "hall",
+      "sheltered": true,
+      "description": "Grain, herbs, dried fruit and a good many things of no known use fill the shelves of this little store. A bell on the door goes on ringing after it should have stopped. The woods are south, and a worn wooden floor leads north into another room.",
+      "lookText": "Grain, herbs, dried fruit and a good many things of no known use fill the shelves of this little store. A bell on the door goes on ringing after it should have stopped.",
+      "ambience": "The bell over the door gives one more ring, as if it had remembered something.",
+      "keywords": [
+        "woodside",
+        "store"
+      ],
+      "objects": [
+        "blizzard-pass-storekeeper"
+      ],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "blizzard-pass-woods3",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south to in the Tall Woods."
+        },
+        {
+          "to": "blizzard-pass-training",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north to the Training Center."
+        }
+      ],
+      "map": {
+        "x": 73,
+        "y": 14
+      }
+    },
+    {
+      "id": "blizzard-pass-training",
+      "name": "The Training Center",
+      "level": 10,
+      "terrain": "hall",
+      "sheltered": true,
+      "description": "The floor in front of the counter has been worn smooth by the boots of learners. Leather books with tired covers line the high shelves. A practice hall opens to the east, and the store is south.",
+      "lookText": "The floor in front of the counter has been worn smooth by the boots of learners. Leather books with tired covers line the high shelves.",
+      "ambience": "Somebody next door shouts a number, and something wooden breaks.",
+      "keywords": [
+        "training",
+        "center"
+      ],
+      "objects": [
+        "blizzard-pass-mortimer"
+      ],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "blizzard-pass-store",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south to the Woodside Store."
+        },
+        {
+          "to": "blizzard-pass-practice",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The way leads east to the Practice Hall."
+        }
+      ],
+      "map": {
+        "x": 73,
+        "y": 13
+      }
+    },
+    {
+      "id": "blizzard-pass-practice",
+      "name": "The Practice Hall",
+      "level": 10,
+      "terrain": "hall",
+      "sheltered": true,
+      "description": "Chalk circles cover the boards of this long, bare hall. A straw man stands in the biggest of them, with a patch on every place that matters. The counter is back to the west.",
+      "lookText": "Chalk circles cover the boards of this long, bare hall. A straw man stands in the biggest of them, with a patch on every place that matters.",
+      "ambience": "Chalk dust hangs in the light from the window.",
+      "keywords": [
+        "practice",
+        "hall"
+      ],
+      "objects": [
+        "blizzard-pass-practice-dummy"
+      ],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "blizzard-pass-training",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west to the Training Center."
+        }
+      ],
+      "map": {
+        "x": 74,
+        "y": 13
+      }
     }
   ],
+
   "objects": [
+    {
+      "id": "blizzard-pass-practice-dummy",
+      "name": "The Patched Straw Man",
+      "shortName": "straw man",
+      "description": "The straw man has been stabbed, burned, frozen, and politely repaired. Somebody has sewn on a smile.",
+      "keywords": [
+        "straw man",
+        "dummy",
+        "straw"
+      ],
+      "actions": [
+        "examine",
+        "push"
+      ],
+      "fixed": true,
+      "responses": {
+        "push": "The straw man rocks back, rocks forward, and goes on smiling."
+      }
+    },
     {
       "id": "blizzard-pass-elemental-talisman",
       "name": "Talisman",
