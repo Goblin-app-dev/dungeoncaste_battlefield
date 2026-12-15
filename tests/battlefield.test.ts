@@ -25,6 +25,7 @@ import {
   distanceBetween,
   ensureBattlefield,
   getLegalMoveSquares,
+  movePath,
   getMonsterSkillSpec,
   getRoyalSkillSpec,
   inWeaponRange,
@@ -1025,5 +1026,28 @@ describe('the plates the field is drawn on', () => {
     expect(groundAt('elemental-canyon-9201')).toBe('canyon'); // the canyon floor
     expect(groundAt('saltreach-jetty')).toBe('water'); // the shore
     expect(groundAt('mine-end')).toBe('cave'); // the mines
+  });
+});
+
+describe('the path of a drag', () => {
+  const open = (move: number): BattlefieldState => {
+    const board = standoff();
+    board.units = { player: { ...board.units.player!, col: 0, row: 0, move } };
+    return board;
+  };
+
+  it('ends where it is let go, when that is within Move', () => {
+    expect(movePath(open(3), 'player', { col: 2, row: 1 }).at(-1)).toEqual({ col: 2, row: 1 });
+  });
+
+  it('stops as far that way as Move reaches', () => {
+    const path = movePath(open(3), 'player', { col: 8, row: 4 });
+    expect(path).toHaveLength(3);
+    expect(path.at(-1)).toEqual({ col: 3, row: 2 });
+  });
+
+  it('is empty on the starting square, and with no Move left', () => {
+    expect(movePath(open(3), 'player', { col: 0, row: 0 })).toEqual([]);
+    expect(movePath(open(0), 'player', { col: 4, row: 0 })).toEqual([]);
   });
 });

@@ -158,6 +158,57 @@ export function getLegalMoveSquares(
   return cells;
 }
 
+/**
+ * The squares a unit would cross when dragged toward `toward`, the one it ends on last.
+ * Dragged further than its Move, the path stops as far along that way as it can get.
+ */
+export function movePath(
+  battlefield: BattlefieldState,
+  unitId: string,
+  toward: Cell,
+  livingIds?: string[],
+): Cell[] {
+  const unit = battlefield.units[unitId];
+  if (!unit || (toward.col === unit.col && toward.row === unit.row)) return [];
+  const start = { col: unit.col, row: unit.row };
+  const share = Math.min(1, unit.move / chebyshev(start, toward));
+  const aim = {
+    col: start.col + Math.round((toward.col - start.col) * share),
+    row: start.row + Math.round((toward.row - start.row) * share),
+  };
+  const gap = (a: Cell, b: Cell) => Math.hypot(a.col - b.col, a.row - b.row);
+  const end = getLegalMoveSquares(battlefield, unitId, livingIds).sort(
+    (a, b) => chebyshev(a, aim) - chebyshev(b, aim) || gap(a, aim) - gap(b, aim),
+  )[0];
+  // Staying put is closer than any square that could be had.
+  if (!end || chebyshev(end, aim) >= chebyshev(start, aim)) return [];
+
+  // As many steps as the move costs, keeping to the straight line and round whoever is standing.
+  const length = chebyshev(start, end);
+  const path: Cell[] = [];
+  let at = start;
+  for (let step = 1; step <= length; step += 1) {
+    const ideal = {
+      col: start.col + ((end.col - start.col) * step) / length,
+      row: start.row + ((end.row - start.row) * step) / length,
+    };
+    const taken = (cell: Cell) => {
+      const occupant = unitAt(battlefield, cell.col, cell.row);
+      return Number(Boolean(occupant && occupant.id !== unitId && (livingIds?.includes(occupant.id) ?? true)));
+    };
+    const next: Cell[] = [];
+    for (let col = at.col - 1; col <= at.col + 1; col += 1) {
+      for (let row = at.row - 1; row <= at.row + 1; row += 1) {
+        const cell = { col, row };
+        if (insideGrid(battlefield, col, row) && chebyshev(cell, end) <= length - step) next.push(cell);
+      }
+    }
+    at = next.sort((a, b) => taken(a) - taken(b) || gap(a, ideal) - gap(b, ideal))[0]!;
+    path.push(at);
+  }
+  return path;
+}
+
 /** Whether this unit's weapon can reach that one from where it stands. */
 export function canReachTarget(
   battlefield: BattlefieldState,

@@ -8,7 +8,7 @@ import {
   canUseRoyalSkill,
   classifyWeaponRange,
   distanceBetween,
-  getLegalMoveSquares,
+  movePath,
   getRoyalSkillSpec,
   isUnitPlayerControlled,
   sameCoord,
@@ -82,7 +82,7 @@ const TOUCH_HOLD_MS = 150;
  * The 10x6 tactical grid, shown while a fight runs. Units sit on a token layer
  * above the squares, so a step slides instead of jumping; a tap on a foe opens
  * the words you can use on it, a tap on a friend opens what you can do for them,
- * and a drag carries a unit to a square it can reach.
+ * and a drag draws the path a unit will walk when it is let go.
  */
 export function BattlefieldOverlay({
   world,
@@ -150,13 +150,13 @@ export function BattlefieldOverlay({
 
   const activeUnitId = drag?.unitId ?? (bf?.units[selectedUnitId] ? selectedUnitId : PLAYER_UNIT);
   const activePos = bf?.units[activeUnitId];
-  const canControlActive = Boolean(bf && isUnitPlayerControlled(bf, activeUnitId));
 
   // Read afresh every render: a new weapon, a step or a beat all change what is legal.
+  const pathTo = (unitId: string, toward: GridCoord) =>
+    bf && isUnitPlayerControlled(bf, unitId) ? movePath(bf, unitId, toward, livingIds) : [];
   const weaponRange: WeaponRangeType = classifyWeaponRange(handWeapon(world, state.character));
-  const legalMoves = bf && canControlActive ? getLegalMoveSquares(bf, activeUnitId, livingIds) : [];
-  // Squares light only while a unit is lifted; the board stays quiet the rest of the time.
-  const showMoves = Boolean(drag);
+  // The board stays quiet until a unit is dragged; then only the way it would walk is lit.
+  const path = drag?.active && drag.hoverCoord ? pathTo(drag.unitId, drag.hoverCoord) : [];
   const reachable: string[] = [];
   if (bf && activePos) {
     for (const mob of mobs) {
@@ -240,8 +240,9 @@ export function BattlefieldOverlay({
     holdDrag(null);
     if (current.active) {
       swallowClick.current = true;
-      const dest = coordAt(event.clientX, event.clientY);
-      if (dest && !sameCoord(dest, activePos ?? dest)) onMoveUnit?.(current.unitId, dest);
+      const toward = coordAt(event.clientX, event.clientY);
+      const dest = toward ? pathTo(current.unitId, toward).at(-1) : undefined;
+      if (dest) onMoveUnit?.(current.unitId, dest);
       return;
     }
     if (current.unitId === PLAYER_UNIT) {
@@ -259,12 +260,6 @@ export function BattlefieldOverlay({
   };
 
   const cancelDrag = () => holdDrag(null);
-
-  const tapCell = (coord: GridCoord) => {
-    if (!canControlActive) return;
-    if (!legalMoves.some((cell) => sameCoord(cell, coord))) return;
-    onMoveUnit?.(activeUnitId, coord);
-  };
 
   const say = (text: string) => {
     setMenu(null);
@@ -348,8 +343,9 @@ export function BattlefieldOverlay({
   for (let row = 0; row < bf.rows; row += 1) {
     for (let col = 0; col < bf.cols; col += 1) {
       const coord = { col, row };
-      const legalMove = legalMoves.some((cell) => sameCoord(cell, coord));
-      const dropHere = Boolean(drag?.active && drag.hoverCoord && sameCoord(drag.hoverCoord, coord));
+      const step = path.findIndex((cell) => sameCoord(cell, coord));
+      const onPath = step >= 0;
+      const dropHere = onPath && step === path.length - 1;
       const unit = unitAt(bf, col, row);
       const marked = Boolean(unit && unit.id === state.combatTarget);
       cells.push(
@@ -360,17 +356,13 @@ export function BattlefieldOverlay({
           aria-hidden="true"
           className={[
             'battlefield__cell',
-            legalMove ? 'is-legal-move' : '',
-            legalMove && showMoves ? 'is-lit' : '',
+            onPath ? 'is-path' : '',
             dropHere ? 'is-drop' : '',
             marked ? 'is-marked' : '',
           ]
             .filter(Boolean)
             .join(' ')}
-          onClick={legalMove && showMoves ? () => tapCell(coord) : undefined}
-        >
-          {legalMove && showMoves ? <span className="battlefield__dot" aria-hidden="true" /> : null}
-        </button>,
+        />,
       );
     }
   }
