@@ -51,29 +51,29 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 ### Saltreach
 
 - `saltreach-verge.jpg` — **The Salt-Bent Verge.** The edge of an ancient oak wood by the sea, the last trees bent hard inland and crusted with salt. Wind-flattened bracken and sea grass run down toward grey water.
-- `saltreach-ridge.jpg` — **The Coastal Ridge.** Wind-scoured granite rise looking down onto the sod roofs and grey waters of Saltreach harbor.
+- `saltreach-ridge.jpg` — **The Coastal Ridge.** A long back of granite, scoured bare by the wind, looks down on Saltreach: a handful of sod roofs, one thread of smoke, and a grey harbour with too few boats in it.
 - `saltreach-square.jpg` — **Saltreach Village Green.** The green of a tiny fishing village: a patch of salt-bitten grass with a stone well and an iron fire basket, ringed by low stone cottages with turf roofs and bolted shutters.
-- `saltreach-cottages.jpg` — **Among the Sod-Roof Cottages.** Tightly packed stone cabins with bolted storm shutters. Rows of brined herring barrels line the damp alleyways.
+- `saltreach-cottages.jpg` — **Among the Sod-Roof Cottages.** Stone cabins crowd so close that their sod roofs nearly touch over the alley. The storm shutters are bolted from inside, and somebody has chalked a tally of days on one door. Barrels of brined herring line the walls, sweating salt.
 - `saltreach-headland.jpg` — **The North Headland Trail.** A narrow footpath climbing through wind-bent bracken along a bare sea headland, a cliff edge on one side and a fishing village small in the bay below.
-- `saltreach-smokehouse.jpg` — **The Smokehouse and Salt-Shed.** Rafters caked with soot and alder smudge. Hanging drying racks swing above salt bins.
+- `saltreach-smokehouse.jpg` — **The Smokehouse and Salt-Shed.** The rafters are black with a hundred years of alder smoke. Racks of split fish swing over the salt bins, turning slowly, though you feel no draught.
 - `saltreach-causeway.jpg` — **The Tide-Worn Sea-Wall.** A long sea-wall of huge worn granite blocks, its top slick with weed, waves breaking over one side and still grey harbour water on the other.
-- `saltreach-nets.jpg` — **The Net-Drying Yard.** Open mud-flats crisscrossed with driftwood frames draped in tangled hemp netting and rotting kelp.
-- `saltreach-slipway.jpg` — **The Boat Slipway.** Greased timber skids leading into churning surf. Several clinker-built skiffs lie shattered on the gravel.
-- `saltreach-jetty.jpg` — **The Storm-Beaten Jetty.** Deep-water granite pier constantly washed over by waves. Heavy iron mooring spikes jut from the edges.
+- `saltreach-nets.jpg` — **The Net-Drying Yard.** Driftwood frames stand in rows across the mud, hung with hemp nets. They should be drying.
+- `saltreach-slipway.jpg` — **The Boat Slipway.** Greased timber skids run down the shingle into the surf. The skiffs that should sit on them lie broken on the gravel instead, every hull stove in from below.
+- `saltreach-jetty.jpg` — **The Storm-Beaten Jetty.** A granite pier runs out into deep water, and the waves go straight over it. Iron spikes jut from the edges where the boats once moored. Most are bent the same way: seaward, as though something had pulled.
 - `saltreach-watchfire.jpg` — **The Cliffside Watchfire.** High promontory overlooking the entire bay. An iron basket cradles an eternal watch-fire whose tarnished brass mounting ring bears the cold-stamped mark 10023.
 - `saltreach-cave.jpg` — **The Tide-Pool Cave.** Submerged sea-grotto echoing with deep sucking tides and a faint, rhythmic low electrical hum vibrating through the basalt floor. Glowing anemones cling to overhead limestone.
-- `saltreach-reef.jpg` — **The Breaker Reef.** Jagged black basalt spines exposed between crashing surges. Old ship ribs are wedged into the teeth of the stone.
-- `saltreach-arch.jpg` — **The Sunken Sea-Arch.** Colossal submerged basalt archway opening directly into oceanic depths. Colossal whale ribs lie cracked across the cavern bed.
+- `saltreach-reef.jpg` — **The Breaker Reef.** Black basalt teeth show between the surges and vanish again. The ribs of old ships are wedged among them, picked clean.
+- `saltreach-arch.jpg` — **The Sunken Sea-Arch.** A basalt arch as high as a temple stands half drowned, and the sea goes in under it and does not seem to stop. Whale ribs lie cracked across the floor of the cave. Whatever broke them had a use for the marrow.
 
 ### The Plains and Miden'Nir
 
-- `watch-tower-ruin.jpg` — **The Fallen Signal Post.** A toppled timber signal tower half-swallowed by thorns and overgrowth.
-- `inn-orchard.jpg` — **The Scorched Apple Orchard.** Rows of blackened apple trees bearing pale, unblemished, unbruised fruit amid charred earth.
-- `canopy-walk.jpg` — **The Rope-Bridge Canopy.** Creaking braided goblin rope-bridges strung high within the forest canopy at archer perch elevation.
-- `worg-den.jpg` — **The Briar Worg-Kennels.** Crude pens assembled from sharpened briars and reinforced split-rail timber fencing.
-- `wagon-graveyard.jpg` — **The Overturned Convoy.** Shattered Midgaard supply wagons pillaged and banked into a defensive barricade linking the Horseman trail with the southern mire.
+- `watch-tower-ruin.jpg` — **The Fallen Signal Post.** A timber signal tower has come down across the thorns, and the thorns have taken it. One long observation beam still points at the sky. Nobody lit one.
+- `inn-orchard.jpg` — **The Scorched Apple Orchard.** Rows of apple trees stand black and dead in scorched earth, and every one of them is heavy with fruit. The apples are pale, perfect and cold to the touch. No bird has been at them.
+- `canopy-walk.jpg` — **The Rope-Bridge Canopy.** Goblin rope-bridges sway between the high branches, braided from bark, hair and stolen harness. The planks creak under your weight, which the goblins have certainly thought of.
+- `worg-den.jpg` — **The Briar Worg-Kennels.** Pens of sharpened briar and split rail crowd under the trees. The ground inside is trodden to paste and scattered with bones chewed to splinters. It stinks of wet fur, and the gates are tied from the outside with very good knots.
+- `wagon-graveyard.jpg` — **The Overturned Convoy.** Supply wagons from Midgaard have been tipped over and dragged into a wall across the trail. Torn sacks and broken wheels fill the gaps. One wagon still rests on its axle, and something square and iron is pinned under it.
 - `ravine-ledge.jpg` — **The Mist-Choked Ravine Rim.** A narrow shelf of wet shale on the lip of a ravine filled with mist, with broken wagons just visible at the bottom.
-- `mud-ford.jpg` — **The Sunken Timber Causeway.** Submerged corduroy logs bridging black stagnant water, forming an alternate western mountain approach.
+- `mud-ford.jpg` — **The Sunken Timber Causeway.** A causeway of logs runs just under the surface of the black water. You cannot see it, only feel for it with your feet.
 - `cave-cistern.jpg` — **The Subterranean Cistern.** A dripping limestone cave with a wide natural stone basin of black water in the middle and a rough passage leading on behind it.
 - `drill-yard.jpg` — **The Underground Drill Hall.** A wide subterranean cavern lit by iron sconces, paved in smooth flagging stone. A low electrical hum vibrates faintly through the rock floor.
 
@@ -226,7 +226,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 ### Elemental Canyon
 
-- `elemental-canyon-9201.jpg` — **A Mountain Path.** A steep gravel switchback climbs jagged scree eastward from orc-barrier, bordered by jagged limestone ribs that funnel cold canyon winds.
+- `elemental-canyon-9201.jpg` — **A Mountain Path.** A steep gravel path climbs the scree in switchbacks, up from the orc barrier. Loose pebbles clatter into the ravine at every step, and the air smells of scorched rock.
 - `elemental-canyon-9202.jpg` — **The Winding Ledge.** Narrow, wind-scraped shelf hugs the sheer cliffside above a dizzying drop into the basin. Thin air carries a sharp tang of sulfur mingled with biting frost, coating the pale rock with treacherous dusting.
 - `elemental-canyon-9203.jpg` — **The Mountainside Tombs.** Old stone burial cairns on a mountainside under the peak, dry bones showing between the stones, with a stack of crates and a brass scale set up among them as a stall.
 - `elemental-canyon-9204.jpg` — **Blind Cyclops Curve.** The ascending track bends sharply around a looming overhang of crumbly shale, choking the path down to a single file. Heavy, guttural breathing echoes off the close canyon walls as iron-studded timber scrapes the grit.
@@ -262,45 +262,45 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 - `blizzard-pass-pass.jpg` — **Blizzard Pass.** The snowline on a mountain road, brown plains behind and deep snow ahead, with a window cut in the cliff beside the road and frozen crags above.
 - `blizzard-pass-blizzard.jpg` — **The Blizzard.** A blinding whiteout of driving snow, with one leaning marker post just visible.
-- `blizzard-pass-gate.jpg` — **The Gate of Sorcerers.** Twin ancient stone pillars bound together by unnatural rime-crusted ice lattices.
-- `blizzard-pass-crevasse.jpg` — **The Crevasse.** A jagged precipice overlooking a deep glacial trench. Disorienting gusts swirl continuously over the edge.
-- `blizzard-pass-bottom.jpg` — **The Crevasse Bottom.** Blue-tinted glacial trench floor carpeted with packed snow, angling east toward ancient subterranean masonries.
+- `blizzard-pass-gate.jpg` — **The Gate of Sorcerers.** Two ancient pillars stand alone in the storm with nothing on either side of them. Between them hangs a lattice of ice, fine as lace, and no wind has broken it. The snow does not fall within an arm's length of the gate.
+- `blizzard-pass-crevasse.jpg` — **The Crevasse.** The snow simply stops, and so does the ground. A blue-black crack drops away at your feet, deeper than the light goes. The wind swirls back over the edge and pushes at you from every side.
+- `blizzard-pass-bottom.jpg` — **The Crevasse Bottom.** Walls of blue ice rise on both sides to a thin line of sky. The snow on the floor is packed hard, as if by feet. To the east the ice gives way to cut stone, the corner of something very old that the glacier has not managed to crush.
 - `blizzard-pass-elemental.jpg` — **The Elemental Temple.** An ancient square temple under a glacier, ice for a roof. Four big stone reliefs on the walls show a flame, a wave, a mountain and a whirlwind.
-- `blizzard-pass-pass2.jpg` — **The Pass.** Ascent along a narrow snowy trail winding past a snow-drifted cavern opening.
-- `blizzard-pass-n-pass.jpg` — **The Narrow Pass.** Sheer vertical switchback flanked by frosted rock chimneys where crosswinds create dangerous footholds.
+- `blizzard-pass-pass2.jpg` — **The Pass.** The trail narrows and climbs, with the rock on one side and white air on the other. It passes the mouth of a cave half filled with drifted snow. Something has been going in and out, and the prints are longer than your forearm.
+- `blizzard-pass-n-pass.jpg` — **The Narrow Pass.** The pass squeezes between two chimneys of frosted rock and goes up in tight switchbacks. The wind comes through in gusts that could take you off your feet. You learn to wait for one to end and climb before the next.
 - `blizzard-pass-pass3.jpg` — **The Pass Fork.** A fork in a snowy mountain pass, one way climbing to a ridge and the other dropping out of sight, snow blowing across both.
-- `blizzard-pass-ravine.jpg` — **The Ravine.** Sheltered alpine cut that shields travelers from upper drafts, lined with hardy mountain flora.
+- `blizzard-pass-ravine.jpg` — **The Ravine.** The walls of the ravine cut off the wind as if someone had shut a door. In the quiet, small hardy plants grow out of the rock, and wintergreen shows dark against the snow. A little temple stands at the eastern end.
 - `blizzard-pass-snow-temple.jpg` — **The Snow Temple.** A small open temple of snow-covered stone on a mountainside, a surveyor’s pack and ice pick propped by a pillar, and a smooth ice chute dropping away at the back.
-- `blizzard-pass-s-pass.jpg` — **The Southern Pass.** Exposed ledge overlooking a sheer drop. The air here begins to fluctuate between biting cold and sudden warm thermal currents.
+- `blizzard-pass-s-pass.jpg` — **The Southern Pass.** The path is a ledge here, with a sheer drop beside it. Bitter cold comes down from the heights, and then, between one breath and the next, a wave of warm air comes up from below. The snow at the edge has begun to drip.
 - `blizzard-pass-e-pass.jpg` — **The End of the Pass.** The end of a high snowy pass where the snow thins to wet grass, with a green valley of oaks opening out below.
-- `blizzard-pass-valley.jpg` — **The Valley.** Broad meadow enclosed by rustling oak and pine branches, bathed in sheltered thermal valley warmth.
+- `blizzard-pass-valley.jpg` — **The Valley.** A broad meadow lies between oaks and pines, as warm as early summer.
 - `blizzard-pass-bridge.jpg` — **The Humpbacked Bridge.** Arched masonry spanning a brisk mountain stream fed by melting rime. The ice chute from the Snow Temple terminates into the embankment here.
-- `blizzard-pass-stream.jpg` — **The Stream Bank.** Silted gravel shore beside the bridge foundations where thermal energies warp the water surface.
-- `blizzard-pass-woods.jpg` — **In the Woods.** Dense amber forest where unseasonal frost patches cling to the northern bark of massive oak trunks.
-- `blizzard-pass-waterfall.jpg` — **The Waterfall.** A mist-shrouded cataract plunging into a rocky basin. The spray freezes in mid-air before splashing as warm water into the pool.
-- `blizzard-pass-r-land.jpg` — **Rough Land.** Broken quarry mounds strewn with abandoned wooden scaffolding and an ancient village marker.
-- `blizzard-pass-grassy.jpg` — **A Grassy Clearing.** A tranquil, spring-fed meadow ringed by tall grasses.
-- `blizzard-pass-shady.jpg` — **A Shady Clearing.** Sheltered grove surrounded by ancient holly and late-autumn brush, tucked quietly beneath the ridge overhang.
+- `blizzard-pass-stream.jpg` — **The Stream Bank.** Silt and gravel slope down to the stream beside the footings of the bridge. Warm water and cold run side by side here without mixing, and the surface bends where they meet, so that the stones beneath seem to move.
+- `blizzard-pass-woods.jpg` — **In the Woods.** The leaves are amber and the ground is thick with them. It might be any autumn wood, but for the frost: it clings to the north side of every oak, hard as glass, in air that is quite warm.
+- `blizzard-pass-waterfall.jpg` — **The Waterfall.** A waterfall drops out of the mist into a basin of rock. Then it meets the pool, which is warm, and melts again. The noise is like glass breaking, for ever.
+- `blizzard-pass-r-land.jpg` — **Rough Land.** Someone once quarried here and left in a hurry. The scaffolding still stands against the broken mounds of stone, and a coffer lies among the tools. An old marker names a village that is not on any map you have seen.
+- `blizzard-pass-grassy.jpg` — **A Grassy Clearing.** A spring rises quietly in the middle of the clearing and keeps the grass green and tall all round it. The air is mild, and the only sound is water. It takes you a moment to notice how strange that feels.
+- `blizzard-pass-shady.jpg` — **A Shady Clearing.** Ancient holly closes round a small grove under the overhang of the ridge. Somebody has hung a garland here and laid a scimitar beneath it, with care. It is a grave, or a promise.
 
 ### Ylsrim
 
 - `ylsrim-bazaar.jpg` — **The Central Bazaar.** A broad plaza shaded by weathered saffron canvas awnings, anchored by a deep oasis cistern. Caravan merchants rest beasts of burden near the stone basin.
-- `ylsrim-s-bazaar.jpg` — **The South Bazaar.** An open-air dining patio filled with rough-hewn date-palm tables, scented with cumin, mutton fat, and fermented goat milk.
+- `ylsrim-s-bazaar.jpg` — **The South Bazaar.** Long tables of rough palm wood stand under awnings, and half of Ylsrim seems to be eating at them. The air is thick with cumin, mutton fat and fermented goat's milk. Nobody asks your business, though several people look at your purse.
 - `ylsrim-armory.jpg` — **The Ylsrim Armory.** A sandstone depot fronted by heavy bronze grates. Leather gambesons and bronze-plated cuirasses hang along sturdy wooden racks near bundles of desert equipment.
-- `ylsrim-weaponry.jpg` — **The Ylsrim Weaponry.** A forge-room cooled by drafting vents. Scimitars, weighted maces, and recurve bows line the limestone walls, freshly oiled against desert grit.
-- `ylsrim-kaliid4.jpg` — **Kaliid Road North of the Bazaar.** The primary thoroughfare of Ylsrim, paved with dry sandstone blocks worn smooth by desert boots and pack dromedaries.
+- `ylsrim-weaponry.jpg` — **The Ylsrim Weaponry.** Draughts from the cellar keep the forge-room cool enough to stand in. Scimitars, weighted maces and recurve bows hang along the limestone walls, every one freshly oiled against the grit.
+- `ylsrim-kaliid4.jpg` — **Kaliid Road North of the Bazaar.** Kaliid Road is the spine of Ylsrim, paved in sandstone worn smooth by boots and dromedaries.
 - `ylsrim-kaliid3.jpg` — **Kaliid Road by the Church.** A street of pale sandstone beside a tall church with heavy cedar doors, fine sand drifted against its foot.
 - `ylsrim-church.jpg` — **Ylsrim Church.** A cool, vaulted stone hall lit by beeswax tapers. The scent of bitter myrrh hangs over simple stone benches facing an altar of polished desert basalt. Beneath the solid flagstones, a subtle, low electrical hum faintly vibrates underfoot.
-- `ylsrim-adv-hall.jpg` — **The Adventurers' Hall.** A wide circular administrative rotunda displaying municipal postings, regional bounties, and caravan safety declarations.
+- `ylsrim-adv-hall.jpg` — **The Adventurers' Hall.** Notices cover the walls of this round hall three deep: bounties, caravans wanting guards, caravans wanting finding. The newest are mostly the last kind.
 - `ylsrim-tower.jpg` — **Ylsrim Tower.** The open top of a mud-brick desert watchtower with a low parapet, a big wheel of bronze and slate on a stand in the middle, and scrub and dunes to the horizon.
 - `ylsrim-kaliid5.jpg` — **Kaliid Road near the Fighters' Hall.** A wide desert street under strings of dried palm banners, with practice staves stacked by the arched door of a fighters’ hall.
-- `ylsrim-fighter-hall.jpg` — **The Hall of Fighters.** A bustling guild facility constructed around limestone pillars. Weapon racks, medicine benches, and sign-in ledgers cover the perimeter.
+- `ylsrim-fighter-hall.jpg` — **The Hall of Fighters.** Limestone pillars hold up a hall that smells of sweat, oil and liniment. Racks of weapons and benches for the wounded share the walls, and a sign-in ledger lies open by the door.
 - `ylsrim-fighter.jpg` — **The Fighters' Sanctuary.** A quiet dressing and recuperation hall behind the main ring. Gear left hanging on pegs retains pristine durability, shielded from environmental decay.
 - `ylsrim-arena-pit.jpg` — **The Sunken Sand-Pit.** A circular pit sunk seven feet into the native bedrock, covered with fine crimson sand to absorb spilled blood. A steady, faint electrical hum resonates through the bedrock floor. Tiered stone balconies ring the pit above.
 - `ylsrim-kaliid6.jpg` — **Kaliid Road South of the Bank.** A desert street along the thick blank mud-brick wall of a bank vault, small whirls of dust at its foot.
-- `ylsrim-kaliid7.jpg` — **The Western Edge of Ylsrim.** The cobblestone breaks down into packed caliche and drifting sand. The western mud-brick wall is partially collapsed, exposing the open wilderness.
-- `ylsrim-sand-room.jpg` — **A Sandy Desert Outside Ylsrim.** Rolling, windswept dunes stretching beneath the blinding sun. Footprints wash away quickly in the moving grit.
-- `ylsrim-sand-hole.jpg` — **A Dark Hole in the Sand.** A collapsed natural sinkhole that cuts through the surface crust into cool, hollow caliche bedrock. Shaded from the heat.
+- `ylsrim-kaliid7.jpg` — **The Western Edge of Ylsrim.** The paving breaks up into hard earth and blown sand, and the city stops. Part of the western wall has fallen outward. Nobody has rebuilt it, and the desert has started to come in through the gap.
+- `ylsrim-sand-room.jpg` — **A Sandy Desert Outside Ylsrim.** Dunes roll away in every direction under a sun that fills half the sky. The wind takes your footprints almost before you have made them. A patch of shadow to one side turns out to be a hole.
+- `ylsrim-sand-hole.jpg` — **A Dark Hole in the Sand.** The crust gave way here and dropped into cool, hollow rock. After the dunes the shade feels like water.
 - `ylsrim-pit-tunnel.jpg` — **The Gladiator Tunnel.** A low, vaulted subterranean passage reinforced with rough-hewn tamarisk timbers. Runs beneath the foundation of Kaliid Road, serving as a staging chute directly into the sunken arena.
 
 ### Gnome Village
@@ -309,12 +309,12 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `village-green.jpg` — **The Village Green.** A small village green with a tarnished brass sundial in the middle, ringed by round-roofed cottages.
 - `gnome-commons.jpg` — **The Gnome Commons.** The commons of the village, where round-roofed cottages lean in over a plank floor laid for dancing. One board sits higher than the rest.
 - `tinker-workshop.jpg` — **The Tinker's Workshop.** A workshop crowded with bellows, copper coil and a bench humming with something overcharged. A surveyor's ledger sits level on a folded newspaper.
-- `stream-path.jpg` — **Path by the Stream.** A path follows the stream below the village. The air smells of struck flint.
-- `stream-crossing.jpg` — **On the Stream.** Slick weir masonry crosses the stream in a broken line, and a small roof shows on the far side.
-- `hermit-hut.jpg` — **A Small Hermit Hut.** A secluded workshop outbuilding, with a reinforced strongbox under the bench.
+- `stream-path.jpg` — **Path by the Stream.** A path follows the stream below the village. The water runs very clear over stones laid in a pattern. The air smells of struck flint.
+- `stream-crossing.jpg` — **On the Stream.** An old weir crosses the stream in a broken line, its stones slick and some of them missing. A small roof shows through the trees on the western side.
+- `hermit-hut.jpg` — **A Small Hermit Hut.** The hut is one room, and most of it is workbench. Springs, files and half-made things lie in neat rows, and there is only one stool. A reinforced strongbox has been pushed as far under the bench as it will go.
 - `mouse-meadow.jpg` — **The Field of Mice's Dreams.** A wide field of very tall grass with narrow mouse runs all through it, and a throne of sticks and bent spoons in a trampled ring at its centre.
-- `iron-gateway.jpg` — **The Iron Gateway.** An iron gateway closes the road above the village, with clockwork standing on either side of it.
-- `overgrown-path.jpg` — **The Overgrown Path.** Steep terraces choked with bramble climb round behind the gateway.
+- `iron-gateway.jpg` — **The Iron Gateway.** An iron gateway closes the road above the village. Clockwork stands on each side of it, polished, upright and perfectly still, until you notice that both heads have turned to keep you in view.
+- `overgrown-path.jpg` — **The Overgrown Path.** Old garden terraces climb the hill behind the gateway, steep and choked with bramble. Nobody has used this way for years, and the thorns have had time to plan.
 - `chief-hall.jpg` — **The Chief's Hall.** The chief's hall: a low timbered room with a long table covered in drawings of the shaft, each sealing it a different way.
 - `mine-adit.jpg` — **The Timbered Adit.** The mouth of a small mine shored with cedar timbers, iron spikes and a set of narrow rails running in over wet slate.
 - `drainage-sump.jpg` — **The Drainage Sump.** A low mine chamber ankle deep in rusty water, with round brass grates in the floor and copper suction pipes up the walls.
@@ -328,7 +328,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 ### Trollmoore
 
-- `trollmoore-verge.jpg` — **The Cairn-Marked Verge.** A cold wind sweeps across low rolling hills of brown heather and exposed grey rock. A tall cairn of stacked slate marks the boundary where the mountain road ends and Trollmoore begins. Eastward the tussock ridge rises toward an ancient burial mound; southward a mud-rutted cart track drops toward the black mire.
+- `trollmoore-verge.jpg` — **The Cairn-Marked Verge.** A cold wind sweeps across low rolling hills of brown heather and exposed grey rock. A tall cairn of stacked slate marks the boundary where the track down from the hills below the Keep of Mahn-Tor ends and Trollmoore begins. Eastward the tussock ridge rises toward an ancient burial mound; southward a mud-rutted cart track drops toward the black mire. Westward the track climbs back into the hills below the Keep of Mahn-Tor.
 - `trollmoore-hills-north.jpg` — **Wind-Scoured Tussock Ridge.** Steep turf hillocks roll eastward here, broken by mossy outcrops and sheep-paths long abandoned to larger, heavier footprints. Gnawed marrow-bones lie half-buried in the bracken.
 - `trollmoore-hills-south.jpg` — **The Sunk Cart-Track.** Deep wagon ruts filled with rainwater cut between two grassy knolls. A shattered merchant cart lies overturned in the ditch, its iron tires bent like reeds by tremendous strength.
 - `trollmoore-barrow-slope.jpg` — **The Barrow-Slope.** A great grass-cloaked burial mound swells above the northern moor, ringed by leaning monoliths carved with worn ship-runes. Between two mossy lintel stones, cold stone steps descend into the ancient burial chambers beneath the hill.
@@ -355,7 +355,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `waste-courtyard.jpg` — **The Stripped Courtyard.** Blank, textureless flagstones form a wide square where a fortress yard was erased mid-step. Strands of grey static-silk stretch between broken pedestals.
 - `waste-basin.jpg` — **The Dead-Pointer Basin.** A shallow circular crater sinks into the pale rock, ringed by shattered boundary markers that all point inward to empty dust. Cloven tracks and wolf prints overlap along the rim.
 - `waste-bone-heap.jpg` — **The Fused Bone-Heap.** Antlers, spider carapaces, rusted goblin spears, and human ribs are melted together in a jagged ridge of bleached debris — the scrap-pile of a dozen overwritten encounters.
-- `waste-ravine.jpg` — **The Glitching Ravine.** Slick stone sewer-arches jut impossibly out of dry canyon walls here, dripping water that vanishes before it hits the dust.
+- `waste-ravine.jpg` — **The Glitching Ravine.** Arches of slick sewer brick jut out of the dry canyon walls, where no sewer could ever have been. The water that drips from them is gone before it meets the dust.
 - `waste-core.jpg` — **The Zero-Sector Core.** A ring of snapped black monoliths round a sunken circular stone floor cut with an immense clock face whose hands both point to zero.
 
 ### The Toymaker's Warehouse
@@ -455,9 +455,9 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `mahn-tor-2301.jpg` — **The Old Treant.** The old tree looks as though the wind has battered and torn at it for years. Very few leaves remain. Its limbs are crooked and gnarled. It moans as the wind pushes it back and forth.
 - `mahn-tor-2302.jpg` — **The Cave Dweller.** The cave dweller looks like a mixture of several disgusting monsters. It has a bird's beak, huge white eyes, a furry body, and long clawed hands and feet. It sees you and snarls.
 - `mahn-tor-2305.jpg` — **The Mistling.** A thin wisp of mist that has grown a childlike face and small grasping hands.
-- `mahn-tor-dusk-stalker.jpg` — **a dusk stalker.** A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead.
+- `mahn-tor-dusk-stalker.jpg` — **a dusk stalker.** A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. Its breath leaves no cloud in the cold. It has been following you since the trailhead.
 - `mahn-tor-bog-lurker.jpg` — **a bog lurker.** A figure made of swamp sitting up out of black water, weed hanging over a wide hungry face.
-- `mahn-tor-cliff-harpy.jpg` — **a cliff harpy.** A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things.
+- `mahn-tor-cliff-harpy.jpg` — **a cliff harpy.** A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Her claws are crusted with sea-salt. Its talons are crusted with sea-salt and older things.
 - `mahn-tor-hill-ogre.jpg` — **a hill ogre.** A huge heavy-browed ogre in rough hides carrying a boulder under one arm.
 - `mahn-tor-mist-matron.jpg` — **the Mist Matron.** The mist gathers into a tall, veiled woman with a mistling at her skirts. The giggling you heard was her children. Every path in the mist leads back to her.
 - `mahn-tor-drowned-lord.jpg` — **Mahn-Tor, the Drowned Lord.** A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him. He fought the battle at the crossing and lost it, and the sea took him rather than let him rest. He has been waiting for someone to finish it.
@@ -465,13 +465,13 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 ### Tower of the Sorcerer
 
 - `sorcerer-tower-wraith.jpg` — **The Wraith.** A wraith pouring out of the dark like smoke, with a hollow hooded face, long thin hands, and a broken chain round its neck.
-- `sorcerer-tower-shazareth.jpg` — **Shazareth.** Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.
+- `sorcerer-tower-shazareth.jpg` — **Shazareth.** Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. He has not slept since the storerooms emptied. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.
 - `sorcerer-tower-cat.jpg` — **The Midnight Familiar.** A sleek black cat staring straight out of deep shadow, with bright eyes and a small silver sigil on its collar.
 - `sorcerer-apprentice.jpg` — **an iron-bound apprentice.** A young apprentice with iron bands riveted round both wrists levels a wand at you. The bands keep the wand pointed; the apprentice looks sorry. A ledger number is stamped on each band.
-- `sorcerer-candle-wisp.jpg` — **a candle-flame wisp.** A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been.
-- `sorcerer-phial-imp.jpg` — **a phial imp.** A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge.
+- `sorcerer-candle-wisp.jpg` — **a candle-flame wisp.** A tall candle-flame has come loose from its wick and drifts toward you, guttering. The air around it smells of hot wax and old prayers. Wax runs uphill wherever it has been.
+- `sorcerer-phial-imp.jpg` — **a phial imp.** A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It giggles whenever one of them fizzes. It throws them at you one at a time, and catches the ones you dodge.
 - `sorcerer-misfire.jpg` — **a misfired spell.** A tangled knot of hard light hanging in the air, broken runes and bolts spitting out of it at all angles.
-- `sorcerer-spark-sentinel.jpg` — **a spark sentinel.** A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves.
+- `sorcerer-spark-sentinel.jpg` — **a spark sentinel.** A figure of black iron stands by the sceptre, sparks crawling over it like ants. It turns its blank face slowly to follow you. The hair on your arms rises before it moves.
 
 ### Redferne's Residence
 
@@ -479,7 +479,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `redferne-larder-rat.jpg` — **a sky-fed rat.** A rat the size of a hound, sleek from the god's own larder. It eats like it was told to finish everything. Crumbs of gilt cake cling to its whiskers.
 - `redferne-hall-armour.jpg` — **a suit of hall armour.** An empty suit of white-and-silver armour steps down off its stand. The visor is open, and there is nobody in it. Its joints are oiled, and it bows before it swings.
 - `redferne-portrait-shade.jpg` — **a stepped-out portrait.** A smiling king has stepped out of his frame and left a blank canvas behind. He is still smiling, and still flat. Paint flakes from him when he turns side-on.
-- `redferne-hoard-keeper.jpg` — **a hoard-keeper.** A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number.
+- `redferne-hoard-keeper.jpg` — **a hoard-keeper.** A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It rattles when it breathes. It counts under its breath, and it does not like your number.
 - `redferne-pen-thing.jpg` — **the Thing in the Pen.** Something large paces behind the bars, and the claw-marks on the walls are fresh. It has too many shoulders. Whatever the god kept here, he stopped feeding it.
 - `redferne-host.jpg` — **Redferne the Host.** A tall, gracious man in dark velvet rises from beside the hearth with a glass in each hand. One of them is for you, and it always was. Behind his smile the room hums like a machine left running. He has never let a guest leave, and he does not mean to start.
 
@@ -829,7 +829,7 @@ These have a picture, drawn before the room was renamed and rewritten. Redraw an
 - `arachnos-edge.jpg` — **Web-Forest Edge.** Drawn when it was "The Edge of the Web-Forest". Now: Pine branches droop under heavy curtains of sticky white gossamer as the forest closes in, muffling all woodland sounds into deadened stillness.
 - `arachnos-threads.jpg` — **Tangled Threads.** Drawn when it was "The Threaded Hollow". Now: Thick cables of gray silk span the gap between ancient trunks like tripwires. Chittering mandibles clack above the canopy as bloated arachnids scuttle across trembling strands.
 - `arachnos-lair.jpg` — **The Web-Lair.** Drawn when it was "The Queen's Lair". Now: A cavernous cocoon of sheet-web suspends calcified prey and hollowed armor plates above the forest floor. In the center of the web ceiling, multiple crimson eyes burn through the gloom as an enormous arachnid descends with unnerving grace.
-- `plains-cross.jpg` — **The Grand Crossroads.** Drawn when it was "The Crossroads on the Plains". Now: The intersection of old imperial arteries. In the center stands plains-sign, weathered by decades of salt winds and rain.
+- `plains-cross.jpg` — **The Grand Crossroads.** Drawn when it was "The Crossroads on the Plains". Now: Two old imperial roads meet here, and nobody has mended either since the empire. A tall signpost stands at the centre, grey with weather, its arms pointing to more places than you knew there were. The wind comes across the plains with nothing to stop it.
 - `miden-trail.jpg` — **The Rutted Path.** Drawn when it was "The Trail to Miden'Nir". Now: You are in a light forest.
 - `miden-inn.jpg` — **The Burned Woodsman's Inn.** Drawn when it was "The Front of the Inn". Now: You are standing on a well-worn path which opens into a clearing. An old, wooden building is here, burned out, with a little smoke still coming from its chimney. A painted sign is visible on the porch.
 - `miden-deep.jpg` — **The Iron Canopy.** Drawn when it was "The Miden'Nir". Now: The forest is deep here and the wind blows through the trees and through your hair. However, the southern path places you even deeper in the wood.

@@ -37,7 +37,7 @@ All of these listen on this computer only.
 
 Working, tested, and playable end to end.
 
-- **308 rooms and 214 monsters in 23 areas.** Monsters run from level 1 to 20; the level cap is 50. New characters
+- **409 rooms in 25 areas.** Monsters run from level 1 to 20; the level cap is 50. New characters
   wake in `calib-cell`; everyone else's recall and death lead to `temple-square`. Each area's title, level range and
   way in are at the top of its file in `src/data/areas`.
 
@@ -421,3 +421,12 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 - Uploading a portrait is shown as coming later. It needs somewhere to keep pictures and a way to check them.
 - The tower interior (`hall`, `upper`, `cellar`) has art but the thinnest content: no mobs, few
   interactions. That is the obvious place to grow.
+
+## Look and feel pass (2026-12-15)
+
+- Test alone with `?solo` in the address of a dev server. A built page never offers it.
+- The battle plates are the `-dark.webp` files. Do not put a CSS invert filter back on them: at phone pixel density it draws nothing.
+- In a fight the command strip shows draughts as bottles when the panel is under 1020px, so Attack, Consider and Flee fit.
+- The room map opens at 275% on phones and hides place names when the drawing is under 900px wide.
+- The files in the AAA art package are named one off from what they show. Look at a picture before using it.
+- Eight level 44 to 50 items have a stat above the limit of 5 in `tests/economy.test.ts`. The owner has to say which is right.

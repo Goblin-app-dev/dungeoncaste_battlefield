@@ -9481,7 +9481,7 @@
   height: 100%;
   object-fit: fill;
   border-radius: var(--radius);
-  filter: invert(1) grayscale(1) brightness(1.05) contrast(0.95);
+
   opacity: 0.85;
   pointer-events: none;
   user-select: none;
@@ -12854,5 +12854,123 @@ img.relief.skill-row__mono--big {
     .utility-strip--combat .utility-strip__side--end > :is(.utility-strip__toggle, .utility-strip__dot) {
       display: none;
     }
+  }
+}
+
+/* Phones: the board is the fight, so it takes the whole width and never gives its height away. */
+@media (max-width: 599px) {
+  .action-panel--combat .battlefield {
+    flex: none;
+    min-height: 0;
+  }
+
+  .action-panel--combat .battlefield__frame {
+    flex: none;
+    height: 60vw;
+    padding: 0.9rem 0 0;
+  }
+
+  /* No keyboard, so no keys. */
+  .action-card__key,
+  .micro-card__key {
+    display: none;
+  }
+
+  .action-cards--skills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .action-card--skill {
+    min-height: 44px;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .utility-strip--combat .utility-strip__side--end > :is(.utility-strip__toggle, .utility-strip__dot) {
+    display: none;
+  }
+
+  .combat-bar {
+    flex-wrap: nowrap;
+  }
+
+  .combat-bar__badge {
+    display: none;
+  }
+
+  .battlefield__name {
+    max-width: none;
+  }
+
+  .utility-strip--combat .utility-strip__side {
+    flex-wrap: wrap;
+  }
+
+  .utility-strip--combat .utility-strip__draught {
+    min-width: 0;
+  }
+
+  .utility-strip--combat .utility-strip__draught .micro-card__label {
+    display: none;
+  }
+
+  .action-card--skill .action-card__title {
+    font-size: 0.78rem;
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 599px) {
+  /* The red edge already says it is a fight. */
+  .combat-log--live .combat-log__header {
+    display: none;
+  }
+
+  .utility-strip--combat {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    margin-top: 0;
+    padding: 0.4rem 0;
+    background: var(--bg-surface);
+  }
+
+  .utility-strip--combat .utility-strip__side {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+
+  .utility-strip--combat .utility-strip__draught {
+    padding: 0 0.3rem 0 0.4rem;
+  }
+
+  /* An empty bottle is no use mid-fight. */
+  .utility-strip--combat .utility-strip__draught:has(.draught-icon--empty),
+  .utility-strip--combat .utility-strip__side--end {
+    display: none;
+  }
+
+  .utility-strip--combat .utility-strip__side--middle {
+    justify-content: flex-end;
+  }
+
+  .utility-strip--combat .utility-strip__side--middle .micro-card {
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .utility-strip--combat .utility-strip__side--middle .micro-card:not(.micro-card--attack) {
+    flex: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .utility-strip--combat .micro-card--attack .micro-card__label {
+    white-space: normal;
+    line-height: 1.1;
   }
 }
