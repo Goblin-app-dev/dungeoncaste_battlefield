@@ -57,7 +57,7 @@ export const people: GameObject[] = [
       {
         name: 'miniatures',
         keywords: ['miniature', 'offering', 'box', 'experience', 'offerings'],
-        says: '"Whatever you kill leaves a small likeness of itself. Put it on my altar, and you will learn what it knew. Or eat it, and be mended. I would not do that twice in front of me."',
+        says: '"Whatever you kill leaves a small likeness of itself. Put it on my altar, and you will learn what it knew. Do not eat it. I have seen someone try."',
       },
       {
         name: 'death',

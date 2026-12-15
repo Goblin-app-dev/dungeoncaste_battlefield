@@ -76,7 +76,7 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-kaliid4",
       "name": "Kaliid Road north of the bazaar",
-      "description": "Kaliid Road stretches as far as you can see east and west across Ylsrim. South, Kaliid opens up into the central bazaar where vendors sell goods day and night. on the opposite side of the road is the entrance to the local adventurers' hall. A dusty doorway leads north.",
+      "description": "Kaliid Road stretches as far as you can see east and west across Ylsrim. South, Kaliid opens up into the central bazaar where vendors sell goods day and night. On the opposite side of the road is the entrance to the local adventurers' hall. A dusty doorway leads north.",
       "lookText": "Kaliid Road stretches as far as you can see east and west across Ylsrim.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [

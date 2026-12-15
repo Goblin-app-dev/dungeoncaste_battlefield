@@ -396,6 +396,19 @@ export const saltreach: Area = {
       actions: ['examine', 'listen'],
       kind: 'npc',
       fixed: true,
+      greeting: '"Sit if you like, but mind the twine. You have the look of somebody who can use steel."',
+      topics: [
+        {
+          name: 'the raids',
+          keywords: ['raid', 'raids', 'raiders', 'nets', 'skiffs', 'traps', 'jetty'],
+          says: '"Three nights running they have come over the jetty. Cut our nets, stove in two skiffs, and took old Torsten\'s traps with them."',
+        },
+        {
+          name: 'the sea-arch',
+          keywords: ['arch', 'sea-arch', 'reef', 'west', 'slipway'],
+          says: '"Everything they take goes into the sea-arch, past the reef. Something sits under it. Go west, and kill it if you can."',
+        },
+      ],
       responses: {
         listen: '"Three nights running they have come over the jetty," Maren mutters as her wooden needle flashes through the mesh. "Cut our nets, stove in two skiffs, and dragged old Torsten\'s traps straight into the sea-arch. Somebody with steel needs to clear the reef and kill whatever sits under that arch."',
       },

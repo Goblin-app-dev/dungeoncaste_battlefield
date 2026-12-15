@@ -330,7 +330,7 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-elemental",
       "name": "Elemental Temple",
-      "description": "You are in the Temple Of The Elements, surrounded by decorations depicting Earth, Air, Fire and Water. This strange icy place gives off a feeling of unbalance and growing evil. There is a blinking construction sign here. A cold trail leads west.",
+      "description": "You are in the Temple Of The Elements, surrounded by decorations depicting Earth, Air, Fire and Water. This strange icy place gives off a feeling of unbalance and growing evil. A cold trail leads west.",
       "lookText": "You are in the Temple Of The Elements, surrounded by decorations depicting Earth, Air, Fire and Water.",
       "ambience": "Biting alpine wind drives fine snow across the stones.",
       "keywords": [
@@ -497,7 +497,7 @@ export const blizzardPass: Area = {
       "name": "The Valley",
       "description": "You are in a green and fair valley amidst the gently murmuring oaks. The sun shines gently through the trees sending dancing, golden beams rippling across the shadowy grass while midges dance between the branches. One particularly large oak tree rises above the glade, while trails lead east, south, and west.",
       "lookText": "You are in a green and fair valley amidst the gently murmuring oaks.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "the",
         "valley"
@@ -542,7 +542,7 @@ export const blizzardPass: Area = {
       "name": "The Humpbacked Bridge",
       "description": "You are standing on a crumbling humpbacked bridge looking over the side down onto a wide but shallow stream. The sun sparkles gently off the ripples as the stream passes across pebbles and rocks and the fish swim between them. You hear the faint roar of a waterfall somewhere downstream. You can cross west off the bridge or follow the stream southwards.",
       "lookText": "You are standing on a crumbling humpbacked bridge looking over the side down onto a wide but shallow stream.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "the",
         "humpbacked",
@@ -576,9 +576,9 @@ export const blizzardPass: Area = {
     {
       "id": "blizzard-pass-woods",
       "name": "In The Woods",
-      "description": "You are in the woods. The great trees cast green shadows across the flowers and undergrowth as they sway peacefully in the wind. You can walk in any direction. Snow-drifted tracks run north, east and south.",
+      "description": "You are in the woods. The great trees cast green shadows across the flowers and undergrowth as they sway peacefully in the wind. You can walk in any direction. Tracks run north, east and south.",
       "lookText": "You are in the woods.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "the",
         "woods"
@@ -621,7 +621,7 @@ export const blizzardPass: Area = {
       "name": "Stream Bank",
       "description": "You stand on a quiet grassy stream bank. The water burbles gently past you, shaded by the thick trees and bushes which grow along the bank. Towering oaks cast dark shimmering shadows across the almost mirror-like rippling water which flickers in the light. Dense undergrowth blocks the far bank, leaving only the path north.",
       "lookText": "You stand on a quiet grassy stream bank.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "stream",
         "bank"
@@ -650,7 +650,7 @@ export const blizzardPass: Area = {
       "name": "The Waterfall",
       "description": "You are in a secluded clearing beside a waterfall which sprays cool water gently over you. Several paths diverge here, leading south, east and west.",
       "lookText": "You are in a secluded clearing beside a waterfall which sprays cool water gently over you.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "the",
         "waterfall"
@@ -693,7 +693,7 @@ export const blizzardPass: Area = {
       "name": "Shady Clearing",
       "description": "You are in a shady clearing surrounded by proud and mighty oaks. The oaks are surrounded by hollies and thick bushes, while creepers and weeds girdle their ancient trunks. The only route from the clearing is a single path winding north, worn into a deep rut by the passing of endless footsteps.",
       "lookText": "You are in a shady clearing surrounded by proud and mighty oaks.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "shady",
         "clearing"
@@ -723,7 +723,7 @@ export const blizzardPass: Area = {
       "name": "Rough Land",
       "description": "You are on a patch of rough land beside an old, overgrown quarry. Thorns and rubble choke the other trails, leaving only the path back west.",
       "lookText": "You are on a patch of rough land beside an old, overgrown quarry.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "rough",
         "land"
@@ -752,7 +752,7 @@ export const blizzardPass: Area = {
       "name": "Grassy Clearing",
       "description": "You are in a grassy clearing beside a crystal clear, spring-fed pool that reflects the swaying trees above. A sandy path leads north alongside the burbling stream.",
       "lookText": "You are in a grassy clearing beside a crystal clear, spring-fed pool that reflects the swaying trees above.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "A mild wind stirs the leaves overhead.",
       "keywords": [
         "grassy",
         "clearing"

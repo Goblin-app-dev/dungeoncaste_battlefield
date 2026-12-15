@@ -106,6 +106,7 @@ export const watchtower: Area = {
       name: 'Watchtower Upper Floor',
       description:
         "The upper floor is a ring of broken windows. Wind moves freely through them. A great bronze bell hangs from the ceiling beam, and a raven's nest is wedged in the corner of a window frame.",
+      lookText: 'A ring of broken windows, the great bronze bell, and a nest in one window frame. The staircase leads back down.',
       ambience: 'The bell rope sways without being touched.',
       keywords: ['upper', 'top', 'tower', 'room', 'floor'],
       objects: ['bell', 'nest', 'raven-feather', 'window'],
@@ -124,6 +125,7 @@ export const watchtower: Area = {
       name: 'Watchtower Cellar',
       description:
         'The cellar smells of wet stone and old wine. Barrels stand along one wall, and a stone well opens in the floor. Water echoes far below.',
+      lookText: 'Wet stone, a row of barrels and a stone well. The trapdoor leads back up.',
       ambience: 'Drip. Drip. Drip.',
       keywords: ['cellar', 'basement', 'under', 'room'],
       objects: ['barrels', 'well', 'strongbox'],
@@ -502,7 +504,7 @@ export const watchtower: Area = {
       description: 'A small iron strongbox, heavier than it looks.',
       keywords: ['strongbox', 'box', 'chest', 'safe', 'iron'],
       actions: ['examine', 'open', 'close', 'pick_lock', 'unlock', 'listen', 'disarm', 'attack'],
-      state: { locked: true, open: false, hp: 10 },
+      state: { locked: true, open: false, hp: 12 },
       contents: ['silver-purse'],
       trap: {
         skill: 'lockpicking',

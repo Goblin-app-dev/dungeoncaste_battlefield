@@ -40,6 +40,7 @@ export const AREA_MAPS: Record<string, IllustratedAreaMap> = {
     alt: 'Hand-drawn illustrated map of Midgaard',
     pins: {
       'temple-square': { x: 50, y: 44 },
+      market: { x: 50, y: 57 },
       temple: { x: 58, y: 28 },
       'temple-altar': { x: 65, y: 16 },
       'portal-room': { x: 36, y: 22 },
