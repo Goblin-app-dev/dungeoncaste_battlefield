@@ -1840,7 +1840,7 @@ const sources: MobSource[] = [
       "traveler"
     ],
     "description": "He looks a bit worn down, and also a bit shifty. Sand has got into every seam of his coat, and he keeps one hand on his pack. He asks where you are going before you can ask him where he has been.",
-    "shortLook": "He looks a bit worn down, and also a bit shifty.",
+    "shortLook": "He looks a bit worn down, and also a bit shifty. Sand has got into every seam of his coat, and he keeps one hand on his pack.",
     "roomText": "A traveler is here.",
     "level": 7,
     "rank": "normal",
@@ -1873,7 +1873,7 @@ const sources: MobSource[] = [
       "armorer"
     ],
     "description": "Max is a broad, patient man with a tape measure round his neck and dents in his thumbs. He buys and sells armour, and he is looking at yours. You can see him working out what it would fetch.",
-    "shortLook": "Max is a broad, patient man with a tape measure round his neck and dents in his thumbs.",
+    "shortLook": "Max is a broad, patient man with a tape measure round his neck and dents in his thumbs. He buys and sells armour, and he is looking at yours.",
     "roomText": "Max, the local armorer is here.",
     "level": 8,
     "rank": "normal",
@@ -1905,7 +1905,7 @@ const sources: MobSource[] = [
       "vendor"
     ],
     "description": "Shiela buys and sells forged iron, and she keeps the best of it behind her. Her forearms are freckled with old burns. She tests an edge on a hair from her own head while she talks to you.",
-    "shortLook": "Shiela buys and sells forged iron, and she keeps the best of it behind her.",
+    "shortLook": "Shiela buys and sells forged iron, and she keeps the best of it behind her. Her forearms are freckled with old burns.",
     "roomText": "Shiela tends the racks of ironware behind the counter.",
     "level": 8,
     "rank": "normal",
@@ -2031,7 +2031,7 @@ const sources: MobSource[] = [
       "yeti"
     ],
     "description": "A huge, furry yeti rears up in front of you, as wide as a doorway and half as tall again. Ice rattles in its coat when it moves. Its eyes are small, dark and not at all stupid.",
-    "shortLook": "A huge, furry yeti rears up in front of you, as wide as a doorway and half as tall again.",
+    "shortLook": "A huge, furry yeti rears up in front of you, as wide as a doorway and half as tall again. Ice rattles in its coat when it moves.",
     "roomText": "A huge, furry yeti rears up threateningly in front of you!",
     "level": 12,
     "rank": "normal",
@@ -2061,7 +2061,7 @@ const sources: MobSource[] = [
       "seamas"
     ],
     "description": "Seamas the Leprechaun eyes you cautiously, an evil grin on his face. His buckled hat has been sat on many times, and his pockets clink. He is standing in deep snow and has left no footprints at all.",
-    "shortLook": "Seamas the Leprechaun eyes you cautiously, an evil grin on his face.",
+    "shortLook": "Seamas the Leprechaun eyes you cautiously, an evil grin on his face. His buckled hat has been sat on many times, and his pockets clink.",
     "roomText": "Seamas the Leprechaun eyes you cautiously, an evil grin upon his face.",
     "level": 9,
     "rank": "mini-boss",
@@ -2095,7 +2095,7 @@ const sources: MobSource[] = [
       "mountainclimber"
     ],
     "description": "He wants to see what is on the other side of the mountain, and he has wanted it for some time. His rope is frayed and his nose is peeling. He does not care to share the path.",
-    "shortLook": "He wants to see what is on the other side of the mountain, and he has wanted it for some time.",
+    "shortLook": "He wants to see what is on the other side of the mountain, and he has wanted it for some time. His rope is frayed and his nose is peeling.",
     "roomText": "A mountain climber is making the same trek that you are.",
     "level": 11,
     "rank": "normal",
@@ -2127,7 +2127,7 @@ const sources: MobSource[] = [
       "imp"
     ],
     "description": "The little bugger steals things and is proud of it. It is red, the size of a cat, and never in quite the place you last looked. It is wearing somebody's ring as a bracelet.",
-    "shortLook": "The little bugger steals things and is proud of it.",
+    "shortLook": "The little bugger steals things and is proud of it. It is red, the size of a cat, and never in quite the place you last looked.",
     "roomText": "A little imp runs along being annoying.",
     "level": 11,
     "rank": "normal",
@@ -2155,7 +2155,7 @@ const sources: MobSource[] = [
       "cyclops"
     ],
     "description": "His one eye is as big as your head, and it has settled on you. He seems to be about to have dinner. There is a pot on the fire behind him, and it is empty.",
-    "shortLook": "His one eye is as big as your head, and it has settled on you.",
+    "shortLook": "His one eye is as big as your head, and it has settled on you. He seems to be about to have dinner.",
     "roomText": "A hungry cyclops snarls at you!",
     "level": 13,
     "rank": "normal",
@@ -2189,7 +2189,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "A scrap of wind, spark and grit has pulled itself together to about the height of your knee. It belongs to the canyon the way a pup belongs to a pack. It has noticed you, and it is brave.",
-    "shortLook": "A scrap of wind, spark and grit has pulled itself together to about the height of your knee.",
+    "shortLook": "A scrap of wind, spark and grit has pulled itself together to about the height of your knee. It belongs to the canyon the way a pup belongs to a pack.",
     "roomText": "A small, rather non-descript elemental.",
     "level": 11,
     "rank": "normal",
@@ -2221,7 +2221,7 @@ const sources: MobSource[] = [
       "guardian"
     ],
     "description": "You cannot tell which kind of elemental it is. Its arms are stone, water runs where its veins should be, and there is fire behind its eyes. It was set here to guard something, and it has not moved for a very long time.",
-    "shortLook": "You cannot tell which kind of elemental it is.",
+    "shortLook": "You cannot tell which kind of elemental it is. Its arms are stone, water runs where its veins should be, and there is fire behind its eyes.",
     "roomText": "The elemental guardian of the canyon.",
     "level": 13,
     "rank": "mini-boss",
@@ -2256,7 +2256,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It stands taller than a house, a slow storm of rock, flame and water in the rough shape of a man. The ground shifts under it when it turns. The small ones keep well out of its way.",
-    "shortLook": "It stands taller than a house, a slow storm of rock, flame and water in the rough shape of a man.",
+    "shortLook": "It stands taller than a house, a slow storm of rock, flame and water in the rough shape of a man. The ground shifts under it when it turns.",
     "roomText": "A large elemental.",
     "level": 12,
     "rank": "normal",
@@ -2290,7 +2290,7 @@ const sources: MobSource[] = [
       "warrior"
     ],
     "description": "The warriors of the Rainbow Cult gave themselves to the elements and were paid for it. Bands of colour crawl over this one's skin like oil on water. The smile you are given is a sorry one.",
-    "shortLook": "The warriors of the Rainbow Cult gave themselves to the elements and were paid for it.",
+    "shortLook": "The warriors of the Rainbow Cult gave themselves to the elements and were paid for it. Bands of colour crawl over this one's skin like oil on water.",
     "roomText": "A warrior of the Rainbow Cult swears his loyalty.",
     "level": 13,
     "rank": "normal",
@@ -2323,7 +2323,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It is about your own size, and it seems to be taking your shape as a pattern. Dust and water turn slowly where its chest should be. It lifts a hand when you lift yours, a moment late.",
-    "shortLook": "It is about your own size, and it seems to be taking your shape as a pattern.",
+    "shortLook": "It is about your own size, and it seems to be taking your shape as a pattern. Dust and water turn slowly where its chest should be.",
     "roomText": "A medium-sized elemental.",
     "level": 12,
     "rank": "normal",
@@ -2359,7 +2359,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It looks a little blue. It hangs at about the height of your face and turns slowly, every point perfect, and it does not drift with the wind. It is humming something sad.",
-    "shortLook": "It looks a little blue.",
+    "shortLook": "It looks a little blue. It hangs at about the height of your face and turns slowly, every point perfect, and it does not drift with the wind.",
     "roomText": "A frozen snowflake water elemental.",
     "level": 11,
     "rank": "normal",
@@ -2390,7 +2390,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It is rather small for an elemental, and lopsided, as if somebody had given up halfway. One side of it keeps going out. It makes up for this with a very bad temper.",
-    "shortLook": "It is rather small for an elemental, and lopsided, as if somebody had given up halfway.",
+    "shortLook": "It is rather small for an elemental, and lopsided, as if somebody had given up halfway. One side of it keeps going out.",
     "roomText": "A tiny elemental form wanders about.",
     "level": 11,
     "rank": "normal",
@@ -2423,7 +2423,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "A single point of light darts about the air and leaves a thin bright line wherever it has been. It is magic with nothing round it. Your hair stands up when it comes near.",
-    "shortLook": "A single point of light darts about the air and leaves a thin bright line wherever it has been.",
+    "shortLook": "A single point of light darts about the air and leaves a thin bright line wherever it has been. It is magic with nothing round it.",
     "roomText": "A sub-atomic particle is too small for you to see.",
     "level": 11,
     "rank": "normal",
@@ -2456,7 +2456,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It is neither water nor air and cannot settle on one. It rolls toward you against the wind, and your clothes are wet before it arrives. There are shapes in it, if you are unwise enough to look.",
-    "shortLook": "It is neither water nor air and cannot settle on one.",
+    "shortLook": "It is neither water nor air and cannot settle on one. It rolls toward you against the wind, and your clothes are wet before it arrives.",
     "roomText": "The air is magically misty here.",
     "level": 12,
     "rank": "normal",
@@ -2486,7 +2486,7 @@ const sources: MobSource[] = [
       "magician"
     ],
     "description": "The magician has come in search of the fabled Stone of Surrender, which is said to render opponents senseless. The search has gone on too long. Robes scorched at the hem and eyes that do not blink suggest you are taken for a rival.",
-    "shortLook": "The magician has come in search of the fabled Stone of Surrender, which is said to render opponents senseless.",
+    "shortLook": "The magician has come in search of the fabled Stone of Surrender, which is said to render opponents senseless. The search has gone on too long.",
     "roomText": "An elemental magician seeks magical stones for a spell.",
     "level": 13,
     "rank": "normal",
@@ -2519,7 +2519,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "The lava beast is fire and earth in one skin, and the skin keeps cracking. It drags itself along on heavy arms and leaves burning handprints. You feel it on your face from ten paces away.",
-    "shortLook": "The lava beast is fire and earth in one skin, and the skin keeps cracking.",
+    "shortLook": "The lava beast is fire and earth in one skin, and the skin keeps cracking. It drags itself along on heavy arms and leaves burning handprints.",
     "roomText": "A lava beast spews from place to place.",
     "level": 12,
     "rank": "normal",
@@ -2583,7 +2583,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "The blob is a cross between lightning and water, and it took the worst of both. It slides along with a steady hiss and leaves a groove in the rock behind it. Small sparks swim about inside it like fish.",
-    "shortLook": "The blob is a cross between lightning and water, and it took the worst of both.",
+    "shortLook": "The blob is a cross between lightning and water, and it took the worst of both. It slides along with a steady hiss and leaves a groove in the rock behind it.",
     "roomText": "A small blob of acid eats away at the stone aimlessly.",
     "level": 12,
     "rank": "normal",
@@ -2617,7 +2617,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It is a small, living pebble. It has no face, and yet it is clearly annoyed. It rocks back on itself, the way a thing does just before it throws itself at your shins.",
-    "shortLook": "It is a small, living pebble.",
+    "shortLook": "It is a small, living pebble. It has no face, and yet it is clearly annoyed.",
     "roomText": "A small rock.",
     "level": 11,
     "rank": "normal",
@@ -2650,7 +2650,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "Water and earth have met here and stood up. It has no neck and no fingers, only a wide slow mouth that keeps filling in. Boots, some of them quite good, stick out of its back.",
-    "shortLook": "Water and earth have met here and stood up.",
+    "shortLook": "Water and earth have met here and stood up. It has no neck and no fingers, only a wide slow mouth that keeps filling in.",
     "roomText": "A mud monster slops around.",
     "level": 12,
     "rank": "normal",
@@ -2680,7 +2680,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It looks like any dust cloud, until it stops and waits for you. Grit circles in it fast enough to take the skin off. It gives a dry little cough, and you could swear it was a laugh.",
-    "shortLook": "It looks like any dust cloud, until it stops and waits for you.",
+    "shortLook": "It looks like any dust cloud, until it stops and waits for you. Grit circles in it fast enough to take the skin off.",
     "roomText": "A dust cloud blowing by makes you sneeze.",
     "level": 12,
     "rank": "normal",
@@ -2713,7 +2713,7 @@ const sources: MobSource[] = [
       "flame"
     ],
     "description": "As you look, you begin to see a face in the fire, and almost a body, as though somebody were trapped there. The flame is blue and makes no sound. The face is trying to tell you something, and the fire will not let it.",
-    "shortLook": "As you look, you begin to see a face in the fire, and almost a body, as though somebody were trapped there.",
+    "shortLook": "As you look, you begin to see a face in the fire, and almost a body, as though somebody were trapped there. The flame is blue and makes no sound.",
     "roomText": "The Blue Flame burns mysteriously here.",
     "level": 14,
     "rank": "mini-boss",
@@ -2744,7 +2744,7 @@ const sources: MobSource[] = [
       "magneto"
     ],
     "description": "Iron filings, nails and broken blades wheel slowly round a thing you cannot quite see. Inside the pull of it hangs the shape of a man. Every buckle you own has begun to lean toward him.",
-    "shortLook": "Iron filings, nails and broken blades wheel slowly round a thing you cannot quite see.",
+    "shortLook": "Iron filings, nails and broken blades wheel slowly round a thing you cannot quite see. Inside the pull of it hangs the shape of a man.",
     "roomText": "The Magneto hums, and every bit of iron on you leans toward it.",
     "level": 13,
     "rank": "mini-boss",
@@ -2776,7 +2776,7 @@ const sources: MobSource[] = [
       "alchemist"
     ],
     "description": "Rare herbs are rumoured to grow only in the canyon, and the alchemist has a satchel full of them and stained fingers to show for it. Little bottles clink at the belt. One is already in hand, with the stopper out.",
-    "shortLook": "Rare herbs are rumoured to grow only in the canyon, and the alchemist has a satchel full of them and stained fingers to show for it.",
+    "shortLook": "Rare herbs are rumoured to grow only in the canyon, and the alchemist has a satchel full of them and stained fingers to show for it. Little bottles clink at the belt.",
     "roomText": "An alchemist wanders by in search of magical herbs.",
     "level": 12,
     "rank": "mini-boss",
@@ -2810,7 +2810,7 @@ const sources: MobSource[] = [
       "elemental"
     ],
     "description": "It trickles along the ground and gets your feet wet. There has been no rain. When you step back it follows, and it is a good deal deeper than it looks.",
-    "shortLook": "It trickles along the ground and gets your feet wet.",
+    "shortLook": "It trickles along the ground and gets your feet wet. There has been no rain.",
     "roomText": "A small puddle of water elemental.",
     "level": 12,
     "rank": "normal",
@@ -2940,7 +2940,7 @@ const sources: MobSource[] = [
       "black cat"
     ],
     "description": "A cat stares at you from the shadows, black all over, with eyes the colour of old coins. It does not blink. It looks at you as if it were deciding what to tell somebody.",
-    "shortLook": "A cat stares at you from the shadows, black all over, with eyes the colour of old coins.",
+    "shortLook": "A cat stares at you from the shadows, black all over, with eyes the colour of old coins. It does not blink.",
     "roomText": "A cat stares at you from the shadows.",
     "level": 15,
     "rank": "normal",
@@ -3133,7 +3133,7 @@ const sources: MobSource[] = [
       "mistling"
     ],
     "description": "It looks like a wisp of mist that has gained substance and size. It has long thin arms and no feet, and it makes no noise at all. The cold reaches you a moment before it does.",
-    "shortLook": "It looks like a wisp of mist that has gained substance and size.",
+    "shortLook": "It looks like a wisp of mist that has gained substance and size. It has long thin arms and no feet, and it makes no noise at all.",
     "roomText": "A mistling emerges from the mist surrounding you.",
     "level": 17,
     "rank": "normal",
