@@ -34,7 +34,8 @@ import { ZoneWarning } from '../components/ZoneWarning';
 import { tooHard, zoneAhead, type Zone } from '../engine/zones';
 import { BugReport } from '../components/BugReport';
 import { TradeForm } from '../components/TradeForm';
-import { ThemePicker } from '../components/ThemePicker';
+import { Coins } from '../components/Coins';
+import { purse } from '../engine/shop';
 import { PersonCard } from '../components/PersonCard';
 import { CharacterPanel, type PanelTab } from '../components/CharacterPanel';
 import { DockablePanel, resetAllDockablePanels } from '../components/DockablePanel';
@@ -1267,7 +1268,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               {online.company.online.length} online
             </button>
           )}
-          <ThemePicker />
+          <span className="app-header__purse" title="Coins on you">
+            <Coins amount={purse(state)} />
+          </span>
           <OptionsMenu soundOn={soundOn} onToggleSound={toggleSound} />
           {online?.company.keeper && (
             <button type="button" onClick={() => setAdmining(true)}>

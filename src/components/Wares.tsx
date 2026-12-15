@@ -105,9 +105,6 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
     <div className="exchange">
       <div className="exchange__head">
         <span className="exchange__tip">Drag items between panes to Buy or Sell, or click an item below.</span>
-        <span className="cr-pill" role="status">
-          Purse: <Coins amount={coins} />
-        </span>
       </div>
 
       {/* Scholar cards (when visiting the Scholar) */}

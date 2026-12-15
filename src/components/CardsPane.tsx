@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { describeCard } from '../engine/cards';
 import { cardOffer, isFlagged } from '../engine/deck';
-import { purse, shopsHere } from '../engine/shop';
+import { shopsHere } from '../engine/shop';
 import { money } from '../models/gear';
 import { lockedCards, royalOf } from '../models/royals';
-import { Coins } from './Coins';
 import { Wares } from './Wares';
 import { DeckTableBody } from './DeckTable';
 import {
@@ -58,9 +57,6 @@ export function CardsPane({ world, state, fighting = false, onCommand }: CardsPa
           </button>
         </div>
         <div className="deck__actions">
-          <span className="muted">
-            <Coins amount={purse(state)} />
-          </span>
           <button type="button" onClick={() => onCommand('royals')}>
             Royal card guide
           </button>

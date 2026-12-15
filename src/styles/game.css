@@ -11991,3 +11991,32 @@ img.relief {
     display: inline;
   }
 }
+
+/* Coins on you, where the theme picker was; the picker lives in Options now. */
+.app-header__purse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-ai);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.app-header__purse .coins {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.options-menu__panel .theme-picker {
+  justify-content: space-between;
+  padding: 0.3rem 0 0.4rem;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  margin-bottom: 0.2rem;
+}
+
+/* The header and its drop-downs stay above loose windows (those start at 46 and climb as they are raised). */
+.app-header {
+  position: relative;
+  z-index: 100;
+}

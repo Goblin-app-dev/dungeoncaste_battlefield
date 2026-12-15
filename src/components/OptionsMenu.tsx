@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { BOARD_OPTION_LABELS, toggleBoardOption, useBoardOptions, type BoardOptions } from '../app/boardOptions';
+import { ThemePicker } from './ThemePicker';
 
-/** Sounds and what the battlefield shows, behind one button in the header. */
+/** The theme, sounds and what the battlefield shows, behind one button in the header. */
 export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onToggleSound: () => void }) {
   const [open, setOpen] = useState(false);
   const show = useBoardOptions();
@@ -30,6 +31,7 @@ export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onTo
       </button>
       {open && (
         <div className="options-menu__panel" role="group" aria-label="Options">
+          <ThemePicker />
           <label>
             <input type="checkbox" checked={soundOn} onChange={onToggleSound} />
             SFX
