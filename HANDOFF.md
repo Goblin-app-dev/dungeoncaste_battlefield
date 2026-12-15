@@ -429,7 +429,7 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 - In a fight the command strip shows draughts as bottles when the panel is under 1020px, so Attack, Consider and Flee fit.
 - The room map opens at 275% on phones and hides place names when the drawing is under 900px wide.
 - The files in the AAA art package are named one off from what they show. Look at a picture before using it.
-- Eight level 44 to 50 items have a stat above the limit of 5 in `tests/economy.test.ts`. The owner has to say which is right.
+- Gear can add 5 to one stat and 10 in all, or 8 and 18 from level 40 (`gearStatMost` in `src/models/gear.ts`; the owner’s ruling).
 - A monster has exactly the stat points of its level (`pointsAt`). `AVERAGE` in `src/engine/foes.ts` was measured again this day; measure it again when starting gear, stats or skills change.
 - Run the group and royal fights alone: they time out beside other work, the art engine above all.
 - A monster's short look is two sentences, and its description is three or more. Run `tests/looks.test.ts` after changing either.

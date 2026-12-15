@@ -55,6 +55,8 @@ After any draught, another can be drunk 10 beats later, counted inside one fight
 a `price` sells for 40% of it. Tansy in the market keeps money and things (`deposit`, `withdraw`, `balance`; 30 different things), and a death does not
 touch them. A guild has the same, shared, with 60 (`guild deposit`, `guild log`, `guild access`).
 
+Everything worn can add 5 points to one stat and 10 in all. From level 40 that is 8 and 18.
+
 ## Difficulty
 
 A check with an everyday skill is the skill's **rating** plus the task's difficulty, plus or minus 5% for each level above or

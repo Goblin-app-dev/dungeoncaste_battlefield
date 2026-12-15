@@ -837,7 +837,7 @@
   "rooms/gothic-baptistery": {
     "style": "v1",
     "seed": 1,
-    "prompt": "99ed094798f75dc4"
+    "prompt": "25ee4ec5deaf004e"
   },
   "rooms/gothic-belfry": {
     "style": "v1",
@@ -847,7 +847,17 @@
   "rooms/gothic-bridge": {
     "style": "v1",
     "seed": 1,
-    "prompt": "83f106c1c189d480"
+    "prompt": "fc81bbba02c7625c"
+  },
+  "rooms/gothic-choir": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "e76dabb606302c06"
+  },
+  "rooms/gothic-cloister": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3da7828e019e28ac"
   },
   "rooms/gothic-crossing": {
     "style": "v1",
@@ -873,6 +883,11 @@
     "style": "v1",
     "seed": 1,
     "prompt": "7074d6bba020d003"
+  },
+  "rooms/gothic-scriptorium": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "468d0f0d8809e6a8"
   },
   "rooms/gothic-yard": {
     "style": "v1",
