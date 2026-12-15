@@ -3128,7 +3128,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'sentinel',
     twins: 1,
-    attributes: { might: 25, precision: 14, agility: 10, endurance: 29, wits: 4, resolve: 15 },
+    attributes: { might: 24, precision: 14, agility: 10, endurance: 27, wits: 4, resolve: 14 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'watchful',
