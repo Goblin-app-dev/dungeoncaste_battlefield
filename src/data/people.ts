@@ -504,6 +504,54 @@ export const people: GameObject[] = [
     responses: { listen: '"The nineteenth. Or the nineteenth again," she says, and writes it down.' },
   }),
   person({
+    id: 'mahn-tor-innkeeper',
+    name: 'Orla of the Broken Horn',
+    shortName: 'orla',
+    shortLook: 'A broad, brown-furred minotaur polishes a tankard the size of a bucket. One of her horns is snapped off short.',
+    description:
+      'A broad, brown-furred minotaur polishes a tankard the size of a bucket. One of her horns is snapped off short. She has named the inn after it, so that people will ask her about it once and then stop. "LIST, BUY, VALUE, SELL. Pay first, then sit by the fire."',
+    keywords: ['orla', 'innkeeper', 'minotaur', 'barkeep'],
+    greeting: '"You are small, and you are not from here. Sit by the fire. Nobody fights in my inn, because I do not allow it and I am the one with the bench."',
+    topics: [
+      {
+        name: 'the keep',
+        keywords: ['keep', 'gate', 'gates', 'gatekeeper', 'key'],
+        says: '"Up the road, east. The Gatekeeper has the key on a chain round his neck, and he has not been relieved in two days, so he is not at his most charming."',
+      },
+      {
+        name: 'mahn-tor',
+        keywords: ['mahn-tor', 'mahn', 'tor', 'master', 'lord', 'king'],
+        says: '"He brought us over the sea and up the mountain, and he has hardly come out of his rooms since. They say there is a way in behind that silly throne."',
+      },
+      {
+        name: 'the masters',
+        keywords: ['masters', 'doors', 'gorak', 'darkoth', 'tyrgoth', 'amyrok', 'sumaron', 'nasturn', 'belrak', 'dorgar', 'ring-keeper'],
+        says: '"Eight masters behind eight painted doors, past the guard post. The Ring-Keeper has all the keys. Three of the eight are decent people and will leave you alone if you leave them alone."',
+      },
+    ],
+    shop: { goods: ['strong-draught', 'deep-draught', 'last-draught', 'strong-clear-draught', 'deep-clear-draught', 'last-clear-draught', 'strong-twin-draught', 'deep-twin-draught', 'last-twin-draught'] },
+    responses: { listen: 'She is humming something slow, with a lot of verses about the sea.' },
+  }),
+  person({
+    id: 'mahn-tor-outfitter',
+    name: 'Hask the Outfitter',
+    shortName: 'hask',
+    shortLook: 'A grey-muzzled minotaur in a leather apron sits behind the desk, sharpening a hook. He looks at your sword the way a baker looks at shop bread.',
+    description:
+      'A grey-muzzled minotaur in a leather apron sits behind the desk, sharpening a hook. He looks at your sword the way a baker looks at shop bread. The small sizes are kept at the front, for dwarves, children and people like you. "LIST, BUY, VALUE, SELL."',
+    keywords: ['hask', 'outfitter', 'shopkeeper', 'smith', 'minotaur'],
+    greeting: '"Small sizes at the front. Do not lean on the big ones. If one falls on you I have to fill in a form."',
+    topics: [
+      {
+        name: 'the steel',
+        keywords: ['steel', 'armour', 'armor', 'blue', 'red', 'crimson'],
+        says: '"Plain steel for the city, blue for the hall, red for the throne, crimson for where you should not be. If you see crimson, you have gone too far, or very nearly far enough."',
+      },
+    ],
+    shop: { slots: ['weapon', 'shield', 'head', 'body', 'arms', 'legs', 'hands', 'feet'] },
+    responses: { listen: 'The whetstone goes round, and he is counting under his breath.' },
+  }),
+  person({
     id: 'straw-scribe',
     name: 'Nub',
     shortName: 'nub',

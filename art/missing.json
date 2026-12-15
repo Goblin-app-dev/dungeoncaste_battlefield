@@ -903,7 +903,7 @@
     "seed": 1,
     "kind": "room",
     "folder": "rooms",
-    "scene": "You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks. Far out along the surf-beaten coast, a weathered altar is barely visible through the spray."
+    "scene": "You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks."
   },
   "rooms/mahn-tor-2332": {
     "seed": 1,
@@ -922,6 +922,426 @@
     "kind": "room",
     "folder": "rooms",
     "scene": "Dense mist lying ankle deep over wet moss, small child-size footprints crossing it."
+  },
+  "rooms/mahn-tor-2320": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You stand on broken shingle at the foot of the hills."
+  },
+  "rooms/mahn-tor-2322": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The hills come down to meet the sea here in a slope of wet grey boulders."
+  },
+  "rooms/mahn-tor-2323": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You walk along the waterline, and the size of the ocean makes you feel about as tall as a pebble."
+  },
+  "rooms/mahn-tor-2324": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A low stone altar stands on the shore with its feet in the sea. Above it hangs a portal of swirling blue light, just wide enough to walk into, and cold air pours out of it from the south. Small letters are cut into the rock at its base."
+  },
+  "rooms/mahn-tor-2325": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The tide has come up over the rocks here and left them slick with weed. You slip and slide with every step."
+  },
+  "rooms/mahn-tor-2326": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You hang weightless in blue light, tumbling head over heels until you find which way is up. Two windows float in the blue."
+  },
+  "rooms/mahn-tor-2334": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You peer into the mist and see nothing but more of it. It slides around you and leaves your coat wet, and it swallows every sound you make."
+  },
+  "rooms/mahn-tor-2336": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You have walked for what feels like an hour when the shapes of trees and hills come up out of the grey to the east. The mist is thin on that side and thick on every other."
+  },
+  "rooms/mahn-tor-2338": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The mist turns you round until you would not swear to your own name. A line of footprints crosses the mud in front of you. They are yours."
+  },
+  "rooms/mahn-tor-2339": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A path of packed earth rises out of the swamp and goes north under the trees. There is light here, and air, and a sky you can see."
+  },
+  "rooms/mahn-tor-2340": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The path runs north through thick forest, with high bushes crowding both sides. A thin line of smoke rises over the trees ahead, above what looks like a wooden gate."
+  },
+  "rooms/mahn-tor-2341": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Two huge, crude gates of split logs stand open in front of you. Through them you can see huts, and very large people walking about between the huts. They are ogres."
+  },
+  "rooms/mahn-tor-2342": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The huts here are whole tree trunks leaned together and roofed with turf. The ogres cut this village out of the heart of the forest and hunt the swamp beside it, and the bones are stacked neatly by size."
+  },
+  "rooms/mahn-tor-2343": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You stand just inside the village, among huts and cooking fires."
+  },
+  "rooms/mahn-tor-2344": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Small huts of wood and thatch lean over the path. Grunts and snarls come out of them, and a smell that makes your eyes water."
+  },
+  "rooms/mahn-tor-2345": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The ogres meet in this wide clearing. A mound rises in the middle with a rough throne on top, and the ground in front of it has been worn bare by people kneeling."
+  },
+  "rooms/mahn-tor-2346": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You stand at the edge of a fire pit big enough to roast a horse, and the embers make you sweat. The spits above it are empty, and they are about your length."
+  },
+  "rooms/mahn-tor-2347": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The smell hits you like a plank. Everything the village did not finish has been thrown here: bones, rotten food, and a number of boots with the owners still partly in them."
+  },
+  "rooms/mahn-tor-2348": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Animal pelts and other trophies cover the walls of this entry hall, and a few of the trophies wore armour. A padlocked chest sits on each side of the door."
+  },
+  "rooms/mahn-tor-2349": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A huge throne trimmed with skulls sits against the west wall, facing a bloodstained altar on the east. Torch smoke crawls along the ceiling."
+  },
+  "rooms/mahn-tor-2350": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A hill of furs fills the far corner, and padlocked chests fill most of the rest. The walls are hung with the swords and shields of people who came here before you. For an ogre it is almost elegant."
+  },
+  "rooms/mahn-tor-2353": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You are in a small temple built entirely of ice, its walls frosted as white as milk."
+  },
+  "rooms/mahn-tor-2351": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Snow and wind come at you from every side at once, and your breath freezes on your collar."
+  },
+  "rooms/mahn-tor-2352": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Something has ploughed a trench through the snow here, wider than a cart and perfectly round. The edges have already begun to freeze."
+  },
+  "rooms/mahn-tor-2354": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A ring of hides and ribs marks an old camp, with the snow drifted over everything but the tent poles. Someone still keeps the fire pit clear."
+  },
+  "rooms/mahn-tor-2355": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The snow blows flat across the ground here, and you cannot see your own feet. The waste goes on in every direction."
+  },
+  "rooms/mahn-tor-2356": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Blue ice shows through the snow, smooth as glass, and there is a shadow a long way down inside it. The shadow is not always in the same place."
+  },
+  "rooms/mahn-tor-2357": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Tall drifts have frozen into waves, and tufts of white hair are caught on their edges. The wind has cut the hollows into something like caves."
+  },
+  "rooms/mahn-tor-2358": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The wind eases for a moment, and you see a dark line to the south that might be a cliff. Then the snow closes over it again."
+  },
+  "rooms/mahn-tor-2359": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A line of cairns crosses the snow, each one topped with a horned skull."
+  },
+  "rooms/mahn-tor-2360": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The snow falls lightly here, in the shelter of a steep black cliff."
+  },
+  "rooms/mahn-tor-2361": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You cling to the side of the cliff and make the mistake of looking down. The pegs climb on above you into cloud."
+  },
+  "rooms/mahn-tor-2362": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You stand at the top of the cliff before a pair of enormous gates cut almost entirely out of ice. Through them you can make out the lights of a city, and a keep standing over it."
+  },
+  "rooms/mahn-tor-2364": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You stand just inside a city cut from the rock of the mountain. Sheet ice covers everything but the most trodden paths, and the doorways are all nine feet high."
+  },
+  "rooms/mahn-tor-2363": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Shops and homes stand shoulder to shoulder under the snow, with their doors shut and their windows lit. A curtain moves as you go by."
+  },
+  "rooms/mahn-tor-2365": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The cobbles here are glazed with ice, and the locals have scattered ash where they mean to walk. Window light throws long horned shadows over the street."
+  },
+  "rooms/mahn-tor-2366": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Warm light and the noise of a crowd spill out of a tavern to the south. The sign over its door shows a horn, broken off short."
+  },
+  "rooms/mahn-tor-2367": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A great fountain stands in the middle of the main square, frozen in the act, with its water hanging in arcs of clear ice."
+  },
+  "rooms/mahn-tor-2368": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Snow drifts against the house fronts, and the wind comes down the street as if it lived here."
+  },
+  "rooms/mahn-tor-2369": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You come into the warm. Fireplaces roar at both ends of a long room full of small tables, and at the tables sit minotaurs of every size. They stop talking, look you over, and start again."
+  },
+  "rooms/mahn-tor-2370": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Racks of arms and harness fill this shop, most of it made for people a good deal wider than you. The smaller racks are at the front and are dusted more often. A big desk stands at the back between two fires."
+  },
+  "rooms/mahn-tor-2371": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "This was a shop once. Old shelves line the walls with nothing on them, and snow has blown in across the stone floor."
+  },
+  "rooms/mahn-tor-2375": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The road climbs steeply east, cut into steps for hooves. A huge keep stands at the top of it, half building and half mountain."
+  },
+  "rooms/mahn-tor-2377": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "You stand before a keep carved into the side of the mountain."
+  },
+  "rooms/mahn-tor-2376": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A huge fire keeps this guard house warm, and thick rugs and curtains keep the draught out. A card game has been left on the table halfway through a hand. Somebody was winning."
+  },
+  "rooms/mahn-tor-2378": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Deep rugs cover the floor of this warm little guard house, and the beds along the wall look better than yours at home. Outside, the wind roars at the shutters."
+  },
+  "rooms/mahn-tor-2379": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Stone pillars rise from the floor to a vaulted ceiling so high that the torchlight gives up on the way. The work looks dwarven, and older than the people who live here."
+  },
+  "rooms/mahn-tor-2380": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Tapestries cover the walls of this long hall, and statues stand in rows between them. No two are by the same hand, and several were clearly taken from somewhere else."
+  },
+  "rooms/mahn-tor-2381": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The main hall of the keep is a lake of polished marble, shining in the light of the torches."
+  },
+  "rooms/mahn-tor-2382": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Pillars as thick as houses hold up the roof of the great hall. Your footsteps come back to you from a long way off."
+  },
+  "rooms/mahn-tor-2383": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The throne of Mahn-Tor fills the whole east wall, gold from the floor to the rafters. Nobody could sit in it and reach the armrests. It is there to be looked at, which is a good way to stop people looking at anything else."
+  },
+  "rooms/mahn-tor-2384": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Torches as long as spears burn along the walls, and the marble throws their light back up at you."
+  },
+  "rooms/mahn-tor-2385": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A short, torchlit passage runs from the back of a golden panel in the west to a heavy stone door in the east. The floor is worn in two lines, where guards have stood for a very long time."
+  },
+  "rooms/mahn-tor-2386": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Your boots sink into a deep rug. Candles burn overhead, and a huge fire warms the room."
+  },
+  "rooms/mahn-tor-2393": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Heaped furs and low couches fill this dim, warm room, where the lord of the keep receives the few people he likes. Music plays quietly from somewhere you cannot find."
+  },
+  "rooms/mahn-tor-2395": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The furniture here is stone, carved and gilded, with cushions on it. Furs and tapestries soften the walls, and every candle is the same height as the next."
+  },
+  "rooms/mahn-tor-2396": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A bed the size of a barge fills the middle of this room, under a hill of furs. Candles stand on everything, and a great fire burns in the hearth. An axe rack is bolted to the wall, and it is empty."
+  },
+  "rooms/mahn-tor-2387": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The hall narrows here into a guard post with a stone counter and slits for crossbows. It would be easy to hold, so something behind it must be worth holding."
+  },
+  "rooms/mahn-tor-2388": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A quiet, torchlit hall has been cut out of solid stone."
+  },
+  "rooms/mahn-tor-2389": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The hall goes on, quiet and torchlit."
+  },
+  "rooms/mahn-tor-2392": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The walls of the hall are wet here, and the torches spit."
+  },
+  "rooms/mahn-tor-2397": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "The hall comes to an end at a blank stone wall."
+  },
+  "rooms/mahn-tor-2372": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Weapons of every kind hang on these walls, between the cuts and dents they have made in them. Old targets and the stuffing of practice dummies litter the floor."
+  },
+  "rooms/mahn-tor-2373": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "This room reeks of blood. Signs you would rather not read have been painted on the floor around a small altar, and the altar is wet."
+  },
+  "rooms/mahn-tor-2374": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Everything here is white: the furniture, the hangings, and the rows of small idols to every god who ever did anybody any good. It is very peaceful."
+  },
+  "rooms/mahn-tor-2399": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Somebody has brought a forest indoors. The furniture is green, the rugs are moss, and the air smells of pine. Arrow marks score the far wall in a very tight group."
+  },
+  "rooms/mahn-tor-2390": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "A small altar stands here among the relics of a dozen religions, all labelled in a neat hand. This is the room of someone who believes in doing the reading."
+  },
+  "rooms/mahn-tor-2391": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Shelves of jars climb the walls, and a pentagram takes up the whole of the floor. The air is thick with smoke and incense. One jar is knocking on its own lid."
+  },
+  "rooms/mahn-tor-2394": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Trees and flowers grow here in great stone pots, in a room with no window, on the coldest mountain in the world. They are all in bloom."
+  },
+  "rooms/mahn-tor-2398": {
+    "seed": 1,
+    "kind": "room",
+    "folder": "rooms",
+    "scene": "Odds and ends are heaped to the ceiling: spoons, saddles, one oar, a great many purses. It looks as though nothing that came into this room has ever left it."
   },
   "mobs/mahn-tor-2300": {
     "seed": 1,
@@ -959,11 +1379,173 @@
     "folder": "mobs",
     "scene": "A thin wisp of mist that has grown a childlike face and small grasping hands."
   },
+  "mobs/mahn-tor-2306": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "The mist pulls itself together into the shape of a great warrior, with nothing inside the helmet. Cold comes off him in waves. He seems to remember how to fight, and nothing else."
+  },
+  "mobs/mahn-tor-2307": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "An overworked ogre in rags shuffles past with its head down and a sack on its back. It sees you and cringes. Even a frightened ogre is nine feet tall, so it would be best not to corner it."
+  },
+  "mobs/mahn-tor-2308": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A very large ogre stands here in thick fur armour, growling at nothing in particular. Then it finds you, and growls at that. Its spear was a young tree last week."
+  },
+  "mobs/mahn-tor-2309": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "An ogre stands at its post with a war club over one shoulder and both feet planted. It looks ready to die before it moves. It has been told to stand here, and it is not going to be talked out of it."
+  },
+  "mobs/mahn-tor-2310": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "The shaman is wrapped in furs and hung with charms, teeth and the holy symbols of gods who did not help. He chants and waves his arms. He sees you, snarls, and starts to chant your part."
+  },
+  "mobs/mahn-tor-2311": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "This is the biggest ogre you have ever seen, and he is sitting down. He gets up, and goes on getting up for some time. His gauntlets are better made than anything else in the village, and were plainly made for somebody else."
+  },
+  "mobs/mahn-tor-2312": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A barbarian in heavy furs leans into the wind as if it were a wall put there to lean on. Ice has set in the beard. The cold does not seem to have been mentioned to this one."
+  },
+  "mobs/mahn-tor-2313": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A huge white ape crouches in the snow, with curved talons on the ends of its long arms. You notice the mouth first, because the rest is the colour of everything else. It has been downwind of you for a while."
+  },
+  "mobs/mahn-tor-2314": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A worm fifty feet long heaves up out of the snow, pale blue and ringed like a tree. Its mouth takes up the whole of one end. Ice and sleet spray out of it as it comes straight at you."
+  },
+  "mobs/mahn-tor-2315": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A ragged, cold minotaur hurries along with its collar up and its ears flat. It is looking for somewhere warm. It would much rather not be bothered, and it has a curved sword in case it is."
+  },
+  "mobs/mahn-tor-2316": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A minotaur in heavy furs stands watch with a battle axe, and steel shows where the furs part. Its breath comes out in two long plumes. Strangers are not allowed in the city, and you are a stranger."
+  },
+  "mobs/mahn-tor-2317": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A huge minotaur with black fur and red eyes rests both hands on a halberd. Its armour has been hit a great many times and has not minded. It is looking for intruders, and has now finished looking."
+  },
+  "mobs/mahn-tor-2318": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A minotaur stands to attention in front of the keep with snow piled on both horns. It looks thoroughly miserable. It has not been relieved since yesterday, and a single iron key hangs on a chain around its neck."
+  },
+  "mobs/mahn-tor-2319": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "This guard is dressed in blue steel from horn to hoof, and the visor is down. It moves very little and wastes none of it. Both hands are already on the sword."
+  },
+  "mobs/mahn-tor-2320": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A huge guard in red steel swings a glaive off its shoulder as you come in. The blade is as long as your arm. Behind the visor something snorts, and it does not sound like a question."
+  },
+  "mobs/mahn-tor-2321": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "Crimson plate, crimson helm, and a morningstar the size of a bucket. The elite guard stand where nobody is supposed to come. You are the first person this one has seen in a long time, and it has kept in practice."
+  },
+  "mobs/mahn-tor-2323": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A minotaur in a pressed black coat stands perfectly straight beside the fire. His horns have been polished. He regards your boots, and then the rug, and then your boots."
+  },
+  "mobs/mahn-tor-2324": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A huge minotaur fills the guard post, with a ring of coloured keys at his belt and spiked brass on his knuckles. The keys are red, black, white, brown, yellow, maroon, green and grey. He counts them every time he moves, and he is not going to lose one to you."
+  },
+  "mobs/mahn-tor-2325": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "Gorak is the master warrior of Mahn-Tor, and his armour creaks when he breathes in. Every weapon on the wall has his grip worn into it. He is delighted to see you, because he has run out of practice dummies."
+  },
+  "mobs/mahn-tor-2326": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A black cloak, black steel, and a short black blade that makes the candles lean away from it. Darkoth is grinning. He took an oath once, word for word the same as Tyrgoth across the hall, and then crossed out the parts he did not like."
+  },
+  "mobs/mahn-tor-2327": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A white-furred minotaur in gilded plate kneels in front of the idols, with a great mace laid beside him. You feel perfectly safe here. That will last exactly as long as you keep your weapon where it is."
+  },
+  "mobs/mahn-tor-2328": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "Amyrok is small for a minotaur, with loose robes and wire spectacles on the end of a long nose. The air around him hums. He has been waiting all week for something to try this on."
+  },
+  "mobs/mahn-tor-2329": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "A minotaur in glowing white robes looks up from his book and marks the place with one finger. He is goodness itself. He will heal you afterwards if there is enough left, and he says so quite sincerely."
+  },
+  "mobs/mahn-tor-2330": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "Nasturn is dressed in leather and leaves, and wears no metal of any kind. He is watering something with teeth. He looks at you and smiles, and so do several of the plants."
+  },
+  "mobs/mahn-tor-2331": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "Belrak is lean for a minotaur, in green and brown, with a crossbow as wide as a door. He wears a slight smirk. He heard you at the guard post, and he has been aiming at the door ever since."
+  },
+  "mobs/mahn-tor-2332": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "Something tall and thin, dressed all in black, is standing very still behind the saddles. Minotaurs are not made for hiding, and this one has practised. One of the purses on the heap behind him looks a lot like yours."
+  },
+  "mobs/mahn-tor-2333": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "mobs",
+    "scene": "Mahn-Tor stands up from the edge of the bed, and his horns brush the ceiling. He holds the largest axe you have ever seen, in one hand. He led his people across a sea, a wasteland and a mountain to be left alone here, and you have walked in on him in his bedroom."
+  },
   "mobs/mahn-tor-dusk-stalker": {
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. Its breath leaves no cloud in the cold. It has been following you since the trailhead."
+    "scene": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead. The birds stopped singing some time ago."
   },
   "mobs/mahn-tor-bog-lurker": {
     "seed": 1,
@@ -975,7 +1557,7 @@
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Her claws are crusted with sea-salt. Its talons are crusted with sea-salt and older things."
+    "scene": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things. There are boots in the nest behind her, and none of them match."
   },
   "mobs/mahn-tor-hill-ogre": {
     "seed": 1,
@@ -989,17 +1571,23 @@
     "folder": "mobs",
     "scene": "The mist gathers into a tall, veiled woman with a mistling at her skirts. The giggling you heard was her children. Every path in the mist leads back to her."
   },
-  "mobs/mahn-tor-drowned-lord": {
+  "people/mahn-tor-innkeeper": {
     "seed": 1,
     "kind": "mob",
-    "folder": "mobs",
-    "scene": "A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him. He fought the battle at the crossing and lost it, and the sea took him rather than let him rest. He has been waiting for someone to finish it."
+    "folder": "people",
+    "scene": "A broad, brown-furred minotaur polishes a tankard the size of a bucket. One of her horns is snapped off short. She has named the inn after it, so that people will ask her about it once and then stop. Pay first, then sit by the fire.\""
+  },
+  "people/mahn-tor-outfitter": {
+    "seed": 1,
+    "kind": "mob",
+    "folder": "people",
+    "scene": "A grey-muzzled minotaur in a leather apron sits behind the desk, sharpening a hook. He looks at your sword the way a baker looks at shop bread. The small sizes are kept at the front, for dwarves, children and people like you."
   },
   "rooms/sorcerer-tower-base": {
     "seed": 1,
     "kind": "room",
     "folder": "rooms",
-    "scene": "Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the faint clink of dwarven ironwork drifts from the mountain gate."
+    "scene": "Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the pale cloud plateau of Redferne’s manor drifts beside the spire."
   },
   "rooms/sorcerer-tower-black": {
     "seed": 1,
@@ -1083,7 +1671,7 @@
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. He has not slept since the storerooms emptied. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted."
+    "scene": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted."
   },
   "mobs/sorcerer-tower-cat": {
     "seed": 1,
@@ -1101,13 +1689,13 @@
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. The air around it smells of hot wax and old prayers. Wax runs uphill wherever it has been."
+    "scene": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been. It is looking for something to light."
   },
   "mobs/sorcerer-phial-imp": {
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It giggles whenever one of them fizzes. It throws them at you one at a time, and catches the ones you dodge."
+    "scene": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge. The floor around it is stained eleven colours."
   },
   "mobs/sorcerer-misfire": {
     "seed": 1,
@@ -1119,13 +1707,13 @@
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. It turns its blank face slowly to follow you. The hair on your arms rises before it moves."
+    "scene": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves. There are scorch marks at the height of your chest."
   },
   "rooms/redfernes-residence-7900": {
     "seed": 1,
     "kind": "room",
     "folder": "rooms",
-    "scene": "A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path."
+    "scene": "A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path. Directly north stands the wrought-iron gate of Redferne’s manor, and to the east a narrow stair of black glass climbs from the cloud to a tall obsidian spire."
   },
   "rooms/redfernes-residence-7901": {
     "seed": 1,
@@ -1233,7 +1821,7 @@
     "seed": 1,
     "kind": "mob",
     "folder": "mobs",
-    "scene": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It rattles when it breathes. It counts under its breath, and it does not like your number."
+    "scene": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number. A gold cup on its shoulder turns to watch you go by."
   },
   "mobs/redferne-pen-thing": {
     "seed": 1,

@@ -2878,8 +2878,8 @@ const sources: MobSource[] = [
     "keywords": [
       "wraith"
     ],
-    "description": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. Frost spreads over the stones wherever it passes. It is the sorcerer's pet, kept for when he needs one, and it has been waiting a long time.",
-    "shortLook": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. Frost spreads over the stones wherever it passes.",
+    "description": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. It is the sorcerer's pet, kept for when he needs one, and it has been waiting a long time. It has not been told that he may never need it again.",
+    "shortLook": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. It is the sorcerer's pet, kept for when he needs one, and it has been waiting a long time.",
     "roomText": "The shadowy form of a wraith swirls around you.",
     "level": 17,
     "rank": "mini-boss",
@@ -2907,8 +2907,8 @@ const sources: MobSource[] = [
     "keywords": [
       "shazareth"
     ],
-    "description": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. He has not slept since the storerooms emptied. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.",
-    "shortLook": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. He has not slept since the storerooms emptied.",
+    "description": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.",
+    "shortLook": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it.",
     "roomText": "Shazareth the Sorcerer stands here.",
     "level": 18,
     "rank": "boss",
@@ -3153,6 +3153,893 @@ const sources: MobSource[] = [
     "alertness": "ordinary",
     "deathText": "The Mistling collapses and moves no more.",
     "loot": []
+  },
+  {
+    "id": "mahn-tor-2306",
+    "name": "The Swamp Wraith",
+    "shortName": "swamp wraith",
+    "keywords": [
+      "swamp wraith",
+      "wraith",
+      "warrior"
+    ],
+    "shortLook": "The mist pulls itself together into the shape of a great warrior, with nothing inside the helmet. Cold comes off him in waves.",
+    "description": "The mist pulls itself together into the shape of a great warrior, with nothing inside the helmet. Cold comes off him in waves. He seems to remember how to fight, and nothing else.",
+    "roomText": "The mist gathers into the shape of a warrior.",
+    "level": 20,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 7,
+      "precision": 13,
+      "agility": 13,
+      "endurance": 13,
+      "wits": 22,
+      "resolve": 19
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The warrior comes apart into ordinary mist."
+  },
+  {
+    "id": "mahn-tor-2307",
+    "twins": 2,
+    "name": "An Ogre Villager",
+    "shortName": "ogre villager",
+    "keywords": [
+      "ogre villager",
+      "ogre",
+      "villager"
+    ],
+    "shortLook": "An overworked ogre in rags shuffles past with its head down and a sack on its back. It sees you and cringes.",
+    "description": "An overworked ogre in rags shuffles past with its head down and a sack on its back. It sees you and cringes. Even a frightened ogre is nine feet tall, so it would be best not to corner it.",
+    "roomText": "An ogre villager is here, going about its chores.",
+    "level": 20,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 27,
+      "precision": 13,
+      "agility": 6,
+      "endurance": 24,
+      "wits": 5,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The ogre sits down heavily and does not get up."
+  },
+  {
+    "id": "mahn-tor-2308",
+    "twins": 2,
+    "name": "An Ogre Warrior",
+    "shortName": "ogre warrior",
+    "keywords": [
+      "ogre warrior",
+      "ogre",
+      "warrior"
+    ],
+    "shortLook": "A very large ogre stands here in thick fur armour, growling at nothing in particular. Then it finds you, and growls at that.",
+    "description": "A very large ogre stands here in thick fur armour, growling at nothing in particular. Then it finds you, and growls at that. Its spear was a young tree last week.",
+    "roomText": "An ogre warrior stands here, growling.",
+    "level": 21,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 28,
+      "precision": 13,
+      "agility": 7,
+      "endurance": 25,
+      "wits": 5,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The warrior topples like the tree it was carrying."
+  },
+  {
+    "id": "mahn-tor-2309",
+    "twins": 1,
+    "name": "An Ogre Guard",
+    "shortName": "ogre guard",
+    "keywords": [
+      "ogre guard",
+      "ogre",
+      "guard"
+    ],
+    "shortLook": "An ogre stands at its post with a war club over one shoulder and both feet planted. It looks ready to die before it moves.",
+    "description": "An ogre stands at its post with a war club over one shoulder and both feet planted. It looks ready to die before it moves. It has been told to stand here, and it is not going to be talked out of it.",
+    "roomText": "An ogre guard is here, standing faithfully at its post.",
+    "level": 21,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 17,
+      "precision": 13,
+      "agility": 7,
+      "endurance": 28,
+      "wits": 7,
+      "resolve": 18
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The guard falls across its post, still more or less guarding it."
+  },
+  {
+    "id": "mahn-tor-2310",
+    "name": "The Ogre Shaman",
+    "shortName": "ogre shaman",
+    "keywords": [
+      "ogre shaman",
+      "ogre",
+      "shaman"
+    ],
+    "shortLook": "The shaman is wrapped in furs and hung with charms, teeth and the holy symbols of gods who did not help. He chants and waves his arms.",
+    "description": "The shaman is wrapped in furs and hung with charms, teeth and the holy symbols of gods who did not help. He chants and waves his arms. He sees you, snarls, and starts to chant your part.",
+    "roomText": "The ogre shaman is here, chanting and waving his arms.",
+    "level": 22,
+    "rank": "normal",
+    "type": "hexer",
+    "attributes": {
+      "might": 6,
+      "precision": 14,
+      "agility": 9,
+      "endurance": 13,
+      "wits": 29,
+      "resolve": 22
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The shaman stops in the middle of a word, and every charm on him rattles at once.",
+    "loot": [
+      "strong-draught"
+    ]
+  },
+  {
+    "id": "mahn-tor-2311",
+    "name": "The Ogre Chieftain",
+    "shortName": "chieftain",
+    "keywords": [
+      "chieftain",
+      "chief",
+      "ogre chieftain",
+      "ogre"
+    ],
+    "shortLook": "This is the biggest ogre you have ever seen, and he is sitting down. He gets up, and goes on getting up for some time.",
+    "description": "This is the biggest ogre you have ever seen, and he is sitting down. He gets up, and goes on getting up for some time. His gauntlets are better made than anything else in the village, and were plainly made for somebody else.",
+    "roomText": "The ogre chieftain is here, looking over what is his.",
+    "level": 23,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 29,
+      "precision": 14,
+      "agility": 8,
+      "endurance": 27,
+      "wits": 5,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The chieftain goes down, and the whole lodge jumps.",
+    "loot": [
+      "mahn-tor-2390"
+    ]
+  },
+  {
+    "id": "mahn-tor-2312",
+    "twins": 2,
+    "name": "A Plains Barbarian",
+    "shortName": "barbarian",
+    "keywords": [
+      "barbarian",
+      "plains barbarian"
+    ],
+    "shortLook": "A barbarian in heavy furs leans into the wind as if it were a wall put there to lean on. Ice has set in the beard.",
+    "description": "A barbarian in heavy furs leans into the wind as if it were a wall put there to lean on. Ice has set in the beard. The cold does not seem to have been mentioned to this one.",
+    "roomText": "A plains barbarian is here, clad in heavy furs.",
+    "level": 22,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 28,
+      "precision": 14,
+      "agility": 7,
+      "endurance": 26,
+      "wits": 5,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The barbarian drops into the snow, which begins at once to cover the body.",
+    "loot": [
+      "mahn-tor-2392"
+    ]
+  },
+  {
+    "id": "mahn-tor-2313",
+    "twins": 2,
+    "name": "A White Yeti",
+    "shortName": "white yeti",
+    "keywords": [
+      "white yeti",
+      "yeti"
+    ],
+    "shortLook": "A huge white ape crouches in the snow, with curved talons on the ends of its long arms. You notice the mouth first, because the rest is the colour of everything else.",
+    "description": "A huge white ape crouches in the snow, with curved talons on the ends of its long arms. You notice the mouth first, because the rest is the colour of everything else. It has been downwind of you for a while.",
+    "roomText": "A white yeti crouches here, snarling.",
+    "level": 23,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 25,
+      "precision": 14,
+      "agility": 24,
+      "endurance": 21,
+      "wits": 3,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The yeti rolls over, and from three steps away it is a snowdrift again.",
+    "loot": [
+      "mahn-tor-2361"
+    ]
+  },
+  {
+    "id": "mahn-tor-2314",
+    "twins": 1,
+    "name": "An Ice Worm",
+    "shortName": "ice worm",
+    "keywords": [
+      "ice worm",
+      "worm",
+      "iceworm"
+    ],
+    "shortLook": "A worm fifty feet long heaves up out of the snow, pale blue and ringed like a tree. Its mouth takes up the whole of one end.",
+    "description": "A worm fifty feet long heaves up out of the snow, pale blue and ringed like a tree. Its mouth takes up the whole of one end. Ice and sleet spray out of it as it comes straight at you.",
+    "roomText": "An ice worm burrows through the snow here.",
+    "level": 24,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 26,
+      "precision": 14,
+      "agility": 24,
+      "endurance": 22,
+      "wits": 4,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The worm thrashes once and freezes in the shape of its last thought."
+  },
+  {
+    "id": "mahn-tor-2315",
+    "twins": 2,
+    "name": "A Minotaur Citizen",
+    "shortName": "minotaur citizen",
+    "keywords": [
+      "minotaur citizen",
+      "citizen",
+      "minotaur"
+    ],
+    "shortLook": "A ragged, cold minotaur hurries along with its collar up and its ears flat. It is looking for somewhere warm.",
+    "description": "A ragged, cold minotaur hurries along with its collar up and its ears flat. It is looking for somewhere warm. It would much rather not be bothered, and it has a curved sword in case it is.",
+    "roomText": "A minotaur citizen hurries through the icy streets.",
+    "level": 24,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 30,
+      "precision": 14,
+      "agility": 8,
+      "endurance": 28,
+      "wits": 6,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The minotaur falls, and somewhere above you a shutter closes.",
+    "loot": [
+      "mahn-tor-2362"
+    ]
+  },
+  {
+    "id": "mahn-tor-2316",
+    "twins": 2,
+    "name": "A Minotaur Guard",
+    "shortName": "minotaur guard",
+    "keywords": [
+      "minotaur guard",
+      "guard",
+      "minotaur"
+    ],
+    "shortLook": "A minotaur in heavy furs stands watch with a battle axe, and steel shows where the furs part. Its breath comes out in two long plumes.",
+    "description": "A minotaur in heavy furs stands watch with a battle axe, and steel shows where the furs part. Its breath comes out in two long plumes. Strangers are not allowed in the city, and you are a stranger.",
+    "roomText": "A minotaur guard catches you trespassing.",
+    "level": 25,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 8,
+      "endurance": 32,
+      "wits": 8,
+      "resolve": 20
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The guard goes down on one knee, and then the rest of the way."
+  },
+  {
+    "id": "mahn-tor-2317",
+    "twins": 2,
+    "name": "A Minotaur Warrior",
+    "shortName": "minotaur warrior",
+    "keywords": [
+      "minotaur warrior",
+      "warrior",
+      "minotaur"
+    ],
+    "shortLook": "A huge minotaur with black fur and red eyes rests both hands on a halberd. Its armour has been hit a great many times and has not minded.",
+    "description": "A huge minotaur with black fur and red eyes rests both hands on a halberd. Its armour has been hit a great many times and has not minded. It is looking for intruders, and has now finished looking.",
+    "roomText": "A minotaur warrior is here, looking for intruders.",
+    "level": 25,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 31,
+      "precision": 15,
+      "agility": 8,
+      "endurance": 28,
+      "wits": 6,
+      "resolve": 14
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The halberd hits the ground first, and the warrior lands on it.",
+    "loot": [
+      "deep-draught"
+    ]
+  },
+  {
+    "id": "mahn-tor-2318",
+    "name": "The Minotaur Gatekeeper",
+    "shortName": "gatekeeper",
+    "keywords": [
+      "gatekeeper",
+      "minotaur gatekeeper",
+      "minotaur"
+    ],
+    "shortLook": "A minotaur stands to attention in front of the keep with snow piled on both horns. It looks thoroughly miserable.",
+    "description": "A minotaur stands to attention in front of the keep with snow piled on both horns. It looks thoroughly miserable. It has not been relieved since yesterday, and a single iron key hangs on a chain around its neck.",
+    "roomText": "The Gatekeeper stands rigid before the gates of the keep.",
+    "level": 26,
+    "rank": "mini-boss",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 9,
+      "endurance": 33,
+      "wits": 8,
+      "resolve": 21
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The Gatekeeper falls, and the key on its chain rings on the stone.",
+    "loot": [
+      "mahn-tor-2350"
+    ]
+  },
+  {
+    "id": "mahn-tor-2319",
+    "twins": 1,
+    "name": "A High Minotaur Guard",
+    "shortName": "high guard",
+    "keywords": [
+      "high guard",
+      "high minotaur guard",
+      "minotaur",
+      "guard"
+    ],
+    "shortLook": "This guard is dressed in blue steel from horn to hoof, and the visor is down. It moves very little and wastes none of it.",
+    "description": "This guard is dressed in blue steel from horn to hoof, and the visor is down. It moves very little and wastes none of it. Both hands are already on the sword.",
+    "roomText": "A minotaur of the high guard watches the hall.",
+    "level": 26,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 9,
+      "endurance": 33,
+      "wits": 8,
+      "resolve": 21
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "Blue steel folds up slowly on the marble."
+  },
+  {
+    "id": "mahn-tor-2320",
+    "twins": 1,
+    "name": "A Royal Minotaur Guard",
+    "shortName": "royal guard",
+    "keywords": [
+      "royal guard",
+      "royal minotaur guard",
+      "minotaur",
+      "guard"
+    ],
+    "shortLook": "A huge guard in red steel swings a glaive off its shoulder as you come in. The blade is as long as your arm.",
+    "description": "A huge guard in red steel swings a glaive off its shoulder as you come in. The blade is as long as your arm. Behind the visor something snorts, and it does not sound like a question.",
+    "roomText": "A minotaur of the royal guard takes you for an intruder.",
+    "level": 27,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 33,
+      "precision": 16,
+      "agility": 8,
+      "endurance": 30,
+      "wits": 6,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The royal guard crashes to the marble, and the noise goes all the way round the hall.",
+    "loot": [
+      "deep-draught"
+    ]
+  },
+  {
+    "id": "mahn-tor-2321",
+    "twins": 1,
+    "name": "An Elite Minotaur Guard",
+    "shortName": "elite guard",
+    "keywords": [
+      "elite guard",
+      "elite minotaur guard",
+      "minotaur",
+      "guard"
+    ],
+    "shortLook": "Crimson plate, crimson helm, and a morningstar the size of a bucket. The elite guard stand where nobody is supposed to come.",
+    "description": "Crimson plate, crimson helm, and a morningstar the size of a bucket. The elite guard stand where nobody is supposed to come. You are the first person this one has seen in a long time, and it has kept in practice.",
+    "roomText": "An elite guard in crimson plate turns toward you.",
+    "level": 28,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 20,
+      "precision": 16,
+      "agility": 9,
+      "endurance": 36,
+      "wits": 8,
+      "resolve": 22
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The crimson guard slides down the wall, and something small and metal clinks underneath.",
+    "loot": [
+      "mahn-tor-2359"
+    ]
+  },
+  {
+    "id": "mahn-tor-2323",
+    "name": "The Minotaur Butler",
+    "shortName": "butler",
+    "keywords": [
+      "butler",
+      "minotaur butler",
+      "minotaur"
+    ],
+    "shortLook": "A minotaur in a pressed black coat stands perfectly straight beside the fire. His horns have been polished.",
+    "description": "A minotaur in a pressed black coat stands perfectly straight beside the fire. His horns have been polished. He regards your boots, and then the rug, and then your boots.",
+    "roomText": "The butler stands here, awaiting orders that are not yours.",
+    "level": 26,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 9,
+      "endurance": 33,
+      "wits": 8,
+      "resolve": 21
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The butler straightens his cuffs, and only then falls over."
+  },
+  {
+    "id": "mahn-tor-2324",
+    "name": "The Minotaur Ring-Keeper",
+    "shortName": "ring-keeper",
+    "keywords": [
+      "ring-keeper",
+      "keeper",
+      "ring keeper",
+      "minotaur"
+    ],
+    "shortLook": "A huge minotaur fills the guard post, with a ring of coloured keys at his belt and spiked brass on his knuckles. The keys are red, black, white, brown, yellow, maroon, green and grey.",
+    "description": "A huge minotaur fills the guard post, with a ring of coloured keys at his belt and spiked brass on his knuckles. The keys are red, black, white, brown, yellow, maroon, green and grey. He counts them every time he moves, and he is not going to lose one to you.",
+    "roomText": "The Ring-Keeper stands guarding his post, and his keys.",
+    "level": 28,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 34,
+      "precision": 16,
+      "agility": 9,
+      "endurance": 31,
+      "wits": 6,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The Ring-Keeper falls, counting, and gets as far as six.",
+    "loot": [
+      "mahn-tor-2382"
+    ]
+  },
+  {
+    "id": "mahn-tor-2325",
+    "name": "Gorak",
+    "shortName": "gorak",
+    "keywords": [
+      "gorak",
+      "minotaur",
+      "warrior",
+      "master warrior"
+    ],
+    "shortLook": "Gorak is the master warrior of Mahn-Tor, and his armour creaks when he breathes in. Every weapon on the wall has his grip worn into it.",
+    "description": "Gorak is the master warrior of Mahn-Tor, and his armour creaks when he breathes in. Every weapon on the wall has his grip worn into it. He is delighted to see you, because he has run out of practice dummies.",
+    "roomText": "Gorak, the master warrior, is here practising.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 35,
+      "precision": 16,
+      "agility": 10,
+      "endurance": 32,
+      "wits": 6,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Gorak nods, as if you had finally got something right, and drops.",
+    "loot": [
+      "mahn-tor-2300"
+    ]
+  },
+  {
+    "id": "mahn-tor-2326",
+    "name": "Darkoth",
+    "shortName": "darkoth",
+    "keywords": [
+      "darkoth",
+      "minotaur",
+      "anti-paladin"
+    ],
+    "shortLook": "A black cloak, black steel, and a short black blade that makes the candles lean away from it. Darkoth is grinning.",
+    "description": "A black cloak, black steel, and a short black blade that makes the candles lean away from it. Darkoth is grinning. He took an oath once, word for word the same as Tyrgoth across the hall, and then crossed out the parts he did not like.",
+    "roomText": "Darkoth stands here in the dark, grinning.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "horror",
+    "attributes": {
+      "might": 10,
+      "precision": 16,
+      "agility": 16,
+      "endurance": 18,
+      "wits": 29,
+      "resolve": 25
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Darkoth goes on grinning for a moment after there is nobody behind it.",
+    "loot": [
+      "mahn-tor-2309"
+    ]
+  },
+  {
+    "id": "mahn-tor-2327",
+    "name": "Tyrgoth",
+    "shortName": "tyrgoth",
+    "keywords": [
+      "tyrgoth",
+      "minotaur",
+      "paladin"
+    ],
+    "shortLook": "A white-furred minotaur in gilded plate kneels in front of the idols, with a great mace laid beside him. You feel perfectly safe here.",
+    "description": "A white-furred minotaur in gilded plate kneels in front of the idols, with a great mace laid beside him. You feel perfectly safe here. That will last exactly as long as you keep your weapon where it is.",
+    "roomText": "Tyrgoth, the paladin, is here in silent prayer.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "sentinel",
+    "attributes": {
+      "might": 21,
+      "precision": 16,
+      "agility": 10,
+      "endurance": 36,
+      "wits": 9,
+      "resolve": 22
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "Tyrgoth finishes his prayer, and it seems to have been for you.",
+    "loot": [
+      "mahn-tor-2314"
+    ]
+  },
+  {
+    "id": "mahn-tor-2328",
+    "name": "Amyrok",
+    "shortName": "amyrok",
+    "keywords": [
+      "amyrok",
+      "minotaur",
+      "mage",
+      "archmage"
+    ],
+    "shortLook": "Amyrok is small for a minotaur, with loose robes and wire spectacles on the end of a long nose. The air around him hums.",
+    "description": "Amyrok is small for a minotaur, with loose robes and wire spectacles on the end of a long nose. The air around him hums. He has been waiting all week for something to try this on.",
+    "roomText": "Amyrok, the archmage, is here in the middle of a spell.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 7,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 16,
+      "wits": 36,
+      "resolve": 27
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The spell goes off a moment after Amyrok does, and scorches the ceiling.",
+    "loot": [
+      "mahn-tor-2318"
+    ]
+  },
+  {
+    "id": "mahn-tor-2329",
+    "name": "Sumaron",
+    "shortName": "sumaron",
+    "keywords": [
+      "sumaron",
+      "minotaur",
+      "cleric",
+      "master cleric"
+    ],
+    "shortLook": "A minotaur in glowing white robes looks up from his book and marks the place with one finger. He is goodness itself.",
+    "description": "A minotaur in glowing white robes looks up from his book and marks the place with one finger. He is goodness itself. He will heal you afterwards if there is enough left, and he says so quite sincerely.",
+    "roomText": "Sumaron, the master cleric, is here with a book.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 7,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 16,
+      "wits": 36,
+      "resolve": 27
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "Sumaron closes the book, and the light in his robes goes out.",
+    "loot": [
+      "mahn-tor-2324"
+    ]
+  },
+  {
+    "id": "mahn-tor-2330",
+    "name": "Nasturn",
+    "shortName": "nasturn",
+    "keywords": [
+      "nasturn",
+      "minotaur",
+      "druid"
+    ],
+    "shortLook": "Nasturn is dressed in leather and leaves, and wears no metal of any kind. He is watering something with teeth.",
+    "description": "Nasturn is dressed in leather and leaves, and wears no metal of any kind. He is watering something with teeth. He looks at you and smiles, and so do several of the plants.",
+    "roomText": "Nasturn, the druid, is here among his plants.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 7,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 16,
+      "wits": 36,
+      "resolve": 27
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "Nasturn lies down among the pots, and they lean over him.",
+    "loot": [
+      "mahn-tor-2329"
+    ]
+  },
+  {
+    "id": "mahn-tor-2331",
+    "name": "Belrak",
+    "shortName": "belrak",
+    "keywords": [
+      "belrak",
+      "minotaur",
+      "ranger"
+    ],
+    "shortLook": "Belrak is lean for a minotaur, in green and brown, with a crossbow as wide as a door. He wears a slight smirk.",
+    "description": "Belrak is lean for a minotaur, in green and brown, with a crossbow as wide as a door. He wears a slight smirk. He heard you at the guard post, and he has been aiming at the door ever since.",
+    "roomText": "Belrak, the ranger, looks unhappy about having visitors.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "marksman",
+    "attributes": {
+      "might": 12,
+      "precision": 37,
+      "agility": 30,
+      "endurance": 15,
+      "wits": 11,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The crossbow goes off into the ceiling, and Belrak goes the other way.",
+    "loot": [
+      "mahn-tor-2334"
+    ]
+  },
+  {
+    "id": "mahn-tor-2332",
+    "name": "Dorgar",
+    "shortName": "dorgar",
+    "keywords": [
+      "dorgar",
+      "minotaur",
+      "thief"
+    ],
+    "shortLook": "Something tall and thin, dressed all in black, is standing very still behind the saddles. Minotaurs are not made for hiding, and this one has practised.",
+    "description": "Something tall and thin, dressed all in black, is standing very still behind the saddles. Minotaurs are not made for hiding, and this one has practised. One of the purses on the heap behind him looks a lot like yours.",
+    "roomText": "Dorgar, the thief, is almost hidden in the shadows.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 16,
+      "precision": 30,
+      "agility": 35,
+      "endurance": 15,
+      "wits": 9,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Dorgar falls in a shower of small change.",
+    "loot": [
+      "mahn-tor-2336"
+    ]
+  },
+  {
+    "id": "mahn-tor-2333",
+    "name": "Mahn-Tor",
+    "shortName": "mahn-tor",
+    "keywords": [
+      "mahn-tor",
+      "minotaur",
+      "grand master",
+      "mahn",
+      "master"
+    ],
+    "shortLook": "Mahn-Tor stands up from the edge of the bed, and his horns brush the ceiling. He holds the largest axe you have ever seen, in one hand.",
+    "description": "Mahn-Tor stands up from the edge of the bed, and his horns brush the ceiling. He holds the largest axe you have ever seen, in one hand. He led his people across a sea, a wasteland and a mountain to be left alone here, and you have walked in on him in his bedroom.",
+    "roomText": "Mahn-Tor, the grand master of the minotaurs, looks down at you.",
+    "level": 30,
+    "rank": "boss",
+    "type": "brute",
+    "attributes": {
+      "might": 36,
+      "precision": 17,
+      "agility": 9,
+      "endurance": 32,
+      "wits": 7,
+      "resolve": 16
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Mahn-Tor sinks to his knees, and his eyes are still level with yours. Then the great axe slips out of his hand.",
+    "loot": [
+      "mahn-tor-2345"
+    ]
   },
 
   // Saltreach.
@@ -5364,8 +6251,8 @@ const sources: MobSource[] = [
       "hoard-keeper",
       "hoard"
     ],
-    "shortLook": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It rattles when it breathes.",
-    "description": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It rattles when it breathes. It counts under its breath, and it does not like your number.",
+    "shortLook": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number.",
+    "description": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number. A gold cup on its shoulder turns to watch you go by.",
     "roomText": "A hoard-keeper is here.",
     "level": 15,
     "rank": "normal",
@@ -5484,8 +6371,8 @@ const sources: MobSource[] = [
       "candle",
       "flame"
     ],
-    "shortLook": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. The air around it smells of hot wax and old prayers.",
-    "description": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. The air around it smells of hot wax and old prayers. Wax runs uphill wherever it has been.",
+    "shortLook": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been.",
+    "description": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been. It is looking for something to light.",
     "roomText": "A candle-flame wisp is here.",
     "level": 16,
     "rank": "normal",
@@ -5514,8 +6401,8 @@ const sources: MobSource[] = [
       "imp",
       "phial imp"
     ],
-    "shortLook": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It giggles whenever one of them fizzes.",
-    "description": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It giggles whenever one of them fizzes. It throws them at you one at a time, and catches the ones you dodge.",
+    "shortLook": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge.",
+    "description": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge. The floor around it is stained eleven colours.",
     "roomText": "A phial imp is here.",
     "level": 16,
     "rank": "normal",
@@ -5545,8 +6432,8 @@ const sources: MobSource[] = [
       "misfire",
       "misfired spell"
     ],
-    "shortLook": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It hums out of tune.",
-    "description": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It hums out of tune. It tries every working it knows on you, one after another.",
+    "shortLook": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It tries every working it knows on you, one after another.",
+    "description": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It tries every working it knows on you, one after another. Whoever cast it left in a hurry.",
     "roomText": "A misfired spell is here.",
     "level": 17,
     "rank": "normal",
@@ -5576,8 +6463,8 @@ const sources: MobSource[] = [
       "spark",
       "spark sentinel"
     ],
-    "shortLook": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. It turns its blank face slowly to follow you.",
-    "description": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. It turns its blank face slowly to follow you. The hair on your arms rises before it moves.",
+    "shortLook": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves.",
+    "description": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves. There are scorch marks at the height of your chest.",
     "roomText": "A spark sentinel is here.",
     "level": 17,
     "rank": "normal",
@@ -5606,8 +6493,8 @@ const sources: MobSource[] = [
       "dusk stalker",
       "wolf"
     ],
-    "shortLook": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. Its breath leaves no cloud in the cold.",
-    "description": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. Its breath leaves no cloud in the cold. It has been following you since the trailhead.",
+    "shortLook": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead.",
+    "description": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead. The birds stopped singing some time ago.",
     "roomText": "A dusk stalker is here.",
     "level": 17,
     "rank": "normal",
@@ -5666,8 +6553,8 @@ const sources: MobSource[] = [
       "harpy",
       "cliff harpy"
     ],
-    "shortLook": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Her claws are crusted with sea-salt.",
-    "description": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Her claws are crusted with sea-salt. Its talons are crusted with sea-salt and older things.",
+    "shortLook": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things.",
+    "description": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things. There are boots in the nest behind her, and none of them match.",
     "roomText": "A cliff harpy is here.",
     "level": 18,
     "rank": "normal",
@@ -5696,8 +6583,8 @@ const sources: MobSource[] = [
       "ogre",
       "hill ogre"
     ],
-    "shortLook": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It looks at you the way a man looks at a door he means to break.",
-    "description": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It looks at you the way a man looks at a door he means to break. It has already chosen where to put the boulder.",
+    "shortLook": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It has already chosen where to put the boulder.",
+    "description": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It has already chosen where to put the boulder. It is only waiting for you to come and stand there.",
     "roomText": "A hill ogre is here.",
     "level": 19,
     "rank": "normal",
@@ -5746,37 +6633,6 @@ const sources: MobSource[] = [
     "hostility": "hostile",
     "alertness": "watchful",
     "deathText": "The Mist Matron goes down and does not get up."
-  },
-  {
-    "id": "mahn-tor-drowned-lord",
-    "name": "Mahn-Tor, the Drowned Lord",
-    "shortName": "mahn-tor",
-    "keywords": [
-      "mahn-tor",
-      "drowned lord",
-      "lord",
-      "warlord"
-    ],
-    "shortLook": "A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him.",
-    "description": "A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him. He fought the battle at the crossing and lost it, and the sea took him rather than let him rest. He has been waiting for someone to finish it.",
-    "roomText": "Mahn-Tor, the Drowned Lord is here.",
-    "level": 20,
-    "rank": "boss",
-    "type": "brute",
-    "attributes": {
-      "might": 21,
-      "precision": 13,
-      "agility": 7,
-      "endurance": 23,
-      "wits": 7,
-      "resolve": 16
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "hostile",
-    "alertness": "watchful",
-    "deathText": "Mahn-Tor, the Drowned Lord goes down and does not get up."
   },
 ];
 

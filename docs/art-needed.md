@@ -5,12 +5,12 @@ and run it again. Everything here plays with a stand-in picture until its own fi
 
 | What | How many | Size | Folder |
 | --- | --- | --- | --- |
-| Room pictures | 304 | 1024×416 | public/images/rooms/ |
-| Monster portraits | 157 | 640×640 | public/images/mobs/ |
-| People portraits | 9 | 640×640 | public/images/people/ |
+| Room pictures | 374 | 1024×416 | public/images/rooms/ |
+| Monster portraits | 183 | 640×640 | public/images/mobs/ |
+| People portraits | 11 | 640×640 | public/images/people/ |
 | Zone maps | 13 | 1536×1024 | public/images/maps/ |
 | Item icons | 2 | 128×128 | public/images/items/ |
-| Item icons that borrow another item's (optional) | 132 | 128×128 | public/images/items/ |
+| Item icons that borrow another item's (optional) | 148 | 128×128 | public/images/items/ |
 | Skill icons | 0 | 128×128 | public/images/skills/ |
 | Rooms to check, perhaps redraw | 11 | 1024×416 | public/images/rooms/ |
 
@@ -185,14 +185,84 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `mahn-tor-2316.jpg` — **Inside the horrid cave.** The stench is overwhelming. You can hardly breathe as you enter the cave. Looking around, you realize that some bizarre and horrible creature uses this cave as a home. Skeletal remains lie all over. Several half-eaten corpses are rotting away slowly in the gloomy darkness. In the back of the cave, you see a large pile of rotting cloth, fur, and plant matter.
 - `mahn-tor-2319.jpg` — **The hills above the shoreline.** A bare rocky summit worn smooth by wind, looking down on a rough shore with breaking waves.
 - `mahn-tor-2317.jpg` — **The hills overlooking the shore.** A clifftop at the end of the foothills, sea birds nesting in the rocks, with a rocky shore and a wide ocean far below.
-- `mahn-tor-2321.jpg` — **The rocky shoreline.** You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks. Far out along the surf-beaten coast, a weathered altar is barely visible through the spray.
+- `mahn-tor-2321.jpg` — **The rocky shoreline.** You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks.
 - `mahn-tor-2332.jpg` — **Lost in the Mist.** Mountain mist so thick that ground and sky run together, with only a few stones of a path showing.
 - `mahn-tor-2333.jpg` — **Lost in the Mist.** A wall of thick mist with the dim shape of one dead tree in it.
 - `mahn-tor-2337.jpg` — **Lost in the Mist.** Dense mist lying ankle deep over wet moss, small child-size footprints crossing it.
+- `mahn-tor-2320.jpg` — **The Rocky Shore.** You stand on broken shingle at the foot of the hills.
+- `mahn-tor-2322.jpg` — **The Rocky Shore.** The hills come down to meet the sea here in a slope of wet grey boulders.
+- `mahn-tor-2323.jpg` — **The Edge of the Sea.** You walk along the waterline, and the size of the ocean makes you feel about as tall as a pebble.
+- `mahn-tor-2324.jpg` — **The Blood Sea Portal.** A low stone altar stands on the shore with its feet in the sea. Above it hangs a portal of swirling blue light, just wide enough to walk into, and cold air pours out of it from the south. Small letters are cut into the rock at its base.
+- `mahn-tor-2325.jpg` — **The Edge of the Sea.** The tide has come up over the rocks here and left them slick with weed. You slip and slide with every step.
+- `mahn-tor-2326.jpg` — **Floating in Blue Light.** You hang weightless in blue light, tumbling head over heels until you find which way is up. Two windows float in the blue.
+- `mahn-tor-2334.jpg` — **Lost in the Mist.** You peer into the mist and see nothing but more of it. It slides around you and leaves your coat wet, and it swallows every sound you make.
+- `mahn-tor-2336.jpg` — **Lost in the Mist.** You have walked for what feels like an hour when the shapes of trees and hills come up out of the grey to the east. The mist is thin on that side and thick on every other.
+- `mahn-tor-2338.jpg` — **Lost in the Mist.** The mist turns you round until you would not swear to your own name. A line of footprints crosses the mud in front of you. They are yours.
+- `mahn-tor-2339.jpg` — **The Solid Path.** A path of packed earth rises out of the swamp and goes north under the trees. There is light here, and air, and a sky you can see.
+- `mahn-tor-2340.jpg` — **A Forested Path.** The path runs north through thick forest, with high bushes crowding both sides. A thin line of smoke rises over the trees ahead, above what looks like a wooden gate.
+- `mahn-tor-2341.jpg` — **The Gate of the Ogre Village.** Two huge, crude gates of split logs stand open in front of you. Through them you can see huts, and very large people walking about between the huts. They are ogres.
+- `mahn-tor-2342.jpg` — **Among the Crude Huts.** The huts here are whole tree trunks leaned together and roofed with turf. The ogres cut this village out of the heart of the forest and hunt the swamp beside it, and the bones are stacked neatly by size.
+- `mahn-tor-2343.jpg` — **Inside the Gates.** You stand just inside the village, among huts and cooking fires.
+- `mahn-tor-2344.jpg` — **Among the Crude Huts.** Small huts of wood and thatch lean over the path. Grunts and snarls come out of them, and a smell that makes your eyes water.
+- `mahn-tor-2345.jpg` — **The Gathering Place.** The ogres meet in this wide clearing. A mound rises in the middle with a rough throne on top, and the ground in front of it has been worn bare by people kneeling.
+- `mahn-tor-2346.jpg` — **The Firepit before the Lodge.** You stand at the edge of a fire pit big enough to roast a horse, and the embers make you sweat. The spits above it are empty, and they are about your length.
+- `mahn-tor-2347.jpg` — **The Village Dump.** The smell hits you like a plank. Everything the village did not finish has been thrown here: bones, rotten food, and a number of boots with the owners still partly in them.
+- `mahn-tor-2348.jpg` — **The Entry to the Lodge.** Animal pelts and other trophies cover the walls of this entry hall, and a few of the trophies wore armour. A padlocked chest sits on each side of the door.
+- `mahn-tor-2349.jpg` — **The Ogre Throne Room.** A huge throne trimmed with skulls sits against the west wall, facing a bloodstained altar on the east. Torch smoke crawls along the ceiling.
+- `mahn-tor-2350.jpg` — **The Chieftain's Room.** A hill of furs fills the far corner, and padlocked chests fill most of the rest. The walls are hung with the swords and shields of people who came here before you. For an ogre it is almost elegant.
+- `mahn-tor-2353.jpg` — **The Glacier Temple.** You are in a small temple built entirely of ice, its walls frosted as white as milk.
+- `mahn-tor-2351.jpg` — **The Frigid Wastelands.** Snow and wind come at you from every side at once, and your breath freezes on your collar.
+- `mahn-tor-2352.jpg` — **The Frigid Wastelands.** Something has ploughed a trench through the snow here, wider than a cart and perfectly round. The edges have already begun to freeze.
+- `mahn-tor-2354.jpg` — **The Frigid Wastelands.** A ring of hides and ribs marks an old camp, with the snow drifted over everything but the tent poles. Someone still keeps the fire pit clear.
+- `mahn-tor-2355.jpg` — **The Frigid Wastelands.** The snow blows flat across the ground here, and you cannot see your own feet. The waste goes on in every direction.
+- `mahn-tor-2356.jpg` — **The Frigid Wastelands.** Blue ice shows through the snow, smooth as glass, and there is a shadow a long way down inside it. The shadow is not always in the same place.
+- `mahn-tor-2357.jpg` — **The Frigid Wastelands.** Tall drifts have frozen into waves, and tufts of white hair are caught on their edges. The wind has cut the hollows into something like caves.
+- `mahn-tor-2358.jpg` — **The Frigid Wastelands.** The wind eases for a moment, and you see a dark line to the south that might be a cliff. Then the snow closes over it again.
+- `mahn-tor-2359.jpg` — **The Frigid Wastelands.** A line of cairns crosses the snow, each one topped with a horned skull.
+- `mahn-tor-2360.jpg` — **The Edge of the Frigid Wastes.** The snow falls lightly here, in the shelter of a steep black cliff.
+- `mahn-tor-2361.jpg` — **On the Cliffside.** You cling to the side of the cliff and make the mistake of looking down. The pegs climb on above you into cloud.
+- `mahn-tor-2362.jpg` — **Before the Gates of Mahn-Tor.** You stand at the top of the cliff before a pair of enormous gates cut almost entirely out of ice. Through them you can make out the lights of a city, and a keep standing over it.
+- `mahn-tor-2364.jpg` — **Inside the Gates of Mahn-Tor.** You stand just inside a city cut from the rock of the mountain. Sheet ice covers everything but the most trodden paths, and the doorways are all nine feet high.
+- `mahn-tor-2363.jpg` — **The City Streets of Mahn-Tor.** Shops and homes stand shoulder to shoulder under the snow, with their doors shut and their windows lit. A curtain moves as you go by.
+- `mahn-tor-2365.jpg` — **The City Streets of Mahn-Tor.** The cobbles here are glazed with ice, and the locals have scattered ash where they mean to walk. Window light throws long horned shadows over the street.
+- `mahn-tor-2366.jpg` — **The City Streets of Mahn-Tor.** Warm light and the noise of a crowd spill out of a tavern to the south. The sign over its door shows a horn, broken off short.
+- `mahn-tor-2367.jpg` — **The Square of Mahn-Tor.** A great fountain stands in the middle of the main square, frozen in the act, with its water hanging in arcs of clear ice.
+- `mahn-tor-2368.jpg` — **The Streets of Mahn-Tor.** Snow drifts against the house fronts, and the wind comes down the street as if it lived here.
+- `mahn-tor-2369.jpg` — **The Inn of the Broken Horn.** You come into the warm. Fireplaces roar at both ends of a long room full of small tables, and at the tables sit minotaurs of every size. They stop talking, look you over, and start again.
+- `mahn-tor-2370.jpg` — **The Mahn-Tor Equipment Shop.** Racks of arms and harness fill this shop, most of it made for people a good deal wider than you. The smaller racks are at the front and are dusted more often. A big desk stands at the back between two fires.
+- `mahn-tor-2371.jpg` — **The Mahn-Tor General Store.** This was a shop once. Old shelves line the walls with nothing on them, and snow has blown in across the stone floor.
+- `mahn-tor-2375.jpg` — **The Road to the Keep of Mahn-Tor.** The road climbs steeply east, cut into steps for hooves. A huge keep stands at the top of it, half building and half mountain.
+- `mahn-tor-2377.jpg` — **Before the Keep of Mahn-Tor.** You stand before a keep carved into the side of the mountain.
+- `mahn-tor-2376.jpg` — **The North Guard House.** A huge fire keeps this guard house warm, and thick rugs and curtains keep the draught out. A card game has been left on the table halfway through a hand. Somebody was winning.
+- `mahn-tor-2378.jpg` — **The South Guard House.** Deep rugs cover the floor of this warm little guard house, and the beds along the wall look better than yours at home. Outside, the wind roars at the shutters.
+- `mahn-tor-2379.jpg` — **The Entry to the Keep of Mahn-Tor.** Stone pillars rise from the floor to a vaulted ceiling so high that the torchlight gives up on the way. The work looks dwarven, and older than the people who live here.
+- `mahn-tor-2380.jpg` — **The Hall.** Tapestries cover the walls of this long hall, and statues stand in rows between them. No two are by the same hand, and several were clearly taken from somewhere else.
+- `mahn-tor-2381.jpg` — **The Grand Hall.** The main hall of the keep is a lake of polished marble, shining in the light of the torches.
+- `mahn-tor-2382.jpg` — **The Great Hall.** Pillars as thick as houses hold up the roof of the great hall. Your footsteps come back to you from a long way off.
+- `mahn-tor-2383.jpg` — **Before the Throne.** The throne of Mahn-Tor fills the whole east wall, gold from the floor to the rafters. Nobody could sit in it and reach the armrests. It is there to be looked at, which is a good way to stop people looking at anything else.
+- `mahn-tor-2384.jpg` — **The Great Hall.** Torches as long as spears burn along the walls, and the marble throws their light back up at you.
+- `mahn-tor-2385.jpg` — **The Secret Hallway.** A short, torchlit passage runs from the back of a golden panel in the west to a heavy stone door in the east. The floor is worn in two lines, where guards have stood for a very long time.
+- `mahn-tor-2386.jpg` — **The Entry to the Royal Chambers.** Your boots sink into a deep rug. Candles burn overhead, and a huge fire warms the room.
+- `mahn-tor-2393.jpg` — **The Chamber of Furs.** Heaped furs and low couches fill this dim, warm room, where the lord of the keep receives the few people he likes. Music plays quietly from somewhere you cannot find.
+- `mahn-tor-2395.jpg` — **The Living Room.** The furniture here is stone, carved and gilded, with cushions on it. Furs and tapestries soften the walls, and every candle is the same height as the next.
+- `mahn-tor-2396.jpg` — **The Master Bedroom.** A bed the size of a barge fills the middle of this room, under a hill of furs. Candles stand on everything, and a great fire burns in the hearth. An axe rack is bolted to the wall, and it is empty.
+- `mahn-tor-2387.jpg` — **The Guard Post.** The hall narrows here into a guard post with a stone counter and slits for crossbows. It would be easy to hold, so something behind it must be worth holding.
+- `mahn-tor-2388.jpg` — **The Guarded Hall: Red and Yellow.** A quiet, torchlit hall has been cut out of solid stone.
+- `mahn-tor-2389.jpg` — **The Guarded Hall: Black and Maroon.** The hall goes on, quiet and torchlit.
+- `mahn-tor-2392.jpg` — **The Guarded Hall: White and Green.** The walls of the hall are wet here, and the torches spit.
+- `mahn-tor-2397.jpg` — **The Guarded Hall: Brown and Grey.** The hall comes to an end at a blank stone wall.
+- `mahn-tor-2372.jpg` — **Gorak's Training Room.** Weapons of every kind hang on these walls, between the cuts and dents they have made in them. Old targets and the stuffing of practice dummies litter the floor.
+- `mahn-tor-2373.jpg` — **Darkoth's Dark Study.** This room reeks of blood. Signs you would rather not read have been painted on the floor around a small altar, and the altar is wet.
+- `mahn-tor-2374.jpg` — **Tyrgoth's Inner Sanctum.** Everything here is white: the furniture, the hangings, and the rows of small idols to every god who ever did anybody any good. It is very peaceful.
+- `mahn-tor-2399.jpg` — **Belrak's Green Room.** Somebody has brought a forest indoors. The furniture is green, the rugs are moss, and the air smells of pine. Arrow marks score the far wall in a very tight group.
+- `mahn-tor-2390.jpg` — **Sumaron's Sanctum.** A small altar stands here among the relics of a dozen religions, all labelled in a neat hand. This is the room of someone who believes in doing the reading.
+- `mahn-tor-2391.jpg` — **Amyrok's Arcane Study.** Shelves of jars climb the walls, and a pentagram takes up the whole of the floor. The air is thick with smoke and incense. One jar is knocking on its own lid.
+- `mahn-tor-2394.jpg` — **Nasturn's Humble Abode.** Trees and flowers grow here in great stone pots, in a room with no window, on the coldest mountain in the world. They are all in bloom.
+- `mahn-tor-2398.jpg` — **Dorgar's Dismal Domicile.** Odds and ends are heaped to the ceiling: spoons, saddles, one oar, a great many purses. It looks as though nothing that came into this room has ever left it.
 
 ### Tower of the Sorcerer
 
-- `sorcerer-tower-base.jpg` — **Base of the Tower.** Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the faint clink of dwarven ironwork drifts from the mountain gate.
+- `sorcerer-tower-base.jpg` — **Base of the Tower.** Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the pale cloud plateau of Redferne’s manor drifts beside the spire.
 - `sorcerer-tower-black.jpg` — **Black Tower.** A small dark round store room of black stone, its far wall shelved to the roof with jars, bundles of herbs and bones.
 - `sorcerer-tower-candle.jpg` — **Candle Room.** Hundreds of tallow and beeswax candles of every colour and height crowd the ledges and floor, dripping thick rivulets of wax across the dark stone.
 - `sorcerer-tower-scroll.jpg` — **Scroll Room.** Dry cedar racks line this quiet chamber, stacked with bound parchment scrolls and sealed tubes of the sorcerer’s notes.
@@ -208,7 +278,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 ### Redferne's Residence
 
-- `redfernes-residence-7900.jpg` — **Outside Redferne's residence.** A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path.
+- `redfernes-residence-7900.jpg` — **Outside Redferne's residence.** A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path. Directly north stands the wrought-iron gate of Redferne’s manor, and to the east a narrow stair of black glass climbs from the cloud to a tall obsidian spire.
 - `redfernes-residence-7901.jpg` — **The Southern end of the hall.** One end of a vast dim hall in a grand house, a large framed portrait on the wall and a tall oak door at the end.
 - `redfernes-residence-7918.jpg` — **The Mighty Chain of Naris.** A gigantic iron chain, each link bigger than a person, rising from the hills far below into gathering clouds.
 - `redfernes-residence-7904.jpg` — **The Northern end of the hall.** The far end of a huge hall, in the shadow beneath a grand wooden staircase, with doors to either side.
@@ -454,23 +524,49 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `mahn-tor-2301.jpg` — **The Old Treant.** The old tree looks as though the wind has battered and torn at it for years. Very few leaves remain. Its limbs are crooked and gnarled. It moans as the wind pushes it back and forth.
 - `mahn-tor-2302.jpg` — **The Cave Dweller.** The cave dweller looks like a mixture of several disgusting monsters. It has a bird's beak, huge white eyes, a furry body, and long clawed hands and feet. It sees you and snarls.
 - `mahn-tor-2305.jpg` — **The Mistling.** A thin wisp of mist that has grown a childlike face and small grasping hands.
-- `mahn-tor-dusk-stalker.jpg` — **a dusk stalker.** A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. Its breath leaves no cloud in the cold. It has been following you since the trailhead.
+- `mahn-tor-2306.jpg` — **The Swamp Wraith.** The mist pulls itself together into the shape of a great warrior, with nothing inside the helmet. Cold comes off him in waves. He seems to remember how to fight, and nothing else.
+- `mahn-tor-2307.jpg` — **An Ogre Villager.** An overworked ogre in rags shuffles past with its head down and a sack on its back. It sees you and cringes. Even a frightened ogre is nine feet tall, so it would be best not to corner it.
+- `mahn-tor-2308.jpg` — **An Ogre Warrior.** A very large ogre stands here in thick fur armour, growling at nothing in particular. Then it finds you, and growls at that. Its spear was a young tree last week.
+- `mahn-tor-2309.jpg` — **An Ogre Guard.** An ogre stands at its post with a war club over one shoulder and both feet planted. It looks ready to die before it moves. It has been told to stand here, and it is not going to be talked out of it.
+- `mahn-tor-2310.jpg` — **The Ogre Shaman.** The shaman is wrapped in furs and hung with charms, teeth and the holy symbols of gods who did not help. He chants and waves his arms. He sees you, snarls, and starts to chant your part.
+- `mahn-tor-2311.jpg` — **The Ogre Chieftain.** This is the biggest ogre you have ever seen, and he is sitting down. He gets up, and goes on getting up for some time. His gauntlets are better made than anything else in the village, and were plainly made for somebody else.
+- `mahn-tor-2312.jpg` — **A Plains Barbarian.** A barbarian in heavy furs leans into the wind as if it were a wall put there to lean on. Ice has set in the beard. The cold does not seem to have been mentioned to this one.
+- `mahn-tor-2313.jpg` — **A White Yeti.** A huge white ape crouches in the snow, with curved talons on the ends of its long arms. You notice the mouth first, because the rest is the colour of everything else. It has been downwind of you for a while.
+- `mahn-tor-2314.jpg` — **An Ice Worm.** A worm fifty feet long heaves up out of the snow, pale blue and ringed like a tree. Its mouth takes up the whole of one end. Ice and sleet spray out of it as it comes straight at you.
+- `mahn-tor-2315.jpg` — **A Minotaur Citizen.** A ragged, cold minotaur hurries along with its collar up and its ears flat. It is looking for somewhere warm. It would much rather not be bothered, and it has a curved sword in case it is.
+- `mahn-tor-2316.jpg` — **A Minotaur Guard.** A minotaur in heavy furs stands watch with a battle axe, and steel shows where the furs part. Its breath comes out in two long plumes. Strangers are not allowed in the city, and you are a stranger.
+- `mahn-tor-2317.jpg` — **A Minotaur Warrior.** A huge minotaur with black fur and red eyes rests both hands on a halberd. Its armour has been hit a great many times and has not minded. It is looking for intruders, and has now finished looking.
+- `mahn-tor-2318.jpg` — **The Minotaur Gatekeeper.** A minotaur stands to attention in front of the keep with snow piled on both horns. It looks thoroughly miserable. It has not been relieved since yesterday, and a single iron key hangs on a chain around its neck.
+- `mahn-tor-2319.jpg` — **A High Minotaur Guard.** This guard is dressed in blue steel from horn to hoof, and the visor is down. It moves very little and wastes none of it. Both hands are already on the sword.
+- `mahn-tor-2320.jpg` — **A Royal Minotaur Guard.** A huge guard in red steel swings a glaive off its shoulder as you come in. The blade is as long as your arm. Behind the visor something snorts, and it does not sound like a question.
+- `mahn-tor-2321.jpg` — **An Elite Minotaur Guard.** Crimson plate, crimson helm, and a morningstar the size of a bucket. The elite guard stand where nobody is supposed to come. You are the first person this one has seen in a long time, and it has kept in practice.
+- `mahn-tor-2323.jpg` — **The Minotaur Butler.** A minotaur in a pressed black coat stands perfectly straight beside the fire. His horns have been polished. He regards your boots, and then the rug, and then your boots.
+- `mahn-tor-2324.jpg` — **The Minotaur Ring-Keeper.** A huge minotaur fills the guard post, with a ring of coloured keys at his belt and spiked brass on his knuckles. The keys are red, black, white, brown, yellow, maroon, green and grey. He counts them every time he moves, and he is not going to lose one to you.
+- `mahn-tor-2325.jpg` — **Gorak.** Gorak is the master warrior of Mahn-Tor, and his armour creaks when he breathes in. Every weapon on the wall has his grip worn into it. He is delighted to see you, because he has run out of practice dummies.
+- `mahn-tor-2326.jpg` — **Darkoth.** A black cloak, black steel, and a short black blade that makes the candles lean away from it. Darkoth is grinning. He took an oath once, word for word the same as Tyrgoth across the hall, and then crossed out the parts he did not like.
+- `mahn-tor-2327.jpg` — **Tyrgoth.** A white-furred minotaur in gilded plate kneels in front of the idols, with a great mace laid beside him. You feel perfectly safe here. That will last exactly as long as you keep your weapon where it is.
+- `mahn-tor-2328.jpg` — **Amyrok.** Amyrok is small for a minotaur, with loose robes and wire spectacles on the end of a long nose. The air around him hums. He has been waiting all week for something to try this on.
+- `mahn-tor-2329.jpg` — **Sumaron.** A minotaur in glowing white robes looks up from his book and marks the place with one finger. He is goodness itself. He will heal you afterwards if there is enough left, and he says so quite sincerely.
+- `mahn-tor-2330.jpg` — **Nasturn.** Nasturn is dressed in leather and leaves, and wears no metal of any kind. He is watering something with teeth. He looks at you and smiles, and so do several of the plants.
+- `mahn-tor-2331.jpg` — **Belrak.** Belrak is lean for a minotaur, in green and brown, with a crossbow as wide as a door. He wears a slight smirk. He heard you at the guard post, and he has been aiming at the door ever since.
+- `mahn-tor-2332.jpg` — **Dorgar.** Something tall and thin, dressed all in black, is standing very still behind the saddles. Minotaurs are not made for hiding, and this one has practised. One of the purses on the heap behind him looks a lot like yours.
+- `mahn-tor-2333.jpg` — **Mahn-Tor.** Mahn-Tor stands up from the edge of the bed, and his horns brush the ceiling. He holds the largest axe you have ever seen, in one hand. He led his people across a sea, a wasteland and a mountain to be left alone here, and you have walked in on him in his bedroom.
+- `mahn-tor-dusk-stalker.jpg` — **a dusk stalker.** A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead. The birds stopped singing some time ago.
 - `mahn-tor-bog-lurker.jpg` — **a bog lurker.** A figure made of swamp sitting up out of black water, weed hanging over a wide hungry face.
-- `mahn-tor-cliff-harpy.jpg` — **a cliff harpy.** A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Her claws are crusted with sea-salt. Its talons are crusted with sea-salt and older things.
+- `mahn-tor-cliff-harpy.jpg` — **a cliff harpy.** A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things. There are boots in the nest behind her, and none of them match.
 - `mahn-tor-hill-ogre.jpg` — **a hill ogre.** A huge heavy-browed ogre in rough hides carrying a boulder under one arm.
 - `mahn-tor-mist-matron.jpg` — **the Mist Matron.** The mist gathers into a tall, veiled woman with a mistling at her skirts. The giggling you heard was her children. Every path in the mist leads back to her.
-- `mahn-tor-drowned-lord.jpg` — **Mahn-Tor, the Drowned Lord.** A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him. He fought the battle at the crossing and lost it, and the sea took him rather than let him rest. He has been waiting for someone to finish it.
 
 ### Tower of the Sorcerer
 
 - `sorcerer-tower-wraith.jpg` — **The Wraith.** A wraith pouring out of the dark like smoke, with a hollow hooded face, long thin hands, and a broken chain round its neck.
-- `sorcerer-tower-shazareth.jpg` — **Shazareth.** Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. He has not slept since the storerooms emptied. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.
+- `sorcerer-tower-shazareth.jpg` — **Shazareth.** Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.
 - `sorcerer-tower-cat.jpg` — **The Midnight Familiar.** A sleek black cat staring straight out of deep shadow, with bright eyes and a small silver sigil on its collar.
 - `sorcerer-apprentice.jpg` — **an iron-bound apprentice.** A young apprentice with iron bands riveted round both wrists levels a wand at you. The bands keep the wand pointed; the apprentice looks sorry. A ledger number is stamped on each band.
-- `sorcerer-candle-wisp.jpg` — **a candle-flame wisp.** A tall candle-flame has come loose from its wick and drifts toward you, guttering. The air around it smells of hot wax and old prayers. Wax runs uphill wherever it has been.
-- `sorcerer-phial-imp.jpg` — **a phial imp.** A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It giggles whenever one of them fizzes. It throws them at you one at a time, and catches the ones you dodge.
+- `sorcerer-candle-wisp.jpg` — **a candle-flame wisp.** A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been. It is looking for something to light.
+- `sorcerer-phial-imp.jpg` — **a phial imp.** A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge. The floor around it is stained eleven colours.
 - `sorcerer-misfire.jpg` — **a misfired spell.** A tangled knot of hard light hanging in the air, broken runes and bolts spitting out of it at all angles.
-- `sorcerer-spark-sentinel.jpg` — **a spark sentinel.** A figure of black iron stands by the sceptre, sparks crawling over it like ants. It turns its blank face slowly to follow you. The hair on your arms rises before it moves.
+- `sorcerer-spark-sentinel.jpg` — **a spark sentinel.** A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves. There are scorch marks at the height of your chest.
 
 ### Redferne's Residence
 
@@ -478,7 +574,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `redferne-larder-rat.jpg` — **a sky-fed rat.** A rat the size of a hound, sleek from the god's own larder. It eats like it was told to finish everything. Crumbs of gilt cake cling to its whiskers.
 - `redferne-hall-armour.jpg` — **a suit of hall armour.** An empty suit of white-and-silver armour steps down off its stand. The visor is open, and there is nobody in it. Its joints are oiled, and it bows before it swings.
 - `redferne-portrait-shade.jpg` — **a stepped-out portrait.** A smiling king has stepped out of his frame and left a blank canvas behind. He is still smiling, and still flat. Paint flakes from him when he turns side-on.
-- `redferne-hoard-keeper.jpg` — **a hoard-keeper.** A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It rattles when it breathes. It counts under its breath, and it does not like your number.
+- `redferne-hoard-keeper.jpg` — **a hoard-keeper.** A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number. A gold cup on its shoulder turns to watch you go by.
 - `redferne-pen-thing.jpg` — **the Thing in the Pen.** Something large paces behind the bars, and the claw-marks on the walls are fresh. It has too many shoulders. Whatever the god kept here, he stopped feeding it.
 - `redferne-host.jpg` — **Redferne the Host.** A tall, gracious man in dark velvet rises from beside the hearth with a glass in each hand. One of them is for you, and it always was. Behind his smile the room hums like a machine left running. He has never let a guest leave, and he does not mean to start.
 
@@ -634,6 +730,11 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 - `dying-warden.jpg` — **Warden Corvin.** A wounded knight in dented mail sitting against a rock with a shield across the knees, calm and tired. Everything below the waist has turned to cracked grey stone.
 
+### Keep of Mahn-Tor
+
+- `mahn-tor-innkeeper.jpg` — **Orla of the Broken Horn.** A broad, brown-furred minotaur polishes a tankard the size of a bucket. One of her horns is snapped off short. She has named the inn after it, so that people will ask her about it once and then stop. Pay first, then sit by the fire."
+- `mahn-tor-outfitter.jpg` — **Hask the Outfitter.** A grey-muzzled minotaur in a leather apron sits behind the desk, sharpening a hook. He looks at your sword the way a baker looks at shop bread. The small sizes are kept at the front, for dwarves, children and people like you.
+
 ### Elemental Canyon
 
 - `elixir-vendor.jpg` — **The Elixir Vendor.** A weathered vendor leans against a stack of crates among the cairns, a brass counter scale glinting beside him. Every bottle on the crates is stoppered with wax and stamped with the same small number. He watches the canyon, not you. Elixirs for the climb, and for what waits at the top."
@@ -663,7 +764,7 @@ The numbers come from where the rooms are in the game. A finished map also needs
 - `thalos.jpg` — **Thalos.** 12 landmarks, each at percent across and percent down: The Great Eastern Desert (10, 37); A Small Oasis (23, 37); The Grand Gate of Thalos (37, 37); Main Street of Thalos (50, 37); The City Hall (50, 63); The Private Gardens (50, 90); The Temple of Thalos (63, 37); A Bath House (63, 63); The Market Place (77, 37); The Tavern of the Sun (77, 10); Under a Ruined Watchtower (77, 63); The Thalos Watchtower (90, 37).
 - `city-below.jpg` — **the city below.** 12 landmarks, each at percent across and percent down: The City Entrance (50, 10); A City Street (50, 21); The Slave Chamber (10, 21); The Third House (90, 21); The Main Gate of the First House (50, 33); The Weaponsmaster's Chamber (90, 33); The Entrance to the Temple (50, 44); A Long Hallway (50, 56); The Robing Room (10, 56); The Grand Stairway (50, 67); The Main Chamber (50, 79); The Altar (50, 90).
 - `gothic-temple.jpg` — **Gothic Temple.** 16 landmarks, each at percent across and percent down: The Chasm Ledge (10, 26); The Rope Bridge (23, 26); The Garden of Statues (37, 26); The Churchyard (37, 10); The Temple Porch (50, 26); The Nave (63, 26); The Belfry (63, 10); The Crossing (63, 42); The Baptistery (50, 42); The Scriptorium (77, 42); The Choir (63, 58); The Cloister (77, 58); The Winter Cell (90, 58); The Crypt (63, 74); The Hatchery (50, 74); The Queen's Sanctum (63, 90).
-- `keep-of-mahn-tor.jpg` — **Keep of Mahn-Tor.** 30 landmarks, each at percent across and percent down: The dark woods (20, 10); The dark woods (20, 21); The small intersection in the forest (20, 33); In the dense forest (30, 33); The edge of the forest and hills (20, 44); The dark forest path (30, 44); The rocky path (10, 44); The swampy path (40, 44); A turn in the path (30, 56); The rocky path (10, 56); The swampy path (50, 44); The bloody intersection (20, 56); The swampy path (60, 44); Up the rocky hillside (20, 67); The turn in the swampy path (70, 44); Standing on level ground (30, 67); Before the huge tree (20, 79); The sparse foothills (10, 67); The swampy path (70, 56); Before the dark cave (30, 79); The hills overlooking the shoreline (20, 90); In the foothills (10, 79); Lost in the Mist (80, 56); Inside the horrid cave (40, 79); The hills above the shoreline (30, 90); The hills overlooking the shore (10, 90); The rocky shoreline (40, 90); Lost in the Mist (80, 44); Lost in the Mist (90, 56); Lost in the Mist (80, 67).
+- `keep-of-mahn-tor.jpg` — **Keep of Mahn-Tor.** 100 landmarks, each at percent across and percent down: The dark woods (16, 19); The dark woods (16, 22); The small intersection in the forest (16, 25); In the dense forest (22, 25); The edge of the forest and hills (16, 28); The dark forest path (22, 28); The rocky path (10, 28); The swampy path (28, 28); A turn in the path (22, 32); The rocky path (10, 32); The swampy path (35, 28); The bloody intersection (16, 32); The swampy path (41, 28); Up the rocky hillside (16, 35); The turn in the swampy path (47, 28); Standing on level ground (22, 35); Before the huge tree (16, 38); The sparse foothills (10, 35); The swampy path (47, 32); Before the dark cave (22, 38); The hills overlooking the shoreline (16, 41); In the foothills (10, 38); Lost in the Mist (53, 32); Inside the horrid cave (28, 38); The hills above the shoreline (22, 41); The hills overlooking the shore (10, 41); The rocky shoreline (16, 44); Lost in the Mist (53, 28); Lost in the Mist (59, 32); Lost in the Mist (53, 35); The Rocky Shore (10, 44); The Rocky Shore (22, 44); The Edge of the Sea (10, 47); The Blood Sea Portal (16, 47); The Edge of the Sea (22, 47); Floating in Blue Light (16, 50); Lost in the Mist (65, 28); Lost in the Mist (65, 32); Lost in the Mist (65, 35); The Solid Path (72, 32); A Forested Path (72, 28); The Gate of the Ogre Village (72, 25); Among the Crude Huts (65, 22); Inside the Gates (72, 22); Among the Crude Huts (78, 22); The Gathering Place (65, 19); The Firepit before the Lodge (72, 19); The Village Dump (78, 19); The Entry to the Lodge (72, 16); The Ogre Throne Room (72, 13); The Chieftain's Room (72, 10); The Glacier Temple (16, 53); The Frigid Wastelands (16, 56); The Frigid Wastelands (22, 56); The Frigid Wastelands (10, 56); The Frigid Wastelands (16, 59); The Frigid Wastelands (10, 59); The Frigid Wastelands (22, 59); The Frigid Wastelands (16, 62); The Frigid Wastelands (10, 62); The Edge of the Frigid Wastes (16, 65); On the Cliffside (22, 65); Before the Gates of Mahn-Tor (28, 65); Inside the Gates of Mahn-Tor (28, 68); The City Streets of Mahn-Tor (22, 68); The City Streets of Mahn-Tor (35, 68); The City Streets of Mahn-Tor (22, 72); The Square of Mahn-Tor (28, 72); The Streets of Mahn-Tor (35, 72); The Inn of the Broken Horn (22, 75); The Mahn-Tor Equipment Shop (28, 75); The Mahn-Tor General Store (35, 75); The Road to the Keep of Mahn-Tor (41, 72); Before the Keep of Mahn-Tor (47, 72); The North Guard House (47, 68); The South Guard House (47, 75); The Entry to the Keep of Mahn-Tor (53, 72); The Hall (59, 72); The Grand Hall (65, 72); The Great Hall (65, 75); Before the Throne (72, 72); The Great Hall (72, 75); The Secret Hallway (78, 72); The Entry to the Royal Chambers (84, 72); The Chamber of Furs (84, 75); The Living Room (90, 72); The Master Bedroom (90, 75); The Guard Post (65, 78); The Guarded Hall: Red and Yellow (65, 81); The Guarded Hall: Black and Maroon (65, 84); The Guarded Hall: White and Green (65, 87); The Guarded Hall: Brown and Grey (65, 90); Gorak's Training Room (59, 81); Darkoth's Dark Study (59, 84); Tyrgoth's Inner Sanctum (59, 87); Belrak's Green Room (59, 90); Sumaron's Sanctum (72, 81); Amyrok's Arcane Study (72, 84); Nasturn's Humble Abode (72, 87); Dorgar's Dismal Domicile (72, 90).
 - `tower-of-the-sorcerer.jpg` — **Tower of the Sorcerer.** 13 landmarks, each at percent across and percent down: Base of the Tower (10, 90); Black Tower (21, 90); Candle Room (21, 10); Scroll Room (10, 10); Potion Store Room (33, 10); Spell Room (33, 90); Magical Item Storeroom (44, 90); Wraith Room (56, 90); Levitation Room (56, 10); Sorcerer's Ante-room (67, 10); Sorcerer's Room (79, 10); The Window Ledge (90, 10); Treasure Chamber (79, 90).
 - `redfernes-residence.jpg` — **Redferne's Residence.** 14 landmarks, each at percent across and percent down: Outside Redferne's residence (30, 90); The Southern end of the hall (30, 70); The Mighty Chain of Naris (50, 90); The Northern end of the hall (30, 50); The Treasure room (50, 70); Redferne's Library (10, 70); On the stairs (70, 70); The Kitchen of Naris (30, 30); The Monster Pen (50, 50); The Sitting room of Naris (10, 50); Redferne's Bedroom (90, 70); The Larder (30, 10); The Cold Cellar (50, 30); The Balcony of Redferne's Residence (90, 90).
 - `trollmoore.jpg` — **Trollmoore.** 16 landmarks, each at percent across and percent down: The Cairn-Marked Verge (10, 37); Wind-Scoured Tussock Ridge (26, 37); The Sunk Cart-Track (10, 63); The Barrow-Slope (42, 37); The Reed-Choked Shelf (10, 90); The Sunken Causeway (26, 63); The Peat Mire (42, 63); The Drowned Alders (26, 90); The Bone-Strewn Hollow (42, 90); The Bog-Iron Seep (58, 63); Mouth of the Sunken Lair (58, 90); The Bog-King's Hollow (74, 90); Burial Chamber I — The Barrow Antechamber (42, 10); Burial Chamber II — The Hall of Bog-Kings (58, 10); Burial Chamber III — The Sunken Ossuary (74, 10); The Hidden Treasure Chamber (90, 10).
@@ -777,6 +878,18 @@ These have a picture already, but it is also some other item's. Optional, and be
 - `sorcerer-tower-wand.webp` — **Wand.** It seems to be discharged.
 - `mahn-tor-2346.webp` — **A suit of ethereal plate.** A suit of shimmering plate rests here.
 - `mahn-tor-2347.webp` — **An ethereal helm.** A shimmering helm rests here.
+- `mahn-tor-2390.webp` — **Gauntlets of Ogre Power.** Heavy gauntlets of black iron, dwarf-made. Your hands feel larger inside them.
+- `mahn-tor-2392.webp` — **A Thick Fur Cape.** A thick cape of grey fur that smells of smoke and somebody else.
+- `mahn-tor-2361.webp` — **The White Pelt of a Yeti.** A heavy white pelt. Snow will not settle on it.
+- `mahn-tor-2362.webp` — **A Kopesh Sword.** A bronze sword curved like a sickle, made for a bigger hand.
+- `mahn-tor-2300.webp` — **Minotaur Combat Gloves.** Metal-plated gloves, cut for four thick fingers and laced down to fit five thin ones.
+- `mahn-tor-2309.webp` — **Nightbringer.** A short black sword. Lamps burn lower near it.
+- `mahn-tor-2314.webp` — **Dawnbringer.** A great white mace. It is always slightly warm, like a stone that has been in the sun.
+- `mahn-tor-2318.webp` — **A Gnarled Magius Staff.** A gnarled staff with a claw at the top, closed around nothing.
+- `mahn-tor-2324.webp` — **A Golden Holy Symbol.** A small holy symbol on a gold chain. It stands for all of them, as far as you can tell.
+- `mahn-tor-2334.webp` — **Belrak's Huge Crossbow.** A crossbow as wide as a door. You can just about draw it with both feet.
+- `mahn-tor-2336.webp` — **A Black Leather Hood.** A soft black hood, with the holes for the horns neatly sewn shut.
+- `mahn-tor-2345.webp` — **Mahn-Tor's Great Axe.** The largest axe you have ever seen, and now it is yours. The haft is worn smooth by one pair of hands.
 - `tarred-oilskin.webp` — **Tarred Oilskin Coat.** Heavy canvas boiled in linseed and pine tar, stiff enough to turn cold spray and sea-claws alike.
 - `salt-cured-boots.webp` — **Salt-Cured Deck Boots.** Supple seal-leather boots with scored soles that grip wet granite without slipping.
 - `whaler-harpoon.webp` — **Barbed Whaler Harpoon.** A heavy ash-shafted iron harpoon forged by Saltreach smiths to punch through thick sea-hide.
@@ -814,6 +927,10 @@ These have a picture already, but it is also some other item's. Optional, and be
 - `sorcerer-tower-red-candle.webp` — **Candle.** A red candle burns here, emitting a soft flickering flame.
 - `sorcerer-tower-blue-candle.webp` — **Candle.** A blue candle burns here, emitting a soft flickering flame.
 - `sorcerer-tower-green-candle.webp` — **Candle.** A green candle burns here, emitting a soft flickering flame.
+- `sorcerer-tower-staff.webp` — **Staff.** You attempt to decipher the runes. They seem to be some kind of protective spell, maybe against other magical items.
+- `mahn-tor-2350.webp` — **The Keep Key.** A plain iron key, stiff with frost, from the chain around the Gatekeeper's neck.
+- `mahn-tor-2382.webp` — **A Ring of Coloured Keys.** Eight small keys on an iron ring: red, black, white, brown, yellow, maroon, green and grey.
+- `mahn-tor-2359.webp` — **A Runed Key.** A small stone key, cut all over with runes that match nothing you can read.
 - `frostpeak-gate-key.webp` — **Giant Iron Gatehouse Key.** A forearm-long iron key pried from Gate-Captain Skaldor, forged for the Outer Portcullis of Frostpeak Citadel.
 - `frostpeak-barracks-key.webp` — **Jarl’s Bastion Key.** A frost-rimmed bronze key taken from Barracks-Jarl Hrimnir, fitting the heavy Inner Bastion Gate.
 - `frostpeak-warden-key.webp` — **Warden’s Spire Key.** A jagged black-iron key carried by Jailer-Giant Varg, unlocking the iron doors to the Execution Spire.

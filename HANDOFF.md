@@ -48,7 +48,7 @@ Working, tested, and playable end to end.
   | 3 to 8 | Haon-Dor, Saltreach, plains and Miden'Nir, Gnome Village |
   | 7 to 12 | sewers, Ylsrim, orcs, Blizzard Pass |
   | 11 to 16 | old mines, Elemental Canyon, dwarves, Redferne's Residence |
-  | 15 to 20 | Thalos, Tower of the Sorcerer, the city below, Keep of Mahn-Tor |
+  | 15 to 20 | Thalos, Tower of the Sorcerer, the city below, Keep of Mahn-Tor (its keep climbs to 30; `mahn-tor-keep.ts`) |
 
 - `portal: true` on an exit keeps it off the map's lines and `scan`, and lists it after the walking ways. The owner
   means to rework the real map later.
