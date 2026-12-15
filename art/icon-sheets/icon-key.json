@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-category-samples",
   "totals": {
-    "slicedIcons": 156,
-    "pendingIcons": 168,
+    "slicedIcons": 324,
+    "pendingIcons": 0,
     "totalPlannedIcons": 324
   },
   "byId": {
@@ -2516,7 +2516,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/blue/scale-coif-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "shadowfelt-hood-blue": {
       "id": "shadowfelt-hood-blue",
@@ -2532,7 +2532,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/blue/shadowfelt-hood-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "vigil-helm-blue": {
       "id": "vigil-helm-blue",
@@ -2548,7 +2548,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/blue/vigil-helm-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "tempered-greathelm-blue": {
       "id": "tempered-greathelm-blue",
@@ -2564,7 +2564,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/blue/tempered-greathelm-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "deeplight-circlet-blue": {
       "id": "deeplight-circlet-blue",
@@ -2580,7 +2580,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/blue/deeplight-circlet-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "frost-crown-blue": {
       "id": "frost-crown-blue",
@@ -2596,7 +2596,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/blue/frost-crown-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-vest-blue": {
       "id": "arcane-vest-blue",
@@ -2612,7 +2612,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/blue/arcane-vest-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "spidersilk-coat-blue": {
       "id": "spidersilk-coat-blue",
@@ -2628,7 +2628,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/blue/spidersilk-coat-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "drow-mail-blue": {
       "id": "drow-mail-blue",
@@ -2644,7 +2644,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/blue/drow-mail-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "wurm-hauberk-blue": {
       "id": "wurm-hauberk-blue",
@@ -2660,7 +2660,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/blue/wurm-hauberk-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "warded-cuirass-blue": {
       "id": "warded-cuirass-blue",
@@ -2676,7 +2676,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/blue/warded-cuirass-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "unmakers-robe-blue": {
       "id": "unmakers-robe-blue",
@@ -2692,7 +2692,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/blue/unmakers-robe-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-coif-fabled": {
       "id": "gilded-coif-fabled",
@@ -2708,7 +2708,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-coif-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "mothsilk-hood-fabled": {
       "id": "mothsilk-hood-fabled",
@@ -2724,7 +2724,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/fabled/mothsilk-hood-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "ethereal-helm-fabled": {
       "id": "ethereal-helm-fabled",
@@ -2740,7 +2740,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/fabled/ethereal-helm-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sovereign-greathelm-fabled": {
       "id": "sovereign-greathelm-fabled",
@@ -2756,7 +2756,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/fabled/sovereign-greathelm-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sun-circlet-fabled": {
       "id": "sun-circlet-fabled",
@@ -2772,7 +2772,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/fabled/sun-circlet-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "royal-crown-fabled": {
       "id": "royal-crown-fabled",
@@ -2788,7 +2788,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/fabled/royal-crown-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-vest-fabled": {
       "id": "gilded-vest-fabled",
@@ -2804,7 +2804,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-vest-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "master-jerkin-fabled": {
       "id": "master-jerkin-fabled",
@@ -2820,7 +2820,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/fabled/master-jerkin-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-mail-fabled": {
       "id": "gilded-mail-fabled",
@@ -2836,7 +2836,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-mail-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "diamonds-hauberk-fabled": {
       "id": "diamonds-hauberk-fabled",
@@ -2852,7 +2852,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/fabled/diamonds-hauberk-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sanctified-plate-fabled": {
       "id": "sanctified-plate-fabled",
@@ -2868,7 +2868,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/fabled/sanctified-plate-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "archmage-robe-fabled": {
       "id": "archmage-robe-fabled",
@@ -2884,7 +2884,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/fabled/archmage-robe-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-bracers-white": {
       "id": "leather-bracers-white",
@@ -2900,7 +2900,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/white/leather-bracers-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "studded-bracers-white": {
       "id": "studded-bracers-white",
@@ -2916,7 +2916,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/white/studded-bracers-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "cloth-sleeves-white": {
       "id": "cloth-sleeves-white",
@@ -2932,7 +2932,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/white/cloth-sleeves-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-vambraces-white": {
       "id": "iron-vambraces-white",
@@ -2948,7 +2948,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/white/iron-vambraces-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "scale-vambraces-white": {
       "id": "scale-vambraces-white",
@@ -2964,7 +2964,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/white/scale-vambraces-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-rerebraces-white": {
       "id": "iron-rerebraces-white",
@@ -2980,7 +2980,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/white/iron-rerebraces-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "cloth-leggings-white": {
       "id": "cloth-leggings-white",
@@ -2996,7 +2996,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/white/cloth-leggings-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "studded-leggings-white": {
       "id": "studded-leggings-white",
@@ -3012,7 +3012,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/white/studded-leggings-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "scale-leggings-white": {
       "id": "scale-leggings-white",
@@ -3028,7 +3028,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/white/scale-leggings-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-greaves-white": {
       "id": "leather-greaves-white",
@@ -3044,7 +3044,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/white/leather-greaves-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-greaves-white": {
       "id": "iron-greaves-white",
@@ -3060,7 +3060,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/white/iron-greaves-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-cuisses-white": {
       "id": "iron-cuisses-white",
@@ -3076,7 +3076,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/white/iron-cuisses-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "shadow-bracers-blue": {
       "id": "shadow-bracers-blue",
@@ -3092,7 +3092,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/blue/shadow-bracers-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "silk-bracers-blue": {
       "id": "silk-bracers-blue",
@@ -3108,7 +3108,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/blue/silk-bracers-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-sleeves-blue": {
       "id": "arcane-sleeves-blue",
@@ -3124,7 +3124,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/blue/arcane-sleeves-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "silver-vambraces-blue": {
       "id": "silver-vambraces-blue",
@@ -3140,7 +3140,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/blue/silver-vambraces-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "frost-vambraces-blue": {
       "id": "frost-vambraces-blue",
@@ -3156,7 +3156,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/blue/frost-vambraces-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "steel-rerebraces-blue": {
       "id": "steel-rerebraces-blue",
@@ -3172,7 +3172,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/blue/steel-rerebraces-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "shadow-leggings-blue": {
       "id": "shadow-leggings-blue",
@@ -3188,7 +3188,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/blue/shadow-leggings-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "silk-leggings-blue": {
       "id": "silk-leggings-blue",
@@ -3204,7 +3204,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/blue/silk-leggings-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "platinum-leg-bands-blue": {
       "id": "platinum-leg-bands-blue",
@@ -3220,7 +3220,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/blue/platinum-leg-bands-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "stone-greaves-blue": {
       "id": "stone-greaves-blue",
@@ -3236,7 +3236,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/blue/stone-greaves-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "warden-greaves-blue": {
       "id": "warden-greaves-blue",
@@ -3252,7 +3252,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/blue/warden-greaves-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "steel-cuisses-blue": {
       "id": "steel-cuisses-blue",
@@ -3268,7 +3268,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/blue/steel-cuisses-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-bracers-fabled": {
       "id": "gilded-bracers-fabled",
@@ -3284,7 +3284,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-bracers-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "platinum-armbands-fabled": {
       "id": "platinum-armbands-fabled",
@@ -3300,7 +3300,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/fabled/platinum-armbands-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-sleeves-fabled": {
       "id": "gilded-sleeves-fabled",
@@ -3316,7 +3316,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-sleeves-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "dragon-vambraces-fabled": {
       "id": "dragon-vambraces-fabled",
@@ -3332,7 +3332,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/fabled/dragon-vambraces-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gardbraces-fabled": {
       "id": "gardbraces-fabled",
@@ -3348,7 +3348,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/fabled/gardbraces-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sovereign-rerebraces-fabled": {
       "id": "sovereign-rerebraces-fabled",
@@ -3364,7 +3364,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/fabled/sovereign-rerebraces-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "imperial-leggings-fabled": {
       "id": "imperial-leggings-fabled",
@@ -3380,7 +3380,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/fabled/imperial-leggings-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "dragonhide-leggings-fabled": {
       "id": "dragonhide-leggings-fabled",
@@ -3396,7 +3396,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/fabled/dragonhide-leggings-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-scale-leggings-fabled": {
       "id": "gilded-scale-leggings-fabled",
@@ -3412,7 +3412,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-scale-leggings-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "obsidian-greaves-fabled": {
       "id": "obsidian-greaves-fabled",
@@ -3428,7 +3428,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/fabled/obsidian-greaves-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sovereign-greaves-fabled": {
       "id": "sovereign-greaves-fabled",
@@ -3444,7 +3444,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/fabled/sovereign-greaves-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sanctified-tassets-fabled": {
       "id": "sanctified-tassets-fabled",
@@ -3460,7 +3460,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/fabled/sanctified-tassets-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-shoes-white": {
       "id": "leather-shoes-white",
@@ -3476,7 +3476,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/white/leather-shoes-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "hide-boots-white": {
       "id": "hide-boots-white",
@@ -3492,7 +3492,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/white/hide-boots-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-sabatons-white": {
       "id": "iron-sabatons-white",
@@ -3508,7 +3508,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/white/iron-sabatons-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-gloves-white": {
       "id": "leather-gloves-white",
@@ -3524,7 +3524,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/white/leather-gloves-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-gauntlets-white": {
       "id": "iron-gauntlets-white",
@@ -3540,7 +3540,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/white/iron-gauntlets-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "brass-knuckles-white": {
       "id": "brass-knuckles-white",
@@ -3556,7 +3556,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/white/brass-knuckles-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-belt-white": {
       "id": "leather-belt-white",
@@ -3572,7 +3572,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/white/leather-belt-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "cloth-sash-white": {
       "id": "cloth-sash-white",
@@ -3588,7 +3588,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/white/cloth-sash-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "cloth-wrap-white": {
       "id": "cloth-wrap-white",
@@ -3604,7 +3604,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/white/cloth-wrap-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "traveler-cloak-white": {
       "id": "traveler-cloak-white",
@@ -3620,7 +3620,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/white/traveler-cloak-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-gorget-white": {
       "id": "leather-gorget-white",
@@ -3636,7 +3636,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/white/leather-gorget-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "bead-necklace-white": {
       "id": "bead-necklace-white",
@@ -3652,7 +3652,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/white/bead-necklace-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "spades-slippers-blue": {
       "id": "spades-slippers-blue",
@@ -3668,7 +3668,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/blue/spades-slippers-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "ash-boots-blue": {
       "id": "ash-boots-blue",
@@ -3684,7 +3684,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/blue/ash-boots-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "steel-sabatons-blue": {
       "id": "steel-sabatons-blue",
@@ -3700,7 +3700,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/blue/steel-sabatons-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "duelist-gloves-blue": {
       "id": "duelist-gloves-blue",
@@ -3716,7 +3716,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/blue/duelist-gloves-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "steel-gauntlets-blue": {
       "id": "steel-gauntlets-blue",
@@ -3732,7 +3732,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/blue/steel-gauntlets-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "runed-cestus-blue": {
       "id": "runed-cestus-blue",
@@ -3748,7 +3748,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/blue/runed-cestus-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "scale-belt-blue": {
       "id": "scale-belt-blue",
@@ -3764,7 +3764,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/blue/scale-belt-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "silk-sash-blue": {
       "id": "silk-sash-blue",
@@ -3780,7 +3780,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/blue/silk-sash-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "mist-cuffs-blue": {
       "id": "mist-cuffs-blue",
@@ -3796,7 +3796,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/blue/mist-cuffs-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "dusk-cloak-blue": {
       "id": "dusk-cloak-blue",
@@ -3812,7 +3812,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/blue/dusk-cloak-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "steel-gorget-blue": {
       "id": "steel-gorget-blue",
@@ -3828,7 +3828,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/blue/steel-gorget-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "elemental-amulet-blue": {
       "id": "elemental-amulet-blue",
@@ -3844,7 +3844,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/blue/elemental-amulet-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "royal-slippers-fabled": {
       "id": "royal-slippers-fabled",
@@ -3860,7 +3860,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/fabled/royal-slippers-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sovereign-boots-fabled": {
       "id": "sovereign-boots-fabled",
@@ -3876,7 +3876,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/fabled/sovereign-boots-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-sabatons-fabled": {
       "id": "gilded-sabatons-fabled",
@@ -3892,7 +3892,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-sabatons-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-gloves-fabled": {
       "id": "gilded-gloves-fabled",
@@ -3908,7 +3908,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-gloves-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sovereign-gauntlets-fabled": {
       "id": "sovereign-gauntlets-fabled",
@@ -3924,7 +3924,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/fabled/sovereign-gauntlets-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "clubs-cestus-fabled": {
       "id": "clubs-cestus-fabled",
@@ -3940,7 +3940,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/fabled/clubs-cestus-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "diamonds-girdle-fabled": {
       "id": "diamonds-girdle-fabled",
@@ -3956,7 +3956,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/fabled/diamonds-girdle-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "imperial-sash-fabled": {
       "id": "imperial-sash-fabled",
@@ -3972,7 +3972,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/fabled/imperial-sash-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "diamonds-armguard-fabled": {
       "id": "diamonds-armguard-fabled",
@@ -3988,7 +3988,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/fabled/diamonds-armguard-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "tide-warden-cloak-fabled": {
       "id": "tide-warden-cloak-fabled",
@@ -4004,7 +4004,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/fabled/tide-warden-cloak-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-gorget-fabled": {
       "id": "gilded-gorget-fabled",
@@ -4020,7 +4020,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-gorget-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "oakleaf-torc-fabled": {
       "id": "oakleaf-torc-fabled",
@@ -4036,7 +4036,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/fabled/oakleaf-torc-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "copper-band-white": {
       "id": "copper-band-white",
@@ -4052,7 +4052,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/white/copper-band-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "glass-eye-white": {
       "id": "glass-eye-white",
@@ -4068,7 +4068,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/white/glass-eye-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-locket-white": {
       "id": "iron-locket-white",
@@ -4084,7 +4084,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/white/iron-locket-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "raven-feather-white": {
       "id": "raven-feather-white",
@@ -4100,7 +4100,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/white/raven-feather-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "wintergreen-white": {
       "id": "wintergreen-white",
@@ -4116,7 +4116,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/white/wintergreen-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "knucklebone-white": {
       "id": "knucklebone-white",
@@ -4132,7 +4132,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/white/knucklebone-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "bone-comb-white": {
       "id": "bone-comb-white",
@@ -4148,7 +4148,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/white/bone-comb-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "brass-loupe-white": {
       "id": "brass-loupe-white",
@@ -4164,7 +4164,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/white/brass-loupe-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "glass-vial-white": {
       "id": "glass-vial-white",
@@ -4180,7 +4180,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/white/glass-vial-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "lodestone-white": {
       "id": "lodestone-white",
@@ -4196,7 +4196,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/white/lodestone-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "oil-lamp-white": {
       "id": "oil-lamp-white",
@@ -4212,7 +4212,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/white/oil-lamp-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "seaglass-charm-white": {
       "id": "seaglass-charm-white",
@@ -4228,7 +4228,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/white/seaglass-charm-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "silver-signet-blue": {
       "id": "silver-signet-blue",
@@ -4244,7 +4244,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/blue/silver-signet-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-eye-blue": {
       "id": "arcane-eye-blue",
@@ -4260,7 +4260,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/blue/arcane-eye-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "silver-locket-blue": {
       "id": "silver-locket-blue",
@@ -4276,7 +4276,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/blue/silver-locket-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "frost-feather-blue": {
       "id": "frost-feather-blue",
@@ -4292,7 +4292,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/blue/frost-feather-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "frostbloom-flower-blue": {
       "id": "frostbloom-flower-blue",
@@ -4308,7 +4308,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/blue/frostbloom-flower-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "runed-bone-blue": {
       "id": "runed-bone-blue",
@@ -4324,7 +4324,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/blue/runed-bone-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "silver-comb-blue": {
       "id": "silver-comb-blue",
@@ -4340,7 +4340,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/blue/silver-comb-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-loupe-blue": {
       "id": "arcane-loupe-blue",
@@ -4356,7 +4356,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/blue/arcane-loupe-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "venom-vial-blue": {
       "id": "venom-vial-blue",
@@ -4372,7 +4372,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/blue/venom-vial-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-crystal-blue": {
       "id": "arcane-crystal-blue",
@@ -4388,7 +4388,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/blue/arcane-crystal-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-lamp-blue": {
       "id": "arcane-lamp-blue",
@@ -4404,7 +4404,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/blue/arcane-lamp-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "ward-charm-blue": {
       "id": "ward-charm-blue",
@@ -4420,7 +4420,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/blue/ward-charm-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "hearts-signet-fabled": {
       "id": "hearts-signet-fabled",
@@ -4436,7 +4436,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/fabled/hearts-signet-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "oracle-eye-fabled": {
       "id": "oracle-eye-fabled",
@@ -4452,7 +4452,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/fabled/oracle-eye-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "hearts-medallion-fabled": {
       "id": "hearts-medallion-fabled",
@@ -4468,7 +4468,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/fabled/hearts-medallion-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "phoenix-feather-fabled": {
       "id": "phoenix-feather-fabled",
@@ -4484,7 +4484,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/fabled/phoenix-feather-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "golden-blossom-fabled": {
       "id": "golden-blossom-fabled",
@@ -4500,7 +4500,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/fabled/golden-blossom-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "gilded-hare-foot-fabled": {
       "id": "gilded-hare-foot-fabled",
@@ -4516,7 +4516,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/fabled/gilded-hare-foot-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "royal-comb-fabled": {
       "id": "royal-comb-fabled",
@@ -4532,7 +4532,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/fabled/royal-comb-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "master-loupe-fabled": {
       "id": "master-loupe-fabled",
@@ -4548,7 +4548,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/fabled/master-loupe-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "elixir-vial-fabled": {
       "id": "elixir-vial-fabled",
@@ -4564,7 +4564,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/fabled/elixir-vial-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "celestial-orb-fabled": {
       "id": "celestial-orb-fabled",
@@ -4580,7 +4580,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/fabled/celestial-orb-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sovereign-lamp-fabled": {
       "id": "sovereign-lamp-fabled",
@@ -4596,7 +4596,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/fabled/sovereign-lamp-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "relic-talisman-fabled": {
       "id": "relic-talisman-fabled",
@@ -4612,7 +4612,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/fabled/relic-talisman-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "plain-draught-white": {
       "id": "plain-draught-white",
@@ -4628,7 +4628,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/white/plain-draught-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "loaf-white": {
       "id": "loaf-white",
@@ -4644,7 +4644,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/white/loaf-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "water-jug-white": {
       "id": "water-jug-white",
@@ -4660,7 +4660,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/white/water-jug-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-key-white": {
       "id": "iron-key-white",
@@ -4676,7 +4676,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/white/iron-key-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "loose-coins-white": {
       "id": "loose-coins-white",
@@ -4692,7 +4692,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/white/loose-coins-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-purse-white": {
       "id": "leather-purse-white",
@@ -4708,7 +4708,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/white/leather-purse-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "parchment-scroll-white": {
       "id": "parchment-scroll-white",
@@ -4724,7 +4724,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/white/parchment-scroll-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "leather-book-white": {
       "id": "leather-book-white",
@@ -4740,7 +4740,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/white/leather-book-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "tinderbox-white": {
       "id": "tinderbox-white",
@@ -4756,7 +4756,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/white/tinderbox-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "wax-candle-white": {
       "id": "wax-candle-white",
@@ -4772,7 +4772,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/white/wax-candle-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "wooden-chest-white": {
       "id": "wooden-chest-white",
@@ -4788,7 +4788,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/white/wooden-chest-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "bolt-of-silk-white": {
       "id": "bolt-of-silk-white",
@@ -4804,7 +4804,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/white/bolt-of-silk-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "deep-draught-blue": {
       "id": "deep-draught-blue",
@@ -4820,7 +4820,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/blue/deep-draught-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "enchanted-pastry-blue": {
       "id": "enchanted-pastry-blue",
@@ -4836,7 +4836,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/blue/enchanted-pastry-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-egg-blue": {
       "id": "arcane-egg-blue",
@@ -4852,7 +4852,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/blue/arcane-egg-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-key-blue": {
       "id": "arcane-key-blue",
@@ -4868,7 +4868,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/blue/arcane-key-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "cryptic-coins-blue": {
       "id": "cryptic-coins-blue",
@@ -4884,7 +4884,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/blue/cryptic-coins-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "heavy-purse-blue": {
       "id": "heavy-purse-blue",
@@ -4900,7 +4900,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/blue/heavy-purse-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "energy-scroll-blue": {
       "id": "energy-scroll-blue",
@@ -4916,7 +4916,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/blue/energy-scroll-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-tome-blue": {
       "id": "arcane-tome-blue",
@@ -4932,7 +4932,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/blue/arcane-tome-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "magic-dust-blue": {
       "id": "magic-dust-blue",
@@ -4948,7 +4948,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/blue/magic-dust-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sea-pearl-blue": {
       "id": "sea-pearl-blue",
@@ -4964,7 +4964,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/blue/sea-pearl-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "warded-chest-blue": {
       "id": "warded-chest-blue",
@@ -4980,7 +4980,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/blue/warded-chest-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "arcane-stargate-blue": {
       "id": "arcane-stargate-blue",
@@ -4996,7 +4996,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/blue/arcane-stargate-blue.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "bloody-potion-fabled": {
       "id": "bloody-potion-fabled",
@@ -5012,7 +5012,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/fabled/bloody-potion-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "ambrosia-feast-fabled": {
       "id": "ambrosia-feast-fabled",
@@ -5028,7 +5028,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/fabled/ambrosia-feast-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "dragon-egg-fabled": {
       "id": "dragon-egg-fabled",
@@ -5044,7 +5044,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/fabled/dragon-egg-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "bloody-key-fabled": {
       "id": "bloody-key-fabled",
@@ -5060,7 +5060,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/fabled/bloody-key-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "imperial-coins-fabled": {
       "id": "imperial-coins-fabled",
@@ -5076,7 +5076,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/fabled/imperial-coins-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "royal-purse-fabled": {
       "id": "royal-purse-fabled",
@@ -5092,7 +5092,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/fabled/royal-purse-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "sovereign-scroll-fabled": {
       "id": "sovereign-scroll-fabled",
@@ -5108,7 +5108,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/fabled/sovereign-scroll-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "grimoire-fabled": {
       "id": "grimoire-fabled",
@@ -5124,7 +5124,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/fabled/grimoire-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "stardust-fabled": {
       "id": "stardust-fabled",
@@ -5140,7 +5140,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/fabled/stardust-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "joker-card-fabled": {
       "id": "joker-card-fabled",
@@ -5156,7 +5156,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/fabled/joker-card-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "treasure-chest-fabled": {
       "id": "treasure-chest-fabled",
@@ -5172,7 +5172,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/fabled/treasure-chest-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "stargate-fabled": {
       "id": "stargate-fabled",
@@ -5188,7 +5188,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/fabled/stargate-fabled.png",
-      "status": "pending_quota"
+      "status": "generated"
     }
   },
   "byIconType": {
@@ -6432,7 +6432,7 @@
           "name": "Runed Scale Coif",
           "iconFile": "art/icon-sheets/icons/blue/scale-coif-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6441,7 +6441,7 @@
           "name": "Gilded Masterwork Coif",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-coif-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6461,7 +6461,7 @@
           "name": "Shadowfelt Arcane Hood",
           "iconFile": "art/icon-sheets/icons/blue/shadowfelt-hood-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6470,7 +6470,7 @@
           "name": "Spades Gilded Hood",
           "iconFile": "art/icon-sheets/icons/fabled/mothsilk-hood-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6497,14 +6497,14 @@
           "name": "Runed Vigil Helm",
           "iconFile": "art/icon-sheets/icons/blue/vigil-helm-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "tempered-greathelm-blue",
           "name": "Arcane Greathelm",
           "iconFile": "art/icon-sheets/icons/blue/tempered-greathelm-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6513,14 +6513,14 @@
           "name": "Ethereal Gilded Helm",
           "iconFile": "art/icon-sheets/icons/fabled/ethereal-helm-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-greathelm-fabled",
           "name": "Sovereign Winged Greathelm",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-greathelm-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6540,7 +6540,7 @@
           "name": "Sapphire Circlet",
           "iconFile": "art/icon-sheets/icons/blue/deeplight-circlet-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6549,7 +6549,7 @@
           "name": "Imperial Ruby Circlet",
           "iconFile": "art/icon-sheets/icons/fabled/sun-circlet-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6569,7 +6569,7 @@
           "name": "Runed Silver Crown",
           "iconFile": "art/icon-sheets/icons/blue/frost-crown-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6578,7 +6578,7 @@
           "name": "Fabled Sovereign Crown",
           "iconFile": "art/icon-sheets/icons/fabled/royal-crown-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6598,7 +6598,7 @@
           "name": "Enchanted Vest",
           "iconFile": "art/icon-sheets/icons/blue/arcane-vest-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6607,7 +6607,7 @@
           "name": "Embroidered Noble Vest",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-vest-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6627,7 +6627,7 @@
           "name": "Spider-Silk Coat",
           "iconFile": "art/icon-sheets/icons/blue/spidersilk-coat-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6636,7 +6636,7 @@
           "name": "Gilded Dragonhide Jerkin",
           "iconFile": "art/icon-sheets/icons/fabled/master-jerkin-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6663,14 +6663,14 @@
           "name": "Runed Chain Hauberk",
           "iconFile": "art/icon-sheets/icons/blue/drow-mail-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "wurm-hauberk-blue",
           "name": "Arcane Scale Brigandine",
           "iconFile": "art/icon-sheets/icons/blue/wurm-hauberk-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6679,14 +6679,14 @@
           "name": "Gilded Mail Hauberk",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-mail-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "diamonds-hauberk-fabled",
           "name": "Diamonds Hauberk",
           "iconFile": "art/icon-sheets/icons/fabled/diamonds-hauberk-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6706,7 +6706,7 @@
           "name": "Runed Steel Cuirass",
           "iconFile": "art/icon-sheets/icons/blue/warded-cuirass-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6715,7 +6715,7 @@
           "name": "Sanctified Gilded Plate",
           "iconFile": "art/icon-sheets/icons/fabled/sanctified-plate-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6735,7 +6735,7 @@
           "name": "Arcane Spellcaster Robe",
           "iconFile": "art/icon-sheets/icons/blue/unmakers-robe-blue.png",
           "sheetCode": "C05-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6744,7 +6744,7 @@
           "name": "Gilded Archmage Mantle",
           "iconFile": "art/icon-sheets/icons/fabled/archmage-robe-fabled.png",
           "sheetCode": "C05-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6755,14 +6755,14 @@
           "name": "Leather Bracers",
           "iconFile": "art/icon-sheets/icons/white/leather-bracers-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "studded-bracers-white",
           "name": "Studded Bracers",
           "iconFile": "art/icon-sheets/icons/white/studded-bracers-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6771,14 +6771,14 @@
           "name": "Shadow Arcane Bracers",
           "iconFile": "art/icon-sheets/icons/blue/shadow-bracers-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silk-bracers-blue",
           "name": "Runed Silk Bracers",
           "iconFile": "art/icon-sheets/icons/blue/silk-bracers-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6787,14 +6787,14 @@
           "name": "Gilded Relic Bracers",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-bracers-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "platinum-armbands-fabled",
           "name": "Imperial Arm Bands",
           "iconFile": "art/icon-sheets/icons/fabled/platinum-armbands-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6805,7 +6805,7 @@
           "name": "Padded Sleeves",
           "iconFile": "art/icon-sheets/icons/white/cloth-sleeves-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6814,7 +6814,7 @@
           "name": "Enchanted Sleeves",
           "iconFile": "art/icon-sheets/icons/blue/arcane-sleeves-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6823,7 +6823,7 @@
           "name": "Gold-Embroidered Sleeves",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-sleeves-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6834,21 +6834,21 @@
           "name": "Iron Vambraces",
           "iconFile": "art/icon-sheets/icons/white/iron-vambraces-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "scale-vambraces-white",
           "name": "Scale Vambraces",
           "iconFile": "art/icon-sheets/icons/white/scale-vambraces-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-rerebraces-white",
           "name": "Iron Rerebraces",
           "iconFile": "art/icon-sheets/icons/white/iron-rerebraces-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6857,21 +6857,21 @@
           "name": "Silver Runed Vambraces",
           "iconFile": "art/icon-sheets/icons/blue/silver-vambraces-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "frost-vambraces-blue",
           "name": "Frost-Etched Vambraces",
           "iconFile": "art/icon-sheets/icons/blue/frost-vambraces-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-rerebraces-blue",
           "name": "Runed Steel Rerebraces",
           "iconFile": "art/icon-sheets/icons/blue/steel-rerebraces-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6880,21 +6880,21 @@
           "name": "Masterwork Gilded Vambraces",
           "iconFile": "art/icon-sheets/icons/fabled/dragon-vambraces-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gardbraces-fabled",
           "name": "Sanctified Gardbraces",
           "iconFile": "art/icon-sheets/icons/fabled/gardbraces-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-rerebraces-fabled",
           "name": "Sovereign Rerebraces",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-rerebraces-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6905,21 +6905,21 @@
           "name": "Cloth Leggings",
           "iconFile": "art/icon-sheets/icons/white/cloth-leggings-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "studded-leggings-white",
           "name": "Studded Leggings",
           "iconFile": "art/icon-sheets/icons/white/studded-leggings-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "scale-leggings-white",
           "name": "Scale Leggings",
           "iconFile": "art/icon-sheets/icons/white/scale-leggings-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6928,21 +6928,21 @@
           "name": "Shadow Arcane Leggings",
           "iconFile": "art/icon-sheets/icons/blue/shadow-leggings-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silk-leggings-blue",
           "name": "Enchanted Silk Leggings",
           "iconFile": "art/icon-sheets/icons/blue/silk-leggings-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "platinum-leg-bands-blue",
           "name": "Runed Leg Bands",
           "iconFile": "art/icon-sheets/icons/blue/platinum-leg-bands-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -6951,21 +6951,21 @@
           "name": "Imperial Silk Leggings",
           "iconFile": "art/icon-sheets/icons/fabled/imperial-leggings-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "dragonhide-leggings-fabled",
           "name": "Gilded Dragonhide Leggings",
           "iconFile": "art/icon-sheets/icons/fabled/dragonhide-leggings-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-scale-leggings-fabled",
           "name": "Gilded Scale Leggings",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-scale-leggings-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -6976,21 +6976,21 @@
           "name": "Leather Greaves",
           "iconFile": "art/icon-sheets/icons/white/leather-greaves-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-greaves-white",
           "name": "Iron Greaves",
           "iconFile": "art/icon-sheets/icons/white/iron-greaves-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-cuisses-white",
           "name": "Iron Cuisses & Tassets",
           "iconFile": "art/icon-sheets/icons/white/iron-cuisses-white.png",
           "sheetCode": "C06-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6999,21 +6999,21 @@
           "name": "Runed Stone Greaves",
           "iconFile": "art/icon-sheets/icons/blue/stone-greaves-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "warden-greaves-blue",
           "name": "Frost-Runed Steel Greaves",
           "iconFile": "art/icon-sheets/icons/blue/warden-greaves-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-cuisses-blue",
           "name": "Arcane Plate Cuisses",
           "iconFile": "art/icon-sheets/icons/blue/steel-cuisses-blue.png",
           "sheetCode": "C06-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7022,21 +7022,21 @@
           "name": "Obsidian-and-Gold Greaves",
           "iconFile": "art/icon-sheets/icons/fabled/obsidian-greaves-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-greaves-fabled",
           "name": "Sovereign Gilded Greaves",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-greaves-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sanctified-tassets-fabled",
           "name": "Sanctified Plate Tassets",
           "iconFile": "art/icon-sheets/icons/fabled/sanctified-tassets-fabled.png",
           "sheetCode": "C06-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7047,7 +7047,7 @@
           "name": "Worn Shoes",
           "iconFile": "art/icon-sheets/icons/white/leather-shoes-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7056,7 +7056,7 @@
           "name": "Enchanted Slippers",
           "iconFile": "art/icon-sheets/icons/blue/spades-slippers-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7065,7 +7065,7 @@
           "name": "Gilded Royal Slippers",
           "iconFile": "art/icon-sheets/icons/fabled/royal-slippers-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7076,7 +7076,7 @@
           "name": "Hide Boots",
           "iconFile": "art/icon-sheets/icons/white/hide-boots-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7085,7 +7085,7 @@
           "name": "Runed Riding Boots",
           "iconFile": "art/icon-sheets/icons/blue/ash-boots-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7094,7 +7094,7 @@
           "name": "Masterwork Gilded Boots",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-boots-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7105,7 +7105,7 @@
           "name": "Iron Sabatons",
           "iconFile": "art/icon-sheets/icons/white/iron-sabatons-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7114,7 +7114,7 @@
           "name": "Runed Steel Sabatons",
           "iconFile": "art/icon-sheets/icons/blue/steel-sabatons-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7123,7 +7123,7 @@
           "name": "Sanctified Gold Sabatons",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-sabatons-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7134,7 +7134,7 @@
           "name": "Leather Gloves",
           "iconFile": "art/icon-sheets/icons/white/leather-gloves-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7143,7 +7143,7 @@
           "name": "Arcane Duelist Gloves",
           "iconFile": "art/icon-sheets/icons/blue/duelist-gloves-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7152,7 +7152,7 @@
           "name": "Masterwork Silk Gloves",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-gloves-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7163,7 +7163,7 @@
           "name": "Iron Gauntlets",
           "iconFile": "art/icon-sheets/icons/white/iron-gauntlets-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7172,7 +7172,7 @@
           "name": "Frost-Runed Gauntlets",
           "iconFile": "art/icon-sheets/icons/blue/steel-gauntlets-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7181,7 +7181,7 @@
           "name": "Sovereign Gilded Gauntlets",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-gauntlets-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7192,7 +7192,7 @@
           "name": "Iron Cestus Knuckles",
           "iconFile": "art/icon-sheets/icons/white/brass-knuckles-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7201,7 +7201,7 @@
           "name": "Runed Cestus",
           "iconFile": "art/icon-sheets/icons/blue/runed-cestus-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7210,7 +7210,7 @@
           "name": "Gilded Warlord Cestus",
           "iconFile": "art/icon-sheets/icons/fabled/clubs-cestus-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7221,7 +7221,7 @@
           "name": "Leather Belt",
           "iconFile": "art/icon-sheets/icons/white/leather-belt-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7230,7 +7230,7 @@
           "name": "Runed Scale Belt",
           "iconFile": "art/icon-sheets/icons/blue/scale-belt-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7239,7 +7239,7 @@
           "name": "Diamonds Gilded Girdle",
           "iconFile": "art/icon-sheets/icons/fabled/diamonds-girdle-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7250,7 +7250,7 @@
           "name": "Woven Sash",
           "iconFile": "art/icon-sheets/icons/white/cloth-sash-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7259,7 +7259,7 @@
           "name": "Arcane Silk Sash",
           "iconFile": "art/icon-sheets/icons/blue/silk-sash-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7268,7 +7268,7 @@
           "name": "Imperial Gold-Trimmed Sash",
           "iconFile": "art/icon-sheets/icons/fabled/imperial-sash-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7279,7 +7279,7 @@
           "name": "Wristband Wrap",
           "iconFile": "art/icon-sheets/icons/white/cloth-wrap-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7288,7 +7288,7 @@
           "name": "Mist Arcane Cuffs",
           "iconFile": "art/icon-sheets/icons/blue/mist-cuffs-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7297,7 +7297,7 @@
           "name": "Gilded Elemental Bracelet",
           "iconFile": "art/icon-sheets/icons/fabled/diamonds-armguard-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7308,7 +7308,7 @@
           "name": "Traveler's Cloak",
           "iconFile": "art/icon-sheets/icons/white/traveler-cloak-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7317,7 +7317,7 @@
           "name": "Dusk Arcane Cloak",
           "iconFile": "art/icon-sheets/icons/blue/dusk-cloak-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7326,7 +7326,7 @@
           "name": "Sovereign Crimson Cloak",
           "iconFile": "art/icon-sheets/icons/fabled/tide-warden-cloak-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7337,7 +7337,7 @@
           "name": "Iron Gorget",
           "iconFile": "art/icon-sheets/icons/white/leather-gorget-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7346,7 +7346,7 @@
           "name": "Runed Steel Gorget",
           "iconFile": "art/icon-sheets/icons/blue/steel-gorget-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7355,7 +7355,7 @@
           "name": "Sanctified Gold Gorget",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-gorget-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7366,7 +7366,7 @@
           "name": "Simple Pendant Necklace",
           "iconFile": "art/icon-sheets/icons/white/bead-necklace-white.png",
           "sheetCode": "C07-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7375,7 +7375,7 @@
           "name": "Elemental Sapphire Amulet",
           "iconFile": "art/icon-sheets/icons/blue/elemental-amulet-blue.png",
           "sheetCode": "C07-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7384,7 +7384,7 @@
           "name": "Gilded Ruby Torc Necklace",
           "iconFile": "art/icon-sheets/icons/fabled/oakleaf-torc-fabled.png",
           "sheetCode": "C07-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7395,7 +7395,7 @@
           "name": "Copper Band Ring",
           "iconFile": "art/icon-sheets/icons/white/copper-band-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7404,7 +7404,7 @@
           "name": "Runed Silver Ring",
           "iconFile": "art/icon-sheets/icons/blue/silver-signet-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7413,7 +7413,7 @@
           "name": "Fabled Ruby Signet Ring",
           "iconFile": "art/icon-sheets/icons/fabled/hearts-signet-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7424,7 +7424,7 @@
           "name": "Glass Eye",
           "iconFile": "art/icon-sheets/icons/white/glass-eye-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7433,7 +7433,7 @@
           "name": "Arcane Seer's Glass Eye",
           "iconFile": "art/icon-sheets/icons/blue/arcane-eye-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7442,7 +7442,7 @@
           "name": "Gilded Oracle Eye",
           "iconFile": "art/icon-sheets/icons/fabled/oracle-eye-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7453,7 +7453,7 @@
           "name": "Tarnished Locket",
           "iconFile": "art/icon-sheets/icons/white/iron-locket-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7462,7 +7462,7 @@
           "name": "Enchanted Silver Locket",
           "iconFile": "art/icon-sheets/icons/blue/silver-locket-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7471,7 +7471,7 @@
           "name": "Hearts Gold Medallion",
           "iconFile": "art/icon-sheets/icons/fabled/hearts-medallion-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7482,7 +7482,7 @@
           "name": "Raven Feather",
           "iconFile": "art/icon-sheets/icons/white/raven-feather-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7491,7 +7491,7 @@
           "name": "Arcane Silver Feather",
           "iconFile": "art/icon-sheets/icons/blue/frost-feather-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7500,7 +7500,7 @@
           "name": "Gilded Phoenix Feather",
           "iconFile": "art/icon-sheets/icons/fabled/phoenix-feather-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7511,7 +7511,7 @@
           "name": "Pressed Wintergreen Flower",
           "iconFile": "art/icon-sheets/icons/white/wintergreen-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7520,7 +7520,7 @@
           "name": "Frost-Touched Flower",
           "iconFile": "art/icon-sheets/icons/blue/frostbloom-flower-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7529,7 +7529,7 @@
           "name": "Gilded Relic Blossom",
           "iconFile": "art/icon-sheets/icons/fabled/golden-blossom-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7540,7 +7540,7 @@
           "name": "Knucklebone Charm",
           "iconFile": "art/icon-sheets/icons/white/knucklebone-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7549,7 +7549,7 @@
           "name": "Runed Knucklebone",
           "iconFile": "art/icon-sheets/icons/blue/runed-bone-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7558,7 +7558,7 @@
           "name": "Gilded Relic Bone Charm",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-hare-foot-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7569,7 +7569,7 @@
           "name": "Carved Bone Comb",
           "iconFile": "art/icon-sheets/icons/white/bone-comb-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7578,7 +7578,7 @@
           "name": "Enchanted Silver Comb",
           "iconFile": "art/icon-sheets/icons/blue/silver-comb-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7587,7 +7587,7 @@
           "name": "Jeweled Gold Comb",
           "iconFile": "art/icon-sheets/icons/fabled/royal-comb-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7598,7 +7598,7 @@
           "name": "Brass Monocle Loupe",
           "iconFile": "art/icon-sheets/icons/white/brass-loupe-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7607,7 +7607,7 @@
           "name": "Arcane Sapphire Loupe",
           "iconFile": "art/icon-sheets/icons/blue/arcane-loupe-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7616,7 +7616,7 @@
           "name": "Masterwork Gold Loupe",
           "iconFile": "art/icon-sheets/icons/fabled/master-loupe-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7627,7 +7627,7 @@
           "name": "Stoppered Glass Vial",
           "iconFile": "art/icon-sheets/icons/white/glass-vial-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7636,7 +7636,7 @@
           "name": "Glowing Arcane Vial",
           "iconFile": "art/icon-sheets/icons/blue/venom-vial-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7645,7 +7645,7 @@
           "name": "Gilded Alchemical Elixir",
           "iconFile": "art/icon-sheets/icons/fabled/elixir-vial-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7656,7 +7656,7 @@
           "name": "Rough Lodestone",
           "iconFile": "art/icon-sheets/icons/white/lodestone-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7665,7 +7665,7 @@
           "name": "Glowing Sapphire Crystal",
           "iconFile": "art/icon-sheets/icons/blue/arcane-crystal-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7674,7 +7674,7 @@
           "name": "Gilded Sunstone Orb",
           "iconFile": "art/icon-sheets/icons/fabled/celestial-orb-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7685,7 +7685,7 @@
           "name": "Iron Oil Lamp",
           "iconFile": "art/icon-sheets/icons/white/oil-lamp-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7694,7 +7694,7 @@
           "name": "Arcane Flame Lamp",
           "iconFile": "art/icon-sheets/icons/blue/arcane-lamp-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7703,7 +7703,7 @@
           "name": "Ornate Golden Genie Lamp",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-lamp-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7714,7 +7714,7 @@
           "name": "Sea-Glass Charm",
           "iconFile": "art/icon-sheets/icons/white/seaglass-charm-white.png",
           "sheetCode": "C08-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7723,7 +7723,7 @@
           "name": "Runed Ward Charm",
           "iconFile": "art/icon-sheets/icons/blue/ward-charm-blue.png",
           "sheetCode": "C08-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7732,7 +7732,7 @@
           "name": "Sovereign Ruby Talisman",
           "iconFile": "art/icon-sheets/icons/fabled/relic-talisman-fabled.png",
           "sheetCode": "C08-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7743,7 +7743,7 @@
           "name": "Plain Draught Potion",
           "iconFile": "art/icon-sheets/icons/white/plain-draught-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7752,7 +7752,7 @@
           "name": "Deep Arcane Draught",
           "iconFile": "art/icon-sheets/icons/blue/deep-draught-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7761,7 +7761,7 @@
           "name": "Fabled Crimson Elixir",
           "iconFile": "art/icon-sheets/icons/fabled/bloody-potion-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7772,7 +7772,7 @@
           "name": "Loaf of Bread",
           "iconFile": "art/icon-sheets/icons/white/loaf-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [],
@@ -7785,7 +7785,7 @@
           "name": "Clay Water Jug",
           "iconFile": "art/icon-sheets/icons/white/water-jug-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [],
@@ -7798,7 +7798,7 @@
           "name": "Iron Key",
           "iconFile": "art/icon-sheets/icons/white/iron-key-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [],
@@ -7811,7 +7811,7 @@
           "name": "Loose Coins",
           "iconFile": "art/icon-sheets/icons/white/loose-coins-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7820,7 +7820,7 @@
           "name": "Cryptic Silver Coins",
           "iconFile": "art/icon-sheets/icons/blue/cryptic-coins-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7829,7 +7829,7 @@
           "name": "Imperial Gold Bullion Coins",
           "iconFile": "art/icon-sheets/icons/fabled/imperial-coins-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7840,7 +7840,7 @@
           "name": "Leather Coin Purse",
           "iconFile": "art/icon-sheets/icons/white/leather-purse-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7849,7 +7849,7 @@
           "name": "Runed Heavy Purse",
           "iconFile": "art/icon-sheets/icons/blue/heavy-purse-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7858,7 +7858,7 @@
           "name": "Royal Gold-Clasp Purse",
           "iconFile": "art/icon-sheets/icons/fabled/royal-purse-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7869,7 +7869,7 @@
           "name": "Parchment Scroll",
           "iconFile": "art/icon-sheets/icons/white/parchment-scroll-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7878,7 +7878,7 @@
           "name": "Arcane Energy Scroll",
           "iconFile": "art/icon-sheets/icons/blue/energy-scroll-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7887,7 +7887,7 @@
           "name": "Gilded Royal Scroll",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-scroll-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7898,7 +7898,7 @@
           "name": "Leather-Bound Book",
           "iconFile": "art/icon-sheets/icons/white/leather-book-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7907,7 +7907,7 @@
           "name": "Runed Spell Tome",
           "iconFile": "art/icon-sheets/icons/blue/arcane-tome-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7916,7 +7916,7 @@
           "name": "Masterwork Gilded Grimoire",
           "iconFile": "art/icon-sheets/icons/fabled/grimoire-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7927,7 +7927,7 @@
           "name": "Iron Tinderbox",
           "iconFile": "art/icon-sheets/icons/white/tinderbox-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [],
@@ -7940,7 +7940,7 @@
           "name": "Tallow Candle",
           "iconFile": "art/icon-sheets/icons/white/wax-candle-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [],
@@ -7953,7 +7953,7 @@
           "name": "Wooden Chest",
           "iconFile": "art/icon-sheets/icons/white/wooden-chest-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -7962,7 +7962,7 @@
           "name": "Runed Ironbound Chest",
           "iconFile": "art/icon-sheets/icons/blue/warded-chest-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -7971,7 +7971,7 @@
           "name": "Gilded Sovereign Chest",
           "iconFile": "art/icon-sheets/icons/fabled/treasure-chest-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -7982,7 +7982,7 @@
           "name": "Bolt of Cloth",
           "iconFile": "art/icon-sheets/icons/white/bolt-of-silk-white.png",
           "sheetCode": "C09-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [],
@@ -7996,7 +7996,7 @@
           "name": "Spiced Pastry",
           "iconFile": "art/icon-sheets/icons/blue/enchanted-pastry-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -8005,7 +8005,7 @@
           "name": "Golden Honey Pastry",
           "iconFile": "art/icon-sheets/icons/fabled/ambrosia-feast-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -8017,7 +8017,7 @@
           "name": "Runed Mystical Egg",
           "iconFile": "art/icon-sheets/icons/blue/arcane-egg-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -8026,7 +8026,7 @@
           "name": "Gilded Relic Egg",
           "iconFile": "art/icon-sheets/icons/fabled/dragon-egg-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -8038,7 +8038,7 @@
           "name": "Runed Brass Key",
           "iconFile": "art/icon-sheets/icons/blue/arcane-key-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": []
@@ -8051,7 +8051,7 @@
           "name": "Glowing Magic Dust",
           "iconFile": "art/icon-sheets/icons/blue/magic-dust-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -8060,7 +8060,7 @@
           "name": "Golden Alchemical Stardust",
           "iconFile": "art/icon-sheets/icons/fabled/stardust-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -8072,7 +8072,7 @@
           "name": "Luminous Sea-Pearl",
           "iconFile": "art/icon-sheets/icons/blue/sea-pearl-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": []
@@ -8085,7 +8085,7 @@
           "name": "Runed Portal Ring",
           "iconFile": "art/icon-sheets/icons/blue/arcane-stargate-blue.png",
           "sheetCode": "C09-B",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -8094,7 +8094,7 @@
           "name": "Gilded Ancient Stargate",
           "iconFile": "art/icon-sheets/icons/fabled/stargate-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -8107,7 +8107,7 @@
           "name": "Ornate Crimson Skeleton Key",
           "iconFile": "art/icon-sheets/icons/fabled/bloody-key-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -8120,7 +8120,7 @@
           "name": "Gilded Joker Fate Card",
           "iconFile": "art/icon-sheets/icons/fabled/joker-card-fabled.png",
           "sheetCode": "C09-F",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     }
@@ -9259,84 +9259,84 @@
           "name": "Runed Scale Coif",
           "iconType": "cap.png",
           "iconFile": "art/icon-sheets/icons/blue/scale-coif-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "shadowfelt-hood-blue",
           "name": "Shadowfelt Arcane Hood",
           "iconType": "hood.png",
           "iconFile": "art/icon-sheets/icons/blue/shadowfelt-hood-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "vigil-helm-blue",
           "name": "Runed Vigil Helm",
           "iconType": "helm.png",
           "iconFile": "art/icon-sheets/icons/blue/vigil-helm-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "tempered-greathelm-blue",
           "name": "Arcane Greathelm",
           "iconType": "helm.png",
           "iconFile": "art/icon-sheets/icons/blue/tempered-greathelm-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "deeplight-circlet-blue",
           "name": "Sapphire Circlet",
           "iconType": "circlet.png",
           "iconFile": "art/icon-sheets/icons/blue/deeplight-circlet-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "frost-crown-blue",
           "name": "Runed Silver Crown",
           "iconType": "crown.png",
           "iconFile": "art/icon-sheets/icons/blue/frost-crown-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-vest-blue",
           "name": "Enchanted Vest",
           "iconType": "shirt.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-vest-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "spidersilk-coat-blue",
           "name": "Spider-Silk Coat",
           "iconType": "jerkin.png",
           "iconFile": "art/icon-sheets/icons/blue/spidersilk-coat-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "drow-mail-blue",
           "name": "Runed Chain Hauberk",
           "iconType": "hauberk.png",
           "iconFile": "art/icon-sheets/icons/blue/drow-mail-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "wurm-hauberk-blue",
           "name": "Arcane Scale Brigandine",
           "iconType": "hauberk.png",
           "iconFile": "art/icon-sheets/icons/blue/wurm-hauberk-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "warded-cuirass-blue",
           "name": "Runed Steel Cuirass",
           "iconType": "cuirass.png",
           "iconFile": "art/icon-sheets/icons/blue/warded-cuirass-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "unmakers-robe-blue",
           "name": "Arcane Spellcaster Robe",
           "iconType": "robe.png",
           "iconFile": "art/icon-sheets/icons/blue/unmakers-robe-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -9345,84 +9345,84 @@
           "name": "Gilded Masterwork Coif",
           "iconType": "cap-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-coif-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "mothsilk-hood-fabled",
           "name": "Spades Gilded Hood",
           "iconType": "hood-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/mothsilk-hood-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "ethereal-helm-fabled",
           "name": "Ethereal Gilded Helm",
           "iconType": "helm-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/ethereal-helm-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-greathelm-fabled",
           "name": "Sovereign Winged Greathelm",
           "iconType": "helm-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-greathelm-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sun-circlet-fabled",
           "name": "Imperial Ruby Circlet",
           "iconType": "circlet-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sun-circlet-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "royal-crown-fabled",
           "name": "Fabled Sovereign Crown",
           "iconType": "crown-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/royal-crown-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-vest-fabled",
           "name": "Embroidered Noble Vest",
           "iconType": "shirt-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-vest-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "master-jerkin-fabled",
           "name": "Gilded Dragonhide Jerkin",
           "iconType": "jerkin-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/master-jerkin-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-mail-fabled",
           "name": "Gilded Mail Hauberk",
           "iconType": "hauberk-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-mail-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "diamonds-hauberk-fabled",
           "name": "Diamonds Hauberk",
           "iconType": "hauberk-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/diamonds-hauberk-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sanctified-plate-fabled",
           "name": "Sanctified Gilded Plate",
           "iconType": "cuirass-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sanctified-plate-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "archmage-robe-fabled",
           "name": "Gilded Archmage Mantle",
           "iconType": "robe-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/archmage-robe-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -9433,84 +9433,84 @@
           "name": "Leather Bracers",
           "iconType": "bracers.png",
           "iconFile": "art/icon-sheets/icons/white/leather-bracers-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "studded-bracers-white",
           "name": "Studded Bracers",
           "iconType": "bracers.png",
           "iconFile": "art/icon-sheets/icons/white/studded-bracers-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "cloth-sleeves-white",
           "name": "Padded Sleeves",
           "iconType": "sleeves.png",
           "iconFile": "art/icon-sheets/icons/white/cloth-sleeves-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-vambraces-white",
           "name": "Iron Vambraces",
           "iconType": "vambraces.png",
           "iconFile": "art/icon-sheets/icons/white/iron-vambraces-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "scale-vambraces-white",
           "name": "Scale Vambraces",
           "iconType": "vambraces.png",
           "iconFile": "art/icon-sheets/icons/white/scale-vambraces-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-rerebraces-white",
           "name": "Iron Rerebraces",
           "iconType": "vambraces.png",
           "iconFile": "art/icon-sheets/icons/white/iron-rerebraces-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "cloth-leggings-white",
           "name": "Cloth Leggings",
           "iconType": "trousers.png",
           "iconFile": "art/icon-sheets/icons/white/cloth-leggings-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "studded-leggings-white",
           "name": "Studded Leggings",
           "iconType": "trousers.png",
           "iconFile": "art/icon-sheets/icons/white/studded-leggings-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "scale-leggings-white",
           "name": "Scale Leggings",
           "iconType": "trousers.png",
           "iconFile": "art/icon-sheets/icons/white/scale-leggings-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "leather-greaves-white",
           "name": "Leather Greaves",
           "iconType": "greaves.png",
           "iconFile": "art/icon-sheets/icons/white/leather-greaves-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-greaves-white",
           "name": "Iron Greaves",
           "iconType": "greaves.png",
           "iconFile": "art/icon-sheets/icons/white/iron-greaves-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-cuisses-white",
           "name": "Iron Cuisses & Tassets",
           "iconType": "greaves.png",
           "iconFile": "art/icon-sheets/icons/white/iron-cuisses-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -9519,84 +9519,84 @@
           "name": "Shadow Arcane Bracers",
           "iconType": "bracers.png",
           "iconFile": "art/icon-sheets/icons/blue/shadow-bracers-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silk-bracers-blue",
           "name": "Runed Silk Bracers",
           "iconType": "bracers.png",
           "iconFile": "art/icon-sheets/icons/blue/silk-bracers-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-sleeves-blue",
           "name": "Enchanted Sleeves",
           "iconType": "sleeves.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-sleeves-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silver-vambraces-blue",
           "name": "Silver Runed Vambraces",
           "iconType": "vambraces.png",
           "iconFile": "art/icon-sheets/icons/blue/silver-vambraces-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "frost-vambraces-blue",
           "name": "Frost-Etched Vambraces",
           "iconType": "vambraces.png",
           "iconFile": "art/icon-sheets/icons/blue/frost-vambraces-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-rerebraces-blue",
           "name": "Runed Steel Rerebraces",
           "iconType": "vambraces.png",
           "iconFile": "art/icon-sheets/icons/blue/steel-rerebraces-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "shadow-leggings-blue",
           "name": "Shadow Arcane Leggings",
           "iconType": "trousers.png",
           "iconFile": "art/icon-sheets/icons/blue/shadow-leggings-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silk-leggings-blue",
           "name": "Enchanted Silk Leggings",
           "iconType": "trousers.png",
           "iconFile": "art/icon-sheets/icons/blue/silk-leggings-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "platinum-leg-bands-blue",
           "name": "Runed Leg Bands",
           "iconType": "trousers.png",
           "iconFile": "art/icon-sheets/icons/blue/platinum-leg-bands-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "stone-greaves-blue",
           "name": "Runed Stone Greaves",
           "iconType": "greaves.png",
           "iconFile": "art/icon-sheets/icons/blue/stone-greaves-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "warden-greaves-blue",
           "name": "Frost-Runed Steel Greaves",
           "iconType": "greaves.png",
           "iconFile": "art/icon-sheets/icons/blue/warden-greaves-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-cuisses-blue",
           "name": "Arcane Plate Cuisses",
           "iconType": "greaves.png",
           "iconFile": "art/icon-sheets/icons/blue/steel-cuisses-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -9605,84 +9605,84 @@
           "name": "Gilded Relic Bracers",
           "iconType": "bracers-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-bracers-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "platinum-armbands-fabled",
           "name": "Imperial Arm Bands",
           "iconType": "bracers-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/platinum-armbands-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-sleeves-fabled",
           "name": "Gold-Embroidered Sleeves",
           "iconType": "sleeves-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-sleeves-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "dragon-vambraces-fabled",
           "name": "Masterwork Gilded Vambraces",
           "iconType": "vambraces-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/dragon-vambraces-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gardbraces-fabled",
           "name": "Sanctified Gardbraces",
           "iconType": "vambraces-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gardbraces-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-rerebraces-fabled",
           "name": "Sovereign Rerebraces",
           "iconType": "vambraces-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-rerebraces-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "imperial-leggings-fabled",
           "name": "Imperial Silk Leggings",
           "iconType": "trousers-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/imperial-leggings-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "dragonhide-leggings-fabled",
           "name": "Gilded Dragonhide Leggings",
           "iconType": "trousers-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/dragonhide-leggings-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-scale-leggings-fabled",
           "name": "Gilded Scale Leggings",
           "iconType": "trousers-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-scale-leggings-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "obsidian-greaves-fabled",
           "name": "Obsidian-and-Gold Greaves",
           "iconType": "greaves-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/obsidian-greaves-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-greaves-fabled",
           "name": "Sovereign Gilded Greaves",
           "iconType": "greaves-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-greaves-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sanctified-tassets-fabled",
           "name": "Sanctified Plate Tassets",
           "iconType": "greaves-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sanctified-tassets-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -9693,84 +9693,84 @@
           "name": "Worn Shoes",
           "iconType": "shoes.png",
           "iconFile": "art/icon-sheets/icons/white/leather-shoes-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "hide-boots-white",
           "name": "Hide Boots",
           "iconType": "boots.png",
           "iconFile": "art/icon-sheets/icons/white/hide-boots-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-sabatons-white",
           "name": "Iron Sabatons",
           "iconType": "sabatons.png",
           "iconFile": "art/icon-sheets/icons/white/iron-sabatons-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "leather-gloves-white",
           "name": "Leather Gloves",
           "iconType": "gloves.png",
           "iconFile": "art/icon-sheets/icons/white/leather-gloves-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-gauntlets-white",
           "name": "Iron Gauntlets",
           "iconType": "gauntlets.png",
           "iconFile": "art/icon-sheets/icons/white/iron-gauntlets-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "brass-knuckles-white",
           "name": "Iron Cestus Knuckles",
           "iconType": "knuckles.png",
           "iconFile": "art/icon-sheets/icons/white/brass-knuckles-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "leather-belt-white",
           "name": "Leather Belt",
           "iconType": "belt.png",
           "iconFile": "art/icon-sheets/icons/white/leather-belt-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "cloth-sash-white",
           "name": "Woven Sash",
           "iconType": "sash.png",
           "iconFile": "art/icon-sheets/icons/white/cloth-sash-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "cloth-wrap-white",
           "name": "Wristband Wrap",
           "iconType": "wristband.png",
           "iconFile": "art/icon-sheets/icons/white/cloth-wrap-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "traveler-cloak-white",
           "name": "Traveler's Cloak",
           "iconType": "cloak.png",
           "iconFile": "art/icon-sheets/icons/white/traveler-cloak-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "leather-gorget-white",
           "name": "Iron Gorget",
           "iconType": "gorget.png",
           "iconFile": "art/icon-sheets/icons/white/leather-gorget-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "bead-necklace-white",
           "name": "Simple Pendant Necklace",
           "iconType": "necklace.png",
           "iconFile": "art/icon-sheets/icons/white/bead-necklace-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -9779,84 +9779,84 @@
           "name": "Enchanted Slippers",
           "iconType": "shoes.png",
           "iconFile": "art/icon-sheets/icons/blue/spades-slippers-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "ash-boots-blue",
           "name": "Runed Riding Boots",
           "iconType": "boots.png",
           "iconFile": "art/icon-sheets/icons/blue/ash-boots-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-sabatons-blue",
           "name": "Runed Steel Sabatons",
           "iconType": "sabatons.png",
           "iconFile": "art/icon-sheets/icons/blue/steel-sabatons-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "duelist-gloves-blue",
           "name": "Arcane Duelist Gloves",
           "iconType": "gloves.png",
           "iconFile": "art/icon-sheets/icons/blue/duelist-gloves-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-gauntlets-blue",
           "name": "Frost-Runed Gauntlets",
           "iconType": "gauntlets.png",
           "iconFile": "art/icon-sheets/icons/blue/steel-gauntlets-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "runed-cestus-blue",
           "name": "Runed Cestus",
           "iconType": "knuckles.png",
           "iconFile": "art/icon-sheets/icons/blue/runed-cestus-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "scale-belt-blue",
           "name": "Runed Scale Belt",
           "iconType": "belt.png",
           "iconFile": "art/icon-sheets/icons/blue/scale-belt-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silk-sash-blue",
           "name": "Arcane Silk Sash",
           "iconType": "sash.png",
           "iconFile": "art/icon-sheets/icons/blue/silk-sash-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "mist-cuffs-blue",
           "name": "Mist Arcane Cuffs",
           "iconType": "wristband.png",
           "iconFile": "art/icon-sheets/icons/blue/mist-cuffs-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "dusk-cloak-blue",
           "name": "Dusk Arcane Cloak",
           "iconType": "cloak.png",
           "iconFile": "art/icon-sheets/icons/blue/dusk-cloak-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-gorget-blue",
           "name": "Runed Steel Gorget",
           "iconType": "gorget.png",
           "iconFile": "art/icon-sheets/icons/blue/steel-gorget-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "elemental-amulet-blue",
           "name": "Elemental Sapphire Amulet",
           "iconType": "necklace.png",
           "iconFile": "art/icon-sheets/icons/blue/elemental-amulet-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -9865,84 +9865,84 @@
           "name": "Gilded Royal Slippers",
           "iconType": "shoes-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/royal-slippers-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-boots-fabled",
           "name": "Masterwork Gilded Boots",
           "iconType": "boots-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-boots-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-sabatons-fabled",
           "name": "Sanctified Gold Sabatons",
           "iconType": "sabatons-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-sabatons-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-gloves-fabled",
           "name": "Masterwork Silk Gloves",
           "iconType": "gloves-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-gloves-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-gauntlets-fabled",
           "name": "Sovereign Gilded Gauntlets",
           "iconType": "gauntlets-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-gauntlets-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "clubs-cestus-fabled",
           "name": "Gilded Warlord Cestus",
           "iconType": "knuckles-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/clubs-cestus-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "diamonds-girdle-fabled",
           "name": "Diamonds Gilded Girdle",
           "iconType": "belt-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/diamonds-girdle-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "imperial-sash-fabled",
           "name": "Imperial Gold-Trimmed Sash",
           "iconType": "sash-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/imperial-sash-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "diamonds-armguard-fabled",
           "name": "Gilded Elemental Bracelet",
           "iconType": "wristband-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/diamonds-armguard-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "tide-warden-cloak-fabled",
           "name": "Sovereign Crimson Cloak",
           "iconType": "cloak-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/tide-warden-cloak-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-gorget-fabled",
           "name": "Sanctified Gold Gorget",
           "iconType": "gorget-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-gorget-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "oakleaf-torc-fabled",
           "name": "Gilded Ruby Torc Necklace",
           "iconType": "necklace-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/oakleaf-torc-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -9953,84 +9953,84 @@
           "name": "Copper Band Ring",
           "iconType": "ring.png",
           "iconFile": "art/icon-sheets/icons/white/copper-band-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "glass-eye-white",
           "name": "Glass Eye",
           "iconType": "glass-eye.png",
           "iconFile": "art/icon-sheets/icons/white/glass-eye-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-locket-white",
           "name": "Tarnished Locket",
           "iconType": "locket.png",
           "iconFile": "art/icon-sheets/icons/white/iron-locket-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "raven-feather-white",
           "name": "Raven Feather",
           "iconType": "feather.png",
           "iconFile": "art/icon-sheets/icons/white/raven-feather-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "wintergreen-white",
           "name": "Pressed Wintergreen Flower",
           "iconType": "flower.png",
           "iconFile": "art/icon-sheets/icons/white/wintergreen-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "knucklebone-white",
           "name": "Knucklebone Charm",
           "iconType": "bone.png",
           "iconFile": "art/icon-sheets/icons/white/knucklebone-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "bone-comb-white",
           "name": "Carved Bone Comb",
           "iconType": "comb.png",
           "iconFile": "art/icon-sheets/icons/white/bone-comb-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "brass-loupe-white",
           "name": "Brass Monocle Loupe",
           "iconType": "loupe.png",
           "iconFile": "art/icon-sheets/icons/white/brass-loupe-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "glass-vial-white",
           "name": "Stoppered Glass Vial",
           "iconType": "vial.png",
           "iconFile": "art/icon-sheets/icons/white/glass-vial-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "lodestone-white",
           "name": "Rough Lodestone",
           "iconType": "crystal.png",
           "iconFile": "art/icon-sheets/icons/white/lodestone-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "oil-lamp-white",
           "name": "Iron Oil Lamp",
           "iconType": "lamp.png",
           "iconFile": "art/icon-sheets/icons/white/oil-lamp-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "seaglass-charm-white",
           "name": "Sea-Glass Charm",
           "iconType": "charm.png",
           "iconFile": "art/icon-sheets/icons/white/seaglass-charm-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -10039,84 +10039,84 @@
           "name": "Runed Silver Ring",
           "iconType": "ring.png",
           "iconFile": "art/icon-sheets/icons/blue/silver-signet-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-eye-blue",
           "name": "Arcane Seer's Glass Eye",
           "iconType": "glass-eye.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-eye-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silver-locket-blue",
           "name": "Enchanted Silver Locket",
           "iconType": "locket.png",
           "iconFile": "art/icon-sheets/icons/blue/silver-locket-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "frost-feather-blue",
           "name": "Arcane Silver Feather",
           "iconType": "feather.png",
           "iconFile": "art/icon-sheets/icons/blue/frost-feather-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "frostbloom-flower-blue",
           "name": "Frost-Touched Flower",
           "iconType": "flower.png",
           "iconFile": "art/icon-sheets/icons/blue/frostbloom-flower-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "runed-bone-blue",
           "name": "Runed Knucklebone",
           "iconType": "bone.png",
           "iconFile": "art/icon-sheets/icons/blue/runed-bone-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "silver-comb-blue",
           "name": "Enchanted Silver Comb",
           "iconType": "comb.png",
           "iconFile": "art/icon-sheets/icons/blue/silver-comb-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-loupe-blue",
           "name": "Arcane Sapphire Loupe",
           "iconType": "loupe.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-loupe-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "venom-vial-blue",
           "name": "Glowing Arcane Vial",
           "iconType": "vial.png",
           "iconFile": "art/icon-sheets/icons/blue/venom-vial-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-crystal-blue",
           "name": "Glowing Sapphire Crystal",
           "iconType": "crystal.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-crystal-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-lamp-blue",
           "name": "Arcane Flame Lamp",
           "iconType": "lamp.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-lamp-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "ward-charm-blue",
           "name": "Runed Ward Charm",
           "iconType": "charm.png",
           "iconFile": "art/icon-sheets/icons/blue/ward-charm-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -10125,84 +10125,84 @@
           "name": "Fabled Ruby Signet Ring",
           "iconType": "ring-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/hearts-signet-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "oracle-eye-fabled",
           "name": "Gilded Oracle Eye",
           "iconType": "glass-eye-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/oracle-eye-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "hearts-medallion-fabled",
           "name": "Hearts Gold Medallion",
           "iconType": "locket-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/hearts-medallion-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "phoenix-feather-fabled",
           "name": "Gilded Phoenix Feather",
           "iconType": "feather-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/phoenix-feather-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "golden-blossom-fabled",
           "name": "Gilded Relic Blossom",
           "iconType": "flower-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/golden-blossom-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "gilded-hare-foot-fabled",
           "name": "Gilded Relic Bone Charm",
           "iconType": "bone-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/gilded-hare-foot-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "royal-comb-fabled",
           "name": "Jeweled Gold Comb",
           "iconType": "comb-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/royal-comb-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "master-loupe-fabled",
           "name": "Masterwork Gold Loupe",
           "iconType": "loupe-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/master-loupe-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "elixir-vial-fabled",
           "name": "Gilded Alchemical Elixir",
           "iconType": "vial-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/elixir-vial-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "celestial-orb-fabled",
           "name": "Gilded Sunstone Orb",
           "iconType": "crystal-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/celestial-orb-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-lamp-fabled",
           "name": "Ornate Golden Genie Lamp",
           "iconType": "lamp-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-lamp-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "relic-talisman-fabled",
           "name": "Sovereign Ruby Talisman",
           "iconType": "charm-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/relic-talisman-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     },
@@ -10213,84 +10213,84 @@
           "name": "Plain Draught Potion",
           "iconType": "potion.png",
           "iconFile": "art/icon-sheets/icons/white/plain-draught-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "loaf-white",
           "name": "Loaf of Bread",
           "iconType": "bread.png",
           "iconFile": "art/icon-sheets/icons/white/loaf-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "water-jug-white",
           "name": "Clay Water Jug",
           "iconType": "water-jug.png",
           "iconFile": "art/icon-sheets/icons/white/water-jug-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-key-white",
           "name": "Iron Key",
           "iconType": "key.png",
           "iconFile": "art/icon-sheets/icons/white/iron-key-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "loose-coins-white",
           "name": "Loose Coins",
           "iconType": "coins.png",
           "iconFile": "art/icon-sheets/icons/white/loose-coins-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "leather-purse-white",
           "name": "Leather Coin Purse",
           "iconType": "purse.png",
           "iconFile": "art/icon-sheets/icons/white/leather-purse-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "parchment-scroll-white",
           "name": "Parchment Scroll",
           "iconType": "scroll.png",
           "iconFile": "art/icon-sheets/icons/white/parchment-scroll-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "leather-book-white",
           "name": "Leather-Bound Book",
           "iconType": "book.png",
           "iconFile": "art/icon-sheets/icons/white/leather-book-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "tinderbox-white",
           "name": "Iron Tinderbox",
           "iconType": "tinderbox.png",
           "iconFile": "art/icon-sheets/icons/white/tinderbox-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "wax-candle-white",
           "name": "Tallow Candle",
           "iconType": "candle.png",
           "iconFile": "art/icon-sheets/icons/white/wax-candle-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "wooden-chest-white",
           "name": "Wooden Chest",
           "iconType": "chest.png",
           "iconFile": "art/icon-sheets/icons/white/wooden-chest-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "bolt-of-silk-white",
           "name": "Bolt of Cloth",
           "iconType": "silk.png",
           "iconFile": "art/icon-sheets/icons/white/bolt-of-silk-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -10299,84 +10299,84 @@
           "name": "Deep Arcane Draught",
           "iconType": "potion.png",
           "iconFile": "art/icon-sheets/icons/blue/deep-draught-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "enchanted-pastry-blue",
           "name": "Spiced Pastry",
           "iconType": "pastry.png",
           "iconFile": "art/icon-sheets/icons/blue/enchanted-pastry-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-egg-blue",
           "name": "Runed Mystical Egg",
           "iconType": "egg.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-egg-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-key-blue",
           "name": "Runed Brass Key",
           "iconType": "brass-key.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-key-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "cryptic-coins-blue",
           "name": "Cryptic Silver Coins",
           "iconType": "coins.png",
           "iconFile": "art/icon-sheets/icons/blue/cryptic-coins-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "heavy-purse-blue",
           "name": "Runed Heavy Purse",
           "iconType": "purse.png",
           "iconFile": "art/icon-sheets/icons/blue/heavy-purse-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "energy-scroll-blue",
           "name": "Arcane Energy Scroll",
           "iconType": "scroll.png",
           "iconFile": "art/icon-sheets/icons/blue/energy-scroll-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-tome-blue",
           "name": "Runed Spell Tome",
           "iconType": "book.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-tome-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "magic-dust-blue",
           "name": "Glowing Magic Dust",
           "iconType": "magic-dust.png",
           "iconFile": "art/icon-sheets/icons/blue/magic-dust-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sea-pearl-blue",
           "name": "Luminous Sea-Pearl",
           "iconType": "pearl.png",
           "iconFile": "art/icon-sheets/icons/blue/sea-pearl-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "warded-chest-blue",
           "name": "Runed Ironbound Chest",
           "iconType": "chest.png",
           "iconFile": "art/icon-sheets/icons/blue/warded-chest-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "arcane-stargate-blue",
           "name": "Runed Portal Ring",
           "iconType": "stargate.png",
           "iconFile": "art/icon-sheets/icons/blue/arcane-stargate-blue.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "fabled": [
@@ -10385,84 +10385,84 @@
           "name": "Fabled Crimson Elixir",
           "iconType": "potion-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/bloody-potion-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "ambrosia-feast-fabled",
           "name": "Golden Honey Pastry",
           "iconType": "pastry-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/ambrosia-feast-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "dragon-egg-fabled",
           "name": "Gilded Relic Egg",
           "iconType": "egg-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/dragon-egg-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "bloody-key-fabled",
           "name": "Ornate Crimson Skeleton Key",
           "iconType": "bloody-key-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/bloody-key-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "imperial-coins-fabled",
           "name": "Imperial Gold Bullion Coins",
           "iconType": "coins-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/imperial-coins-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "royal-purse-fabled",
           "name": "Royal Gold-Clasp Purse",
           "iconType": "purse-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/royal-purse-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "sovereign-scroll-fabled",
           "name": "Gilded Royal Scroll",
           "iconType": "scroll-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/sovereign-scroll-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "grimoire-fabled",
           "name": "Masterwork Gilded Grimoire",
           "iconType": "book-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/grimoire-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "stardust-fabled",
           "name": "Golden Alchemical Stardust",
           "iconType": "magic-dust-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/stardust-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "joker-card-fabled",
           "name": "Gilded Joker Fate Card",
           "iconType": "playing-card-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/joker-card-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "treasure-chest-fabled",
           "name": "Gilded Sovereign Chest",
           "iconType": "chest-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/treasure-chest-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "stargate-fabled",
           "name": "Gilded Ancient Stargate",
           "iconType": "stargate-fabled.png",
           "iconFile": "art/icon-sheets/icons/fabled/stargate-fabled.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ]
     }

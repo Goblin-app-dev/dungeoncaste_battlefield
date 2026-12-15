@@ -11,7 +11,8 @@
     "basicSkills": 11,
     "combatArts": 13,
     "cardSkills": 25,
-    "totalSkills": 49,
+    "stats": 6,
+    "totalIcons": 55,
     "sheets": 5
   },
   "sheets": [
@@ -19,7 +20,7 @@
       "sheetCode": "SK01",
       "file": "art/skill-icons/01-basic-skills.jpg",
       "grid": { "columns": 4, "rows": 3 },
-      "status": "pending_quota",
+      "status": "generated_externally",
       "skills": [
         { "index": 1, "row": 1, "col": 1, "group": "basic", "key": "lockpicking", "name": "Lockpicking", "file": "lockpicking.webp", "prompt": "Iron lockpicks and tension wrench working a weathered padlock" },
         { "index": 2, "row": 1, "col": 2, "group": "basic", "key": "stealth", "name": "Stealth", "file": "stealth.webp", "prompt": "Hooded shadow silhouette stepping silently behind a dark cloak" },
@@ -39,7 +40,7 @@
       "sheetCode": "SK02",
       "file": "art/skill-icons/02-combat-arts.jpg",
       "grid": { "columns": 4, "rows": 3 },
-      "status": "pending_quota",
+      "status": "generated_externally",
       "skills": [
         { "index": 1, "row": 1, "col": 1, "group": "combat", "key": "Boxing", "name": "Boxing", "file": "boxing.webp", "prompt": "Cloth-wrapped clenched fist striking forward with impact burst" },
         { "index": 2, "row": 1, "col": 2, "group": "combat", "key": "Cleave", "name": "Cleave", "file": "cleave.webp", "prompt": "Heavy broadsword sweeping in a wide jagged slashing arc" },
@@ -59,7 +60,7 @@
       "sheetCode": "SK03",
       "file": "art/skill-icons/03-card-skills-spades-hearts.jpg",
       "grid": { "columns": 4, "rows": 3 },
-      "status": "pending_quota",
+      "status": "generated_externally",
       "skills": [
         { "index": 1, "row": 1, "col": 1, "group": "card", "key": "Sever", "name": "Sever", "file": "sever.webp", "prompt": "Razor blade slicing cleanly through chain links with crimson blush" },
         { "index": 2, "row": 1, "col": 2, "group": "card", "key": "Gale Cleave", "name": "Gale Cleave", "file": "gale-cleave.webp", "prompt": "Sweeping sword blade trailing pale grey wind-vortex arcs" },
@@ -79,7 +80,7 @@
       "sheetCode": "SK04",
       "file": "art/skill-icons/04-card-skills-diamonds-clubs.jpg",
       "grid": { "columns": 4, "rows": 3 },
-      "status": "pending_quota",
+      "status": "generated_externally",
       "skills": [
         { "index": 1, "row": 1, "col": 1, "group": "card", "key": "Mending Tide", "name": "Mending Tide", "file": "mending-tide.webp", "prompt": "Soft glowing wave cradling a mended heart emblem" },
         { "index": 2, "row": 1, "col": 2, "group": "card", "key": "Crushing Blow", "name": "Crushing Blow", "file": "crushing-blow.webp", "prompt": "Heavy iron warhammer smashing downward into splintered stone" },
@@ -97,11 +98,17 @@
     },
     {
       "sheetCode": "SK05",
-      "file": "art/skill-icons/05-roar-of-defiance.jpg",
-      "grid": { "columns": 1, "rows": 1 },
-      "status": "pending_quota",
+      "file": "art/skill-icons/05-roar-and-stats.jpg",
+      "grid": { "columns": 4, "rows": 2 },
+      "status": "generated_externally",
       "skills": [
-        { "index": 1, "row": 1, "col": 1, "group": "card", "key": "Roar of Defiance", "name": "Roar of Defiance", "file": "roar-of-defiance.webp", "prompt": "Fierce roaring warrior silhouette radiating shockwaves and muted embers" }
+        { "index": 1, "row": 1, "col": 1, "group": "card", "key": "Roar of Defiance", "name": "Roar of Defiance", "file": "roar-of-defiance.webp", "prompt": "Fierce roaring warrior silhouette radiating shockwaves and muted embers" },
+        { "index": 2, "row": 1, "col": 2, "group": "stat", "key": "might", "name": "Might", "file": "stat-might.webp", "prompt": "Heavy iron-plated clenched gauntlet crushing stone with charcoal strength lines" },
+        { "index": 3, "row": 1, "col": 3, "group": "stat", "key": "precision", "name": "Precision", "file": "stat-precision.webp", "prompt": "Fine steel arrowhead splitting a notched iron target bullseye" },
+        { "index": 4, "row": 1, "col": 4, "group": "stat", "key": "agility", "name": "Agility", "file": "stat-agility.webp", "prompt": "Swift leather-wrapped winged boot darting through pale wind trails" },
+        { "index": 5, "row": 2, "col": 1, "group": "stat", "key": "endurance", "name": "Endurance", "file": "stat-endurance.webp", "prompt": "Stout iron-banded tower shield bolted over weathered granite" },
+        { "index": 6, "row": 2, "col": 2, "group": "stat", "key": "wits", "name": "Wits", "file": "stat-wits.webp", "prompt": "Keen watchful eye framed over an open ink-drawn parchment scroll" },
+        { "index": 7, "row": 2, "col": 3, "group": "stat", "key": "resolve", "name": "Resolve", "file": "stat-resolve.webp", "prompt": "Steady iron lantern burning with a calm pale flame amid dark mist" }
       ]
     }
   ]
