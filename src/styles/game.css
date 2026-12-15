@@ -12245,3 +12245,51 @@ img.relief.skill-row__mono--big {
   font-family: var(--font-ai);
   font-size: 0.8rem;
 }
+
+/* Draught buttons: the bottle, with how many you carry in its bottom corner. */
+.draught-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  margin: 3px 0 3px -4px;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-canvas);
+}
+
+.draught-icon img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.draught-icon__count {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  min-inline-size: 1.15rem;
+  padding: 0 0.22rem;
+  border: var(--edge) solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text);
+  font-family: var(--font-ai);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.draught-icon--empty img {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.draught-icon--empty .draught-icon__count {
+  color: var(--text-dim);
+}

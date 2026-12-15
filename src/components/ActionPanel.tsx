@@ -30,13 +30,14 @@ import { ROYAL_KITS } from '../data/skills';
 import { lockedCards } from '../models/royals';
 import { draughtShare, maxSpirit } from '../models/rework';
 import type { NextStep } from '../engine/suggest';
-import type { GameObject, GameState, World } from '../models/types';
+import type { GameObject, GameState, ItemId, World } from '../models/types';
 import { miniatureXp } from '../models/character';
 import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { skillIconSrc } from '../data/skillIcons';
+import { itemIconUrl } from '../data/itemIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 
@@ -113,6 +114,17 @@ function BeatTimer({ beatMs, nextAt }: { beatMs: number; nextAt?: number }) {
 }
 
 /** Persistent action section below the room art: player skills, combat controls, aspects, and room actions. */
+/** A draught's bottle, with how many you carry in its corner. */
+function DraughtIcon({ itemId, count }: { itemId: ItemId; count: number }) {
+  const src = itemIconUrl(itemId);
+  return (
+    <span className={`draught-icon${count === 0 ? ' draught-icon--empty' : ''}`} aria-hidden="true">
+      {src && <img src={src} alt="" />}
+      <span className="draught-icon__count">{count}</span>
+    </span>
+  );
+}
+
 export function ActionPanel({
   world,
   state,
@@ -463,8 +475,9 @@ export function ActionPanel({
                 else if (hpReady && bestHeal) onCommand(`drink ${bestHeal.name.toLowerCase()}`);
               }}
             >
+              <DraughtIcon itemId={bestHeal?.id ?? 'thin-draught'} count={bestHealQty} />
               <span className="micro-card__label">
-                HP Draught ×{bestHealQty}
+                HP Draught
                 <small>
                   {hpQueued
                     ? 'queued'
@@ -490,8 +503,9 @@ export function ActionPanel({
                 else if (spReady && spiritItem) onCommand(`drink ${spiritItem.name.toLowerCase()}`);
               }}
             >
+              <DraughtIcon itemId={spiritItem?.id ?? 'clear-draught'} count={spiritEntry?.qty ?? 0} />
               <span className="micro-card__label">
-                SP Draught ×{spiritEntry?.qty ?? 0}
+                SP Draught
                 <small>
                   {spQueued
                     ? 'queued'
@@ -704,7 +718,8 @@ export function ActionPanel({
             title={bestHeal ? `${bestHeal.name}: +${draughtPercent(state, bestHeal.level)}% health` : 'No healing draught'}
             onClick={() => bestHeal && onCommand(`drink ${bestHeal.name.toLowerCase()}`)}
           >
-            <span className="micro-card__label">HP Draught ×{bestHealQty}</span>
+            <DraughtIcon itemId={bestHeal?.id ?? 'thin-draught'} count={bestHealQty} />
+            <span className="micro-card__label">HP Draught</span>
             <span className="micro-card__key micro-card__key--hp">H</span>
           </button>
           <button
@@ -714,7 +729,8 @@ export function ActionPanel({
             title={spiritItem ? `${spiritItem.name}: +${spiritAmt} spirit` : 'No spirit draught'}
             onClick={() => spiritItem && onCommand(`drink ${spiritItem.name.toLowerCase()}`)}
           >
-            <span className="micro-card__label">SP Draught ×{spiritEntry?.qty ?? 0}</span>
+            <DraughtIcon itemId={spiritItem?.id ?? 'clear-draught'} count={spiritEntry?.qty ?? 0} />
+            <span className="micro-card__label">SP Draught</span>
             <span className="micro-card__key">S</span>
           </button>
         </div>
