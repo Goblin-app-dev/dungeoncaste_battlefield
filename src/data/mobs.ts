@@ -2676,8 +2676,8 @@ const sources: MobSource[] = [
     "keywords": [
       "wraith"
     ],
-    "description": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. It is the sorcerer's pet, kept for when he needs one, and it has been waiting a long time.",
-    "shortLook": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows.",
+    "description": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. It is the sorcerer's pet, kept for when he needs one, and it has been waiting a long time. Where it passes, frost beads on the stone and turns grey.",
+    "shortLook": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. It has been waiting a long time.",
     "roomText": "The shadowy form of a wraith swirls around you.",
     "level": 17,
     "rank": "mini-boss",
@@ -2706,7 +2706,7 @@ const sources: MobSource[] = [
       "shazareth"
     ],
     "description": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.",
-    "shortLook": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken.",
+    "shortLook": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. He is annoyed to be interrupted.",
     "roomText": "Shazareth the Sorcerer stands here.",
     "level": 18,
     "rank": "boss",
@@ -5162,8 +5162,8 @@ const sources: MobSource[] = [
       "hoard-keeper",
       "hoard"
     ],
-    "shortLook": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman.",
-    "description": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number.",
+    "shortLook": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath.",
+    "description": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number. Silver plates shift over its chest like scales whenever it breathes.",
     "roomText": "A hoard-keeper is here.",
     "level": 15,
     "rank": "normal",
@@ -5282,8 +5282,8 @@ const sources: MobSource[] = [
       "candle",
       "flame"
     ],
-    "shortLook": "A tall candle-flame has come loose from its wick and drifts toward you, guttering.",
-    "description": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been.",
+    "shortLook": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been.",
+    "description": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been. The air around it smells of scorched tallow and old paper.",
     "roomText": "A candle-flame wisp is here.",
     "level": 16,
     "rank": "normal",
@@ -5312,8 +5312,8 @@ const sources: MobSource[] = [
       "imp",
       "phial imp"
     ],
-    "shortLook": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs.",
-    "description": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge.",
+    "shortLook": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It grins when it sees you.",
+    "description": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge. Cork dust and green stains cover its knuckles.",
     "roomText": "A phial imp is here.",
     "level": 16,
     "rank": "normal",
@@ -5343,8 +5343,8 @@ const sources: MobSource[] = [
       "misfire",
       "misfired spell"
     ],
-    "shortLook": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for.",
-    "description": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It tries every working it knows on you, one after another.",
+    "shortLook": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It crackles as you approach.",
+    "description": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It tries every working it knows on you, one after another. Sparks peel off its edges and die before they hit the floor.",
     "roomText": "A misfired spell is here.",
     "level": 17,
     "rank": "normal",
@@ -5374,8 +5374,8 @@ const sources: MobSource[] = [
       "spark",
       "spark sentinel"
     ],
-    "shortLook": "A figure of black iron stands by the sceptre, sparks crawling over it like ants.",
-    "description": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves.",
+    "shortLook": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves.",
+    "description": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves. Its joints click softly, measuring the distance between you.",
     "roomText": "A spark sentinel is here.",
     "level": 17,
     "rank": "normal",
@@ -5404,8 +5404,8 @@ const sources: MobSource[] = [
       "dusk stalker",
       "wolf"
     ],
-    "shortLook": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods.",
-    "description": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead.",
+    "shortLook": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you.",
+    "description": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead. Its ribs show through matted fur that smells of wet pine needles.",
     "roomText": "A dusk stalker is here.",
     "level": 17,
     "rank": "normal",
@@ -5464,8 +5464,8 @@ const sources: MobSource[] = [
       "harpy",
       "cliff harpy"
     ],
-    "shortLook": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over.",
-    "description": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things.",
+    "shortLook": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with salt.",
+    "description": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things. It circles once above your head before diving.",
     "roomText": "A cliff harpy is here.",
     "level": 18,
     "rank": "normal",
@@ -5494,8 +5494,8 @@ const sources: MobSource[] = [
       "ogre",
       "hill ogre"
     ],
-    "shortLook": "An ogre twice your height picks its way down the rocks with a boulder under one arm.",
-    "description": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It has already chosen where to put the boulder.",
+    "shortLook": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It has already chosen where to put it.",
+    "description": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It has already chosen where to put the boulder. Its knuckles drag across the scree as it shifts its weight.",
     "roomText": "A hill ogre is here.",
     "level": 19,
     "rank": "normal",

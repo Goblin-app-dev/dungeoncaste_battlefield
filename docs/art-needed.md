@@ -5,10 +5,7 @@ Every entry below plays with a stand-in picture today. The file name is where th
 ## Room pictures (1024×416, public/images/rooms/)
 
 ### Midgaard
-- `inn-reception.jpg` — The Reception of the Grunting Boar Inn: You stand on the timber landing above the entrance hall. A scarred oak reception desk sits against the far wall with an open guest register and a brass bell. A row of narrow numbered doors lines the corridor, and the small staircase leads back down to the entrance hall.
-- `grubby-back.jpg` — The Back Room of the Grubby Inn: Barrels stand along the walls of a low back room. In the middle of the floor, where no barrel has been put, is a heavy trapdoor. The bar is north, through the curtain.
-- `grubby-cellar.jpg` — Filthy's Cellar: You are in a brick cellar under the inn. The south wall was bricked up once, and has since been taken down from the other side, with the bricks in a neat stack. A sewer pipe runs on south through the gap. Steps go up to the trapdoor.
-- `training-barracks.jpg` — The Watch Barracks: Rows of narrow iron cots stand neatly made beneath racks of blunted ashwood pikes and dented kite shields. A ledger sits open on the duty desk, its ink fresh despite the dust on the windowsill. The training yard opens back outside.
+- `midgaard-arena.jpg` — The Midgaard Fighting Arena: A sunken oval pit of raked pale sand sits in the southwestern quarter of Midgaard, ringed by weathered limestone tiers and a heavy iron challenger's gate. A brass Arena Bell hangs beside the sand.
 
 ### The Western Marches
 - `warden-alcove.jpg` — Wardens' Vigil Alcove: A recessed stone alcove behind a collapsed archway holds a small bronze brazier burning with steady, smokeless warmth. Seven empty pegs line the oak rack above a worn bench, each peg numbered cleanly beneath two remaining cloak hooks.

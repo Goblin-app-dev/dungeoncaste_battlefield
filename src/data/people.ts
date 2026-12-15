@@ -535,7 +535,7 @@ export const people: GameObject[] = [
     id: 'elixir-vendor',
     name: 'The Elixir Vendor',
     shortName: 'vendor',
-    shortLook: 'A weathered vendor leans against a stack of crates, a brass counter scale glinting beside him.',
+    shortLook: 'A weathered vendor leans against a stack of crates, a brass counter scale glinting beside him. He watches the canyon, not you.',
     description:
       'A weathered vendor leans against a stack of crates among the cairns, a brass counter scale glinting beside him. Every bottle on the crates is stoppered with wax and stamped with the same small number. He watches the canyon, not you. "LIST, BUY, VALUE, SELL. Elixirs for the climb, and for what waits at the top."',
     keywords: ['vendor', 'elixir vendor', 'elixirs', 'merchant'],
