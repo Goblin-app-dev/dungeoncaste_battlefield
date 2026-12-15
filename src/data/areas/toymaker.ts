@@ -44,7 +44,7 @@ export const toymaker: Area = {
           description: 'Double sliding doors open north into the dimly lit packing aisles.',
         },
       ],
-      map: { x: 112, y: 10 },
+      map: { x: 130, y: 10 },
     },
     {
       id: 'toymaker-office',
@@ -66,7 +66,7 @@ export const toymaker: Area = {
           description: 'The shipping dock lies back to the east.',
         },
       ],
-      map: { x: 111, y: 10 },
+      map: { x: 129, y: 10 },
     },
     {
       id: 'toymaker-aisle-south',
@@ -98,7 +98,7 @@ export const toymaker: Area = {
           description: 'The packing aisle continues north beneath rattling overhead tracks.',
         },
       ],
-      map: { x: 112, y: 9 },
+      map: { x: 130, y: 9 },
     },
     {
       id: 'toymaker-crate-maze',
@@ -124,7 +124,7 @@ export const toymaker: Area = {
           description: 'The sharp smell of lacquer leads north into the paint bay.',
         },
       ],
-      map: { x: 111, y: 9 },
+      map: { x: 129, y: 9 },
     },
     {
       id: 'toymaker-aisle-north',
@@ -156,7 +156,7 @@ export const toymaker: Area = {
           description: 'The roaring assembly conveyor lies north.',
         },
       ],
-      map: { x: 112, y: 8 },
+      map: { x: 130, y: 8 },
     },
     {
       id: 'toymaker-paint-bay',
@@ -188,7 +188,7 @@ export const toymaker: Area = {
           description: 'A service door opens north beside the assembly conveyor.',
         },
       ],
-      map: { x: 111, y: 8 },
+      map: { x: 129, y: 8 },
     },
     {
       id: 'toymaker-conveyor',
@@ -221,7 +221,7 @@ export const toymaker: Area = {
           description: 'A riveted iron gate opens north into the Master Workshop.',
         },
       ],
-      map: { x: 112, y: 7 },
+      map: { x: 130, y: 7 },
     },
     {
       id: 'toymaker-workshop',
@@ -254,7 +254,7 @@ export const toymaker: Area = {
           description: 'Parted velvet curtains open north onto the Prototype Showcase.',
         },
       ],
-      map: { x: 112, y: 6 },
+      map: { x: 130, y: 6 },
     },
     {
       id: 'toymaker-power-room',
@@ -275,7 +275,7 @@ export const toymaker: Area = {
           description: 'The Master Workshop lies west.',
         },
       ],
-      map: { x: 113, y: 6 },
+      map: { x: 131, y: 6 },
     },
     {
       id: 'toymaker-boss-stage',
@@ -296,7 +296,7 @@ export const toymaker: Area = {
           description: 'The velvet curtains lead south back to the Master Workshop.',
         },
       ],
-      map: { x: 112, y: 5 },
+      map: { x: 130, y: 5 },
     },
   ],
   objects: [

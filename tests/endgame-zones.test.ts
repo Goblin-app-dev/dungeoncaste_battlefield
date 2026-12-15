@@ -135,9 +135,9 @@ describe('Frostpeak Citadel — Timed Keyed Giant Rescue (lv 47-50)', () => {
 });
 
 describe('Midgaard Fighting Arena — 5-Wave Level-Scaled Gauntlet', () => {
-  it('sits west of the shifted Dump, scales 5 waves (-2 to +2), blocks rest, and drops champion loot', () => {
-    expect(world.locations['dump']?.exits.some((e) => e.to === ARENA_ROOM && e.label === 'west')).toBe(true);
-    expect(world.locations[ARENA_ROOM]?.exits.some((e) => e.to === 'dump' && e.label === 'east')).toBe(true);
+  it('sits south of Main Street West, scales 5 waves (-2 to +2), blocks rest, and drops champion loot', () => {
+    expect(world.locations['street-west']?.exits.some((e) => e.to === ARENA_ROOM && e.label === 'south')).toBe(true);
+    expect(world.locations[ARENA_ROOM]?.exits.some((e) => e.to === 'street-west' && e.label === 'north')).toBe(true);
 
     const state = createGameState(world, { seed: 55 });
     state.character.level = 15;
