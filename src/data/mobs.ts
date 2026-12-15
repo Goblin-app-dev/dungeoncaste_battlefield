@@ -2676,11 +2676,11 @@ const sources: MobSource[] = [
     "keywords": [
       "wraith"
     ],
-    "description": "The shadowy form of a wraith swirls around you. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The shadowy form of a wraith swirls around you. It watches the way closely, alert for intruders.",
+    "description": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows. It is the sorcerer's pet, kept for when he needs one, and it has been waiting a long time.",
+    "shortLook": "A wraith pours out of the dark like smoke out of a flue, cold enough that your breath shows.",
     "roomText": "The shadowy form of a wraith swirls around you.",
     "level": 17,
-    "rank": "normal",
+    "rank": "mini-boss",
     "type": "horror",
     "attributes": {
       "might": 26,
@@ -2694,7 +2694,7 @@ const sources: MobSource[] = [
       "Strike"
     ],
     "hostility": "hostile",
-    "alertness": "ordinary",
+    "alertness": "watchful",
     "deathText": "The Wraith collapses and moves no more.",
     "loot": []
   },
@@ -2705,11 +2705,11 @@ const sources: MobSource[] = [
     "keywords": [
       "shazareth"
     ],
-    "description": "Shazareth the Sorcerer stands here. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "Shazareth the Sorcerer stands here. It watches the way closely, alert for intruders.",
+    "description": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.",
+    "shortLook": "Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken.",
     "roomText": "Shazareth the Sorcerer stands here.",
     "level": 18,
-    "rank": "normal",
+    "rank": "boss",
     "type": "hexer",
     "attributes": {
       "might": 3,
@@ -2723,7 +2723,7 @@ const sources: MobSource[] = [
       "Strike"
     ],
     "hostility": "hostile",
-    "alertness": "ordinary",
+    "alertness": "watchful",
     "deathText": "Shazareth collapses and moves no more.",
     "loot": [
       "sorcerer-tower-ring"
@@ -2903,7 +2903,7 @@ const sources: MobSource[] = [
     "shortLook": "The cave dweller looks like a mixture of several disgusting monsters. It has a bird's beak, huge white eyes, a furry body, and long clawed hands and feet.",
     "roomText": "A slimy, gross creature is here munching on a corpse.",
     "level": 17,
-    "rank": "normal",
+    "rank": "mini-boss",
     "type": "beast",
     "attributes": {
       "might": 18,
@@ -2917,7 +2917,7 @@ const sources: MobSource[] = [
       "Strike"
     ],
     "hostility": "hostile",
-    "alertness": "ordinary",
+    "alertness": "watchful",
     "deathText": "The Cave Dweller collapses and moves no more.",
     "loot": []
   },
@@ -4026,6 +4026,522 @@ const sources: MobSource[] = [
     "hostility": "hostile",
     "alertness": "watchful",
     "deathText": "The Elemental Dragon goes down and does not get up."
+  },
+  {
+    "id": "redferne-larder-rat",
+    "name": "a sky-fed rat",
+    "shortName": "rat",
+    "keywords": [
+      "rat",
+      "sky-fed rat"
+    ],
+    "shortLook": "A rat the size of a hound, sleek from the god's own larder. It eats like it was told to finish everything.",
+    "description": "A rat the size of a hound, sleek from the god's own larder. It eats like it was told to finish everything. Crumbs of gilt cake cling to its whiskers.",
+    "roomText": "A sky-fed rat is here.",
+    "level": 13,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 14,
+      "precision": 12,
+      "agility": 16,
+      "endurance": 12,
+      "wits": 4,
+      "resolve": 8
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A sky-fed rat goes down and does not get up.",
+    "twins": 2
+  },
+  {
+    "id": "redferne-hall-armour",
+    "name": "a suit of hall armour",
+    "shortName": "armour",
+    "keywords": [
+      "armour",
+      "armor",
+      "suit",
+      "hall armour"
+    ],
+    "shortLook": "An empty suit of white-and-silver armour steps down off its stand. The visor is open, and there is nobody in it.",
+    "description": "An empty suit of white-and-silver armour steps down off its stand. The visor is open, and there is nobody in it. Its joints are oiled, and it bows before it swings.",
+    "roomText": "A suit of hall armour is here.",
+    "level": 14,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 16,
+      "precision": 12,
+      "agility": 8,
+      "endurance": 18,
+      "wits": 4,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A suit of hall armour goes down and does not get up.",
+    "twins": 1
+  },
+  {
+    "id": "redferne-portrait-shade",
+    "name": "a stepped-out portrait",
+    "shortName": "portrait",
+    "keywords": [
+      "portrait",
+      "shade",
+      "painting"
+    ],
+    "shortLook": "A smiling king has stepped out of his frame and left a blank canvas behind. He is still smiling, and still flat.",
+    "description": "A smiling king has stepped out of his frame and left a blank canvas behind. He is still smiling, and still flat. Paint flakes from him when he turns side-on.",
+    "roomText": "A stepped-out portrait is here.",
+    "level": 15,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 10,
+      "precision": 14,
+      "agility": 12,
+      "endurance": 10,
+      "wits": 16,
+      "resolve": 14
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A stepped-out portrait goes down and does not get up.",
+    "twins": 1
+  },
+  {
+    "id": "redferne-hoard-keeper",
+    "name": "a hoard-keeper",
+    "shortName": "hoard-keeper",
+    "keywords": [
+      "keeper",
+      "hoard-keeper",
+      "hoard"
+    ],
+    "shortLook": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman.",
+    "description": "A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number.",
+    "roomText": "A hoard-keeper is here.",
+    "level": 15,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 17,
+      "precision": 12,
+      "agility": 6,
+      "endurance": 20,
+      "wits": 6,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A hoard-keeper goes down and does not get up."
+  },
+  {
+    "id": "redferne-pen-thing",
+    "name": "the Thing in the Pen",
+    "shortName": "thing",
+    "keywords": [
+      "thing",
+      "pen",
+      "beast"
+    ],
+    "shortLook": "Something large paces behind the bars, and the claw-marks on the walls are fresh. It has too many shoulders.",
+    "description": "Something large paces behind the bars, and the claw-marks on the walls are fresh. It has too many shoulders. Whatever the god kept here, he stopped feeding it.",
+    "roomText": "The Thing in the Pen is here.",
+    "level": 15,
+    "rank": "mini-boss",
+    "type": "beast",
+    "attributes": {
+      "might": 20,
+      "precision": 13,
+      "agility": 14,
+      "endurance": 20,
+      "wits": 3,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Thing in the Pen goes down and does not get up."
+  },
+  {
+    "id": "redferne-host",
+    "name": "Redferne the Host",
+    "shortName": "redferne",
+    "keywords": [
+      "redferne",
+      "host",
+      "redferne the host"
+    ],
+    "shortLook": "A tall, gracious man in dark velvet rises from beside the hearth with a glass in each hand. One of them is for you, and it always was.",
+    "description": "A tall, gracious man in dark velvet rises from beside the hearth with a glass in each hand. One of them is for you, and it always was. Behind his smile the room hums like a machine left running. He has never let a guest leave, and he does not mean to start.",
+    "roomText": "Redferne the Host is here.",
+    "level": 16,
+    "rank": "boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 12,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 16,
+      "wits": 22,
+      "resolve": 20
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "Redferne the Host goes down and does not get up."
+  },
+  {
+    "id": "sorcerer-apprentice",
+    "name": "an iron-bound apprentice",
+    "shortName": "apprentice",
+    "keywords": [
+      "apprentice",
+      "iron-bound apprentice"
+    ],
+    "shortLook": "A young apprentice with iron bands riveted round both wrists levels a wand at you. The bands keep the wand pointed; the apprentice looks sorry.",
+    "description": "A young apprentice with iron bands riveted round both wrists levels a wand at you. The bands keep the wand pointed; the apprentice looks sorry. A ledger number is stamped on each band.",
+    "roomText": "An iron-bound apprentice is here.",
+    "level": 15,
+    "rank": "normal",
+    "type": "marksman",
+    "attributes": {
+      "might": 10,
+      "precision": 18,
+      "agility": 14,
+      "endurance": 10,
+      "wits": 14,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "An iron-bound apprentice goes down and does not get up.",
+    "twins": 1
+  },
+  {
+    "id": "sorcerer-candle-wisp",
+    "name": "a candle-flame wisp",
+    "shortName": "wisp",
+    "keywords": [
+      "wisp",
+      "candle",
+      "flame"
+    ],
+    "shortLook": "A tall candle-flame has come loose from its wick and drifts toward you, guttering.",
+    "description": "A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been.",
+    "roomText": "A candle-flame wisp is here.",
+    "level": 16,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 8,
+      "precision": 15,
+      "agility": 18,
+      "endurance": 8,
+      "wits": 18,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A candle-flame wisp goes down and does not get up.",
+    "twins": 1
+  },
+  {
+    "id": "sorcerer-phial-imp",
+    "name": "a phial imp",
+    "shortName": "imp",
+    "keywords": [
+      "imp",
+      "phial imp"
+    ],
+    "shortLook": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs.",
+    "description": "A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge.",
+    "roomText": "A phial imp is here.",
+    "level": 16,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 12,
+      "precision": 16,
+      "agility": 20,
+      "endurance": 10,
+      "wits": 10,
+      "resolve": 8
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A phial imp goes down and does not get up.",
+    "twins": 1
+  },
+  {
+    "id": "sorcerer-misfire",
+    "name": "a misfired spell",
+    "shortName": "spell",
+    "keywords": [
+      "spell",
+      "misfire",
+      "misfired spell"
+    ],
+    "shortLook": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for.",
+    "description": "A spell that went wrong years ago still hangs in the air, a knot of light that has forgotten what it was for. It tries every working it knows on you, one after another.",
+    "roomText": "A misfired spell is here.",
+    "level": 17,
+    "rank": "normal",
+    "type": "hexer",
+    "attributes": {
+      "might": 6,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 12,
+      "wits": 22,
+      "resolve": 16
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A misfired spell goes down and does not get up.",
+    "twins": 1
+  },
+  {
+    "id": "sorcerer-spark-sentinel",
+    "name": "a spark sentinel",
+    "shortName": "sentinel",
+    "keywords": [
+      "sentinel",
+      "spark",
+      "spark sentinel"
+    ],
+    "shortLook": "A figure of black iron stands by the sceptre, sparks crawling over it like ants.",
+    "description": "A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves.",
+    "roomText": "A spark sentinel is here.",
+    "level": 17,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 18,
+      "precision": 12,
+      "agility": 8,
+      "endurance": 20,
+      "wits": 8,
+      "resolve": 14
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A spark sentinel goes down and does not get up."
+  },
+  {
+    "id": "mahn-tor-dusk-stalker",
+    "name": "a dusk stalker",
+    "shortName": "stalker",
+    "keywords": [
+      "stalker",
+      "dusk stalker",
+      "wolf"
+    ],
+    "shortLook": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods.",
+    "description": "A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead.",
+    "roomText": "A dusk stalker is here.",
+    "level": 17,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 16,
+      "precision": 14,
+      "agility": 18,
+      "endurance": 14,
+      "wits": 4,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A dusk stalker goes down and does not get up.",
+    "twins": 2
+  },
+  {
+    "id": "mahn-tor-bog-lurker",
+    "name": "a bog lurker",
+    "shortName": "lurker",
+    "keywords": [
+      "lurker",
+      "bog lurker"
+    ],
+    "shortLook": "The swamp sits up. Under the weed there is a face, and the face is hungry.",
+    "description": "The swamp sits up. Under the weed there is a face, and the face is hungry. Gas bubbles up wherever it has been lying.",
+    "roomText": "A bog lurker is here.",
+    "level": 18,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 18,
+      "precision": 12,
+      "agility": 8,
+      "endurance": 20,
+      "wits": 8,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A bog lurker goes down and does not get up.",
+    "twins": 3
+  },
+  {
+    "id": "mahn-tor-cliff-harpy",
+    "name": "a cliff harpy",
+    "shortName": "harpy",
+    "keywords": [
+      "harpy",
+      "cliff harpy"
+    ],
+    "shortLook": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over.",
+    "description": "A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things.",
+    "roomText": "A cliff harpy is here.",
+    "level": 18,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 14,
+      "precision": 16,
+      "agility": 20,
+      "endurance": 12,
+      "wits": 8,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A cliff harpy goes down and does not get up.",
+    "twins": 2
+  },
+  {
+    "id": "mahn-tor-hill-ogre",
+    "name": "a hill ogre",
+    "shortName": "ogre",
+    "keywords": [
+      "ogre",
+      "hill ogre"
+    ],
+    "shortLook": "An ogre twice your height picks its way down the rocks with a boulder under one arm.",
+    "description": "An ogre twice your height picks its way down the rocks with a boulder under one arm. It has already chosen where to put the boulder.",
+    "roomText": "A hill ogre is here.",
+    "level": 19,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 24,
+      "precision": 10,
+      "agility": 6,
+      "endurance": 22,
+      "wits": 4,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "ordinary",
+    "deathText": "A hill ogre goes down and does not get up.",
+    "twins": 1
+  },
+  {
+    "id": "mahn-tor-mist-matron",
+    "name": "the Mist Matron",
+    "shortName": "matron",
+    "keywords": [
+      "matron",
+      "mist matron"
+    ],
+    "shortLook": "The mist gathers into a tall, veiled woman with a mistling at her skirts. The giggling you heard was her children.",
+    "description": "The mist gathers into a tall, veiled woman with a mistling at her skirts. The giggling you heard was her children. Every path in the mist leads back to her.",
+    "roomText": "The Mist Matron is here.",
+    "level": 19,
+    "rank": "mini-boss",
+    "type": "horror",
+    "attributes": {
+      "might": 12,
+      "precision": 16,
+      "agility": 14,
+      "endurance": 16,
+      "wits": 22,
+      "resolve": 18
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Mist Matron goes down and does not get up."
+  },
+  {
+    "id": "mahn-tor-drowned-lord",
+    "name": "Mahn-Tor, the Drowned Lord",
+    "shortName": "mahn-tor",
+    "keywords": [
+      "mahn-tor",
+      "drowned lord",
+      "lord",
+      "warlord"
+    ],
+    "shortLook": "A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him.",
+    "description": "A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him. He fought the battle at the crossing and lost it, and the sea took him rather than let him rest. He has been waiting for someone to finish it.",
+    "roomText": "Mahn-Tor, the Drowned Lord is here.",
+    "level": 20,
+    "rank": "boss",
+    "type": "brute",
+    "attributes": {
+      "might": 24,
+      "precision": 14,
+      "agility": 8,
+      "endurance": 26,
+      "wits": 8,
+      "resolve": 18
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "Mahn-Tor, the Drowned Lord goes down and does not get up."
   },
 ];
 

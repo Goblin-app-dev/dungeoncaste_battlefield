@@ -433,4 +433,83 @@ export const quests: Quest[] = [
       "gear": 14
     }
   },
+  {
+    "area": "Redferne's Residence",
+    "id": "last-guests",
+    "name": "The Host's Last Guests",
+    "level": 15,
+    "giver": "The Grand Knight at the door says nobody who went in to dine has come out.",
+    "stages": [
+      {
+        "text": "Put down the Thing in the Pen.",
+        "kill": [
+          "redferne-pen-thing"
+        ]
+      },
+      {
+        "text": "Refuse Redferne the Host, in his bedroom at the top of the stairs.",
+        "kill": [
+          "redferne-host"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 340,
+      "coins": 170,
+      "gear": 15
+    }
+  },
+  {
+    "area": "Tower of the Sorcerer",
+    "id": "hum-in-the-spire",
+    "name": "The Hum in the Spire",
+    "level": 17,
+    "giver": "The dwarves at the mountain gate want the hum in the black tower stopped before it cracks their forges.",
+    "stages": [
+      {
+        "text": "Defeat the Wraith the sorcerer keeps.",
+        "kill": [
+          "sorcerer-tower-wraith"
+        ]
+      },
+      {
+        "text": "Defeat Shazareth in his room at the top of the tower.",
+        "kill": [
+          "sorcerer-tower-shazareth"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 380,
+      "coins": 190,
+      "gear": 17
+    }
+  },
+  {
+    "area": "Keep of Mahn-Tor",
+    "id": "keep-under-the-sea",
+    "name": "The Keep Under the Sea",
+    "level": 19,
+    "giver": "The Dark Ethereal Knight at the bloody crossing cannot rest while the Drowned Lord walks.",
+    "stages": [
+      {
+        "text": "Defeat the Cave Dweller and the Mist Matron.",
+        "kill": [
+          "mahn-tor-2302",
+          "mahn-tor-mist-matron"
+        ]
+      },
+      {
+        "text": "Defeat Mahn-Tor, the Drowned Lord, at the altar on the shore.",
+        "kill": [
+          "mahn-tor-drowned-lord"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 420,
+      "coins": 210,
+      "gear": 19
+    }
+  }
 ];

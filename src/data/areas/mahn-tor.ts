@@ -60,7 +60,9 @@ export const mahnTor: Area = {
         "woods"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-dusk-stalker"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2300",
@@ -141,7 +143,9 @@ export const mahnTor: Area = {
         "forest"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-dusk-stalker~2"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2305",
@@ -260,7 +264,9 @@ export const mahnTor: Area = {
         "path"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-hill-ogre"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2303",
@@ -296,7 +302,9 @@ export const mahnTor: Area = {
         "path"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-bog-lurker"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2328",
@@ -332,7 +340,9 @@ export const mahnTor: Area = {
         "path"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-dusk-stalker~3"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2305",
@@ -368,7 +378,9 @@ export const mahnTor: Area = {
         "path"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-hill-ogre~2"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2309",
@@ -404,7 +416,9 @@ export const mahnTor: Area = {
         "path"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-bog-lurker~2"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2329",
@@ -486,7 +500,9 @@ export const mahnTor: Area = {
         "path"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-bog-lurker~3"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2330",
@@ -522,7 +538,9 @@ export const mahnTor: Area = {
         "hillside"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-cliff-harpy~3"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2307",
@@ -744,7 +762,9 @@ export const mahnTor: Area = {
         "path"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-bog-lurker~4"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2330",
@@ -834,7 +854,9 @@ export const mahnTor: Area = {
         "shoreline"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-cliff-harpy~2"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2314",
@@ -932,7 +954,9 @@ export const mahnTor: Area = {
         "mist"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-mist-matron"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2332",
@@ -1055,7 +1079,9 @@ export const mahnTor: Area = {
         "shore"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-cliff-harpy"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2313",
@@ -1091,7 +1117,9 @@ export const mahnTor: Area = {
         "shoreline"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "mahn-tor-drowned-lord"
+      ],
       "exits": [
         {
           "to": "mahn-tor-2318",

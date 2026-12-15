@@ -23,7 +23,9 @@ export const sorcererTower: Area = {
         "tower"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-apprentice"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-black",
@@ -62,7 +64,9 @@ export const sorcererTower: Area = {
         "sorcerer-tower-door-black-candle",
         "sorcerer-tower-black-book"
       ],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-apprentice~2"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-candle",
@@ -111,7 +115,9 @@ export const sorcererTower: Area = {
         "sorcerer-tower-candle-blue-candle",
         "sorcerer-tower-candle-green-candle"
       ],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-candle-wisp"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-black",
@@ -157,7 +163,9 @@ export const sorcererTower: Area = {
       "objects": [
         "sorcerer-tower-scroll-scroll"
       ],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-candle-wisp~2"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-candle",
@@ -194,7 +202,9 @@ export const sorcererTower: Area = {
         "room"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-phial-imp"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-spell",
@@ -232,7 +242,9 @@ export const sorcererTower: Area = {
       "objects": [
         "sorcerer-tower-spell-candlestick"
       ],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-phial-imp~2"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-potion",
@@ -271,7 +283,9 @@ export const sorcererTower: Area = {
       "objects": [
         "sorcerer-tower-magical-wand"
       ],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-misfire"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-wraith",
@@ -344,7 +358,9 @@ export const sorcererTower: Area = {
         "room"
       ],
       "objects": [],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-misfire~2"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-wraith",
@@ -383,7 +399,9 @@ export const sorcererTower: Area = {
       "objects": [
         "sorcerer-tower-ante-sceptre"
       ],
-      "mobs": [],
+      "mobs": [
+        "sorcerer-spark-sentinel"
+      ],
       "exits": [
         {
           "to": "sorcerer-tower-sorcerer",

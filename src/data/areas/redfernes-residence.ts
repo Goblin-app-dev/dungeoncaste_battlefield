@@ -87,7 +87,9 @@ export const redfernesResidence: Area = {
         "redfernes-residence-door-7901-7910",
         "redfernes-residence-door-7901-7902"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-hall-armour"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7904",
@@ -209,7 +211,9 @@ export const redfernesResidence: Area = {
         "redfernes-residence-door-7904-7913",
         "redfernes-residence-door-7904-7905"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-hall-armour~2"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7906",
@@ -282,7 +286,9 @@ export const redfernesResidence: Area = {
         "redfernes-residence-door-7901-7910",
         "redfernes-residence-7910-7910"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-hoard-keeper"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7901",
@@ -320,7 +326,9 @@ export const redfernesResidence: Area = {
       "objects": [
         "redfernes-residence-door-7901-7902"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-portrait-shade~2"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7901",
@@ -397,7 +405,9 @@ export const redfernesResidence: Area = {
         "redfernes-residence-door-7906-7907",
         "redfernes-residence-door-7906-7908"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-larder-rat~2"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7907",
@@ -461,7 +471,9 @@ export const redfernesResidence: Area = {
       "objects": [
         "redfernes-residence-door-7904-7913"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-pen-thing"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7904",
@@ -501,7 +513,9 @@ export const redfernesResidence: Area = {
       "objects": [
         "redfernes-residence-door-7904-7905"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-portrait-shade"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7904",
@@ -539,7 +553,9 @@ export const redfernesResidence: Area = {
       "objects": [
         "redfernes-residence-door-7911-7912"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-host"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7912",
@@ -586,7 +602,9 @@ export const redfernesResidence: Area = {
       "objects": [
         "redfernes-residence-door-7906-7907"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-larder-rat"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7906",
@@ -624,7 +642,9 @@ export const redfernesResidence: Area = {
       "objects": [
         "redfernes-residence-door-7906-7908"
       ],
-      "mobs": [],
+      "mobs": [
+        "redferne-larder-rat~3"
+      ],
       "exits": [
         {
           "to": "redfernes-residence-7906",
