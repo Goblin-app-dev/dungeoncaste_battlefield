@@ -109,7 +109,7 @@ const SKILL_ACTIONS: Record<TrainableSkill, { summary: string; actions: { cmd: s
   },
   tracking: {
     summary: 'Reading what is in the next rooms from what it left behind.',
-    actions: [{ cmd: 'tracks', note: 'Name the monsters next door, with their level.' }],
+    actions: [{ cmd: 'tracks', note: 'Add a creature\u2019s name to find the way to it.' }],
   },
   perception: {
     summary: 'Reading faint signs and keeping a quarry’s trail through wild ground.',

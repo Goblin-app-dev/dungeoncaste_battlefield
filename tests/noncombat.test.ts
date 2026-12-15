@@ -87,3 +87,25 @@ describe('states that used to do nothing', () => {
     expect(artBlock(game.world, game.state, 'kick')).toBeUndefined();
   });
 });
+
+describe('tracks', () => {
+  const tracker = (seed: number) => {
+    const game = createGame({ seed });
+    game.state.character.level = 10;
+    playTurn(game, 'train tracking 5');
+    game.state.locationId = 'graveyard-north';
+    return game;
+  };
+
+  it('asks for a name, and finds nothing by a name that is not about', () => {
+    const game = tracker(1);
+    expect(said(playTurn(game, 'tracks').entries)).toMatch(/Track what\?/);
+    expect(said(playTurn(game, 'tracks dragon').entries)).toMatch(/no sign of anything by that name/);
+  });
+
+  it('gives the way to a named monster on a pass, and nothing more on a miss', () => {
+    const results = Array.from({ length: 12 }, (_, seed) => said(playTurn(tracker(seed), 'tracks skeleton').entries));
+    expect(results.some((text) => /The trail of the skeleton leads (north|south|east|west|up|down)\b/i.test(text))).toBe(true);
+    for (const text of results) expect(text).toMatch(/trail of the skeleton leads|cannot tell which way/i);
+  });
+});

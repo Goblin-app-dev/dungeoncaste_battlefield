@@ -20,6 +20,7 @@ import { din, mobIdsIn } from './din';
 import { afflictionList } from './afflictions';
 import { resolveTarget } from './keywords';
 import { log } from './state';
+import { attempt, taskChance } from './chance';
 
 /** The small commands: looking about, taking stock, and the postures. None of them needs a thing's own say. */
 
@@ -363,17 +364,58 @@ function bandage(world: World, state: GameState): string {
   return `You bind your wounds and recover ${mended}. You have ${character.hp.current} of ${character.hp.max}.`;
 }
 
-/** TRACKS: what is in the rooms next door. */
-function tracks(world: World, state: GameState): string {
+/** How far a trail can be read, in rooms. */
+export const TRACK_RANGE = 12;
+
+/**
+ * TRACKS <name>: a Tracking check against the nearest monster of that name in this area.
+ * A pass gives the way there, step by step; the trail runs through rooms not yet seen, but never through a portal or a shut way.
+ */
+function tracks(world: World, state: GameState, rest: string): string {
   if (!skillRanks(state.character, 'tracking')) return 'You have not trained Tracking. Put a skill point into it first.';
-  const found = visibleExits(world, state, state.locationId).flatMap((exit) => {
-    const mobs = mobIdsIn(world, state, exit.to)
-      .filter((id) => state.mobs[id]?.alive && !state.mobs[id]?.dormant)
-      .map((id) => world.mobs[id]!)
-      .map((mob) => `${mob.name} (level ${mob.level}${mob.rank === 'boss' || mob.rank === 'mini-boss' ? `, ${mob.rank}` : ''})`);
-    return mobs.length ? [`${exit.label}: ${joinList(mobs)}`] : [];
-  });
-  return found.length ? `The signs say. ${found.join('. ')}.` : 'Nothing has left a sign next door.';
+  const wanted = rest.trim().toLowerCase().replace(/^(?:an?|the) /, '');
+  if (!wanted) return 'Track what? Type tracks and the name of a creature, such as tracks skeleton.';
+  const area = world.locations[state.locationId]?.area;
+  const named = (id: string) => {
+    const mob = world.mobs[id];
+    if (!mob || !state.mobs[id]?.alive || state.mobs[id]?.dormant) return false;
+    const name = mob.name.toLowerCase();
+    return name === wanted || mob.shortName.toLowerCase() === wanted || mob.keywords.some((word) => word.toLowerCase() === wanted) || name.endsWith(` ${wanted}`);
+  };
+  if (mobIdsIn(world, state, state.locationId).some(named)) return 'It is right here.';
+
+  const parent = new Map<string, { from: string; label: string }>();
+  const depth = new Map<string, number>([[state.locationId, 0]]);
+  const queue = [state.locationId];
+  let found: { room: string; mobId: string } | undefined;
+  while (queue.length && !found) {
+    const current = queue.shift()!;
+    if ((depth.get(current) ?? 0) >= TRACK_RANGE) continue;
+    for (const exit of visibleExits(world, state, current)) {
+      if (exit.portal || depth.has(exit.to) || !exitGate(world, state, exit).ok) continue;
+      if (area && world.locations[exit.to]?.area !== area) continue;
+      depth.set(exit.to, (depth.get(current) ?? 0) + 1);
+      parent.set(exit.to, { from: current, label: exit.label });
+      const mobId = mobIdsIn(world, state, exit.to).find(named);
+      if (mobId) {
+        found = { room: exit.to, mobId };
+        break;
+      }
+      queue.push(exit.to);
+    }
+  }
+  if (!found) return 'You find no sign of anything by that name.';
+
+  const mob = world.mobs[found.mobId]!;
+  const tier = attempt(state, taskChance(world, state.character, 'tracking', 'average', mob.level));
+  if (tier === 'failure' || tier === 'critical-failure') return 'The signs cross and fade. You cannot tell which way it went.';
+  const steps: string[] = [];
+  for (let cursor = found.room; cursor !== state.locationId; ) {
+    const link = parent.get(cursor)!;
+    steps.unshift(link.label);
+    cursor = link.from;
+  }
+  return `The trail of the ${mob.shortName.toLowerCase()} leads ${joinList(steps)}.`;
 }
 
 /** STEALTH: toggle moving unseen on or off. */
@@ -543,7 +585,7 @@ export function runWord(world: World, state: GameState, verb: WordVerb, rest: st
       case 'meditate':
         return meditate(world, state);
       case 'tracks':
-        return tracks(world, state);
+        return tracks(world, state, rest);
       case 'cancel':
         return cancelAction(state);
       case 'step':

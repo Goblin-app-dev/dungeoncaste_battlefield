@@ -129,6 +129,7 @@ export function BattlefieldOverlay({
     beatMs: combatBeatMs,
     soundEnabled,
     active,
+    ranged: state.character.readied === 'ranged',
   });
 
   const alerts = useBoardAlerts(state);
