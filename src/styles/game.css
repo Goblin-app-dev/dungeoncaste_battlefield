@@ -12175,3 +12175,73 @@ img.relief.skill-row__mono--big {
     animation: none;
   }
 }
+
+/* ── Map windows: the same type as every other window ──────────────────────────────────────
+   Titles, sentences, labels and buttons in the UI face; figures, place names on the map,
+   and legend glyphs in the machine face. */
+.world-map__header h2,
+.character__pane--map .pane__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.world-map__header .muted,
+.room-map__hint {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.world-map__header-actions > button,
+.character__pane--map .deck__actions > button,
+.room-map__legend,
+.room-map__route {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.room-map__legend strong,
+.world-map__toolbar,
+.world-map__toolbar button,
+.room-map__controls,
+.room-map__zoom-pct,
+.room-map__stat {
+  font-family: var(--font-ai);
+}
+
+.world-map__toolbar,
+.room-map__zoom-pct {
+  font-size: 0.8rem;
+}
+
+.character__pane--map .deck__actions {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The World Map's list: names, hazards and buttons read as words; level ranges and "Here" as data. */
+.world-map__place-head > :first-child,
+.world-map__place > p,
+.world-map__place-actions button,
+.world-map__confirm {
+  font-family: var(--font-ui);
+}
+
+.world-map__place-head > :first-child {
+  font-size: 0.95rem;
+}
+
+.world-map__place > p {
+  font-size: 0.85rem;
+}
+
+.world-map__place-head > :last-child,
+.world-map__here,
+.world-map__confirm-info {
+  font-family: var(--font-ai);
+  font-size: 0.8rem;
+}
