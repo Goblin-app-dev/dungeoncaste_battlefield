@@ -46,8 +46,9 @@ describe('monsters', () => {
   // Alone, at full health, at its own level, never running. A bowman can be pinned against
   // the edge of the grid, where its ranged skill falls silent, so the hardest few run a
   // little easier than the abstract fight they were first measured in.
+  // The arena makes its waves anew for whoever rings the bell, so they are not weighed here.
   const bands = { training: [0.85, 1.01], normal: [0.38, 0.66], 'mini-boss': [0.28, 0.53], boss: [0.2, 0.47] } as const;
-  it.each(mobs.filter((mob) => kindOf(mob.id) === mob.id).map((mob) => [mob.id, mob.rank] as const))('%s is as hard as a %s should be', (id, rank) => {
+  it.each(mobs.filter((mob) => kindOf(mob.id) === mob.id && !mob.id.startsWith('arena-wave-')).map((mob) => [mob.id, mob.rank] as const))('%s is as hard as a %s should be', (id, rank) => {
     const { wins } = trial(id, undefined, 400);
     expect(wins).toBeGreaterThan(bands[rank][0]);
     // One that waits to be struck gives away the first blow.

@@ -124,13 +124,13 @@ describe('Calibration Wing 10023', () => {
     expect(total).toBeLessThan(xpForLevel(3));
   });
 
-  it('leads out to the temple altar from the far end, or to the fountain by recall', () => {
+  it('leads out to the temple altar from the far end, and not by recall', () => {
     const game = arrive();
     for (let step = 0; step < 8; step += 1) playTurn(game, 'north');
     expect(game.state.locationId).toBe('temple-altar');
     const early = arrive();
     playTurn(early, 'recall');
-    expect(early.state.locationId).toBe('temple-square');
+    expect(early.state.locationId).toBe('calib-cell');
   });
 
   it('lets a rested newcomer of any spread beat any one bug', () => {

@@ -1,5 +1,6 @@
 /**
  * Writes docs/art-needed.md: every picture the game asks for and does not have, with what to draw.
+ * The same rooms and faces go to art/missing.json, which `generate-art.mjs --missing` draws from.
  *
  *   node scripts/art-list.mjs
  *
@@ -148,6 +149,20 @@ These have a picture, drawn before the room was renamed and rewritten. Redraw an
 ${repaint.join('\n')}
 `;
   writeFileSync('docs/art-needed.md', out);
+  // Rooms and monsters can share an id, so each is named by its folder too. Something already in subjects.mjs keeps its seed and frame.
+  const entry = (folder, id, kind, scene) => [`${folder}/${id}`, { seed: 1, ...(SUBJECTS[id]?.kind === kind ? SUBJECTS[id] : {}), kind, folder, scene }];
+  const queue = Object.fromEntries(
+    areas.flatMap((area) => {
+      const here = new Set(area.rooms.flatMap((room) => [...(room.mobs ?? []), ...(room.objects ?? [])]).map((id) => id.split('~')[0]));
+      return [
+        ...area.rooms.filter((room) => !drawn('rooms', room.id)).map((room) => entry('rooms', room.id, 'room', roomScene(room))),
+        ...mobs.filter((mob) => here.has(mob.id) && !drawn('mobs', mob.id)).map((mob) => entry('mobs', mob.id, 'mob', faceScene(mob))),
+        ...[...here].map((id) => world.objects[id]).filter((each) => each?.kind === 'npc' && !drawn('people', each.id)).map((each) => entry('people', each.id, 'mob', faceScene(each))),
+      ];
+    }),
+  );
+  writeFileSync('art/missing.json', `${JSON.stringify(queue, null, 2)}\n`);
+  console.log('queue', Object.keys(queue).length);
   console.log({ rooms: rooms.length, faces: faces.length, people: people.length, maps: maps.length, icons: icons.length, shared: shared.length, skills: skills.length, repaint: repaint.length });
 } finally {
   await server.close();

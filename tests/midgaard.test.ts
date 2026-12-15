@@ -25,12 +25,12 @@ describe('the Temple Square', () => {
     expect(say(createGame(), input)).toContain('the level does not drop');
   });
 
-  it('leads west to the watchtower and back', () => {
-    const game = createGame();
+  it('leads to the watchtower from the west gate, and back', () => {
+    const game = createGame({ startAt: 'west-gate' });
     playTurn(game, 'w');
     expect(game.state.locationId).toBe('gatehouse');
     playTurn(game, 'e');
-    expect(game.state.locationId).toBe('temple-square');
+    expect(game.state.locationId).toBe('west-gate');
   });
 
   it.each([
