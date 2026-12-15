@@ -1383,6 +1383,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         <section
           ref={storyRef}
           className="game__story"
+          data-workspace={characterOpen ? panelTab : 'stage'}
           style={artHeight !== null ? ({ '--art-height': `${artHeight}px` } as CSSProperties) : undefined}
         >
           <nav className="workspace-tabs" aria-label="Workspace">
@@ -1641,7 +1642,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               world={world}
               state={state}
               tab={panelTab}
-              onTab={setPanelTab}
               onHoverItem={setHoverItem}
               nearbyPlayers={online?.company.here ?? []}
               pickUp={itemDrag.pickUp}

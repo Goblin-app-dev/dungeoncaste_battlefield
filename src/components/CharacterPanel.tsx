@@ -1,8 +1,8 @@
 import { known } from '../engine/lore';
-import { ARTS, ART_IDS } from '../data/combatSkills';
+import { ARTS, ART_IDS, type Art, type ArtId, type ArtOp, type ArtStat } from '../data/combatSkills';
 import { usable } from '../engine/artFight';
 import { unlocksLeft, whyNotLearn, TRADE_LEVEL, whyNotTrade } from '../models/arts';
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { ResizeHandles, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
 import {
   ATTRIBUTE_LABELS,
@@ -14,13 +14,12 @@ import {
   skillRating,
   SKILL_ATTRIBUTES,
   SKILL_LABELS,
-  SKILL_SOURCE,
   attributeValue,
 } from '../models/character';
 import { asPercent } from '../engine/chance';
 import { POINTS_MOST } from '../models/difficulty';
 import { artHelp, skillHelp } from '../engine/skillHelp';
-import { HelpNumbers, useHint } from './Hint';
+import { HelpNumbers } from './Hint';
 import { combatNumbers, tenth } from '../engine/gearStats';
 import { playerRecovery } from '../engine/recovery';
 import { playerSpirit } from '../engine/combat';
@@ -50,7 +49,6 @@ interface CharacterPanelProps {
   world: World;
   state: GameState;
   tab: PanelTab;
-  onTab: (tab: PanelTab) => void;
   onCommand: (command: string) => void;
   onTravel: (locationId: string) => void;
   onHoverItem?: (hover: HoverItem | null) => void;
@@ -64,15 +62,46 @@ interface CharacterPanelProps {
   onClose?: () => void;
 }
 
-const TABS: { id: PanelTab; label: string }[] = [
-  { id: 'character', label: 'Character' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'cards', label: 'Cards' },
-  { id: 'inventory', label: 'Inventory' },
-  { id: 'map', label: 'Map' },
-];
+const TAB_TITLES: Record<PanelTab, string> = {
+  character: 'Character',
+  skills: 'Skills & Techniques',
+  cards: 'Deck',
+  inventory: 'Inventory',
+  map: 'Map',
+};
 
 type TrainableSkill = Exclude<SkillId, 'combat'>;
+
+/**
+ * An etched relief from public/images/icons, or a monogram until that picture is drawn.
+ * Attributes: icons/attributes/<might|precision|...>.png. Techniques: icons/arts/<art id>.png.
+ */
+function Relief({ src, letter, className }: { src: string; letter: string; className: string }) {
+  const [missing, setMissing] = useState(false);
+  return missing ? (
+    <span className={className} aria-hidden="true">
+      {letter}
+    </span>
+  ) : (
+    <img className={`${className} relief`} src={src} alt="" aria-hidden="true" onError={() => setMissing(true)} />
+  );
+}
+
+/** What the skills inspector shows: a skill or a combat technique. */
+type Pick = { kind: 'skill'; id: TrainableSkill } | { kind: 'art'; id: ArtId };
+
+/** The stat a technique is decided by: its first contest, stat-scaled blow or parry. */
+function artStat(id: ArtId): ArtStat | undefined {
+  const find = (ops: ArtOp[]): ArtStat | undefined => {
+    for (const op of ops) {
+      if (op.op === 'contest') return op.stat;
+      if (op.op === 'strike' && op.perStat) return op.perStat[0];
+      if (op.op === 'parry') return 'agility';
+    }
+    return undefined;
+  };
+  return ARTS[id].tiers.map((tier) => find(tier.does)).find(Boolean);
+}
 
 /** Strictly wired in-game actions for each trainable skill (audited against actions.ts & notice.ts). */
 const SKILL_ACTIONS: Record<TrainableSkill, { summary: string; actions: { cmd: string; note: string }[] }> = {
@@ -136,7 +165,6 @@ export function CharacterPanel({
   world,
   state,
   tab,
-  onTab,
   onCommand,
   onTravel,
   onHoverItem,
@@ -153,16 +181,19 @@ export function CharacterPanel({
   const progress = levelProgress(character);
   const pointsLeft = statsLeft(character.attributes, character.level, character.traded);
   const skillPts = skillPointsLeft(character);
-  const waitingCards = state.heldCards?.length ?? 0;
-  const tabBadge: Partial<Record<PanelTab, number>> = {
-    ...(pointsLeft > 0 ? { character: pointsLeft } : {}),
-    ...(skillPts > 0 ? { skills: skillPts } : {}),
-    ...(waitingCards > 0 ? { cards: waitingCards } : {}),
-  };
   const numbers = combatNumbers(world, state);
-  const hint = useHint();
   const [shown, setShown] = useState<string | null>(null);
-  const [selectedSkill, setSelectedSkill] = useState<TrainableSkill>('athletics');
+  const [pinned, setPinned] = useState<Pick>({ kind: 'skill', id: 'athletics' });
+  const [hovered, setHovered] = useState<Pick | null>(null);
+  const shownPick = hovered ?? pinned;
+  const selectedSkill: TrainableSkill = shownPick.kind === 'skill' ? shownPick.id : 'athletics';
+  const inspectorRef = useRef<HTMLElement>(null);
+  /** Keep a row in the inspector; on a phone the inspector sits below the list, so bring it into view. */
+  const choose = (pick: Pick) => {
+    setPinned(pick);
+    setHovered(null);
+    if (narrow) inspectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const shownItem = shown ? world.items[shown] : undefined;
   const shield = heldShield(world, character);
   const heavy = tooHeavy(world, character);
@@ -186,7 +217,6 @@ export function CharacterPanel({
     return [{ slot, item, total, blocksStealth: selectedSkill === 'stealth' && item.kind === 'heavy' }];
   });
 
-  const activeSkillParts = ratingParts(world, character, selectedSkill);
   const activeSkillHeld = character.training?.[selectedSkill] ?? 0;
   const activeSkillInfo = SKILL_ACTIONS[selectedSkill];
 
@@ -299,72 +329,30 @@ export function CharacterPanel({
     >
       {titleId && (
         <h2 id={titleId} className="visually-hidden">
-          Character menu
+          {TAB_TITLES[tab]}
         </h2>
       )}
-      <div
-        className={`character__header-bar${isFloating && !maximized ? ' is-draggable' : ''}`}
-        onPointerDown={win.startMove}
-        onPointerMove={win.onPointerMove}
-        onPointerUp={win.onPointerUp}
-        onPointerCancel={win.onPointerCancel}
-        onDoubleClick={(event) => {
-          if ((event.target as HTMLElement).closest('button')) return;
-          setMinimized(false);
-          setMaximized((prev) => !prev);
-        }}
-      >
-        <div className="character__id-strip">
-          <div className="character__id-avatar">
-            <Portrait of="people" id={portraitOf(character).id} name={character.name} />
-          </div>
-          <div className="character__id-text">
-            <span className="character__id-name">{character.name}</span>
-            <span className="character__id-sub">
-              Level {character.level}
-              {character.level < LEVEL_MOST ? ` · ${progress.needed - progress.current} XP to next` : ' · Max level'}
-            </span>
-          </div>
-        </div>
-        <div className="character__tabs" role="tablist" aria-label="Character">
-          {TABS.map((entry) => (
-            <button
-              key={entry.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === entry.id}
-              className={`character__tab${tab === entry.id ? ' is-active' : ''}`}
-              onClick={() => onTab(entry.id)}
-            >
-              {entry.label}
-              {tabBadge[entry.id] && (
-                <span className="badge-dot" aria-label={`${tabBadge[entry.id]} waiting`}>
-                  {tabBadge[entry.id]}
-                </span>
-              )}
-            </button>
-          ))}
-          {tab !== 'map' && !undocked && (
-            <button
-              type="button"
-              className="character__undock"
-              aria-pressed={false}
-              title="Undock to move and resize freely"
-              onClick={() => {
-                setMaximized(false);
-                setMinimized(false);
-                toggleUndock();
-              }}
-            >
-              Undock
-            </button>
-          )}
+      {/* The workspace bar above the stage picks the tab; a floating window keeps a bar to drag by. */}
+      {isFloating ? (
+        <div
+          className={`character__header-bar${!maximized ? ' is-draggable' : ''}`}
+          onPointerDown={win.startMove}
+          onPointerMove={win.onPointerMove}
+          onPointerUp={win.onPointerUp}
+          onPointerCancel={win.onPointerCancel}
+          onDoubleClick={(event) => {
+            if ((event.target as HTMLElement).closest('button')) return;
+            setMinimized(false);
+            setMaximized((prev) => !prev);
+          }}
+        >
+          <span className="character__float-title">{TAB_TITLES[tab]}</span>
           <div className="win-controls" role="group" aria-label="Window controls">
             <button
               type="button"
               className="win-btn"
-              aria-label={undocked && tab !== 'map' ? 'Minimize and dock window' : minimized ? 'Restore window' : 'Minimize window'}
-              title={undocked && tab !== 'map' ? 'Minimize (dock back)' : minimized ? 'Restore' : 'Minimize'}
+              aria-label={undocked && tab !== 'map' ? 'Dock window' : minimized ? 'Restore window' : 'Minimize window'}
+              title={undocked && tab !== 'map' ? 'Dock back' : minimized ? 'Restore' : 'Minimize'}
               onClick={() => {
                 if (undocked && tab !== 'map') {
                   setMaximized(false);
@@ -395,7 +383,7 @@ export function CharacterPanel({
                 type="button"
                 className="win-btn win-btn--close"
                 onClick={onClose}
-                aria-label="Close character menu"
+                aria-label="Close and return to the stage"
                 title="Close"
               >
                 ×
@@ -403,86 +391,128 @@ export function CharacterPanel({
             )}
           </div>
         </div>
-      </div>
+      ) : (
+        !narrow &&
+        tab !== 'map' && (
+          <button
+            type="button"
+            className="dockable__pop-btn character__pop"
+            title={`Undock ${TAB_TITLES[tab]} to move and resize freely`}
+            aria-label={`Undock ${TAB_TITLES[tab]}`}
+            onClick={() => {
+              setMaximized(false);
+              setMinimized(false);
+              toggleUndock();
+            }}
+          >
+            ⧉
+          </button>
+        )
+      )}
 
-      <div className="character__body">
+      {/* Keyed by tab, so a new tab starts at its top. */}
+      <div key={tab} className="character__body">
         {tab === 'character' && (
-          <div className="character__pane">
-            <header className="character__identity etched-frame">
-              <Portrait of="people" id={portraitOf(character).id} name={character.name} />
-              <div>
-                <h2>{character.name}</h2>
-                <p className="character__caste">{casteTitle(character)}</p>
-                <p className="muted">
+          <div className="character__pane sheet">
+            <header className="sheet__identity">
+              {/* A medallion: two metal rings and four studs, drawn in theme tokens. */}
+              <div className="medallion">
+                <span className="medallion__stud medallion__stud--n" aria-hidden="true" />
+                <span className="medallion__stud medallion__stud--e" aria-hidden="true" />
+                <span className="medallion__stud medallion__stud--s" aria-hidden="true" />
+                <span className="medallion__stud medallion__stud--w" aria-hidden="true" />
+                <div className="sheet__portrait">
+                  <Portrait of="people" id={portraitOf(character).id} name={character.name} />
+                </div>
+              </div>
+              <div className="sheet__who">
+                <h2 className="sheet__name">{character.name}</h2>
+                <p className="sheet__caste">{casteTitle(character)}</p>
+                <p className="sheet__level">
                   Level {character.level}
-                  {character.level < LEVEL_MOST && ` · ${progress.needed - progress.current} XP to level ${character.level + 1}`}
+                  {character.level < LEVEL_MOST
+                    ? ` · ${progress.needed - progress.current} XP to level ${character.level + 1}`
+                    : ' · Highest level'}
                 </p>
               </div>
-            </header>
-
-            <section className="etched-frame" aria-labelledby="attr-heading">
-              <h3 id="attr-heading" className="etched-head">
-                Attributes
-              </h3>
               {pointsLeft > 0 && (
-                <p className="attributes__points" role="status">
-                  {pointsLeft} {pointsLeft === 1 ? 'point' : 'points'} to spend. A point spent stays where you put it.
+                <p className="sheet__points" role="status">
+                  <strong>
+                    {pointsLeft} attribute {pointsLeft === 1 ? 'point' : 'points'} available
+                  </strong>
+                  <span aria-hidden="true"> · </span>
+                  <span>A point spent stays where you put it.</span>
                 </p>
               )}
-              <dl className="attributes attributes--stats">
+            </header>
+
+            <section aria-labelledby="attr-heading">
+              <h3 id="attr-heading" className="sheet__label">
+                Attributes
+              </h3>
+              <div className="attr-grid" role="list">
                 {ATTRIBUTES.map((attribute) => {
                   const score = attributeValue(world, character, attribute);
                   return (
-                    <div key={attribute} className="attributes__row" title={ATTRIBUTE_USES[attribute]}>
-                      <dt>{ATTRIBUTE_LABELS[attribute]}</dt>
-                      <dd>
-                        <strong>{score}</strong>
-                        <span className="muted">{statEffect(attribute, score)}</span>
-                        {pointsLeft > 0 && (
-                          <button
-                            type="button"
-                            aria-label={`Raise ${ATTRIBUTE_LABELS[attribute]}`}
-                            disabled={state.combat || character.attributes[attribute] >= statMost(character.level)}
-                            onClick={() => onCommand(`train ${attribute}`)}
-                          >
-                            +
-                          </button>
-                        )}
-                      </dd>
+                    <div key={attribute} className="attr-grid__row" role="listitem" title={ATTRIBUTE_USES[attribute]}>
+                      <Relief
+                        src={`/images/icons/attributes/${attribute}.png`}
+                        letter={ATTRIBUTE_LABELS[attribute].slice(0, 1)}
+                        className="attr-grid__icon"
+                      />
+                      <span className="attr-grid__name">{ATTRIBUTE_LABELS[attribute]}</span>
+                      <span className="attr-grid__value">
+                        <strong className="attr-grid__score">{score}</strong>
+                        <span className="attr-grid__effect">+{statEffect(attribute, score)}</span>
+                      </span>
+                      {pointsLeft > 0 ? (
+                        <button
+                          type="button"
+                          className="stepper"
+                          aria-label={`Raise ${ATTRIBUTE_LABELS[attribute]}`}
+                          disabled={state.combat || character.attributes[attribute] >= statMost(character.level)}
+                          onClick={() => onCommand(`train ${attribute}`)}
+                        >
+                          +
+                        </button>
+                      ) : (
+                        <span aria-hidden="true" />
+                      )}
                     </div>
                   );
                 })}
-              </dl>
+              </div>
             </section>
 
-            {/* Always-expanded Offence & Defence */}
-            <div className="combat-stats-grid">
-              <section className="etched-frame" aria-labelledby="offence-heading">
-                <h3 id="offence-heading" className="etched-head">
+            <div className="sheet__split">
+              <section className="sheet__card" aria-labelledby="offence-heading">
+                <h3 id="offence-heading" className="sheet__label">
                   Offence
                 </h3>
-                <dl className="attributes attributes--wide">
-                  <div className="attributes__row">
+                <dl className="figures">
+                  <div>
                     <dt>Damage / hit</dt>
                     <dd>
                       {numbers.hit.join('–')} <span className="faint">(avg {numbers.average})</span>
                     </dd>
                   </div>
-                  <div className="attributes__row">
+                  <div>
                     <dt>Weapon &amp; bonus</dt>
                     <dd>
                       {numbers.weapon.join('–')}, {asPercent(numbers.bonus)}
                     </dd>
                   </div>
-                  <div className="attributes__row">
+                  <div>
+                    <dt>Critical chance</dt>
+                    <dd>
+                      {asPercent(numbers.critical)} <span className="faint">(5% of swings, ×2)</span>
+                    </dd>
+                  </div>
+                  <div>
                     <dt>To hit</dt>
                     <dd>{asPercent(numbers.toHit)}</dd>
                   </div>
-                  <div className="attributes__row">
-                    <dt>Critical (×2)</dt>
-                    <dd>5% swings · {asPercent(numbers.critical)} hits</dd>
-                  </div>
-                  <div className="attributes__row">
+                  <div>
                     <dt>Spirit</dt>
                     <dd>
                       {spirit}/{maxSpirit(character)} <span className="faint">(+{spiritRegen}/beat)</span>
@@ -491,44 +521,48 @@ export function CharacterPanel({
                 </dl>
               </section>
 
-              <section className="etched-frame" aria-labelledby="defence-heading">
-                <h3 id="defence-heading" className="etched-head">
+              <section className="sheet__card" aria-labelledby="defence-heading">
+                <h3 id="defence-heading" className="sheet__label">
                   Defence
                 </h3>
-                <dl className="attributes attributes--wide">
-                  <div className="attributes__row">
+                <dl className="figures">
+                  <div>
                     <dt>Damage soak</dt>
                     <dd>
                       {numbers.soak}% <span className="faint">(armour {numbers.gearSoak}/{GEAR_MOST.soak})</span>
                     </dd>
                   </div>
-                  <div className="attributes__row">
+                  <div>
                     <dt>Evasion</dt>
                     <dd>
                       {numbers.evasion}% <span className="faint">(gear {numbers.gearEvasion}/{GEAR_MOST.evasion})</span>
                     </dd>
                   </div>
-                  {shield && (
-                    <div className="attributes__row">
-                      <dt>Shield ({known(shield.item).shortName})</dt>
-                      <dd>
-                        {shield.left} / {shield.of}
-                      </dd>
-                    </div>
-                  )}
-                  <div className="attributes__row">
+                  <div>
+                    <dt>Shield ward</dt>
+                    <dd>
+                      {shield ? (
+                        <>
+                          {shield.left} / {shield.of} <span className="faint">({known(shield.item).shortName})</span>
+                        </>
+                      ) : (
+                        <span className="faint">No shield</span>
+                      )}
+                    </dd>
+                  </div>
+                  <div>
                     <dt>Health</dt>
                     <dd>
                       {tenth(character.hp.current)} / {character.hp.max}
                     </dd>
                   </div>
-                  <div className="attributes__row">
+                  <div>
                     <dt>Recovery</dt>
                     <dd>
                       {asPercent(playerRecovery(world, state))}/beat{state.resting ? ' (resting)' : ''}
                     </dd>
                   </div>
-                  <div className="attributes__row">
+                  <div>
                     <dt>Stealth gear</dt>
                     <dd>
                       {heavy
@@ -588,195 +622,268 @@ export function CharacterPanel({
         {tab === 'skills' && (
           <div className="character__pane skills-pane">
             <div className="skills-pane__head">
-              <h2 className="pane__title">Skills</h2>
+              <h2 className="pane__title">Skills &amp; Techniques</h2>
               {skillPts > 0 && (
                 <span className="skills-pane__points" role="status">
-                  <strong>{skillPts}</strong> skill {skillPts === 1 ? 'point' : 'points'} to spend
+                  {skillPts} skill {skillPts === 1 ? 'point' : 'points'} to spend
                 </span>
               )}
             </div>
 
-            <div className="etched-frame skills-table-wrap">
-              <table className="etched-table skills-table" aria-label="Character skills">
-                <thead>
-                  <tr>
-                    <th scope="col">Skill</th>
-                    <th scope="col" tabIndex={0} {...hint.on('Stat', () => ({ about: 'The base 15 plus the stat this skill leans on.', numbers: [] }))}>
-                      Stat
-                    </th>
-                    <th scope="col" tabIndex={0} {...hint.on('Trained', () => ({ about: '2% for each skill point, 20 points at most. The figure in brackets is the points held.', numbers: [] }))}>
-                      Trained
-                    </th>
-                    <th scope="col" tabIndex={0} {...hint.on('Gear', () => ({ about: 'What you wear and anything in effect. Heavy things count against stealth.', numbers: [] }))}>
-                      Gear
-                    </th>
-                    <th scope="col" tabIndex={0} {...hint.on('Total', () => ({ about: 'Your rating, 100 at most. A task adds its difficulty; results stay between 5% and 95%.', numbers: [] }))}>
-                      Total
-                    </th>
-                    {skillPts > 0 && <th scope="col">Train</th>}
-                  </tr>
-                </thead>
-                <tbody>
+            <div className="skills-split">
+              {/* The list: hover or focus shows a row in the inspector, a click keeps it there. */}
+              <div className="skill-list" onMouseLeave={() => setHovered(null)}>
+                <div className="skill-list__cols" aria-hidden="true">
+                  <span>Skill</span>
+                  <span title="The base 15 plus the stat this skill leans on.">Stat</span>
+                  <span title="2% for each skill point, 20 points at most. The figure in brackets is the points held.">
+                    <span className="cols-wide">Trained</span>
+                    <span className="cols-narrow">Pts</span>
+                  </span>
+                  <span title="What you wear and anything in effect. Heavy things count against stealth.">Gear</span>
+                  <span title="Your rating, 100 at most. A task adds its difficulty; results stay between 5% and 95%.">Total</span>
+                  <span>Train</span>
+                </div>
+                <ul className="skill-list__rows" aria-label="Skills">
                   {TRAINABLE.map((skill) => {
                     const parts = ratingParts(world, character, skill);
                     const held = character.training?.[skill] ?? 0;
                     const rating = Math.round(skillRating(world, character, skill));
-                    const isSelected = selectedSkill === skill;
                     const blocked = skill === 'stealth' && Boolean(heavy);
+                    const pick: Pick = { kind: 'skill', id: skill };
+                    const shownNow = shownPick.kind === 'skill' && shownPick.id === skill;
                     return (
-                      <tr
+                      <li
                         key={skill}
-                        className={`skills-table__row${isSelected ? ' is-selected' : ''}${blocked ? ' is-warn' : ''}`}
-                        onClick={() => setSelectedSkill(skill)}
-                        {...hint.on(SKILL_LABELS[skill], () => skillHelp(world, state, skill))}
+                        className={`skill-row${shownNow ? ' is-selected' : ''}${blocked ? ' is-warn' : ''}`}
+                        onMouseEnter={() => setHovered(pick)}
+                        onClick={() => choose(pick)}
                       >
-                        <th scope="row">
+                        <button
+                          type="button"
+                          className="skill-row__name"
+                          aria-pressed={pinned.kind === 'skill' && pinned.id === skill}
+                          onFocus={() => setHovered(pick)}
+                          onBlur={() => setHovered(null)}
+                        >
+                          <Icon kind={skill} size={18} className="skill-row__icon" />
+                          <span className="skill-row__label">
+                            {SKILL_LABELS[skill]}
+                            <small> ({ATTRIBUTE_LABELS[SKILL_ATTRIBUTES[skill]]})</small>
+                          </span>
+                        </button>
+                        <span className="skill-row__num">{parts.base + parts.stat}</span>
+                        <span className="skill-row__num">
+                          +{parts.points}
+                          <small> ({held})</small>
+                        </span>
+                        <span className={`skill-row__num${parts.gear < 0 ? ' is-worse' : parts.gear > 0 ? ' is-better' : ''}`}>
+                          {parts.gear === 0 ? '–' : parts.gear > 0 ? `+${parts.gear}` : `−${Math.abs(parts.gear)}`}
+                        </span>
+                        <strong className="skill-row__num skill-row__total">{blocked ? '0*' : rating}</strong>
+                        {skillPts > 0 ? (
                           <button
                             type="button"
-                            className="skills-table__btn"
-                            aria-pressed={isSelected}
-                            onFocus={() => setSelectedSkill(skill)}
-                            onClick={() => setSelectedSkill(skill)}
+                            className="stepper stepper--small"
+                            aria-label={`Train ${SKILL_LABELS[skill]}`}
+                            disabled={state.combat || held >= POINTS_MOST}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onCommand(`train ${skill}`);
+                            }}
                           >
-                            <Icon kind={skill} size={18} className="skills-table__icon" />
-                            <span>
-                              {SKILL_LABELS[skill]}
-                              <small className="faint"> ({ATTRIBUTE_LABELS[SKILL_ATTRIBUTES[skill]]})</small>
-                            </span>
+                            +
                           </button>
-                        </th>
-                        <td>{parts.base + parts.stat}</td>
-                        <td>
-                          +{parts.points}
-                          <small className="faint"> ({held})</small>
-                        </td>
-                        <td className={parts.gear < 0 ? 'is-worse' : parts.gear > 0 ? 'is-better' : ''}>
-                          {parts.gear === 0 ? '—' : parts.gear > 0 ? `+${parts.gear}` : `−${Math.abs(parts.gear)}`}
-                        </td>
-                        <td className="skills-table__total">{blocked ? '0*' : rating}</td>
-                        {skillPts > 0 && (
-                          <td>
-                            <button
-                              type="button"
-                              className="skills-table__train"
-                              aria-label={`Train ${SKILL_LABELS[skill]}`}
-                              disabled={state.combat || held >= POINTS_MOST}
-                              onClick={(event) => {
-                                event.stopPropagation();
-                                onCommand(`train ${skill}`);
-                              }}
-                            >
-                              +
-                            </button>
-                          </td>
+                        ) : (
+                          <span aria-hidden="true" />
                         )}
-                      </tr>
+                      </li>
                     );
                   })}
-                </tbody>
-              </table>
-            </div>
+                </ul>
 
-            {/* The skill last clicked, in full. */}
-            <section className="etched-frame skill-detail" aria-live="polite" aria-label={`${SKILL_LABELS[selectedSkill]} details`}>
-              <div className="skill-detail__head">
-                <div className="skill-detail__title">
-                  <Icon kind={selectedSkill} size={22} className="skills-table__icon" />
-                  <div>
-                    <h3>{SKILL_LABELS[selectedSkill]}</h3>
-                    <p className="faint">
-                      Base {activeSkillParts.base} + {activeSkillParts.stat} {ATTRIBUTE_LABELS[SKILL_ATTRIBUTES[selectedSkill]]} +{' '}
-                      {activeSkillParts.points} trained ({activeSkillHeld}/{POINTS_MOST})
-                      {activeSkillParts.gear !== 0 &&
-                        ` ${activeSkillParts.gear > 0 ? '+' : '−'} ${Math.abs(activeSkillParts.gear)} gear`}
-                    </p>
-                  </div>
+                <div className="skill-list__section">
+                  <h3 id="arts-heading">
+                    Combat Techniques{' '}
+                    <span className="skill-list__unlocks">
+                      ({unlocksLeft(character)} unlock{unlocksLeft(character) === 1 ? '' : 's'} to spend)
+                    </span>
+                  </h3>
+                  {character.level >= TRADE_LEVEL && (
+                    <button
+                      type="button"
+                      className="skill-list__trade"
+                      disabled={state.combat || Boolean(whyNotTrade(character))}
+                      onClick={() => onCommand('trade unlock')}
+                    >
+                      Trade an unlock for a stat point
+                    </button>
+                  )}
                 </div>
-                {skillPts > 0 && (
-                  <button
-                    type="button"
-                    disabled={state.combat || activeSkillHeld >= POINTS_MOST}
-                    onClick={() => onCommand(`train ${selectedSkill}`)}
-                  >
-                    Train +1 ({activeSkillHeld}/{POINTS_MOST})
-                  </button>
-                )}
+                <div className="skill-list__cols" aria-hidden="true">
+                  <span>Technique</span>
+                  <span>Stat</span>
+                  <span>Rank</span>
+                  <span title="Spirit each use">SP</span>
+                  <span>Wait</span>
+                  <span>Learn</span>
+                </div>
+                <ul className="skill-list__rows" aria-labelledby="arts-heading">
+                  {ART_IDS.map((id) => {
+                    const art: Art = ARTS[id];
+                    const held = character.arts?.[id] ?? 0;
+                    const no = whyNotLearn(character, id);
+                    const stat = artStat(id);
+                    const pick: Pick = { kind: 'art', id };
+                    const shownNow = shownPick.kind === 'art' && shownPick.id === id;
+                    return (
+                      <li
+                        key={id}
+                        className={`skill-row skill-row--art${shownNow ? ' is-selected' : ''}`}
+                        onMouseEnter={() => setHovered(pick)}
+                        onClick={() => choose(pick)}
+                      >
+                        <button
+                          type="button"
+                          className="skill-row__name"
+                          aria-pressed={pinned.kind === 'art' && pinned.id === id}
+                          onFocus={() => setHovered(pick)}
+                          onBlur={() => setHovered(null)}
+                        >
+                          <Relief src={`/images/icons/arts/${id}.png`} letter={art.name.slice(0, 1)} className="skill-row__mono" />
+                          <span className="skill-row__label">
+                            {art.name}
+                            {!usable(id) && <small> (not in fights yet)</small>}
+                          </span>
+                        </button>
+                        <span className="skill-row__stat">{stat ? ATTRIBUTE_LABELS[stat] : '–'}</span>
+                        <span className="skill-row__num">{held}/3</span>
+                        <span className="skill-row__num">{art.passive ? '–' : art.tiers[Math.max(0, held - 1)]!.spirit}</span>
+                        <span className="skill-row__num">{art.passive ? '–' : art.wait}</span>
+                        <button
+                          type="button"
+                          className="stepper stepper--small"
+                          aria-label={`Learn ${art.name}`}
+                          title={no ?? `Learn ${art.name} ${held + 1}`}
+                          disabled={state.combat || Boolean(no)}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onCommand(`learn ${art.name.toLowerCase()}`);
+                          }}
+                        >
+                          +
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
 
-              <p className="muted">{activeSkillInfo.summary}</p>
-
-              <h4 className="etched-head">The numbers</h4>
-              <HelpNumbers help={skillHelp(world, state, selectedSkill)} />
-
-              {selectedSkill === 'stealth' && heavy && (
-                <p className="skill-detail__warn" role="status">
-                  Heavy armour warning: your <strong>{heavy.name}</strong> prevents slipping into rooms unseen.
-                </p>
-              )}
-
-              <h4 className="etched-head">Actions impacted</h4>
-              <ul className="skill-detail__actions">
-                {activeSkillInfo.actions.map((action) => (
-                  <li key={action.cmd}>
-                    <code>{action.cmd}</code> — <span>{action.note}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {skillGear.length > 0 && (
-                <>
-                  <h4 className="etched-head">Equipped gear modifiers</h4>
-                  <ul className="skill-detail__gear">
-                    {skillGear.map(({ slot, item, total, blocksStealth }) => (
-                      <li key={slot}>
-                        <span>{item.name}</span>
-                        <span className={blocksStealth || total < 0 ? 'is-worse' : 'is-better'}>
-                          {blocksStealth ? 'Blocks stealth' : total > 0 ? `+${total}` : `−${Math.abs(total)}`}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              <p className="faint hint">{SKILL_SOURCE}</p>
-            </section>
-
-            <section className="etched-frame" aria-labelledby="arts-heading">
-              <h3 id="arts-heading">Combat skills</h3>
-              <p className="faint">
-                {unlocksLeft(character)} unlock{unlocksLeft(character) === 1 ? '' : 's'} to spend. One comes with every level.
-              </p>
-              {character.level >= TRADE_LEVEL && (
-                <button type="button" disabled={state.combat || Boolean(whyNotTrade(character))} onClick={() => onCommand('trade unlock')}>
-                  Trade an unlock for a stat point
-                </button>
-              )}
-              <ul className="arts-list">
-                {ART_IDS.map((id) => {
-                  const held = character.arts?.[id] ?? 0;
-                  const no = whyNotLearn(character, id);
-                  return (
-                    <li key={id} className="arts-list__row" tabIndex={0} {...hint.on(ARTS[id].name, () => artHelp(world, state, id))}>
-                      <span className="arts-list__name">
-                        {ARTS[id].name} <small className="faint">{held}/3{usable(id) ? '' : ' · not in fights yet'}</small>
-                      </span>
-                      <span className="faint">{ARTS[id].tiers[Math.min(2, held)]!.says}</span>
+              {/* The inspector: whatever the list points at, in full. */}
+              <section
+                ref={inspectorRef}
+                className="skill-inspector"
+                aria-live="polite"
+                aria-label={`${shownPick.kind === 'skill' ? SKILL_LABELS[shownPick.id] : ARTS[shownPick.id].name} details`}
+              >
+                {shownPick.kind === 'skill' ? (
+                  <>
+                    <div className="skill-inspector__head">
+                      <Icon kind={shownPick.id} size={40} className="skill-inspector__icon" />
+                      <div>
+                        <h3>{SKILL_LABELS[shownPick.id]}</h3>
+                        <p className="skill-inspector__sub">{ATTRIBUTE_LABELS[SKILL_ATTRIBUTES[shownPick.id]]}-based skill</p>
+                      </div>
+                    </div>
+                    <div className="skill-inspector__scroll">
+                    <p className="skill-inspector__about">{skillHelp(world, state, shownPick.id).about}</p>
+                    <HelpNumbers help={skillHelp(world, state, shownPick.id)} />
+                    {shownPick.id === 'stealth' && heavy && (
+                      <p className="skill-detail__warn" role="status">
+                        Your <strong>{heavy.name}</strong> stops you slipping into rooms unseen.
+                      </p>
+                    )}
+                    <h4 className="skill-inspector__label">Used by</h4>
+                    <ul className="skill-detail__actions">
+                      {activeSkillInfo.actions.map((action) => (
+                        <li key={action.cmd}>
+                          <code>{action.cmd}</code> <span>{action.note}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {skillGear.length > 0 && (
+                      <>
+                        <h4 className="skill-inspector__label">Gear worn</h4>
+                        <ul className="skill-detail__gear">
+                          {skillGear.map(({ slot, item, total, blocksStealth }) => (
+                            <li key={slot}>
+                              <span>{item.name}</span>
+                              <span className={blocksStealth || total < 0 ? 'is-worse' : 'is-better'}>
+                                {blocksStealth ? 'Blocks stealth' : total > 0 ? `+${total}` : `−${Math.abs(total)}`}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    </div>
+                    {skillPts > 0 && (
+                      <div className="skill-inspector__cta">
+                        <button
+                          type="button"
+                          className="btn-primary"
+                          disabled={state.combat || activeSkillHeld >= POINTS_MOST}
+                          onClick={() => onCommand(`train ${shownPick.id}`)}
+                        >
+                          <span className="btn-primary__plus" aria-hidden="true">+</span>
+                          Train +1 ({activeSkillHeld}/{POINTS_MOST})
+                        </button>
+                        <p>
+                          {skillPts} skill {skillPts === 1 ? 'point' : 'points'} remaining
+                        </p>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <div className="skill-inspector__head">
+                      <Relief
+                        key={shownPick.id}
+                        src={`/images/icons/arts/${shownPick.id}.png`}
+                        letter={ARTS[shownPick.id].name.slice(0, 1)}
+                        className="skill-row__mono skill-row__mono--big"
+                      />
+                      <div>
+                        <h3>{ARTS[shownPick.id].name}</h3>
+                        <p className="skill-inspector__sub">
+                          {artStat(shownPick.id) ? `${ATTRIBUTE_LABELS[artStat(shownPick.id)!]}-contested` : 'Combat'} technique ·
+                          rank {character.arts?.[shownPick.id] ?? 0} of 3
+                        </p>
+                      </div>
+                    </div>
+                    <div className="skill-inspector__scroll">
+                    <p className="skill-inspector__about">{artHelp(world, state, shownPick.id).about}</p>
+                    <HelpNumbers help={artHelp(world, state, shownPick.id)} />
+                    </div>
+                    <div className="skill-inspector__cta">
                       <button
                         type="button"
-                        className="skills-table__train"
-                        aria-label={`Learn ${ARTS[id].name}`}
-                        title={no ?? `Learn ${ARTS[id].name} ${held + 1}`}
-                        disabled={state.combat || Boolean(no)}
-                        onClick={() => onCommand(`learn ${ARTS[id].name.toLowerCase()}`)}
+                        className="btn-primary"
+                        disabled={state.combat || Boolean(whyNotLearn(character, shownPick.id))}
+                        onClick={() => onCommand(`learn ${ARTS[shownPick.id].name.toLowerCase()}`)}
                       >
-                        +
+                        <span className="btn-primary__plus" aria-hidden="true">+</span>
+                        Learn rank {Math.min(3, (character.arts?.[shownPick.id] ?? 0) + 1)}
                       </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-            {hint.box}
+                      <p>
+                        {whyNotLearn(character, shownPick.id) ??
+                          `${unlocksLeft(character)} unlock${unlocksLeft(character) === 1 ? '' : 's'} to spend. One comes with every level.`}
+                      </p>
+                    </div>
+                  </>
+                )}
+              </section>
+            </div>
           </div>
         )}
 
