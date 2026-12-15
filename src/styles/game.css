@@ -12380,3 +12380,9 @@ img.relief.skill-row__mono--big {
   border: 1px solid var(--gold, #e5b869);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
+
+.command-picture {
+  display: block;
+  object-fit: contain;
+  border-radius: 3px;
+}
