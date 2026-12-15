@@ -487,6 +487,41 @@ export const quests: Quest[] = [
     }
   },
   {
+    "area": "Elemental Canyon",
+    "id": "the-five-rulers",
+    "name": "The Five Rulers",
+    "level": 15,
+    "after": "four-leylines",
+    "giver": "The elixir vendor says that with the dragon gone, the five rulers have started to argue about who gets the canyon.",
+    "stages": [
+      {
+        "text": "Defeat the Earth Ruler under the caves, and the Water Ruler under the bay.",
+        "kill": [
+          "elemental-canyon-9208",
+          "elemental-canyon-9212"
+        ]
+      },
+      {
+        "text": "Defeat the Fire Ruler beyond the burning gardens.",
+        "kill": [
+          "elemental-canyon-9209"
+        ]
+      },
+      {
+        "text": "Defeat the Lightning Ruler above the playground, and the Air Ruler behind the door in the sky.",
+        "kill": [
+          "elemental-canyon-9211",
+          "elemental-canyon-9210"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 370,
+      "coins": 180,
+      "gear": 15
+    }
+  },
+  {
     "area": "Redferne's Residence",
     "id": "last-guests",
     "name": "The Host's Last Guests",
