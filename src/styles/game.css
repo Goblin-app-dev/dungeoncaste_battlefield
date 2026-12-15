@@ -10742,3 +10742,236 @@ html.no-anim *::after {
     min-width: 0;
   }
 }
+
+/* ======================================================= the redesign: combat stage (mockup 04) */
+
+.combat-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.45rem 0.75rem;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  font-family: var(--font-ai);
+}
+
+.combat-bar .beat-bar {
+  flex: 1 1 auto;
+}
+
+.combat-bar .beat-bar__label {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.combat-bar__badge {
+  padding: 0.12rem 0.55rem;
+  border: var(--edge) solid var(--accent-crimson);
+  border-radius: 999px;
+  color: var(--accent-crimson);
+  font-family: var(--font-ai);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The board's header sits where the room's does out of a fight, so nothing moves under the hand. */
+.battlefield__head.stage-head {
+  border-radius: 0;
+}
+
+.battlefield__head .battlefield__move {
+  margin-left: auto;
+  font-family: var(--font-ai);
+}
+
+.battlefield__head .battlefield__controls {
+  margin-left: 0.25rem;
+}
+
+/* Six skills, three to a row, each name whole. */
+.action-cards--skills {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.action-card--skill .action-card__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.action-card--skill.is-unready {
+  opacity: 0.62;
+}
+
+.action-card--skill.is-active {
+  border-color: var(--signal);
+}
+
+.action-card__sub--sp {
+  color: var(--signal);
+}
+
+.action-card--skill .action-card__title {
+  white-space: normal;
+}
+
+.utility-strip--combat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.utility-strip__side--middle {
+  justify-content: center;
+}
+
+.utility-strip__side--middle .micro-card {
+  min-width: 120px;
+}
+
+.micro-card__label small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  line-height: 1.1;
+}
+
+.utility-strip--combat .micro-card {
+  min-height: 36px;
+}
+
+.micro-card--attack:not(:disabled) {
+  border-color: var(--accent-crimson);
+}
+
+@media (max-width: 959px) {
+  .action-cards--skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .utility-strip--combat {
+    grid-template-columns: 1fr;
+  }
+
+  .utility-strip__side--middle {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* Combat pass 2 against mockup 04. */
+.battlefield__head.stage-head {
+  flex-wrap: nowrap;
+  padding: 0.3rem 0.4rem 0.3rem 0.85rem;
+  border: 0;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  background: var(--bg-elevated);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+}
+
+.battlefield__head .stage-head__title {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--chalk);
+}
+
+.battlefield__head .battlefield__controls {
+  margin-left: 0;
+}
+
+.battlefield__head .battlefield__move {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* A name never wider than its square, and lifted when a neighbour stands to its left. */
+.battlefield__name {
+  max-width: calc(100% - 6px);
+}
+
+.battlefield__token.is-name-raised .battlefield__name {
+  bottom: calc(100% - 2px + 14px);
+}
+
+.utility-strip__side--middle .micro-card {
+  min-width: 0;
+}
+
+.utility-strip__side--middle .micro-card__label {
+  overflow: visible;
+}
+
+.stage-head .exits {
+  flex-wrap: nowrap;
+}
+
+/* Combat pass 3: the room's name takes the room it needs; names may pass their square now they are staggered. */
+.battlefield__head .stage-head__title {
+  flex: 1 1 auto;
+  min-width: 6rem;
+}
+
+.battlefield__head > :not(.stage-head__title) {
+  flex-shrink: 0;
+}
+
+.battlefield__head .battlefield__move {
+  margin-left: 0;
+}
+
+.battlefield__name {
+  max-width: 220%;
+}
+
+.battlefield__head.stage-head .stage-head__title {
+  flex: 1 0 auto;
+  max-width: none;
+}
+
+/* Stance and view sit flush right, exactly where they are out of a fight. */
+.battlefield__head.stage-head {
+  padding-right: 0.6rem;
+}
+
+.battlefield__head .stage-head__title {
+  order: 0;
+}
+
+.battlefield__head .battlefield__move,
+.battlefield__head .battlefield__reach {
+  order: 1;
+}
+
+.battlefield__head .battlefield__controls {
+  order: 2;
+}
+
+.battlefield__head .segmented {
+  order: 3;
+}
+
+.battlefield__head.stage-head .stage-head__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.battlefield__head.stage-head::after {
+  content: none;
+}
+
+@media (max-width: 959px) {
+  .battlefield__head.stage-head {
+    flex-wrap: wrap;
+  }
+
+  .battlefield__head.stage-head .stage-head__title {
+    flex: 1 0 100%;
+  }
+}

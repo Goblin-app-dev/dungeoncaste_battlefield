@@ -1031,7 +1031,15 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       }
 
       const key = event.key.toLowerCase();
-      if (key === 'c') {
+      // In a fight A, C and F are the strip under the board: attack, consider, flee.
+      const foe = fighting && !characterOpen ? state.combatTarget ? mobs.find((m) => m.id === state.combatTarget) : undefined : undefined;
+      if (foe && (key === 'a' || key === 'c')) {
+        event.preventDefault();
+        handleCommand(`${key === 'a' ? 'attack' : 'consider'} ${foe.def.shortName}`);
+      } else if (fighting && !characterOpen && key === 'f') {
+        event.preventDefault();
+        handleCommand('flee');
+      } else if (key === 'c') {
         event.preventDefault();
         setCharacterOpen((open) => (open && panelTab === 'character' ? false : (setPanelTab('character'), true)));
       } else if (key === 'd') {
@@ -1536,7 +1544,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
 
           {((boardUp && !fighting) || (state.corpse && state.corpse !== state.locationId)) && (
             <div className="game__exits-strip">
-              {boardUp && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
+              {boardUp && !fighting && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
               <div className="game__exits-extras">
                 {boardUp && objects.some((obj) => obj.actions.includes('offer')) && miniatureXp(world, character) > 0 && (
                   <button

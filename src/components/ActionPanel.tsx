@@ -251,7 +251,6 @@ export function ActionPanel({
     );
   };
 
-  const [autoOpen, setAutoOpen] = useState(false);
   // Which of the player's units takes the next order. A Synthetic Anomaly in the group can be led the same way.
   const [selectedUnitId, setSelectedUnitId] = useState(PLAYER_UNIT);
   const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
@@ -294,10 +293,12 @@ export function ActionPanel({
     const spQueued = Boolean(spiritItem && state.healing === spiritItem.id);
     const spReady = Boolean(spiritItem && !disabled && spirit < maxSpirit(state.character) && wait === 0);
 
+    const arts = ART_IDS.filter((id) => state.character.arts?.[id] && usable(id) && !('passive' in ARTS[id]));
+    const canAmbush = Boolean(target && state.unseen === state.locationId && !state.combat);
+
     return (
       <section className="action-panel action-panel--combat" aria-label="Combat command panel">
-        {/* Row 1: Next Beat countdown + Shield + Active Aspects + Queued/Aiming status */}
-        <div className="fight-panel__header">
+        <div className="fight-panel__header combat-bar">
           <BeatTimer beatMs={combatBeatMs} nextAt={nextCombatAt} />
           {onPace && (
             <label
@@ -323,18 +324,24 @@ export function ActionPanel({
               Shield {shield.left}/{shield.of}
             </span>
           )}
-          {renderAspects()}
-          {queuedLabel && (
-            <div className="fight-panel__queued" role="status">
-              <span>
-                Next: <strong>{queuedLabel}</strong>
-              </span>
-              <button type="button" disabled={disabled} onClick={() => onCommand('cancel')}>
-                ×
-              </button>
-            </div>
-          )}
+          <span className="combat-bar__badge">Fighting</span>
         </div>
+
+        {(renderAspects() || queuedLabel) && (
+          <div className="fight-panel__header">
+            {renderAspects()}
+            {queuedLabel && (
+              <div className="fight-panel__queued" role="status">
+                <span>
+                  Next: <strong>{queuedLabel}</strong>
+                </span>
+                <button type="button" disabled={disabled} onClick={() => onCommand('cancel')}>
+                  ×
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {aiming && (
           <p className="fight-panel__aiming" role="status">
@@ -356,225 +363,190 @@ export function ActionPanel({
 
         {battlefield}
 
-        {/* Row 1: Abilities 1-6 */}
-        <div className="fight-panel__hotbar" aria-label="Combat abilities">
-          {skills.map((skill, index) => {
-            const skillCooldown = skillWait(state, skill);
-            const cost = skillCost(state, skill);
-            const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
-            const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
-            const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
-            const unready = !ready && !queued;
-            const metaText = queued
-              ? 'queued · click to cancel'
-              : !inRange
-                ? 'out of range'
-                : skillCooldown > 0
-                  ? `wait ${skillCooldown}b`
-                  : spirit < cost
-                    ? `need ${cost} sp`
-                    : `${cost} sp`;
-            const iconSrc = skillIconSrc(skill.name);
-            return (
-              <button
-                key={`hotbar-${skill.name}`}
-                type="button"
-                className={[
-                  'hotbar__btn',
-                  'hotbar__btn--skill',
-                  aiming === skill.name || queued ? 'is-active' : '',
-                  unready ? 'is-unready' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                aria-pressed={aiming === skill.name || queued}
-                aria-disabled={unready}
-                title={skillText(state, skill)}
-                onClick={() => {
-                  if (queued) onCommand('cancel');
-                  else if (ready) onSkill(skill.name);
-                }}
-              >
-                <span className="hotbar__key" aria-hidden="true">
-                  {index + 1}
-                </span>
-                {iconSrc && (
-                  <span className="sk-icon-box" aria-hidden="true">
-                    <img src={iconSrc} alt="" draggable={false} />
+        {/* The six Royal skills, 1 to 6, three to a row so every name is whole. */}
+        {skills.length > 0 ? (
+          <div className="action-cards action-cards--skills" aria-label="Combat abilities">
+            {skills.map((skill, index) => {
+              const skillCooldown = skillWait(state, skill);
+              const cost = skillCost(state, skill);
+              const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
+              const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
+              const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
+              const unready = !ready && !queued;
+              const metaText = queued
+                ? 'queued · click to cancel'
+                : !inRange
+                  ? 'out of range'
+                  : skillCooldown > 0
+                    ? `wait ${skillCooldown}b`
+                    : spirit < cost
+                      ? `need ${cost} SP`
+                      : `${cost} SP`;
+              const iconSrc = skillIconSrc(skill.name);
+              return (
+                <button
+                  key={`hotbar-${skill.name}`}
+                  type="button"
+                  className={[
+                    'action-card',
+                    'action-card--skill',
+                    aiming === skill.name || queued ? 'is-active' : '',
+                    unready ? 'is-unready' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  aria-pressed={aiming === skill.name || queued}
+                  aria-disabled={unready}
+                  title={skillText(state, skill)}
+                  onClick={() => {
+                    if (queued) onCommand('cancel');
+                    else if (ready) onSkill(skill.name);
+                  }}
+                >
+                  <span className="action-card__icon" aria-hidden="true">
+                    {iconSrc && <img src={iconSrc} alt="" draggable={false} />}
                   </span>
-                )}
-                <span className="hotbar__info">
-                  <span className="hotbar__name">{skill.name}</span>
-                  <span className="hotbar__meta">{metaText}</span>
-                </span>
+                  <span className="action-card__text">
+                    <span className="action-card__title">{skill.name}</span>
+                    <span className={`action-card__sub${ready ? ' action-card__sub--sp' : ''}`}>{metaText}</span>
+                  </span>
+                  {index < 6 && <span className="action-card__key">{index + 1}</span>}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="hotbar__empty faint">Auto-attacking each beat · lock a Royal card on the Deck tab for abilities.</p>
+        )}
+
+        {/* Weapon techniques and the opening strike, when there are any. */}
+        {(arts.length > 0 || canAmbush) && (
+          <div className="micro-grid" aria-label="Combat techniques">
+            {canAmbush && target && (
+              <button
+                type="button"
+                className="micro-card"
+                disabled={disabled}
+                title="Strike before you are seen"
+                onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}
+              >
+                <span className="micro-card__label">Ambush</span>
               </button>
-            );
-          })}
-          {skills.length === 0 && (
-            <span className="hotbar__empty faint">
-              Auto-attacking each beat · lock a Royal card on the Cards tab for abilities.
-            </span>
-          )}
-        </div>
-
-        {/* Row 2: Matching Commands Row (HP Draught, SP Draught, Flee, Auto) */}
-        <div className="fight-panel__commands" aria-label="Combat commands">
-          {bestHeal && (
-            <button
-              type="button"
-              className={[
-                'hotbar__btn',
-                'hotbar__btn--hp',
-                hpQueued ? 'is-active' : '',
-                !hpReady && !hpQueued ? 'is-unready' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-pressed={hpQueued}
-              aria-disabled={!hpReady && !hpQueued}
-              onClick={() => {
-                if (hpQueued) onCommand('cancel');
-                else if (hpReady) onCommand(`drink ${bestHeal.name.toLowerCase()}`);
-              }}
-              title={`${bestHeal.name}: +${draughtPercent(state, bestHeal.level)}% health`}
-            >
-              <span className="hotbar__key" aria-hidden="true">
-                H
-              </span>
-              <span className="hotbar__name">HP Draught{bestHealQty > 1 ? ` ×${bestHealQty}` : ''}</span>
-              <span className="hotbar__meta">
-                {hpQueued
-                  ? 'queued'
-                  : wait > 0
-                    ? `wait ${wait}b`
-                    : !hurt
-                      ? 'full HP'
-                      : `+${draughtPercent(state, bestHeal.level)}% HP`}
-              </span>
-            </button>
-          )}
-
-          {spiritItem && (
-            <button
-              type="button"
-              className={[
-                'hotbar__btn',
-                'hotbar__btn--sp',
-                spQueued ? 'is-active' : '',
-                !spReady && !spQueued ? 'is-unready' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-pressed={spQueued}
-              aria-disabled={!spReady && !spQueued}
-              onClick={() => {
-                if (spQueued) onCommand('cancel');
-                else if (spReady) onCommand(`drink ${spiritItem.name.toLowerCase()}`);
-              }}
-              title={`${spiritItem.name}: +${spiritAmt} spirit`}
-            >
-              <span className="hotbar__key" aria-hidden="true">
-                S
-              </span>
-              <span className="hotbar__name">
-                SP Draught{spiritEntry && spiritEntry.qty > 1 ? ` ×${spiritEntry.qty}` : ''}
-              </span>
-              <span className="hotbar__meta">
-                {spQueued ? 'queued' : wait > 0 ? `wait ${wait}b` : spirit >= maxSpirit(state.character) ? 'full SP' : `+${spiritAmt} sp`}
-              </span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            className="hotbar__btn hotbar__btn--attack"
-            disabled={disabled || !target}
-            title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
-            onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
-          >
-            <span className="hotbar__key" aria-hidden="true">
-              A
-            </span>
-            <span className="hotbar__name">Attack</span>
-            <span className="hotbar__meta">{target ? target.def.shortName : 'no target'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="hotbar__btn hotbar__btn--consider"
-            disabled={disabled || !target}
-            title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
-            onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
-          >
-            <span className="hotbar__key" aria-hidden="true">
-              C
-            </span>
-            <span className="hotbar__name">Consider</span>
-            <span className="hotbar__meta">size it up</span>
-          </button>
-
-          <button
-            type="button"
-            className="hotbar__btn"
-            disabled={disabled}
-            aria-pressed={state.character.readied === 'ranged'}
-            title="Switch between your melee set and your ranged weapon"
-            onClick={() => onCommand('swap')}
-          >
-            <span className="hotbar__name">{state.character.readied ? 'Ranged' : 'Melee'}</span>
-            <span className="hotbar__meta">switch weapons</span>
-          </button>
-
-          {target && state.unseen === state.locationId && !state.combat && (
-            <button type="button" className="hotbar__btn" disabled={disabled} title="Strike before you are seen" onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}>
-              <span className="hotbar__name">Ambush</span>
-              <span className="hotbar__meta">12</span>
-            </button>
-          )}
-
-          {ART_IDS.filter((id) => state.character.arts?.[id] && usable(id) && !('passive' in ARTS[id])).map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="hotbar__btn"
-              disabled={disabled || !target}
-              title={tierOf(state, id)?.says}
-              onClick={() => onCommand(ARTS[id].name.toLowerCase())}
-            >
-              <span className="hotbar__name">{ARTS[id].name}</span>
-              <span className="hotbar__meta">{tierOf(state, id)?.spirit || 'free'}</span>
-            </button>
-          ))}
-
-          {ways.length > 0 && (
-            <button
-              type="button"
-              className="hotbar__btn hotbar__btn--flee"
-              disabled={disabled}
-              title={`Flee any way (${chance}% chance)`}
-              onClick={() => onCommand('flee')}
-            >
-              <span className="hotbar__name">Flee</span>
-              <span className="hotbar__meta">{chance}%</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            className={`hotbar__btn hotbar__btn--auto${autoOpen ? ' is-active' : ''}`}
-            aria-expanded={autoOpen}
-            onClick={() => setAutoOpen((open) => !open)}
-          >
-            <span className="hotbar__name">Auto</span>
-            <span className="hotbar__meta">{autoOpen ? 'open' : 'settings'}</span>
-          </button>
-        </div>
-
-        {autoOpen && (
-          <div className="fight-panel__auto">
-            <AutoSettings state={state} onCommand={onCommand} />
+            )}
+            {arts.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="micro-card"
+                disabled={disabled || !target}
+                title={tierOf(state, id)?.says}
+                onClick={() => onCommand(ARTS[id].name.toLowerCase())}
+              >
+                <span className="micro-card__label">{ARTS[id].name}</span>
+                <span className="micro-card__key">{tierOf(state, id)?.spirit ? `${tierOf(state, id)?.spirit} SP` : 'free'}</span>
+              </button>
+            ))}
           </div>
         )}
+
+        {/* The same strip as out of a fight: draughts left, the fight's own commands lit in the middle, stance right. */}
+        <div className="utility-strip utility-strip--combat" aria-label="Combat commands">
+          <div className="utility-strip__side">
+            <button
+              type="button"
+              className={`micro-card utility-strip__draught${hpQueued ? ' is-active' : ''}`}
+              aria-pressed={hpQueued}
+              disabled={!bestHeal || (!hpReady && !hpQueued)}
+              title={bestHeal ? `${bestHeal.name}: +${draughtPercent(state, bestHeal.level)}% health` : 'No healing draught'}
+              onClick={() => {
+                if (hpQueued) onCommand('cancel');
+                else if (hpReady && bestHeal) onCommand(`drink ${bestHeal.name.toLowerCase()}`);
+              }}
+            >
+              <span className="micro-card__label">
+                HP Draught ×{bestHealQty}
+                <small>
+                  {hpQueued
+                    ? 'queued'
+                    : !bestHeal
+                      ? 'none'
+                      : wait > 0
+                        ? `wait ${wait}b`
+                        : !hurt
+                          ? 'full'
+                          : `+${draughtPercent(state, bestHeal.level)}%`}
+                </small>
+              </span>
+              <span className="micro-card__key micro-card__key--hp">H</span>
+            </button>
+            <button
+              type="button"
+              className={`micro-card utility-strip__draught${spQueued ? ' is-active' : ''}`}
+              aria-pressed={spQueued}
+              disabled={!spiritItem || (!spReady && !spQueued)}
+              title={spiritItem ? `${spiritItem.name}: +${spiritAmt} spirit` : 'No spirit draught'}
+              onClick={() => {
+                if (spQueued) onCommand('cancel');
+                else if (spReady && spiritItem) onCommand(`drink ${spiritItem.name.toLowerCase()}`);
+              }}
+            >
+              <span className="micro-card__label">
+                SP Draught ×{spiritEntry?.qty ?? 0}
+                <small>
+                  {spQueued
+                    ? 'queued'
+                    : !spiritItem
+                      ? 'none'
+                      : wait > 0
+                        ? `wait ${wait}b`
+                        : spirit >= maxSpirit(state.character)
+                          ? 'full'
+                          : `+${spiritAmt} SP`}
+                </small>
+              </span>
+              <span className="micro-card__key">S</span>
+            </button>
+          </div>
+          <div className="utility-strip__side utility-strip__side--middle">
+            <button
+              type="button"
+              className="micro-card micro-card--attack"
+              disabled={disabled || !target}
+              title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
+              onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
+            >
+              <span className="micro-card__label">Attack {target ? capital(target.def.shortName) : ''}</span>
+              <span className="micro-card__key">A</span>
+            </button>
+            <button
+              type="button"
+              className="micro-card"
+              disabled={disabled || !target}
+              title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
+              onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
+            >
+              <span className="micro-card__label">Consider</span>
+              <span className="micro-card__key">C</span>
+            </button>
+            <button
+              type="button"
+              className="micro-card micro-card--flee"
+              disabled={disabled || ways.length === 0}
+              title={ways.length > 0 ? `Flee any way (${chance}% chance)` : 'There is no way out'}
+              onClick={() => onCommand('flee')}
+            >
+              <span className="micro-card__label">Flee {chance}%</span>
+              <span className="micro-card__key">F</span>
+            </button>
+          </div>
+          <div className="utility-strip__side utility-strip__side--end">
+            <span className="utility-strip__toggle" aria-disabled="true" title="Stealth cannot change in a fight">
+              Stealth: {state.stealth ? 'On' : 'Off'}
+            </span>
+            <span className="utility-strip__dot" aria-hidden="true" />
+            <AutoSettings state={state} onCommand={onCommand} compact />
+          </div>
+        </div>
       </section>
     );
   }
