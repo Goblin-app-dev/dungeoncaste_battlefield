@@ -56,7 +56,7 @@ export const ironFront: Area = {
           description: 'Mud-choked shell holes run east toward the eastern pillbox.',
         },
       ],
-      map: { x: 35, y: 7 },
+      map: { x: 125, y: 7 },
     },
     {
       id: 'iron-front-wire-west',
@@ -82,7 +82,7 @@ export const ironFront: Area = {
           description: 'A sandbagged breach leads north straight into the West Machine-Gun Bunker.',
         },
       ],
-      map: { x: 34, y: 7 },
+      map: { x: 124, y: 7 },
     },
     {
       id: 'iron-front-wire-centre',
@@ -120,7 +120,7 @@ export const ironFront: Area = {
           description: 'A communication trench runs east to the East Bunker.',
         },
       ],
-      map: { x: 35, y: 6 },
+      map: { x: 125, y: 6 },
     },
     {
       id: 'iron-front-wire-east',
@@ -145,7 +145,7 @@ export const ironFront: Area = {
           description: 'A mud-slick ramp leads north into the East Machine-Gun Bunker.',
         },
       ],
-      map: { x: 36, y: 7 },
+      map: { x: 126, y: 7 },
     },
 
     // --- 3 MACHINE-GUN BUNKERS ---
@@ -173,7 +173,7 @@ export const ironFront: Area = {
           description: 'A communication trench runs east toward the centre line.',
         },
       ],
-      map: { x: 34, y: 6 },
+      map: { x: 124, y: 6 },
     },
     {
       id: 'iron-front-bunker-centre',
@@ -201,7 +201,7 @@ export const ironFront: Area = {
           revealedBy: 'iron-front-bunkers-cleared',
         },
       ],
-      map: { x: 35, y: 5 },
+      map: { x: 125, y: 5 },
     },
     {
       id: 'iron-front-bunker-east',
@@ -227,7 +227,7 @@ export const ironFront: Area = {
           description: 'A communication trench runs west to the centre line.',
         },
       ],
-      map: { x: 36, y: 6 },
+      map: { x: 126, y: 6 },
     },
 
     // --- COMMAND TUNNELS (3 underground rooms) & GENERAL'S HQ ---
@@ -256,7 +256,7 @@ export const ironFront: Area = {
           description: 'The concrete gallery descends north toward the signal junction.',
         },
       ],
-      map: { x: 35, y: 4 },
+      map: { x: 125, y: 4 },
     },
     {
       id: 'iron-front-tunnel-2',
@@ -283,7 +283,7 @@ export const ironFront: Area = {
           description: 'Narrow concrete baffles lead north toward the Sapper Chokepoint.',
         },
       ],
-      map: { x: 35, y: 3 },
+      map: { x: 125, y: 3 },
     },
     {
       id: 'iron-front-tunnel-3',
@@ -310,7 +310,7 @@ export const ironFront: Area = {
           description: 'The heavy iron-bound door opens north into the General’s Command Bunker.',
         },
       ],
-      map: { x: 35, y: 2 },
+      map: { x: 125, y: 2 },
     },
     {
       id: 'iron-front-hq',
@@ -331,7 +331,7 @@ export const ironFront: Area = {
           description: 'The officer’s door leads south back into the Sapper Chokepoint.',
         },
       ],
-      map: { x: 35, y: 1 },
+      map: { x: 125, y: 1 },
     },
   ],
   objects: [

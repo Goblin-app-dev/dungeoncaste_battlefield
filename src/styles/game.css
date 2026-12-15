@@ -12061,9 +12061,12 @@ img.relief.skill-row__mono--big {
   }
 }
 
-/* Make room for the docked window buttons where a panel's own first row runs under them. */
-.dock-part--command .game__scroll > :first-child {
-  padding-right: 5rem;
+/* Make room for the docked window buttons where a panel's own first row runs under them.
+   Desktop only: phones hide those buttons, and the reserve cost a quarter of the screen. */
+@media (min-width: 960px) {
+  .dock-part--command .game__scroll > :first-child {
+    padding-right: 5rem;
+  }
 }
 
 /* The log's radar keeps its own two buttons at the far right; the window's sit just left of them. */
@@ -12498,4 +12501,117 @@ img.relief.skill-row__mono--big {
   border-radius: var(--radius-sm);
   padding: 0.5rem 0.75rem;
   backdrop-filter: blur(6px);
+}
+
+/* ======================================================= portrait phones (v145)
+   Last in the file so it wins over the combat passes above. Landscape phones keep their own block. */
+@media (max-width: 959px) and (orientation: portrait) {
+  /* The wing's name already heads the radar; on a phone it only pushed the room's name off the edge. */
+  .stage-head__title {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .stage-head__area {
+    display: none;
+  }
+
+  /* Board header: the room's name and the close button on one line, Move and the stance on the next. */
+  .battlefield__head.stage-head {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+    column-gap: 0.5rem;
+    padding: 0.3rem 0.4rem 0.35rem 0.6rem;
+  }
+
+  .battlefield__head.stage-head .stage-head__title {
+    order: 0;
+    flex: 1 1 calc(100% - 3rem);
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .battlefield__head .battlefield__controls {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .battlefield__head::after {
+    order: 2;
+  }
+
+  .battlefield__head .battlefield__move,
+  .battlefield__head .battlefield__reach {
+    order: 3;
+  }
+
+  .battlefield__head .segmented {
+    order: 4;
+    margin-left: auto;
+  }
+
+  /* The board takes its height from its width, so a short screen scrolls the panel instead of
+     shrinking the squares to dots. 10 by 6 squares plus the walls drawn round them. */
+  .battlefield {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .battlefield__frame {
+    flex: 0 0 auto;
+    aspect-ratio: 10 / 6.6;
+    height: auto;
+  }
+
+  .action-panel--combat {
+    justify-content: flex-start;
+  }
+
+  /* The Combat box above already says a fight is on; without the badge the beat and pace share a line. */
+  .combat-bar__badge {
+    display: none;
+  }
+
+  /* Attack, Consider and Flee stay pinned to the panel's foot while the board scrolls above them. */
+  .utility-strip--combat {
+    display: contents;
+  }
+
+  .utility-strip--combat .utility-strip__side--middle {
+    order: 99;
+    position: sticky;
+    bottom: -0.55rem;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 -0.75rem -0.55rem;
+    padding: 0.45rem 0.75rem 0.55rem;
+    border-top: var(--edge) solid var(--border-subtle);
+    background: var(--page);
+  }
+
+  .utility-strip--combat .utility-strip__side--middle .micro-card {
+    min-height: 40px;
+    padding: 0 8px;
+  }
+
+  /* Three draughts side by side, each as wide as a third of the screen. */
+  .utility-strip__side:has(> .utility-strip__draught) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .utility-strip__draught {
+    min-width: 0;
+    gap: 0.35rem;
+    padding: 0 6px;
+    font-size: 0.78rem;
+  }
+
+  .utility-strip__draught .micro-card__key,
+  .utility-strip--combat .utility-strip__side--middle .micro-card__key {
+    display: none;
+  }
 }

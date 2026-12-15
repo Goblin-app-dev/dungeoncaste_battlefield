@@ -123,8 +123,8 @@ export const midgaard: Area = {
     {
       "id": "temple-altar",
       "name": "By the Temple Altar",
-      "description": "Warm, dry exhaust air drifts off the polished white pedestal in the northern apse, beneath Odin's ten-foot stone gaze. Up close, the \"marble\" altar is an unmistakable piece of humming white-cased machinery with a glowing black-glass cradle waiting for Miniatures. Mother Ashlin stands beside it with a clean grey cloth, never looking at the statue behind her.",
-      "lookText": "Warm, dry exhaust air drifts off the polished white pedestal in the northern apse, beneath Odin's ten-foot stone gaze.",
+      "description": "Warm, dry exhaust air drifts off the polished white pedestal in the northern apse, beneath Odin's ten-foot stone gaze. Up close, the \"marble\" altar is an unmistakable piece of humming white-cased machinery with a glowing black-glass cradle waiting for Miniatures. Mother Ashlin stands beside it with a clean grey cloth, never looking at the statue behind her. The temple hall lies south, and an archway opens west onto the Ring of Portals.",
+      "lookText": "Warm, dry exhaust air drifts off the polished white pedestal in the northern apse, beneath Odin's ten-foot stone gaze. South is the temple hall, and west is the Ring of Portals.",
       "ambience": "The air here is warm, as it is near something that has been running for a long time.",
       "keywords": [
         "altar room"
@@ -731,8 +731,8 @@ export const midgaard: Area = {
     {
       "id": "weapon-shop",
       "name": "The Weapon Shop",
-      "description": "Racks of oiled steel line stone walls beside a cold forge whose coals glow without smoke. Weapons hang by range and weight—daggers, longswords, pikes, and recurve bows—while an empty brass hook sits conspicuously bare near the counter.",
-      "lookText": "Racks of oiled steel line stone walls beside a cold forge whose coals glow without smoke.",
+      "description": "Racks of oiled steel line stone walls beside a cold forge whose coals glow without smoke. Weapons hang by range and weight—daggers, longswords, pikes, and recurve bows—while an empty brass hook sits conspicuously bare near the counter. The open door southwest leads back to Market Square.",
+      "lookText": "Racks of oiled steel line stone walls beside a cold forge whose coals glow without smoke. Market Square is southwest.",
       "ambience": "The blades on the ceiling turn a little on their strings.",
       "keywords": [
         "weapon shop",
@@ -762,8 +762,8 @@ export const midgaard: Area = {
     {
       "id": "general-store",
       "name": "The General Store",
-      "description": "Shelves of stoppered Minor and Standard draughts crowd alongside canvas packs, rope, and a brass magnifying rig bolted to the counter. Everything smells faintly of cedar oil and static ozone.",
-      "lookText": "Shelves of stoppered Minor and Standard draughts crowd alongside canvas packs, rope, and a brass magnifying rig bolted to the counter.",
+      "description": "Shelves of stoppered Minor and Standard draughts crowd alongside canvas packs, rope, and a brass magnifying rig bolted to the counter. Everything smells faintly of cedar oil and static ozone. The street door northwest opens onto Market Square.",
+      "lookText": "Shelves of stoppered Minor and Standard draughts crowd alongside canvas packs, rope, and a brass magnifying rig bolted to the counter. Market Square is northwest.",
       "ambience": "Something on a high shelf is ticking.",
       "keywords": [
         "general store",
@@ -825,8 +825,8 @@ export const midgaard: Area = {
     {
       "id": "bakery",
       "name": "The Bakery",
-      "description": "Sweet yeast and toasted sugar spill onto the northwest cobblestones from brick ovens that tick as if cooling, though their iron doors stay hot around the clock. Loaves sit in identical, unbroken rows along wooden racks.",
-      "lookText": "Sweet yeast and toasted sugar spill onto the northwest cobblestones from brick ovens that tick as if cooling, though their iron doors stay hot around the clock.",
+      "description": "Sweet yeast and toasted sugar spill onto the northwest cobblestones from brick ovens that tick as if cooling, though their iron doors stay hot around the clock. Loaves sit in identical, unbroken rows along wooden racks. The doorway southeast leads back to Market Square.",
+      "lookText": "Sweet yeast and toasted sugar spill onto the northwest cobblestones from brick ovens that tick as if cooling, though their iron doors stay hot around the clock. Market Square is southeast.",
       "ambience": "The oven ticks as it cools, although it never cools.",
       "keywords": [
         "bakery"
@@ -991,8 +991,8 @@ export const midgaard: Area = {
     {
       "id": "grubby-back",
       "name": "The Back Room of the Grubby Inn",
-      "description": "Barrels stand along the walls of a low back room. In the middle of the floor, where no barrel has been put, is a heavy trapdoor. The bar is north, through the curtain.",
-      "lookText": "Barrels, and a trapdoor in the floor. The bar is north.",
+      "description": "Barrels stand along the walls of a low back room. In the middle of the floor, where no barrel has been put, is a heavy trapdoor leading down. The bar is north, through the curtain.",
+      "lookText": "Barrels, and a trapdoor going down in the floor. The bar is north.",
       "ambience": "Something knocks under the floor, three times and politely.",
       "keywords": [
         "back room"
@@ -1403,8 +1403,8 @@ export const midgaard: Area = {
     {
       "id": "training-barracks",
       "name": "The Watch Barracks",
-      "description": "Rows of narrow iron cots stand neatly made beneath racks of blunted ashwood pikes and dented kite shields. A ledger sits open on the duty desk, its ink fresh despite the dust on the windowsill. The training yard opens back outside.",
-      "lookText": "Rows of narrow iron cots stand neatly made beneath racks of blunted ashwood pikes and dented kite shields.",
+      "description": "Rows of narrow iron cots stand neatly made beneath racks of blunted ashwood pikes and dented kite shields. A ledger sits open on the duty desk, its ink fresh despite the dust on the windowsill. The training yard opens west back outside.",
+      "lookText": "Rows of narrow iron cots stand neatly made beneath racks of blunted ashwood pikes and dented kite shields. The training yard is west.",
       "keywords": [
         "watch barracks"
       ],
@@ -1436,8 +1436,8 @@ export const midgaard: Area = {
     {
       "id": "dump",
       "name": "The Dump",
-      "description": "The dump, shifted to the southeastern edge of the city where Midgaard drops its refuse. Through the garbage you can see a large junction of pipes, looks like the entrance to the sewer system. North lies the training yard, and west rises the stone wall of the Midgaard Fighting Arena.",
-      "lookText": "Heaps of what the city did not want, a sewer grate in the ground, and the Fighting Arena to the west.",
+      "description": "The dump, shifted to the southeastern edge of the city where Midgaard drops its refuse. Through the garbage you can see a large junction of pipes leading down into the sewer system. North lies the training yard, and west rises the stone wall of the Midgaard Fighting Arena.",
+      "lookText": "Heaps of what the city did not want, a sewer grate leading down in the ground, and the Fighting Arena to the west.",
       "ambience": "A heap settles. From the west comes the muffled roar of an arena crowd.",
       "keywords": [
         "dump",
