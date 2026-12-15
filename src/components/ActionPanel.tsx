@@ -581,7 +581,6 @@ export function ActionPanel({
     if (item?.food) add({ command: `eat ${item.name.toLowerCase()}`, title: `Eat ${item.shortName}${qty > 1 ? ` ×${qty}` : ''}` });
   }
   add({ command: 'affects', title: 'Affects' });
-  add({ command: 'areas', title: 'Areas' });
   add({ command: 'recall', title: 'Recall' });
 
   // The altar first, then whoever is here to talk to, then the rest of the room.
@@ -783,7 +782,7 @@ function commandIcon(command: string): IconKind {
 }
 
 /** Commands every room has: they go in the grid, never on a card. */
-const GENERAL = new Set(['look', 'scan', 'search', 'search room', 'recall', 'affects', 'areas', 'get all']);
+const GENERAL = new Set(['look', 'scan', 'search', 'search room', 'recall', 'affects', 'get all']);
 const SMALL = new Set(['a', 'an', 'the', 'to', 'of', 'at', 'on', 'in', 'with', 'from', 'about', 'into']);
 
 function capital(text: string): string {
