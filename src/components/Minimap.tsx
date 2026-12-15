@@ -67,13 +67,30 @@ function badgesFor(world: World, state: GameState, location: GameLocation): Room
   return out.slice(0, 3);
 }
 
-const BADGE_CHAR: Record<RoomBadge, { glyph: string; label: string }> = {
-  shop: { glyph: '$', label: 'Shop' },
-  altar: { glyph: '✦', label: 'Altar' },
-  loot: { glyph: '▣', label: 'Loot' },
-  locked: { glyph: '⚿', label: 'Locked' },
-  exit: { glyph: '↗', label: 'Exit / Stairs' },
+const BADGE_CHAR: Record<RoomBadge, { label: string }> = {
+  shop: { label: 'Shop' },
+  altar: { label: 'Altar' },
+  loot: { label: 'Loot' },
+  locked: { label: 'Locked' },
+  exit: { label: 'Exit / Stairs' },
 };
+
+const GLYPH_PATHS: Record<RoomBadge, string> = {
+  exit: 'M2 13.5V10h3.5V6.5H9V3h5v10.5z',
+  loot: 'M2 7.2h12V13H2zM2 6.2C2 3.8 3.6 3 5 3h6c1.4 0 3 .8 3 3.2zM7 6.6h2v3.2H7z',
+  shop: 'M8 1.8v1.7M8 12.5v1.7M11.3 5.2C10.8 4 9.6 3.5 8 3.5c-1.900 0-3.300.800-3.300 2.200 0 3.200 6.800 1.500 6.800 4.700 0 1.400-1.500 2.200-3.500 2.200s-3.200-.700-3.700-2',
+  altar: 'M3 6h10v1.8H3zM4.5 7.8h7V12h-7zM3 12h10v1.8H3zM8 1.500c1.200 1.300 1.300 2.300 0 3.200-1.300-.900-1.200-1.900 0-3.200z',
+  locked: 'M3.5 7.2h9V14h-9zM5.3 7.2V5a2.700 2.700 0 0 1 5.400 0v2.200',
+};
+
+/** What is in a room, drawn small: the same marks on the map and in its legend. */
+function MapGlyph({ kind }: { kind: RoomBadge }) {
+  return (
+    <svg className="map-glyph" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d={GLYPH_PATHS[kind]} />
+    </svg>
+  );
+}
 
 /** Deterministic small offset so fog cloud lobes look organic without jittering on re-render. */
 function hashSeed(id: string): number {
@@ -222,14 +239,15 @@ function IllustratedAreaView({
   }, [previewPath, state.locationId]);
 
   // Center viewport on the player's current pin when opening or zooming.
-  useLayoutEffect(() => {
+  const centre = () => {
     const box = viewport.current;
     if (!box) return;
     const herePin = illustrated.pins[state.locationId] ?? { x: 50, y: 50 };
     const at = middle.current ?? { x: herePin.x / 100, y: herePin.y / 100 };
     box.scrollLeft = at.x * box.scrollWidth - box.clientWidth / 2;
     box.scrollTop = at.y * box.scrollHeight - box.clientHeight / 2;
-  }, [zoom, state.locationId, illustrated]);
+  };
+  useLayoutEffect(centre, [zoom, state.locationId, illustrated]);
 
   const zoomTo = (next: number) => {
     const clamped = Math.max(0.75, Math.min(3, +next.toFixed(2)));
@@ -337,7 +355,7 @@ function IllustratedAreaView({
         onPointerCancel={endPan}
       >
         <div className="area-map__canvas" style={{ width: `${Math.round(zoom * 100)}%` }}>
-          <img src={illustrated.image} alt={illustrated.alt} className="area-map__image" draggable={false} />
+          <img src={illustrated.image} alt={illustrated.alt} className="area-map__image" draggable={false} onLoad={centre} />
 
           {/* Billowing organic Fog of War veil: clears organically around every discovered room */}
           {!allExplored && (
@@ -449,7 +467,7 @@ function IllustratedAreaView({
                     <span className="area-map__badges">
                       {badges.map((b) => (
                         <span key={b} className={`area-map__badge area-map__badge--${b}`} title={BADGE_CHAR[b].label}>
-                          {BADGE_CHAR[b].glyph}
+                          <MapGlyph kind={b} />
                         </span>
                       ))}
                     </span>
@@ -468,22 +486,22 @@ function IllustratedAreaView({
             <span className="area-map__legend-dot is-here" aria-hidden="true" /> You
           </span>
           <span>
-            <strong className="area-map__badge--exit">↗</strong> Exit / Stairs
+            <strong className="area-map__badge--exit"><MapGlyph kind="exit" /></strong> Exit / Stairs
           </span>
           <span>
-            <strong className="area-map__badge--loot">▣</strong> Loot
+            <strong className="area-map__badge--loot"><MapGlyph kind="loot" /></strong> Loot
           </span>
           <span>
-            <strong className="area-map__badge--shop">$</strong> Shop
+            <strong className="area-map__badge--shop"><MapGlyph kind="shop" /></strong> Shop
           </span>
           <span>
-            <strong className="area-map__badge--altar">✦</strong> Altar
+            <strong className="area-map__badge--altar"><MapGlyph kind="altar" /></strong> Altar
           </span>
           <span>
-            <strong className="area-map__badge--locked">⚿</strong> Locked
+            <strong className="area-map__badge--locked"><MapGlyph kind="locked" /></strong> Locked
           </span>
           <span className="faint">
-            <span className="room-map__fog-swatch" aria-hidden="true" /> Fog of War
+            <span className="room-map__fog-swatch" aria-hidden="true" /> Unexplored
           </span>
           {previewPath && (
             <span className="room-map__route">

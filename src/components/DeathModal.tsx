@@ -33,13 +33,8 @@ export function DeathModal({ notice, soundEnabled, onRise }: DeathModalProps) {
 
   return (
     <div className="death-backdrop" role="dialog" aria-modal="true" aria-labelledby="death-modal-title">
+      <img className="death-backdrop__art" src="/images/ui/death.webp" alt="" aria-hidden="true" />
       <div className="death-card">
-        <div className="death-card__sigil" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.55" />
-            <path d="M22 22 L42 42 M42 22 L22 42" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
-        </div>
         <p className="death-card__kicker">Defeated</p>
         <h2 id="death-modal-title" className="death-card__title">
           You Have Fallen

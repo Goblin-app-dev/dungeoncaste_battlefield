@@ -2108,7 +2108,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       )}
 
       {/* A card won in a fight is shown once the fight is over. */}
-      {ready && newCard && !fighting && !levelUp && (
+      {ready && newCard && !fighting && !levelUp && !deathNotice && (
         <CardPopup
           key={newCard}
           card={newCard}

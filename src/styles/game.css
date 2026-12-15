@@ -12335,15 +12335,15 @@ img.relief.skill-row__mono--big {
   margin: 0.35rem 0 0.5rem;
   padding: 0.4rem 0.65rem;
   border-radius: 6px;
-  border: 1px solid rgba(248, 113, 113, 0.55);
-  background: rgba(127, 29, 29, 0.25);
-  color: #fecaca;
+  border: 1px solid color-mix(in srgb, var(--blood) 55%, transparent);
+  background: color-mix(in srgb, var(--blood) 12%, transparent);
+  color: var(--blood);
   font-size: 0.82rem;
 }
 
 .exchange__pane.is-drop-rejected {
-  border-color: rgba(248, 113, 113, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.35);
+  border-color: color-mix(in srgb, var(--blood) 75%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blood) 35%, transparent);
 }
 
 .exchange__tile.is-unaccepted {
@@ -12351,9 +12351,9 @@ img.relief.skill-row__mono--big {
 }
 
 .item-tile__up {
-  color: #4ade80;
+  color: var(--hit);
   font-size: 0.82rem;
-  text-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--hit) 60%, transparent);
   z-index: 2;
 }
 
@@ -12361,7 +12361,7 @@ img.relief.skill-row__mono--big {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--chalk-dim, #9ca3af);
+  color: var(--text-dim);
   flex-shrink: 0;
 }
 
@@ -12376,13 +12376,327 @@ img.relief.skill-row__mono--big {
   transform: translate(-50%, -50%);
   padding: 4px;
   border-radius: 8px;
-  background: rgba(11, 16, 24, 0.9);
-  border: 1px solid var(--gold, #e5b869);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  background: var(--glass);
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow);
 }
 
 .command-picture {
   display: block;
   object-fit: contain;
   border-radius: 3px;
+}
+
+/* ======================================================= AAA pass: radar, maps, command labels, sheet columns */
+
+/* The radar's own face: rings and cross hairs, barely there, behind the rooms. */
+.radar__sweep {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 0.8;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.radar__node--fog .radar__room-label {
+  fill: var(--text-dim);
+  font-size: 11px;
+}
+
+/* Unexplored ground is dimmed, not hidden: the drawing should still be worth looking at. */
+.area-map__fog-veil {
+  fill: var(--ink);
+  fill-opacity: 0.5;
+  opacity: 1;
+}
+
+/* A command's name is never cut: it takes a second line first. */
+.micro-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+.micro-grid .micro-card {
+  min-height: 34px;
+}
+
+.micro-grid .micro-card__label {
+  white-space: normal;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* Ratings in one column, what they do in the next. */
+@media (min-width: 960px) {
+  .attr-grid__value {
+    display: grid;
+    grid-template-columns: 2.4ch 15rem;
+    column-gap: 1rem;
+    justify-content: end;
+  }
+
+  .attr-grid__effect {
+    text-align: left;
+  }
+}
+
+/* Map marks: line drawn, in the colour of what they stand for. */
+.map-glyph {
+  display: inline-block;
+  vertical-align: -0.15em;
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* A docked tab's window buttons stand in the empty end of the tab row, never over the tab's own figures. */
+.game__story > .character--overlay:not(.character--floating) {
+  overflow: visible;
+}
+
+.game__story > .character--overlay:not(.character--floating) > .character__controls {
+  top: calc(0.5rem - var(--workspace-tabs-h));
+}
+
+/* In a fight the three commands need the room: draughts show the bottle, its count and its key.
+   Where the strip is wide enough they keep their names. */
+.dock-part--command {
+  container: utility / inline-size;
+}
+
+.utility-strip--combat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.utility-strip--combat .utility-strip__side--middle {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.utility-strip--combat .utility-strip__side--middle .micro-card {
+  flex: none;
+  max-width: 14rem;
+}
+
+.utility-strip--combat .utility-strip__side--middle .micro-card__label {
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  @container utility (max-width: 1020px) {
+    .utility-strip--combat .utility-strip__draught {
+      min-width: 0;
+    }
+
+    .utility-strip--combat .utility-strip__draught .micro-card__label {
+      display: none;
+    }
+  }
+}
+
+/* Good news arrives at the top, clear of the story and of the line you are typing. */
+.toast-stack {
+  top: 4rem;
+  bottom: auto;
+}
+
+/* The world is drawn already: an uncharted place is a mark on it, and says so when pointed at. */
+.world-map__node.is-unvisited .world-map__node-label {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  border: var(--edge) solid var(--border-strong);
+  color: var(--text-dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+
+.world-map__node.is-unvisited:hover .world-map__node-label {
+  opacity: 1;
+}
+
+.world-map__node.is-unvisited .world-map__pin {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-color: var(--chalk);
+  opacity: 0.9;
+}
+
+/* Inventory: figures that fit their cells, counts over the picture, names over two lines. */
+.inv-right {
+  container: inv-right / inline-size;
+}
+
+.inv-layout--mockup {
+  grid-template-columns: minmax(20rem, 1.05fr) minmax(0, 1fr);
+}
+
+.sum-cell {
+  padding: 0.45rem 0.6rem;
+}
+
+.sum-v {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum-k {
+  letter-spacing: 0.02em;
+}
+
+@container inv-right (max-width: 460px) {
+  .combat-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.inv-layout--mockup .pack-grid {
+  grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+  grid-auto-rows: 7rem;
+}
+
+.inv-layout--mockup .pack-grid .item-tile {
+  justify-content: flex-start;
+  padding: 0.45rem 0.25rem 2rem;
+}
+
+.inv-layout--mockup .pack-grid .item-tile__label {
+  display: grid;
+  place-content: center;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 1.95rem;
+  padding: 2px 5px;
+  border-radius: 0 0 9px 9px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  line-height: 1.12;
+  white-space: normal;
+}
+
+.item-tile__qty {
+  top: 3px;
+  right: 3px;
+  bottom: auto;
+  z-index: 2;
+  border: var(--edge) solid var(--border-subtle);
+}
+
+.item-tile__up {
+  right: auto;
+  left: 5px;
+}
+
+/* Death: the painting first, then what happened to you. */
+.death-backdrop {
+  place-items: end center;
+  padding: 4rem 1rem clamp(1rem, 7vh, 5rem);
+  background: var(--ink);
+  backdrop-filter: none;
+}
+
+.death-backdrop__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  animation: death-drift 14s ease-out both;
+}
+
+.death-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 25%, color-mix(in srgb, var(--ink) 78%, transparent) 100%),
+    linear-gradient(to top, var(--ink) 4%, transparent 62%);
+}
+
+@keyframes death-drift {
+  from { transform: scale(1.08); opacity: 0; }
+  25% { opacity: 0.72; }
+  to { transform: none; opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .death-backdrop__art { animation: none; }
+}
+
+.death-card {
+  position: relative;
+  z-index: 1;
+  width: min(36rem, 94vw);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.death-card__title {
+  font-family: var(--font-ui);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px var(--ink);
+}
+
+.death-card__cause {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+}
+
+.death-card__details {
+  background: var(--glass);
+}
+
+.death-card__row {
+  font-size: 0.9rem;
+}
+
+.death-card__val {
+  font-family: var(--font-ui);
+}
+
+.death-card__primary {
+  min-height: 44px;
+  padding: 0.6rem 2rem;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+}
+
+.radar-dock__canvas .radar__svg {
+  overflow: visible;
+}
+
+.radar__room-label {
+  font-size: 9.5px;
+}
+
+.radar__node:not(.radar__node--here) .radar__room-box {
+  fill: var(--bg-elevated);
+}
+
+.radar__node--fog:not(.radar__node--here) .radar__room-box {
+  fill: var(--bg-canvas);
+}
+
+@media (min-width: 960px) {
+  .utility-strip--combat {
+    flex-wrap: nowrap;
+  }
+
+  .utility-strip--combat .utility-strip__side--middle .micro-card--attack {
+    flex: 0 1 auto;
+    min-width: 6rem;
+  }
+
+  .utility-strip--combat .utility-strip__side--end {
+    white-space: nowrap;
+  }
 }
