@@ -3,7 +3,7 @@ import { ARTS, ART_IDS, type Art, type ArtId, type ArtOp, type ArtStat } from '.
 import { usable } from '../engine/artFight';
 import { unlocksLeft, whyNotLearn, TRADE_LEVEL, whyNotTrade } from '../models/arts';
 import { useRef, useState, type CSSProperties } from 'react';
-import { ResizeHandles, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
+import { ResizeHandles, WinControls, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
 import {
   ATTRIBUTE_LABELS,
   ATTRIBUTES,
@@ -37,11 +37,11 @@ import { InventoryPane } from './InventoryPane';
 import { Minimap } from './Minimap';
 import { Portrait } from './Portrait';
 import { ItemCard } from './ItemCard';
-import { Icon } from './Icons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 import type { Neighbour } from '../net/protocol';
 import { portraitOf } from '../data/portraits';
+import { artIconSrc, attributeIconSrc, trainableIconSrc } from '../data/skillIcons';
 
 export type PanelTab = 'character' | 'skills' | 'cards' | 'inventory' | 'map';
 
@@ -72,10 +72,7 @@ const TAB_TITLES: Record<PanelTab, string> = {
 
 type TrainableSkill = Exclude<SkillId, 'combat'>;
 
-/**
- * An etched relief from public/images/icons, or a monogram until that picture is drawn.
- * Attributes: icons/attributes/<might|precision|...>.png. Techniques: icons/arts/<art id>.png.
- */
+/** A painted icon from public/images/skills, or a lettered ring if the picture is missing. */
 function Relief({ src, letter, className }: { src: string; letter: string; className: string }) {
   const [missing, setMissing] = useState(false);
   return missing ? (
@@ -85,6 +82,17 @@ function Relief({ src, letter, className }: { src: string; letter: string; class
   ) : (
     <img className={`${className} relief`} src={src} alt="" aria-hidden="true" onError={() => setMissing(true)} />
   );
+}
+
+const DEFAULT_CHAR_RECT: WindowRect = { x: 48, y: 68, w: 920, h: 640 };
+
+/** The map window's first place: centred, most of the view. */
+function defaultMapRect(): WindowRect {
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1366;
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 860;
+  const w = Math.round(Math.min(1280, Math.max(520, vw * 0.88)));
+  const h = Math.round(Math.min(820, Math.max(420, vh * 0.84)));
+  return { x: Math.round((vw - w) / 2), y: Math.max(54, Math.round((vh - h) / 2)), w, h };
 }
 
 /** What the skills inspector shows: a skill or a combat technique. */
@@ -238,7 +246,7 @@ export function CharacterPanel({
     } catch {
       // Ignore storage errors.
     }
-    return { x: 48, y: 68, w: 920, h: 640 };
+    return DEFAULT_CHAR_RECT;
   });
   const [mapRect, setMapRect] = useState<{ x: number; y: number; w: number; h: number }>(() => {
     try {
@@ -250,25 +258,49 @@ export function CharacterPanel({
     } catch {
       // Ignore storage errors.
     }
-    const w = Math.round(Math.min(1280, Math.max(520, (typeof window !== 'undefined' ? window.innerWidth : 1366) * 0.88)));
-    const h = Math.round(Math.min(820, Math.max(420, (typeof window !== 'undefined' ? window.innerHeight : 860) * 0.84)));
-    const x = Math.round(((typeof window !== 'undefined' ? window.innerWidth : 1366) - w) / 2);
-    const y = Math.max(54, Math.round(((typeof window !== 'undefined' ? window.innerHeight : 860) - h) / 2));
-    return { x, y, w, h };
+    return defaultMapRect();
   });
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
 
-  const toggleUndock = () => {
-    setUndocked((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('watchtower-char-undocked', next ? '1' : '0');
-      } catch {
-        // Ignore storage errors.
-      }
-      return next;
-    });
+  const saveUndocked = (next: boolean) => {
+    setUndocked(next);
+    try {
+      localStorage.setItem('watchtower-char-undocked', next ? '1' : '0');
+    } catch {
+      // Ignore storage errors.
+    }
+  };
+  /** ─ : out of the layout and shrunk to its bar, or restored. */
+  const winMinimize = () => {
+    setMaximized(false);
+    if (isFloating) return setMinimized((was) => !was);
+    saveUndocked(true);
+    setMinimized(true);
+  };
+  /** □ : out of the layout and filling the view, or restored. */
+  const winMaximize = () => {
+    setMinimized(false);
+    if (isFloating) return setMaximized((was) => !was);
+    saveUndocked(true);
+    setMaximized(true);
+  };
+  /** × : back to its default docked place and size (the map, which only floats, closes). */
+  const winReset = () => {
+    setMinimized(false);
+    setMaximized(false);
+    try {
+      localStorage.removeItem(isMapPopup ? 'watchtower-map-rect' : 'watchtower-char-rect');
+    } catch {
+      // Ignore storage errors.
+    }
+    if (isMapPopup) {
+      setMapRect(defaultMapRect());
+      onClose?.();
+      return;
+    }
+    setFloatRect(DEFAULT_CHAR_RECT);
+    saveUndocked(false);
   };
 
   const isMapPopup = tab === 'map';
@@ -347,66 +379,28 @@ export function CharacterPanel({
           }}
         >
           <span className="character__float-title">{TAB_TITLES[tab]}</span>
-          <div className="win-controls" role="group" aria-label="Window controls">
-            <button
-              type="button"
-              className="win-btn"
-              aria-label={undocked && tab !== 'map' ? 'Dock window' : minimized ? 'Restore window' : 'Minimize window'}
-              title={undocked && tab !== 'map' ? 'Dock back' : minimized ? 'Restore' : 'Minimize'}
-              onClick={() => {
-                if (undocked && tab !== 'map') {
-                  setMaximized(false);
-                  setMinimized(false);
-                  toggleUndock();
-                } else {
-                  setMaximized(false);
-                  setMinimized((prev) => !prev);
-                }
-              }}
-            >
-              ─
-            </button>
-            <button
-              type="button"
-              className="win-btn"
-              aria-label={maximized ? 'Restore window size' : 'Maximize window'}
-              title={maximized ? 'Restore Down' : 'Maximize'}
-              onClick={() => {
-                setMinimized(false);
-                setMaximized((prev) => !prev);
-              }}
-            >
-              {maximized ? '❐' : '□'}
-            </button>
-            {onClose && (
-              <button
-                type="button"
-                className="win-btn win-btn--close"
-                onClick={onClose}
-                aria-label="Close and return to the stage"
-                title="Close"
-              >
-                ×
-              </button>
-            )}
-          </div>
+          <WinControls
+            title={TAB_TITLES[tab]}
+            minimized={minimized}
+            maximized={maximized}
+            onMinimize={winMinimize}
+            onMaximize={winMaximize}
+            onClose={winReset}
+            closeLabel={isMapPopup ? 'Close the map' : undefined}
+          />
         </div>
       ) : (
         !narrow &&
         tab !== 'map' && (
-          <button
-            type="button"
-            className="dockable__pop-btn character__pop"
-            title={`Undock ${TAB_TITLES[tab]} to move and resize freely`}
-            aria-label={`Undock ${TAB_TITLES[tab]}`}
-            onClick={() => {
-              setMaximized(false);
-              setMinimized(false);
-              toggleUndock();
-            }}
-          >
-            ⧉
-          </button>
+          <WinControls
+            className="character__controls"
+            title={TAB_TITLES[tab]}
+            minimized={false}
+            maximized={false}
+            onMinimize={winMinimize}
+            onMaximize={winMaximize}
+            onClose={winReset}
+          />
         )
       )}
 
@@ -456,7 +450,7 @@ export function CharacterPanel({
                   return (
                     <div key={attribute} className="attr-grid__row" role="listitem" title={ATTRIBUTE_USES[attribute]}>
                       <Relief
-                        src={`/images/icons/attributes/${attribute}.png`}
+                        src={attributeIconSrc(attribute)}
                         letter={ATTRIBUTE_LABELS[attribute].slice(0, 1)}
                         className="attr-grid__icon"
                       />
@@ -666,7 +660,7 @@ export function CharacterPanel({
                           onFocus={() => setHovered(pick)}
                           onBlur={() => setHovered(null)}
                         >
-                          <Icon kind={skill} size={18} className="skill-row__icon" />
+                          <Relief src={trainableIconSrc(skill)} letter={SKILL_LABELS[skill].slice(0, 1)} className="skill-row__mono" />
                           <span className="skill-row__label">
                             {SKILL_LABELS[skill]}
                             <small> ({ATTRIBUTE_LABELS[SKILL_ATTRIBUTES[skill]]})</small>
@@ -750,7 +744,7 @@ export function CharacterPanel({
                           onFocus={() => setHovered(pick)}
                           onBlur={() => setHovered(null)}
                         >
-                          <Relief src={`/images/icons/arts/${id}.png`} letter={art.name.slice(0, 1)} className="skill-row__mono" />
+                          <Relief src={artIconSrc(id)} letter={art.name.slice(0, 1)} className="skill-row__mono" />
                           <span className="skill-row__label">
                             {art.name}
                             {!usable(id) && <small> (not in fights yet)</small>}
@@ -789,7 +783,12 @@ export function CharacterPanel({
                 {shownPick.kind === 'skill' ? (
                   <>
                     <div className="skill-inspector__head">
-                      <Icon kind={shownPick.id} size={40} className="skill-inspector__icon" />
+                      <Relief
+                        key={shownPick.id}
+                        src={trainableIconSrc(shownPick.id)}
+                        letter={SKILL_LABELS[shownPick.id].slice(0, 1)}
+                        className="skill-row__mono skill-row__mono--big"
+                      />
                       <div>
                         <h3>{SKILL_LABELS[shownPick.id]}</h3>
                         <p className="skill-inspector__sub">{ATTRIBUTE_LABELS[SKILL_ATTRIBUTES[shownPick.id]]}-based skill</p>
@@ -849,7 +848,7 @@ export function CharacterPanel({
                     <div className="skill-inspector__head">
                       <Relief
                         key={shownPick.id}
-                        src={`/images/icons/arts/${shownPick.id}.png`}
+                        src={artIconSrc(shownPick.id)}
                         letter={ARTS[shownPick.id].name.slice(0, 1)}
                         className="skill-row__mono skill-row__mono--big"
                       />

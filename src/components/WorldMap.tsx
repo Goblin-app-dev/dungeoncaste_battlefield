@@ -280,7 +280,14 @@ export function WorldMap({ world, state, fighting, onCommand, onClose }: WorldMa
             <button
               type="button"
               className="win-btn win-btn--close"
-              onClick={onClose}
+              onClick={() => {
+                try {
+                  localStorage.removeItem('watchtower-worldmap-rect');
+                } catch {
+                  // Ignore storage errors.
+                }
+                onClose();
+              }}
               aria-label="Close World Map"
               title="Close"
             >

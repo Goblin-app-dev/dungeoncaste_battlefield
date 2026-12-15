@@ -1,6 +1,7 @@
 import { known } from '../engine/lore';
 import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { DockContext } from './DockablePanel';
+import { WinControls } from './useFloatingWindow';
 import {
   PLAYER_UNIT,
   enemiesOnField,
@@ -619,12 +620,22 @@ export function BattlefieldOverlay({
             Grid
           </button>
         </div>
+        {dock ? (
+          <WinControls
+            className="battlefield__controls"
+            title={dock.title}
+            minimized={dock.controls.minimized}
+            maximized={dock.controls.maximized}
+            onMinimize={dock.controls.minimize}
+            onMaximize={dock.controls.maximize}
+            onClose={() => {
+              dock.controls.reset();
+              if (!held) onClose?.();
+            }}
+            closeLabel={held ? `Reset ${dock.title} to its place` : 'Back to the scene, in its docked place'}
+          />
+        ) : (
         <div className="win-controls battlefield__controls" role="group" aria-label="Battlefield window controls">
-          {dock && !maximized && (
-            <button type="button" className="win-btn" title={`Undock ${dock.title}`} aria-label={`Undock ${dock.title}`} onClick={dock.undock}>
-              ⧉
-            </button>
-          )}
           <button
             type="button"
             className="win-btn"
@@ -659,6 +670,7 @@ export function BattlefieldOverlay({
             ×
           </button>
         </div>
+        )}
       </div>
       {!minimized && (
       <div className="battlefield__frame">

@@ -11939,15 +11939,52 @@ html.no-anim *::after {
   .medallion__stud--w { left: -4px; top: calc(50% - 4px); }
 }
 
-/* A drawn relief fills its slot with no ring; pencil-on-white art is inverted like the battle plates. */
+/* Painted icons: small dark tiles with a thin rim, the size each place draws them at. */
 img.relief {
-  border: 0;
-  border-radius: 0;
-  object-fit: contain;
+  display: block;
+  padding: 0;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 6px;
+  object-fit: cover;
 }
 
-:root:not([data-theme='daylight']) img.relief {
-  filter: invert(1) grayscale(1) brightness(0.85);
+img.relief.attr-grid__icon {
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+.skill-row img.relief.skill-row__mono {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 5px;
+}
+
+img.relief.skill-row__mono--big {
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: 8px;
+}
+
+@media (min-width: 960px) {
+  .attr-grid__row {
+    grid-template-columns: 44px minmax(92px, 1fr) minmax(0, auto) 38px;
+  }
+}
+
+@media (max-width: 959px) {
+  img.relief.attr-grid__icon {
+    inline-size: 30px;
+    block-size: 30px;
+  }
+
+  .attr-grid__row {
+    grid-template-columns: 30px minmax(92px, 1fr) minmax(0, auto) 32px;
+  }
+
+  .skill-row img.relief.skill-row__mono {
+    inline-size: 24px;
+    block-size: 24px;
+  }
 }
 
 /* Another workspace is open: the stage's loose windows wait hidden (still mounted) until Stage is picked. */
@@ -11976,47 +12013,95 @@ img.relief {
     border-top: var(--edge) solid var(--border-subtle);
   }
 }
+
+/* Column labels: a short form where the columns are narrow. */
+.cols-narrow {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .cols-wide {
+    display: none;
+  }
+
+  .cols-narrow {
+    display: inline;
+  }
+}
+
+/* Coins on you, where the theme picker was; the picker lives in Options now. */
+.app-header__purse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-ai);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.app-header__purse .coins {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.options-menu__panel .theme-picker {
+  justify-content: space-between;
+  padding: 0.3rem 0 0.4rem;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  margin-bottom: 0.2rem;
+}
+
+/* The header and its drop-downs stay above loose windows (those start at 46 and climb as they are raised). */
+.app-header {
+  position: relative;
+  z-index: 100;
+}
 
-/* Column labels: a short form where the columns are narrow. */
-.cols-narrow {
-  display: none;
+/* Every window carries ─ □ ×. Docked ones show them at their top right; a row that stands as the
+   window's title bar (the stage header, the battle board) draws them inline instead. */
+.dockable__controls,
+.character__controls {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+  z-index: 6;
+  opacity: 0.55;
+  transition: opacity 140ms;
 }
 
+.dockable--docked:hover > .dockable__controls,
+.dockable__controls:focus-within,
+.character--overlay:hover .character__controls,
+.character__controls:focus-within {
+  opacity: 1;
+}
+
+.stage-head__controls {
+  margin-left: 0.25rem;
+}
+
+/* Phones have no loose windows: the layout is fixed there. */
 @media (max-width: 959px) {
-  .cols-wide {
+  .dockable__controls,
+  .character__controls,
+  .stage-head__controls {
     display: none;
   }
+}
 
-  .cols-narrow {
-    display: inline;
+/* Make room for the docked window buttons where a panel's own first row runs under them. */
+.dock-part--command .game__scroll > :first-child {
+  padding-right: 5rem;
+}
+
+/* The log's radar keeps its own two buttons at the far right; the window's sit just left of them. */
+.dock-part--log > .dockable__controls {
+  right: 3.9rem;
+}
+
+@media (min-width: 960px) {
+  .skills-pane .skills-pane__head {
+    padding-right: 6.25rem;
   }
-}
-
-/* Coins on you, where the theme picker was; the picker lives in Options now. */
-.app-header__purse {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0 0.35rem;
-  font-family: var(--font-ai);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.app-header__purse .coins {
-  color: var(--accent-gold);
-  font-weight: 700;
-}
-
-.options-menu__panel .theme-picker {
-  justify-content: space-between;
-  padding: 0.3rem 0 0.4rem;
-  border-bottom: var(--edge) solid var(--border-subtle);
-  margin-bottom: 0.2rem;
-}
-
-/* The header and its drop-downs stay above loose windows (those start at 46 and climb as they are raised). */
-.app-header {
-  position: relative;
-  z-index: 100;
 }

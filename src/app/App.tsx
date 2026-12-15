@@ -38,7 +38,7 @@ import { Coins } from '../components/Coins';
 import { purse } from '../engine/shop';
 import { PersonCard } from '../components/PersonCard';
 import { CharacterPanel, type PanelTab } from '../components/CharacterPanel';
-import { DockablePanel, resetAllDockablePanels } from '../components/DockablePanel';
+import { DockControls, DockablePanel, resetAllDockablePanels } from '../components/DockablePanel';
 import { isGearUpgrade } from '../components/InventoryPane';
 import { callIt } from '../engine/itemNames';
 import { Dialog } from '../components/Dialog';
@@ -1449,6 +1449,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   Grid
                 </button>
               </div>
+              <DockControls className="stage-head__controls" />
             </div>
             <LocationArt
               locationId={state.locationId}
