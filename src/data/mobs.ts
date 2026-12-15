@@ -3107,7 +3107,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'brute',
     twins: 1,
-    attributes: { might: 26, precision: 14, agility: 13, endurance: 26, wits: 4, resolve: 12 },
+    attributes: { might: 24, precision: 13, agility: 13, endurance: 24, wits: 4, resolve: 12 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'watchful',

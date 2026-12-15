@@ -4,7 +4,7 @@ import type { Area } from '../../models/types';
 export const sorcererTower: Area = {
   "title": "Tower of the Sorcerer",
   "terrain": "hall",
-  "way": "by the dwarven gate",
+  "way": "up a stair of black glass from Redferne's cloud",
   "levels": [
     15,
     18
@@ -14,7 +14,7 @@ export const sorcererTower: Area = {
     {
       "id": "sorcerer-tower-base",
       "name": "Base of the Tower",
-      "description": "Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the faint clink of dwarven ironwork drifts from the mountain gate. An open stone archway leads east into a dark storeroom, while the heavy outer door stands sealed.",
+      "description": "Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the pale cloud plateau of Redferne’s manor drifts beside the spire. An open stone archway leads east into a dark storeroom, while the heavy outer door stands sealed.",
       "lookText": "Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors.",
       "ambience": "A cold static prickles along the black stone, and muted thunder rolls from the upper tower.",
       "keywords": [
@@ -36,13 +36,13 @@ export const sorcererTower: Area = {
           "description": "The way leads east."
         },
         {
-          "to": "dwarf-gate",
+          "to": "redfernes-residence-7900",
           "label": "out",
           "keywords": [
             "out",
             "back"
           ],
-          "description": "The rocky ledge leads back out to the entrance of the dwarven mountain."
+          "description": "The stair of black glass leads back down to the cloud plateau before Redferne’s manor."
         }
       ],
       "map": {

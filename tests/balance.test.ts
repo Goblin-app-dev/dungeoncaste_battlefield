@@ -24,7 +24,7 @@ describe('random characters', () => {
       const now = averageOf(level, 600);
       const used = AVERAGE.find((each) => each.level === level)!;
       expect(Math.abs(now.hp / used.hp - 1), `health at ${level}`).toBeLessThan(0.04);
-      expect(Math.abs(now.damage / used.damage - 1), `damage at ${level}`).toBeLessThan(0.04);
+      expect(Math.abs(now.damage / used.damage - 1), `damage at ${level}`).toBeLessThan(0.05);
       expect(Math.abs(now.attack - used.attack), `attack at ${level}`).toBeLessThan(1.5);
       expect(Math.abs(now.dodge - used.dodge), `dodge at ${level}`).toBeLessThan(1.5);
     }

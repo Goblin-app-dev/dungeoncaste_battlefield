@@ -46,7 +46,7 @@ export const paleDeep: Area = {
           description: 'A thunder-shaken fissure opens east into the muddy shell craters of The Iron Front.',
         },
       ],
-      map: { x: 33, y: 7 },
+      map: { x: 31, y: 7 },
     },
     {
       id: 'pale-grove-south',
@@ -78,7 +78,7 @@ export const paleDeep: Area = {
           description: 'Thick white mycelial roots form a natural causeway north.',
         },
       ],
-      map: { x: 33, y: 6 },
+      map: { x: 32, y: 7 },
     },
     {
       id: 'pale-thicket',
@@ -142,7 +142,7 @@ export const paleDeep: Area = {
           description: 'Tall pale pillars line the approach north to the Whispering Nave.',
         },
       ],
-      map: { x: 33, y: 5 },
+      map: { x: 34, y: 4 },
     },
     {
       id: 'pale-spore-pool',
@@ -169,7 +169,7 @@ export const paleDeep: Area = {
           description: 'The braided mycelial causeway lies east.',
         },
       ],
-      map: { x: 32, y: 5 },
+      map: { x: 30, y: 3 },
     },
     {
       id: 'pale-gill-vault',

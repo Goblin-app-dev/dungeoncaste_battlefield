@@ -866,7 +866,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       const prevIdx = prevLogIdRef.current ? log.findIndex((e) => e.id === prevLogIdRef.current) : -1;
       const freshEntries = prevIdx >= 0 ? log.slice(prevIdx + 1) : [latest];
       prevLogIdRef.current = latest.id;
-      const audioOn = soundOn || localStorage.getItem('watchtower-sound') !== 'off';
+      const audioOn = soundOn;
       // A shield's own line, which sounds alongside whatever the player's swing did.
       const blocked = (e: (typeof log)[number]) => e.tone === 'aid' && /^Your .+ takes \d+\. It can take \d+ more\.$/.test(e.text);
       // The blow that uses the last of it breaks it instead.
@@ -924,7 +924,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     const prev = prevOrcRoomRef.current;
     prevOrcRoomRef.current = state.locationId;
     if (prev === state.locationId) return;
-    const audioOn = soundOn || localStorage.getItem('watchtower-sound') !== 'off';
+    const audioOn = soundOn;
     if (!audioOn) return;
     switch (state.locationId) {
       case 'orc-clearing':
@@ -948,7 +948,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   useEffect(() => {
     const was = readiedRef.current;
     readiedRef.current = character.readied;
-    if (was !== character.readied) playSound('drawBlade', soundOn || localStorage.getItem('watchtower-sound') !== 'off');
+    if (was !== character.readied) playSound('drawBlade', soundOn);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [character.readied]);
 
@@ -1551,7 +1551,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               wasDragged={itemDrag.wasDragged}
               onHoverItem={setHoverItem}
               combatSummary={!fighting && !deathNotice ? combatSummary : null}
-              soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
+              soundEnabled={soundOn}
               onDismissCombatSummary={() => setCombatSummary(null)}
               disabled={state.gameOver}
             />
@@ -1613,7 +1613,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             <div className="game__board-banner">
               <CombatEndBanner
                 summary={combatSummary}
-                soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
+                soundEnabled={soundOn}
                 onDismiss={() => setCombatSummary(null)}
               />
             </div>
@@ -1693,7 +1693,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   fxMobs={artMobs}
                   party={party}
                   lastHeal={lastHeal}
-                  soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
+                  soundEnabled={soundOn}
                   onUseSkillOn={(skill, unitId) => useSkillOn(skill, unitId)}
                   disabled={state.gameOver}
                 />
@@ -2093,7 +2093,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       {ready && deathNotice && (
         <DeathModal
           notice={deathNotice}
-          soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
+          soundEnabled={soundOn}
           onRise={() => setDeathNotice(null)}
         />
       )}
@@ -2101,7 +2101,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       {ready && levelUp && !deathNotice && (
         <LevelUpModal
           celebration={levelUp}
-          soundEnabled={soundOn || localStorage.getItem('watchtower-sound') !== 'off'}
+          soundEnabled={soundOn}
           onClose={() => setLevelUp(null)}
           onSpendPoints={() => openCharacter('character')}
         />

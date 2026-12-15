@@ -82,7 +82,7 @@ export const ironFront: Area = {
           description: 'A sandbagged breach leads north straight into the West Machine-Gun Bunker.',
         },
       ],
-      map: { x: 34, y: 7 },
+      map: { x: 35, y: 8 },
     },
     {
       id: 'iron-front-wire-centre',
@@ -173,7 +173,7 @@ export const ironFront: Area = {
           description: 'A communication trench runs east toward the centre line.',
         },
       ],
-      map: { x: 34, y: 6 },
+      map: { x: 36, y: 4 },
     },
     {
       id: 'iron-front-bunker-centre',

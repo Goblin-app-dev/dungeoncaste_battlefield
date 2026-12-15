@@ -296,7 +296,7 @@ export const toymaker: Area = {
           description: 'The velvet curtains lead south back to the Master Workshop.',
         },
       ],
-      map: { x: 30, y: 5 },
+      map: { x: 29, y: 4 },
     },
   ],
   objects: [

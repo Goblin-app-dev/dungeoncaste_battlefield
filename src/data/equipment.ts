@@ -3682,7 +3682,7 @@ export const equipment: ItemDefinition[] = [
     kind: 'heavy',
     level: 44,
     source: 'drop',
-    stats: { endurance: 6, resolve: 4 },
+    stats: { endurance: 5, resolve: 4 },
   },
   {
     id: 'sovereign-eye-ring',
@@ -3694,7 +3694,7 @@ export const equipment: ItemDefinition[] = [
     slot: 'ring',
     level: 45,
     source: 'drop',
-    stats: { wits: 6, resolve: 5 },
+    stats: { wits: 5, resolve: 5 },
     bonus: { perception: 6 },
   },
   {
@@ -3707,7 +3707,7 @@ export const equipment: ItemDefinition[] = [
     slot: 'weapon',
     level: 45,
     source: 'drop',
-    stats: { might: 6, precision: 6, wits: 3 },
+    stats: { might: 5, precision: 5, wits: 3 },
     bonus: { combat: 7 },
   },
 
@@ -3723,7 +3723,7 @@ export const equipment: ItemDefinition[] = [
     kind: 'heavy',
     level: 47,
     source: 'drop',
-    stats: { endurance: 6, precision: 4 },
+    stats: { endurance: 5, precision: 4 },
   },
   {
     id: 'trench-bayonet-rifle',
@@ -3736,7 +3736,7 @@ export const equipment: ItemDefinition[] = [
     rangeType: 'missile',
     level: 48,
     source: 'drop',
-    stats: { precision: 7, agility: 4 },
+    stats: { precision: 5, agility: 4 },
     bonus: { combat: 7 },
   },
   {
@@ -3750,7 +3750,7 @@ export const equipment: ItemDefinition[] = [
     kind: 'heavy',
     level: 49,
     source: 'drop',
-    stats: { endurance: 7, might: 5 },
+    stats: { endurance: 5, might: 5 },
   },
   {
     id: 'iron-general-sabre',
@@ -3762,7 +3762,7 @@ export const equipment: ItemDefinition[] = [
     slot: 'weapon',
     level: 50,
     source: 'drop',
-    stats: { might: 7, precision: 7, resolve: 4 },
+    stats: { might: 5, precision: 5, resolve: 4 },
     bonus: { combat: 8 },
   },
   {
@@ -3792,7 +3792,7 @@ export const equipment: ItemDefinition[] = [
     kind: 'heavy',
     level: 49,
     source: 'drop',
-    stats: { endurance: 8, might: 5 },
+    stats: { endurance: 5, might: 5 },
   },
   {
     id: 'giant-frost-maul',
@@ -3804,7 +3804,7 @@ export const equipment: ItemDefinition[] = [
     slot: 'weapon',
     level: 50,
     source: 'drop',
-    stats: { might: 8, endurance: 5, precision: 4 },
+    stats: { might: 5, endurance: 5, precision: 4 },
     bonus: { combat: 8 },
   },
   {

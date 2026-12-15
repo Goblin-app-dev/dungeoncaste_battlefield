@@ -14,7 +14,7 @@ export const redfernesResidence: Area = {
     {
       "id": "redfernes-residence-7900",
       "name": "Outside Redferne's residence",
-      "description": "A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path. Directly north stands the wrought-iron gate of Redferne’s manor.",
+      "description": "A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path. Directly north stands the wrought-iron gate of Redferne’s manor, and to the east a narrow stair of black glass climbs from the cloud to a tall obsidian spire.",
       "lookText": "A dense, sunlit cloud forms a firm plateau high above the northern hills.",
       "ambience": "No wind stirs on the cloud, though the iron anchor chain groans faintly below.",
       "keywords": [
@@ -54,6 +54,12 @@ export const redfernesResidence: Area = {
           ],
           "description": "You see a Huge Chain that anchors the Mansion of Naris to the ground.",
           "easy": true
+        },
+        {
+          "to": "sorcerer-tower-base",
+          "label": "east",
+          "keywords": ["east", "stair", "tower", "sorcerer", "spire"],
+          "description": "A narrow stair of black glass climbs from the cloud's far edge to the obsidian spire of the Sorcerer. Levels 15 to 18."
         },
         {
           "to": "mine-path",
