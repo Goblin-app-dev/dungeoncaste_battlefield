@@ -142,7 +142,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 ### Gothic Temple
 
 - `gothic-bridge.jpg` — **The Rope Bridge.** A long sagging bridge of planks and rope over a black chasm, seen from one end. A smooth winding groove is worn down the middle of the planks, and a few planks halfway across are rimed with thin frost, their rope hung with small icicles. The black church stands at the far end.
-- `gothic-baptistery.jpg` — **The Baptistery.** An eight-sided tiled chapel filled by a huge round marble font. A wood fire burns under the font, steam rolls off the water, and thin wet snake trails run over the rim and across the tiles.
+- `gothic-baptistery.jpg` — **The Baptistery.** An eight-sided tiled chapel filled by a huge round marble font raised on short stone legs and brim-full of dark water, steam drifting off the still surface. Logs glow on the floor in the gap underneath it. Thin wet trails wind across the tiles.
 - `gothic-scriptorium.jpg` — **The Scriptorium.** A vaulted writing room with two rows of slanted desks, a petrified stone monk seated at each. The shelves are empty and burnt, and one thick book is chained to a lectern with a knife driven through it.
 - `gothic-choir.jpg` — **The Choir.** Carved wooden choir stalls facing each other across a strip of carpet, filled with stone singers whose mouths are open, all staring at the viewer. A conductor’s stand is in the middle, and a stair goes down behind.
 - `gothic-cloister.jpg` — **The Cloister.** A covered Gothic walk round a square of dead grass littered with half-carved statues, chisels and a mallet. The far side is thick with white frost round a small low door, and snake tracks in the dirt stop short of it.

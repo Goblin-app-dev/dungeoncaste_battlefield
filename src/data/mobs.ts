@@ -935,6 +935,8 @@ const sources: MobSource[] = [
     type: 'brute',
     attributes: { might: 15, precision: 10, agility: 6, endurance: 12, wits: 7, resolve: 10 },
     skills: ['Rusted Cleave', 'Dead Weight'],
+    // He is set back to 85% of his health the first time he is brought to half.
+    startsWith: 80,
     hostility: 'hostile',
     alertness: 'watchful',
     deathText: 'The chief falls across the doorway, so that you will have to step over him.',

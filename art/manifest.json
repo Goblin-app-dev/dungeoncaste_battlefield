@@ -834,6 +834,11 @@
     "seed": 1,
     "prompt": "93dd14aef6374171"
   },
+  "rooms/gothic-baptistery": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "99ed094798f75dc4"
+  },
   "rooms/gothic-belfry": {
     "style": "v1",
     "seed": 1,
