@@ -411,7 +411,7 @@ export function WorldMap({ world, state, fighting, onCommand, onClose }: WorldMa
                       title={`Uncharted (${levelSpan(dest.levels)})`}
                     >
                       <span className="world-map__pin" aria-hidden="true" />
-                      <span className="world-map__node-label">Uncharted</span>
+                      <span className="world-map__node-label">Uncharted · {shortLevel(dest.levels)}</span>
                     </div>
                   );
                 }

@@ -14,8 +14,8 @@ export const elementalCanyon: Area = {
     {
       "id": "elemental-canyon-9201",
       "name": "A Mountain Path",
-      "description": "A steep gravel switchback climbs jagged scree eastward from orc-barrier, bordered by jagged limestone ribs that funnel cold canyon winds. Loose pebbles clatter down the dry ravine with every step as the scent of scorched mineral dust drifts from the heights above.",
-      "lookText": "A steep gravel switchback climbs jagged scree eastward from orc-barrier, bordered by jagged limestone ribs that funnel cold canyon winds.",
+      "description": "A steep gravel path climbs the scree in switchbacks, up from the orc barrier. Ribs of limestone crowd in on both sides and funnel a cold wind down on you. Loose pebbles clatter into the ravine at every step, and the air smells of scorched rock.",
+      "lookText": "A steep gravel path climbs the scree in switchbacks, up from the orc barrier. Ribs of limestone crowd in on both sides and funnel a cold wind down on you.",
       "ambience": "Warm updrafts from the canyon mingle with the sharp smell of ozone.",
       "keywords": [
         "mountain",
@@ -917,8 +917,8 @@ export const elementalCanyon: Area = {
     {
       "id": "elemental-canyon-9238",
       "name": "The Blue Flame's Crucible",
-      "description": "Weathered stone cairns stand silent in the cold shadow of the mountain peak, surrounding centuries of dry, exposed skeletal remains. A weathered vendor leans against a stack of crates, his brass counter scale glinting dully under the pale mountain sky.",
-      "lookText": "Weathered stone cairns stand silent in the cold shadow of the mountain peak, surrounding centuries of dry, exposed skeletal remains.",
+      "description": "The canyon ends in a bowl of black glass, melted smooth and still warm underfoot. This is the crucible of the Blue Flame. Everything here leans away from the middle of the floor, even the stone. The only way back is north.",
+      "lookText": "The canyon ends in a bowl of black glass, melted smooth and still warm underfoot. This is the crucible of the Blue Flame.",
       "ambience": "A dry crackle of static hangs in the canyon air.",
       "keywords": [
         "fiery",

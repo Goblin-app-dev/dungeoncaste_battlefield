@@ -200,7 +200,8 @@ describe('royal cards', () => {
 describe('ways out', () => {
   it('are listed west, north, south, east', () => {
     const order = (id: string) => inCompassOrder(world, id, world.locations[id]!.exits).map((exit) => exit.to);
-    expect(order('temple-square')).toEqual(['gatehouse', 'temple', 'market', 'inn-hall']);
+    expect(order('temple-square')).toEqual(['temple', 'market', 'inn-hall']);
+    expect(order('west-gate')[0]).toBe('gatehouse');
     expect(order('graveyard-end').sort()).toEqual(['cemetery-se', 'cemetery-sw', 'chapel', 'graveyard-road']);
     expect([...order('training-yard')].sort()).toEqual(['dump', 'market', 'training-barracks', 'training-pen', 'training-store'].filter((id) => order('training-yard').includes(id)));
     expect(order('training-yard')).toHaveLength(world.locations['training-yard']!.exits.length);

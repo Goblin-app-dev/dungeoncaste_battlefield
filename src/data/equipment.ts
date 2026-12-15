@@ -1828,6 +1828,46 @@ export const equipment: ItemDefinition[] = [
     stats: { wits: 1, resolve: 1 },
     weight: 1,
   },
+  // The Gothic Temple.
+  {
+    id: 'serpent-queens-belt',
+    name: 'Snakeskin Belt',
+    shortName: 'snakeskin belt',
+    description: 'One long skin, shed in a single piece, with the head for a buckle. It tightens when somebody looks at you.',
+    keywords: ['snakeskin belt', 'belt', 'snakeskin', 'snake skin belt'],
+    slot: 'waist',
+    kind: 'light',
+    level: 20,
+    source: 'drop',
+    stats: { agility: 2, endurance: 1 },
+    weight: 1,
+  },
+  {
+    id: 'sloughed-boots',
+    name: 'Snakeskin Boots',
+    shortName: 'snakeskin boots',
+    description: 'Soft grey scales, sewn with the grain so they grip the floor. They do not like being put down on cold stone.',
+    keywords: ['snakeskin boots', 'boots', 'snakeskin', 'snake skin boots'],
+    slot: 'feet',
+    kind: 'light',
+    level: 20,
+    source: 'drop',
+    stats: { agility: 2, precision: 1 },
+    weight: 1,
+  },
+  {
+    id: 'winterkeeps-edge',
+    name: "The Winterkeep's Edge",
+    shortName: "winterkeep's edge",
+    description: 'A narrow sword of old blue ice with leather wound round one end. It has been in a hot church for a hundred years, and has not lost a drop.',
+    keywords: ["winterkeep's edge", 'winterkeep', 'ice sword', 'sword', 'edge'],
+    slot: 'weapon',
+    cold: true,
+    level: 19,
+    source: 'drop',
+    stats: { precision: 1, might: 1 },
+    weight: 3,
+  },
   {
     id: 'unrevised-crown',
     name: 'The Unrevised Crown',
@@ -3330,6 +3370,257 @@ export const equipment: ItemDefinition[] = [
     "level": 20,
     "source": "drop"
   },
+  {
+    "id": "mahn-tor-2390",
+    "name": "Gauntlets of Ogre Power",
+    "shortName": "ogre gauntlets",
+    "description": "Heavy gauntlets of black iron, dwarf-made. Your hands feel larger inside them.",
+    "keywords": [
+      "ogre gauntlets",
+      "gauntlets",
+      "ogre",
+      "power"
+    ],
+    "weight": 4,
+    "slot": "hands",
+    "level": 23,
+    "source": "drop",
+    "kind": "heavy",
+    "stats": {
+      "might": 4,
+      "endurance": 2
+    }
+  },
+  {
+    "id": "mahn-tor-2392",
+    "name": "A Thick Fur Cape",
+    "shortName": "fur cape",
+    "description": "A thick cape of grey fur that smells of smoke and somebody else.",
+    "keywords": [
+      "fur cape",
+      "cape",
+      "fur"
+    ],
+    "weight": 3,
+    "slot": "neck",
+    "level": 22,
+    "source": "drop",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2361",
+    "name": "The White Pelt of a Yeti",
+    "shortName": "yeti pelt",
+    "description": "A heavy white pelt. Snow will not settle on it.",
+    "keywords": [
+      "yeti pelt",
+      "pelt",
+      "yeti",
+      "white"
+    ],
+    "weight": 8,
+    "slot": "body",
+    "level": 23,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "endurance": 3,
+      "agility": 2
+    }
+  },
+  {
+    "id": "mahn-tor-2362",
+    "name": "A Kopesh Sword",
+    "shortName": "kopesh",
+    "description": "A bronze sword curved like a sickle, made for a bigger hand.",
+    "keywords": [
+      "kopesh",
+      "sword",
+      "curved"
+    ],
+    "weight": 4,
+    "slot": "weapon",
+    "level": 24,
+    "source": "drop"
+  },
+  {
+    "id": "mahn-tor-2300",
+    "name": "Minotaur Combat Gloves",
+    "shortName": "combat gloves",
+    "description": "Metal-plated gloves, cut for four thick fingers and laced down to fit five thin ones.",
+    "keywords": [
+      "combat gloves",
+      "gloves",
+      "minotaur",
+      "combat"
+    ],
+    "weight": 3,
+    "slot": "hands",
+    "level": 29,
+    "source": "drop",
+    "kind": "heavy",
+    "stats": {
+      "might": 5,
+      "endurance": 2
+    }
+  },
+  {
+    "id": "mahn-tor-2309",
+    "name": "Nightbringer",
+    "shortName": "nightbringer",
+    "description": "A short black sword. Lamps burn lower near it.",
+    "keywords": [
+      "nightbringer",
+      "shortsword",
+      "sword",
+      "blade"
+    ],
+    "weight": 3,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "stats": {
+      "wits": 3,
+      "agility": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2314",
+    "name": "Dawnbringer",
+    "shortName": "dawnbringer",
+    "description": "A great white mace. It is always slightly warm, like a stone that has been in the sun.",
+    "keywords": [
+      "dawnbringer",
+      "mace"
+    ],
+    "weight": 8,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "stats": {
+      "resolve": 3,
+      "endurance": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2318",
+    "name": "A Gnarled Magius Staff",
+    "shortName": "magius staff",
+    "description": "A gnarled staff with a claw at the top, closed around nothing.",
+    "keywords": [
+      "magius staff",
+      "staff",
+      "gnarled",
+      "magius"
+    ],
+    "weight": 4,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "rangeType": "reach",
+    "stats": {
+      "wits": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2324",
+    "name": "A Golden Holy Symbol",
+    "shortName": "holy symbol",
+    "description": "A small holy symbol on a gold chain. It stands for all of them, as far as you can tell.",
+    "keywords": [
+      "holy symbol",
+      "symbol",
+      "holy",
+      "golden"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 29,
+    "source": "drop",
+    "stats": {
+      "resolve": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2329",
+    "name": "An Ice Staff",
+    "shortName": "ice staff",
+    "description": "A staff of clear ice that has never melted. There is a green leaf in the middle of it.",
+    "keywords": [
+      "ice staff",
+      "staff",
+      "ice"
+    ],
+    "weight": 4,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "rangeType": "reach",
+    "stats": {
+      "resolve": 3,
+      "wits": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2334",
+    "name": "Belrak's Huge Crossbow",
+    "shortName": "huge crossbow",
+    "description": "A crossbow as wide as a door. You can just about draw it with both feet.",
+    "keywords": [
+      "huge crossbow",
+      "crossbow",
+      "huge"
+    ],
+    "weight": 10,
+    "slot": "ranged",
+    "level": 29,
+    "source": "drop",
+    "rangeType": "missile",
+    "stats": {
+      "precision": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2336",
+    "name": "A Black Leather Hood",
+    "shortName": "black hood",
+    "description": "A soft black hood, with the holes for the horns neatly sewn shut.",
+    "keywords": [
+      "black hood",
+      "hood",
+      "leather"
+    ],
+    "weight": 1,
+    "slot": "head",
+    "level": 29,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "agility": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2345",
+    "name": "Mahn-Tor's Great Axe",
+    "shortName": "great axe",
+    "description": "The largest axe you have ever seen, and now it is yours. The haft is worn smooth by one pair of hands.",
+    "keywords": [
+      "great axe",
+      "axe",
+      "great",
+      "mahn-tor"
+    ],
+    "weight": 16,
+    "slot": "weapon",
+    "level": 30,
+    "source": "drop",
+    "stats": {
+      "might": 5,
+      "endurance": 5
+    }
+  },
 
   // Saltreach.
   {
@@ -3799,6 +4090,7 @@ export const equipment: ItemDefinition[] = [
     name: "Thrym's Glacial Execution Maul",
     shortName: 'glacial maul',
     description: 'A colossal iron-banded war-maul rimed with eternal frost, wrested from Jarl-King Thrym atop Frostpeak Citadel.',
+    cold: true,
     keywords: ['maul', 'hammer', 'thrym', 'glacial', 'weapon'],
     weight: 17,
     slot: 'weapon',

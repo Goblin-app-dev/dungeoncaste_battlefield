@@ -487,10 +487,100 @@ export const quests: Quest[] = [
   },
   {
     "area": "Keep of Mahn-Tor",
-    "id": "keep-under-the-sea",
-    "name": "The Keep Under the Sea",
+    "id": "bones-in-the-lodge",
+    "name": "Bones in the Lodge",
+    "level": 23,
+    "after": "the-bloody-crossing",
+    "giver": "The Dark Ethereal Knight saw the dead dragged away from the crossing, east into the swamp. The ogres have them.",
+    "stages": [
+      {
+        "text": "Defeat the Ogre Shaman in the lodge of the ogre village.",
+        "kill": [
+          "mahn-tor-2310"
+        ]
+      },
+      {
+        "text": "Defeat the Ogre Chieftain in his room behind it.",
+        "kill": [
+          "mahn-tor-2311"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 520,
+      "coins": 260,
+      "gear": 23
+    }
+  },
+  {
+    "area": "Keep of Mahn-Tor",
+    "id": "the-horned-keep",
+    "name": "The Horned Keep",
+    "level": 30,
+    "after": "the-bloody-crossing",
+    "giver": "The Dark Ethereal Knight died on the road to the Keep of Mahn-Tor, and asks you to finish the journey.",
+    "stages": [
+      {
+        "text": "Defeat the Minotaur Gatekeeper, and open the keep.",
+        "kill": [
+          "mahn-tor-2318"
+        ]
+      },
+      {
+        "text": "Find the way behind the golden throne, and defeat the elite guard.",
+        "kill": [
+          "mahn-tor-2321"
+        ]
+      },
+      {
+        "text": "Defeat Mahn-Tor in the royal chambers.",
+        "kill": [
+          "mahn-tor-2333"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 700,
+      "coins": 350,
+      "gear": 30
+    }
+  },
+  {
+    "area": "Keep of Mahn-Tor",
+    "id": "eight-painted-doors",
+    "name": "Eight Painted Doors",
+    "level": 29,
+    "giver": "Orla, at the Inn of the Broken Horn, says five of the eight masters have never lost a fight, and that it has not been good for them.",
+    "stages": [
+      {
+        "text": "Defeat the Ring-Keeper at the guard post for his keys.",
+        "kill": [
+          "mahn-tor-2324"
+        ]
+      },
+      {
+        "text": "Defeat Gorak, Darkoth, Amyrok, Belrak and Dorgar behind their painted doors.",
+        "kill": [
+          "mahn-tor-2325",
+          "mahn-tor-2326",
+          "mahn-tor-2328",
+          "mahn-tor-2331",
+          "mahn-tor-2332"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 660,
+      "coins": 330,
+      "gear": 29
+    }
+  },
+  {
+    "area": "Keep of Mahn-Tor",
+    "id": "the-bloody-crossing",
+    "name": "The Bloody Crossing",
     "level": 19,
-    "giver": "The Dark Ethereal Knight at the bloody crossing cannot rest while the Drowned Lord walks.",
+    "giver": "The Dark Ethereal Knight cannot leave the crossing where his company died. Something in the mist is wearing one of their faces.",
     "stages": [
       {
         "text": "Defeat the Cave Dweller and the Mist Matron.",
@@ -500,9 +590,9 @@ export const quests: Quest[] = [
         ]
       },
       {
-        "text": "Defeat Mahn-Tor, the Drowned Lord, at the altar on the shore.",
+        "text": "Find the far side of the mist, and defeat the Swamp Wraith there.",
         "kill": [
-          "mahn-tor-drowned-lord"
+          "mahn-tor-2306"
         ]
       }
     ],
@@ -510,6 +600,46 @@ export const quests: Quest[] = [
       "xp": 420,
       "coins": 210,
       "gear": 19
+    }
+  },
+  {
+    "area": "Gothic Temple",
+    "id": "bring-back-the-winter",
+    "name": "Bring Back the Winter",
+    "level": 20,
+    "giver": "Warden Corvin, on the chasm ledge, is turning to stone and would like it to have been worth it.",
+    "stages": [
+      {
+        "text": "Learn what the serpents fear: read the bronze plaque in the porch and the chained bestiary in the scriptorium.",
+        "seen": [
+          "bronze-plaque",
+          "chained-bestiary"
+        ]
+      },
+      {
+        "text": "Find what the monks kept cold, past the frost in the cloister.",
+        "seen": [
+          "winter-heart"
+        ]
+      },
+      {
+        "text": "Defeat the Gorgon Abbess in the choir and the Brood Warden in the hatchery.",
+        "kill": [
+          "gorgon-abbess",
+          "naga-brood-warden"
+        ]
+      },
+      {
+        "text": "End the Gorgon Queen in her sanctum, and let the winter back in.",
+        "kill": [
+          "gorgon-queen"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 460,
+      "coins": 230,
+      "gear": 21
     }
   }
 ];

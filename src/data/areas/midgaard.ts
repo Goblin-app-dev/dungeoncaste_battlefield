@@ -170,7 +170,7 @@ export const midgaard: Area = {
       "id": "portal-room",
       "name": "The Ring of Portals",
       "description": "A round chamber behind the altar, ringed with standing arches, and each arch holds a view of somewhere else. A brass plate in the floor names them. The altar is back to the east.",
-      "lookText": "Arches in a ring: training yard (2 to 3), the Western Marches (1 to 5), Haon-Dor (3 to 6), plains (5 to 8), sewers (7 to 10), orcs (9 to 12), mines (11 to 14), dwarves (13 to 16), Saltreach (5 to 8), gnomes (5 to 8), Ylsrim (7 to 10), Blizzard Pass (9 to 12), Elemental Canyon (11 to 14), Redferne (13 to 16), desert (15 to 18), sorcerer (15 to 18), drow (17 to 20), Mahn-Tor (17 to 20). The altar is east.",
+      "lookText": "Arches in a ring: training yard (2 to 3), the Western Marches (1 to 5), Haon-Dor (3 to 6), plains (5 to 8), sewers (7 to 10), orcs (9 to 12), mines (11 to 14), dwarves (13 to 16), Saltreach (5 to 8), gnomes (5 to 8), Ylsrim (7 to 10), Blizzard Pass (9 to 12), Elemental Canyon (11 to 14), Redferne (13 to 16), desert (15 to 18), sorcerer (15 to 18), drow (17 to 20), Gothic Temple (18 to 22), Mahn-Tor (17 to 30). The altar is east.",
       "ambience": "Each arch has its own weather, and none of it comes through.",
       "keywords": [
         "ring of portals",
@@ -318,6 +318,20 @@ export const midgaard: Area = {
           "known": true
         },
         {
+          "to": "gothic-ledge",
+          "label": "gothic portal",
+          "keywords": [
+            "gothic portal",
+            "gothic temple",
+            "gothic",
+            "naga",
+            "medusa"
+          ],
+          "description": "Through it, a black spire over a chasm, and statues that were not carved. Levels 18 to 22.",
+          "portal": true,
+          "known": true
+        },
+        {
           "to": "saltreach-verge",
           "label": "saltreach portal",
           "keywords": [
@@ -411,7 +425,7 @@ export const midgaard: Area = {
             "mahn-tor",
             "keep"
           ],
-          "description": "Through it, mist rolling over the walls of a mountain keep. Levels 17 to 20.",
+          "description": "Through it, mist rolling over the walls of a mountain keep. Levels 17 to 30.",
           "portal": true,
           "known": true
         },

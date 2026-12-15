@@ -6,8 +6,8 @@ import { enter } from './fixtures/realm';
 describe('records on a server', () => {
   it('name one first of everyone, and are sent only when they change', () => {
     const realm = new Realm();
-    const ann = enter(realm, 'Ann', 'temple-square');
-    const bob = enter(realm, 'Bob', 'temple-square');
+    const ann = enter(realm, 'Ann', 'west-gate');
+    const bob = enter(realm, 'Bob', 'west-gate');
     ann.does('west');
     bob.does('west');
     expect(realm.records.book.firsts['enter:gatehouse']!.by).toBe('Ann');
@@ -41,12 +41,11 @@ describe('records on a server', () => {
 
   it('can be paused for testing, reset, and are kept', () => {
     const realm = new Realm();
-    const ann = enter(realm, 'Ann', 'temple-square');
+    const ann = enter(realm, 'Ann', 'west-gate');
     realm.orderRecords('pause');
     ann.does('west');
     expect(realm.records.book.firsts).toEqual({});
     realm.orderRecords('resume');
-    ann.does('west');
     ann.does('south');
     const again = new Realm(undefined, JSON.parse(JSON.stringify(realm.toFile())));
     expect(again.records.book.firsts['enter:graveyard-north']!.by).toBe('Ann');

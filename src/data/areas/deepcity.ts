@@ -14,7 +14,7 @@ export const deepcity: Area = {
       id: 'drow-entrance',
       name: 'The City Entrance',
       description:
-        'You are at the entrance to a small underground city. A great black gate lies open to the south, allowing entrance into it. Dry steps climb back up through the steam.',
+        'You are at the entrance to a small underground city. A great black gate lies open to the south, allowing entrance into it. Dry steps climb back up through the steam. To the east the cavern wall has split, and a ledge follows the edge of a chasm toward a pointed spire.',
       lookText: 'You are at the entrance to a small underground city.',
       ambience: 'Every conversation in the city stops, and then goes on more quietly.',
       keywords: ['city entrance'],
@@ -33,6 +33,12 @@ export const deepcity: Area = {
           keywords: ['up', 'bath house'],
           easy: true,
           description: 'Steps climb up through the steam.',
+        },
+        {
+          to: 'gothic-ledge',
+          label: 'east',
+          keywords: ['east', 'chasm ledge', 'ledge', 'spire'],
+          description: 'A ledge runs along a chasm. The air that comes off it is hot, and smells of snakes.',
         },
       ],
       map: { x: 44, y: 12 },

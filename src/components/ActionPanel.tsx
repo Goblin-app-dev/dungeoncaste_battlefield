@@ -583,7 +583,6 @@ export function ActionPanel({
     if (item?.food) add({ command: `eat ${item.name.toLowerCase()}`, title: `Eat ${item.shortName}${qty > 1 ? ` ×${qty}` : ''}` });
   }
   add({ command: 'affects', title: 'Affects' });
-  add({ command: 'areas', title: 'Areas' });
   add({ command: 'recall', title: 'Recall' });
 
   // The altar first, then whoever is here to talk to, then the rest of the room.
@@ -634,10 +633,8 @@ export function ActionPanel({
               <span className="action-card__icon" aria-hidden="true">
                 {action.face ? (
                   <Portrait of="people" id={action.face.id} name={action.face.name} />
-                ) : commandSkillArt(action.command) ? (
-                  <img src={commandSkillArt(action.command)!} alt="" draggable={false} />
                 ) : (
-                  <Icon kind={commandIcon(action.command)} size={20} />
+                  <CommandPicture command={action.command} size={24} />
                 )}
               </span>
               <span className="action-card__text">
@@ -687,13 +684,9 @@ export function ActionPanel({
             title={action.ready === false ? 'Something has to come first' : action.command}
             onClick={() => run(action)}
           >
-            {commandSkillArt(action.command) ? (
-              <img className="micro-card__icon" src={commandSkillArt(action.command)!} alt="" draggable={false} />
-            ) : (
-              <span className="micro-card__icon" aria-hidden="true">
-                <Icon kind={commandIcon(action.command)} size={15} />
-              </span>
-            )}
+            <span className="micro-card__icon" aria-hidden="true">
+              <CommandPicture command={action.command} size={18} />
+            </span>
             <span className="micro-card__label">{action.title}</span>
             {keyOf(action) && <span className="micro-card__key">{keyOf(action)}</span>}
           </button>
@@ -740,20 +733,32 @@ interface RoomAction {
 
 const TALK = new Set(['talk', 'ask', 'greet', 'hail']);
 
-/** Returns a painted trainable-skill WebP for skill-backed commands so room buttons match the painted icon set. */
-function commandSkillArt(command: string): string | undefined {
+/** The painted picture for a command, in public/images/commands, by the verb it starts with. */
+function commandFile(command: string): string | undefined {
   const lower = command.trim().toLowerCase();
   const verb = lower.split(/\s+/)[0] ?? '';
-  if (lower.startsWith('search') || verb === 'scan') return trainableIconSrc('perception');
-  if (verb === 'look' || verb === 'examine' || verb === 'read' || verb === 'inspect') return trainableIconSrc('lore');
-  if (verb === 'areas' || verb === 'map' || verb === 'travel') return trainableIconSrc('tracking');
-  if (verb === 'rest' || verb === 'meditate' || verb === 'sleep') return trainableIconSrc('meditation');
-  if (verb === 'open' || verb === 'unlock' || verb === 'pick') return trainableIconSrc('lockpicking');
-  if (verb === 'attack' || verb === 'kill' || verb === 'fight') return trainableIconSrc('combat');
-  if (verb === 'stealth' || verb === 'hide' || verb === 'sneak') return trainableIconSrc('stealth');
-  if (verb === 'pull' || verb === 'push' || verb === 'lever') return trainableIconSrc('athletics');
-  if (verb === 'list' || verb === 'buy' || verb === 'sell' || verb === 'shop' || TALK.has(verb)) return trainableIconSrc('haggling');
-  return undefined;
+  if (lower.startsWith('search')) return 'search';
+  if (lower.startsWith('offer')) return 'offer';
+  if (lower.startsWith('get all') || ['get', 'take', 'loot'].includes(verb)) return 'get-all';
+  const by: Record<string, string> = {
+    look: 'look', examine: 'look', inspect: 'look', scan: 'scan', read: 'read', affects: 'affects', status: 'affects',
+    areas: 'areas', map: 'areas', travel: 'areas', recall: 'recall', home: 'recall', rest: 'rest', sleep: 'rest',
+    meditate: 'meditate', stand: 'stand', drink: 'drink', list: 'shop-list', buy: 'shop-list', sell: 'shop-list', shop: 'shop-list',
+    go: 'exit', enter: 'exit', climb: 'exit', descend: 'exit', open: 'open', unlock: 'open', pick: 'pick',
+    attack: 'attack', kill: 'attack', fight: 'attack', stealth: 'stealth', hide: 'stealth', sneak: 'stealth',
+    pull: 'pull', push: 'pull', lever: 'pull', talk: 'talk', ask: 'talk', greet: 'talk', hail: 'talk', group: 'group', follow: 'group',
+  };
+  return by[verb];
+}
+
+/** A command's painted picture, or the old line icon where it has none yet. */
+function CommandPicture({ command, size }: { command: string; size: number }) {
+  const file = commandFile(command);
+  return file ? (
+    <img src={`/images/commands/${file}.webp`} alt="" width={size} height={size} className="command-picture" />
+  ) : (
+    <Icon kind={commandIcon(command)} size={size} />
+  );
 }
 
 /** Maps a room or utility command to a crisp monochrome icon from Icons.tsx. */
@@ -779,7 +784,7 @@ function commandIcon(command: string): IconKind {
 }
 
 /** Commands every room has: they go in the grid, never on a card. */
-const GENERAL = new Set(['look', 'scan', 'search', 'search room', 'recall', 'affects', 'areas', 'get all']);
+const GENERAL = new Set(['look', 'scan', 'search', 'search room', 'recall', 'affects', 'get all']);
 const SMALL = new Set(['a', 'an', 'the', 'to', 'of', 'at', 'on', 'in', 'with', 'from', 'about', 'into']);
 
 function capital(text: string): string {

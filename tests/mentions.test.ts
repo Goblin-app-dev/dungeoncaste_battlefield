@@ -98,9 +98,9 @@ describe('what the words mention', () => {
 
   it('leaves nothing in a pack that has neither a use nor a price', () => {
     // Keys, and things a quest or an achievement waits on.
-    const kept = ['iron-key', 'brass-key', 'sealed-letter', 'vulture-collar'];
+    const kept = ['iron-key', 'brass-key', 'sealed-letter', 'vulture-collar', 'frostpeak-gate-key', 'frostpeak-barracks-key', 'frostpeak-warden-key'];
     const dead = Object.values(world.items).filter(
-      (item) => !item.slot && !item.miniature && !item.food && !item.draught && !item.value && !item.price && !kept.includes(item.id),
+      (item) => !item.slot && !item.miniature && !item.food && !item.draught && !item.value && !item.price && !item.keyFor && !kept.includes(item.id),
     );
     expect(dead.map((item) => item.id)).toEqual([]);
   });

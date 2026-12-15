@@ -174,6 +174,8 @@ export interface ItemTrait {
 export interface ItemDefinition {
   /** True for weapons imbued with fire; bypasses Pale One physical resistance. */
   fire?: boolean;
+  /** True for weapons of ice: every blow with one is a cold blow. See `weakTo` on a monster. */
+  cold?: boolean;
   /** Made gear only: its extras in the order Lore reads them, and its plain name. */
   traits?: ItemTrait[];
   base?: string;
@@ -344,6 +346,8 @@ export interface MobDefinition {
   move?: number;
   /** High physical/standard damage reduction (55%) that is completely bypassed by fire/burning. */
   fireVulnerable?: boolean;
+  /** What hurts it more than it should, and how many times as much. `{ cold: 2 }` takes double from cold. */
+  weakTo?: { cold: number };
   /** Living miniboss/guardian IDs whose magic ward blocks 95% of damage against this mob until all are slain. */
   wardedBy?: MobId[];
 }

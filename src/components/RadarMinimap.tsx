@@ -68,7 +68,22 @@ function shortLabel(name: string): string {
     .replace(/^A /, '')
     .replace(/^Watchtower /, '')
     .replace(/^Main Street, /, '');
-  return clean.length > 13 ? `${clean.slice(0, 12)}…` : clean;
+  return clean;
+}
+
+const LABEL_WIDTH = 15;
+
+/** A room's name on two lines at most, cut only where even two will not hold it. */
+function labelLines(name: string): string[] {
+  const lines: string[] = [];
+  for (const word of shortLabel(name).split(' ')) {
+    const last = lines.at(-1);
+    if (last !== undefined && last.length + word.length < LABEL_WIDTH) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  const shown = lines.slice(0, 2);
+  if (lines.length > 2) shown[1] += '…';
+  return shown.map((line) => (line.length > LABEL_WIDTH + 1 ? `${line.slice(0, LABEL_WIDTH)}…` : line));
 }
 
 /** Builds a skeletal room graph within `maxDepth` hops (or whole area if `maxDepth` is Infinity). */
@@ -117,7 +132,7 @@ function buildSkeletalGraph(world: World, state: GameState, maxDepth: number) {
   const cx = xs.indexOf(here.map?.x ?? 0);
   const cy = ys.indexOf(here.map?.y ?? 0);
 
-  const STEP_X = 94;
+  const STEP_X = 112;
   const STEP_Y = 66;
 
   const nodes: RadarNode[] = included.map((loc) => {
@@ -168,15 +183,18 @@ function SkeletalSvg({
   currentId,
   interactive,
   onClickRoom,
+  close = false,
 }: {
   nodes: RadarNode[];
   edges: RadarEdge[];
   currentId: LocationId;
   interactive: boolean;
   onClickRoom?: (id: string) => void;
+  /** Keep one scale around the player, however many rooms are near, so the names can always be read. */
+  close?: boolean;
 }) {
-  const ROOM_W = 66;
-  const ROOM_H = 34;
+  const ROOM_W = 88;
+  const ROOM_H = 40;
 
   const xs = nodes.map((n) => n.gx);
   const ys = nodes.map((n) => n.gy);
@@ -190,10 +208,16 @@ function SkeletalSvg({
   return (
     <svg
       className="radar__svg"
-      viewBox={`${minX} ${minY} ${vw} ${vh}`}
+      viewBox={close ? '-160 -88 320 176' : `${minX} ${minY} ${vw} ${vh}`}
       preserveAspectRatio="xMidYMid meet"
       aria-hidden={!interactive}
     >
+      <g className="radar__sweep" aria-hidden="true">
+        {[46, 92, 138, 184].map((r) => (
+          <circle key={r} r={r} />
+        ))}
+        <path d="M-400 0H400M0 -400V400" />
+      </g>
       <g className="radar__edges">
         {edges.map((e) => (
           <line
@@ -245,12 +269,16 @@ function SkeletalSvg({
               />
               {isHere && (
                 <>
-                  <circle cx={0} cy={0} r={11} className="radar__pulse-ring" />
-                  <circle cx={0} cy={0} r={4.5} className="radar__pulse-dot" />
+                  <circle cx={0} cy={-11} r={5} className="radar__pulse-ring" />
+                  <circle cx={0} cy={-11} r={2.4} className="radar__pulse-dot" />
                 </>
               )}
-              <text x={0} y={isHere ? 13 : 3} textAnchor="middle" className="radar__room-label">
-                {node.visited ? shortLabel(node.loc.name) : '?'}
+              <text textAnchor="middle" className="radar__room-label">
+                {(node.visited ? labelLines(node.loc.name) : ['?']).map((line, row, all) => (
+                  <tspan key={row} x={0} y={(isHere ? 8 : 3) + (row - (all.length - 1) / 2) * 10}>
+                    {line}
+                  </tspan>
+                ))}
               </text>
               {node.visited && glyph && (
                 <text x={ROOM_W / 2 - 7} y={-ROOM_H / 2 + 10} textAnchor="middle" className="radar__room-glyph">
@@ -369,6 +397,7 @@ export function DockedRadar({ world, state, fighting, onExpandOverlay, onTravel 
               edges={edges}
               currentId={state.locationId}
               interactive={!fighting}
+              close
               onClickRoom={!fighting ? onTravel : undefined}
             />
           </div>

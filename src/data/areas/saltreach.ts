@@ -14,8 +14,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-verge",
       "name": "The Salt-Bent Verge",
-      "description": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
-      "lookText": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
+      "description": "The last oaks of Haon-Dor lean hard inland here, their seaward bark white with salt. Beyond them the wood gives up: first twisted scrub, then bracken, then sea grass running down to grey water. You can smell smoke and fish on the wind.",
+      "lookText": "The last oaks of Haon-Dor lean hard inland here, their seaward bark white with salt. Beyond them the wood gives up: first twisted scrub, then bracken, then sea grass running down to grey water.",
       "ambience": "The air tastes sharply of kelp and cold spray.",
       "keywords": [
         "verge",
@@ -57,8 +57,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-ridge",
       "name": "The Coastal Ridge",
-      "description": "Wind-scoured granite rise looking down onto the sod roofs and grey waters of Saltreach harbor.",
-      "lookText": "Wind-scoured granite rise looking down onto the sod roofs and grey waters of Saltreach harbor.",
+      "description": "A long back of granite, scoured bare by the wind, looks down on Saltreach: a handful of sod roofs, one thread of smoke, and a grey harbour with too few boats in it. The wood lies east. The path down to the village goes west.",
+      "lookText": "A long back of granite, scoured bare by the wind, looks down on Saltreach: a handful of sod roofs, one thread of smoke, and a grey harbour with too few boats in it. The wood lies east.",
       "ambience": "Gulls wheel overhead, crying into the salt gale.",
       "keywords": [
         "ridge",
@@ -102,8 +102,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-square",
       "name": "Saltreach Village Green",
-      "description": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
-      "lookText": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
+      "description": "The village green is a patch of salt-bitten grass with low sod-roofed cottages drawn up around it like cattle in the rain. Every shutter is bolted. A kelp fire smokes in the middle, and one old woman sits by it, mending a net as if nothing were wrong.",
+      "lookText": "The village green is a patch of salt-bitten grass with low sod-roofed cottages drawn up around it like cattle in the rain. Every shutter is bolted.",
       "ambience": "Waves thump steadily against the sea-wall, and woodsmoke mixes with brine.",
       "keywords": [
         "green",
@@ -167,8 +167,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-cottages",
       "name": "Among the Sod-Roof Cottages",
-      "description": "Tightly packed stone cabins with bolted storm shutters. Rows of brined herring barrels line the damp alleyways.",
-      "lookText": "Tightly packed stone cabins with bolted storm shutters.",
+      "description": "Stone cabins crowd so close that their sod roofs nearly touch over the alley. The storm shutters are bolted from inside, and somebody has chalked a tally of days on one door. Barrels of brined herring line the walls, sweating salt.",
+      "lookText": "Stone cabins crowd so close that their sod roofs nearly touch over the alley. The storm shutters are bolted from inside, and somebody has chalked a tally of days on one door.",
       "ambience": "A shutter knocks once against stone, then goes still.",
       "keywords": [
         "cottages",
@@ -220,8 +220,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-headland",
       "name": "The North Headland Trail",
-      "description": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
-      "lookText": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
+      "description": "Turf steps climb out of the village and along the bare headland. The sea is a long way down on one side, and the bracken on the other has been combed flat by the wind. A watchfire marks the cliff to the west.",
+      "lookText": "Turf steps climb out of the village and along the bare headland. The sea is a long way down on one side, and the bracken on the other has been combed flat by the wind.",
       "keywords": [
         "north headland trail"
       ],
@@ -259,8 +259,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-smokehouse",
       "name": "The Smokehouse and Salt-Shed",
-      "description": "Rafters caked with soot and alder smudge. Hanging drying racks swing above salt bins.",
-      "lookText": "Rafters caked with soot and alder smudge.",
+      "description": "The rafters are black with a hundred years of alder smoke. Racks of split fish swing over the salt bins, turning slowly, though you feel no draught. The green lies north. A low door opens west onto the sea-wall.",
+      "lookText": "The rafters are black with a hundred years of alder smoke. Racks of split fish swing over the salt bins, turning slowly, though you feel no draught.",
       "ambience": "The smoke stings the eyes and smells of oakwood and salt.",
       "keywords": [
         "smokehouse",
@@ -301,8 +301,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-causeway",
       "name": "The Tide-Worn Sea-Wall",
-      "description": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
-      "lookText": "Ancient dark oaks of Haon-Dor lean hard inland under salt rime, thinning gradually through a natural coastal wind-shear gradient into twisted salt-scrub and wind-bent bracken overlooking the sea grass.",
+      "description": "The old sea-wall is built of basalt blocks, each one larger than a cart, and worn round on the seaward side. Waves break against it and throw cold water over your boots. Something has left long parallel scratches in the weed, going up.",
+      "lookText": "The old sea-wall is built of basalt blocks, each one larger than a cart, and worn round on the seaward side. Waves break against it and throw cold water over your boots.",
       "keywords": [
         "tide-worn sea-wall"
       ],
@@ -341,8 +341,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-nets",
       "name": "The Net-Drying Yard",
-      "description": "Open mud-flats crisscrossed with driftwood frames draped in tangled hemp netting and rotting kelp.",
-      "lookText": "Open mud-flats crisscrossed with driftwood frames draped in tangled hemp netting and rotting kelp.",
+      "description": "Driftwood frames stand in rows across the mud, hung with hemp nets. They should be drying. Instead they hang in rags, torn from the bottom up, and the kelp rotting in them has been there for weeks.",
+      "lookText": "Driftwood frames stand in rows across the mud, hung with hemp nets. They should be drying.",
       "ambience": "Tarred cordage creaks in the wind, dripping cold seawater onto the stones.",
       "keywords": [
         "yard",
@@ -401,8 +401,8 @@ export const saltreach: Area = {
         "text": "You pry beneath a loose flagstone at the tide mark. A tarnished silver fishing-token gleams in the wet gravel.",
         "coins": 28
       },
-      "description": "Greased timber skids leading into churning surf. Several clinker-built skiffs lie shattered on the gravel.",
-      "lookText": "Greased timber skids leading into churning surf.",
+      "description": "Greased timber skids run down the shingle into the surf. The skiffs that should sit on them lie broken on the gravel instead, every hull stove in from below.",
+      "lookText": "Greased timber skids run down the shingle into the surf. The skiffs that should sit on them lie broken on the gravel instead, every hull stove in from below.",
       "ambience": "Surf hisses up the stones and pulls back with a rattle of shingle.",
       "keywords": [
         "slipway",
@@ -455,8 +455,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-jetty",
       "name": "The Storm-Beaten Jetty",
-      "description": "Deep-water granite pier constantly washed over by waves. Heavy iron mooring spikes jut from the edges.",
-      "lookText": "Deep-water granite pier constantly washed over by waves.",
+      "description": "A granite pier runs out into deep water, and the waves go straight over it. Iron spikes jut from the edges where the boats once moored. Most are bent the same way: seaward, as though something had pulled.",
+      "lookText": "A granite pier runs out into deep water, and the waves go straight over it. Iron spikes jut from the edges where the boats once moored.",
       "ambience": "Every seventh wave booms under the stones and rattles your teeth.",
       "keywords": [
         "jetty",
@@ -608,8 +608,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-reef",
       "name": "The Breaker Reef",
-      "description": "Jagged black basalt spines exposed between crashing surges. Old ship ribs are wedged into the teeth of the stone.",
-      "lookText": "Jagged black basalt spines exposed between crashing surges.",
+      "description": "Black basalt teeth show between the surges and vanish again. The ribs of old ships are wedged among them, picked clean. Time your steps: the jetty is east, and south the water darkens under a great arch of stone.",
+      "lookText": "Black basalt teeth show between the surges and vanish again. The ribs of old ships are wedged among them, picked clean.",
       "ambience": "Salt spray stings your cheeks as the tide surges over the rock.",
       "keywords": [
         "reef",
@@ -654,8 +654,8 @@ export const saltreach: Area = {
     {
       "id": "saltreach-arch",
       "name": "The Sunken Sea-Arch",
-      "description": "Colossal submerged basalt archway opening directly into oceanic depths. Colossal whale ribs lie cracked across the cavern bed.",
-      "lookText": "Colossal submerged basalt archway opening directly into oceanic depths.",
+      "description": "A basalt arch as high as a temple stands half drowned, and the sea goes in under it and does not seem to stop. Whale ribs lie cracked across the floor of the cave. Whatever broke them had a use for the marrow.",
+      "lookText": "A basalt arch as high as a temple stands half drowned, and the sea goes in under it and does not seem to stop. Whale ribs lie cracked across the floor of the cave.",
       "ambience": "The whole arch shudders whenever a deep roller bursts beneath it.",
       "keywords": [
         "arch",

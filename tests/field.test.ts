@@ -49,10 +49,12 @@ describe('shutting the grid', () => {
     return game;
   };
 
-  it('is refused while an enemy stands on it', () => {
+  it('is refused while an enemy is fighting on it, and not for a bystander', () => {
     const game = fought();
     game.state.mobs[BUG] = { hp: 1, alive: true };
     game.state.battlefield!.units[BUG] = { id: BUG, side: 'monster', col: 9, row: 2, move: 0 };
+    expect(enemiesOnField(game.state)).toBe(false);
+    game.state.mobs[BUG]!.engaged = true;
     expect(enemiesOnField(game.state)).toBe(true);
     expect(closeBoard(game.world, game.state).closed).toBe(false);
   });

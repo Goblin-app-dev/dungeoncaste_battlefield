@@ -1,4 +1,5 @@
 import type { Area } from '../../models/types';
+import { mahnTorKeepObjects, mahnTorKeepRooms } from './mahn-tor-keep';
 
 /** Keep of Mahn-Tor. */
 export const mahnTor: Area = {
@@ -7,7 +8,7 @@ export const mahnTor: Area = {
   "way": "above the dwarven gate",
   "levels": [
     17,
-    20
+    30
   ],
   "level": 17,
   "rooms": [
@@ -753,8 +754,8 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2331",
       "name": "The swampy path",
-      "description": "You tread lightly through the mirky water and sludge that makes up the path you follow. To the east, there is a thick wall of mist. You can see nothing within it. Harder ground rises to the north.",
-      "lookText": "You tread lightly through the mirky water and sludge that makes up the path you follow.",
+      "description": "You tread lightly along the path through murky water and sludge. To the east stands a thick wall of mist, and you can see nothing within it. Harder ground rises to the north.",
+      "lookText": "You tread lightly along the path through murky water and sludge. To the east stands a thick wall of mist, and you can see nothing within it.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
         "the",
@@ -1030,7 +1031,7 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2319",
       "name": "The hills above the shoreline",
-      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind blows hard across the rocks here and they have been worn smooth with time. Looking around, you notice that you can safely climb down towards the shore. The hills themselves stretch towards the north. The rough summit you stand upon leads west along the shoreline.",
+      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind blows hard across the rocks here and they have been worn smooth with time. Looking around, you notice that you can safely climb down towards the shore. The hills themselves stretch towards the north. The rough summit you stand upon leads west along the shoreline. To the east a cold moorland track drops away into the mist, toward the heather hills and black bogs of Trollmoore.",
       "lookText": "You stand on a rocky summit overlooking a rough shoreline below.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
@@ -1044,6 +1045,12 @@ export const mahnTor: Area = {
         "mahn-tor-2303~4"
       ],
       "exits": [
+        {
+          "to": "trollmoore-verge",
+          "label": "east",
+          "keywords": ["east", "moor", "trollmoore", "heather"],
+          "description": "A cold moorland track runs east toward the rolling heather hills and black bogs of Trollmoore. Levels 21 to 26."
+        },
         {
           "to": "mahn-tor-2315",
           "label": "north",
@@ -1059,6 +1066,15 @@ export const mahnTor: Area = {
             "west"
           ],
           "description": "The way leads west."
+        },
+        {
+          "to": "mahn-tor-2322",
+          "label": "down",
+          "keywords": [
+            "down"
+          ],
+          "description": "A path climbs down to the rocky shore.",
+          "easy": true
         }
       ],
       "map": {
@@ -1069,7 +1085,7 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2317",
       "name": "The hills overlooking the shore",
-      "description": "Standing at the edge of the foothills, you are able to look down upon a rocky shoreline and a vast ocean beyond. Sea birds have made their nests here in the rocks and you are heartened by the presence of life here. The hills themselves are to the north, and the ridge leads east along the shoreline.",
+      "description": "Standing at the edge of the foothills, you are able to look down upon a rocky shoreline and a vast ocean beyond. Sea birds have made their nests here in the rocks and you are heartened by the presence of life here. The hills themselves are to the north, and the ridge leads east along the shoreline. A path climbs down to the shore.",
       "lookText": "Standing at the edge of the foothills, you are able to look down upon a rocky shoreline and a vast ocean beyond.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
@@ -1098,6 +1114,15 @@ export const mahnTor: Area = {
             "east"
           ],
           "description": "The way leads east."
+        },
+        {
+          "to": "mahn-tor-2320",
+          "label": "down",
+          "keywords": [
+            "down"
+          ],
+          "description": "A path climbs down to the rocky shore.",
+          "easy": true
         }
       ],
       "map": {
@@ -1108,18 +1133,16 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2321",
       "name": "The rocky shoreline",
-      "description": "You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks. Far out along the surf-beaten coast, a weathered altar is barely visible through the spray. Looking up, you see foothills and rocky crags.",
+      "description": "You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks. A small altar stands at the water's edge to the south, and it is glowing blue. The shore runs east and west, and a path climbs up into the hills.",
       "lookText": "You are on a rocky shore that borders a vast sea.",
-      "ambience": "Cold mountain mist curls low over the frozen ground.",
+      "ambience": "Cold salt spray blows in off the sea.",
       "keywords": [
         "the",
         "rocky",
         "shoreline"
       ],
       "objects": [],
-      "mobs": [
-        "mahn-tor-drowned-lord"
-      ],
+      "mobs": [],
       "exits": [
         {
           "to": "mahn-tor-2318",
@@ -1129,17 +1152,41 @@ export const mahnTor: Area = {
           ],
           "description": "The way leads up.",
           "easy": true
+        },
+        {
+          "to": "mahn-tor-2322",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The shore runs east."
+        },
+        {
+          "to": "mahn-tor-2324",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "An altar glows blue to the south."
+        },
+        {
+          "to": "mahn-tor-2320",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The shore runs west."
         }
       ],
       "map": {
-        "x": 104,
-        "y": 17
+        "x": 102,
+        "y": 18
       }
     },
     {
       "id": "mahn-tor-2332",
       "name": "Lost in the Mist",
-      "description": "Swirling mountain mist blots out every landmark until sky and ground blur into grey. Quiet giggles echo through the damp air. Faint trails run north and south.",
+      "description": "Swirling mountain mist blots out every landmark until sky and ground blur into grey. Quiet giggles echo through the damp air. Faint trails run north, east and south.",
       "lookText": "Swirling mountain mist blots out every landmark until sky and ground blur into grey.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
@@ -1167,6 +1214,14 @@ export const mahnTor: Area = {
             "south"
           ],
           "description": "The way leads south."
+        },
+        {
+          "to": "mahn-tor-2334",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The mist is no thinner to the east."
         }
       ],
       "map": {
@@ -1177,7 +1232,7 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2333",
       "name": "Lost in the Mist",
-      "description": "Thick, cold mist curls around your shoulders with a faint prickle of static, muffling every footstep. The only visible track leads back west.",
+      "description": "Thick, cold mist curls around your shoulders with a faint prickle of static, muffling every footstep. Dim tracks lead east and west.",
       "lookText": "Thick, cold mist curls around your shoulders with a faint prickle of static, muffling every footstep.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
@@ -1197,6 +1252,14 @@ export const mahnTor: Area = {
             "west"
           ],
           "description": "The way leads west."
+        },
+        {
+          "to": "mahn-tor-2336",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The mist goes on to the east."
         }
       ],
       "map": {
@@ -1207,7 +1270,7 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2337",
       "name": "Lost in the Mist",
-      "description": "Dense mist coils ankle-deep over wet moss, swallowing the soft squelch of your boots. Pale tracks disappear north and south into the gloom.",
+      "description": "Dense mist coils ankle-deep over wet moss, swallowing the soft squelch of your boots. Pale tracks disappear north, east and south into the gloom.",
       "lookText": "Dense mist coils ankle-deep over wet moss, swallowing the soft squelch of your boots.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
@@ -1235,13 +1298,22 @@ export const mahnTor: Area = {
             "south"
           ],
           "description": "The way leads south."
+        },
+        {
+          "to": "mahn-tor-2338",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "Pale tracks lead east."
         }
       ],
       "map": {
         "x": 108,
         "y": 15
       }
-    }
+    },
+    ...mahnTorKeepRooms,
   ],
-  "objects": []
+  "objects": mahnTorKeepObjects
 };

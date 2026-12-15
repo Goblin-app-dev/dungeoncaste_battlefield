@@ -1627,6 +1627,208 @@ const sources: MobSource[] = [
     loot: ['matrons-mantle'],
   },
 
+  // The Gothic Temple (levels 18 to 22). All of them take double from cold.
+  {
+    id: 'naga-hatchling',
+    name: 'A Naga Hatchling',
+    shortName: 'hatchling',
+    keywords: ['hatchling', 'naga hatchling', 'naga'],
+    shortLook: 'A snake as long as a door is high, with a child’s round face at one end of it. It smiles at you, and the teeth fold out.',
+    description:
+      'A snake as long as a door is high, with a child’s round face at one end of it. It smiles at you, and the teeth fold out. It keeps as near to the warm as it can get. When you step between it and the heat it stops smiling.',
+    roomText: 'A naga hatchling unwinds from the warm and smiles at you.',
+    level: 18,
+    rank: 'normal',
+    type: 'beast',
+    twins: 2,
+    weakTo: { cold: 2 },
+    attributes: { might: 17, precision: 14, agility: 18, endurance: 14, wits: 8, resolve: 10 },
+    skills: ['Venomous Strike'],
+    hostility: 'hostile',
+    alertness: 'watchful',
+    deathText: 'The hatchling curls up small, and goes cold.',
+  },
+  {
+    id: 'naga-acolyte',
+    name: 'A Naga Acolyte',
+    shortName: 'acolyte',
+    keywords: ['acolyte', 'naga acolyte', 'naga'],
+    shortLook: 'From the waist up it is a thin young priest in a stolen surplice, and from the waist down eleven feet of grey snake. It carries an armful of firewood in one hand and a curved knife in the other.',
+    description:
+      'From the waist up it is a thin young priest in a stolen surplice, and from the waist down eleven feet of grey snake. It carries an armful of firewood in one hand and a curved knife in the other. The surplice has been lined with fur, badly. It has a great deal of wood to fetch before night, and you are in the way.',
+    roomText: 'A naga acolyte puts down its firewood and draws a curved knife.',
+    level: 18,
+    rank: 'normal',
+    type: 'skirmisher',
+    twins: 1,
+    weakTo: { cold: 2 },
+    attributes: { might: 13, precision: 17, agility: 19, endurance: 13, wits: 9, resolve: 10 },
+    skills: ['Venomous Strike'],
+    hostility: 'hostile',
+    alertness: 'watchful',
+    deathText: 'The acolyte falls across its firewood, and the fire it was for burns a little lower.',
+    loot: ['deep-draught'],
+  },
+  {
+    id: 'naga-temple-guard',
+    name: 'A Naga Temple Guard',
+    shortName: 'temple guard',
+    keywords: ['temple guard', 'guard', 'naga guard', 'naga'],
+    shortLook: 'A broad naga, plated to the throat in scales like roof slates, with a pew door for a shield. It fills the way from wall to wall, and is in no hurry.',
+    description:
+      'A broad naga, plated to the throat in scales like roof slates, with a pew door for a shield. It fills the way from wall to wall, and is in no hurry. Frost has got at one shoulder at some time, and there the slates are cracked and have never healed. It turns that side away from you.',
+    roomText: 'A naga temple guard slides across the way and raises a pew door.',
+    level: 19,
+    rank: 'normal',
+    type: 'sentinel',
+    twins: 1,
+    weakTo: { cold: 2 },
+    attributes: { might: 16, precision: 13, agility: 10, endurance: 20, wits: 9, resolve: 16 },
+    skills: ['Crushing Legs'],
+    hostility: 'hostile',
+    alertness: 'watchful',
+    deathText: 'The slates split one after another, and the guard goes down like a roof.',
+  },
+  {
+    id: 'naga-cantor',
+    name: 'The Naga Cantor',
+    shortName: 'cantor',
+    keywords: ['cantor', 'naga cantor', 'naga'],
+    shortLook: 'An old white naga is coiled three times round a pillar, beating time with the end of its tail. It sings without ever stopping for breath.',
+    description:
+      'An old white naga is coiled three times round a pillar, beating time with the end of its tail. It sings without ever stopping for breath. The song is a lullaby with the words taken out and put back in the wrong order. It has been sung every hour for a century, to be sure that nothing here sleeps again.',
+    roomText: 'The naga cantor sings on, and looks down at you from the pillar.',
+    level: 20,
+    rank: 'normal',
+    type: 'hexer',
+    weakTo: { cold: 2 },
+    attributes: { might: 9, precision: 14, agility: 13, endurance: 14, wits: 20, resolve: 17 },
+    skills: ['Drink Deep'],
+    hostility: 'hostile',
+    alertness: 'watchful',
+    deathText: 'The song stops. For a moment the whole church holds its breath, as if it might snow.',
+    loot: ['twin-draught'],
+  },
+  {
+    id: 'veiled-medusa',
+    name: 'A Veiled Medusa',
+    shortName: 'veiled medusa',
+    keywords: ['veiled medusa', 'medusa', 'veil'],
+    shortLook: 'A tall woman in a grey veil, and the veil is moving. She has chalk dust on her hands, and is lifting one corner of the cloth.',
+    description:
+      'A tall woman in a grey veil, and the veil is moving. She has chalk dust on her hands, and is lifting one corner of the cloth. The small snakes under it are pressed close to her head for warmth. Where her skin shows it is as smooth and grey as a doorstep.',
+    roomText: 'A veiled medusa turns toward you, and lifts one corner of the veil.',
+    level: 19,
+    rank: 'normal',
+    type: 'hexer',
+    twins: 1,
+    weakTo: { cold: 2 },
+    attributes: { might: 8, precision: 15, agility: 13, endurance: 12, wits: 19, resolve: 17 },
+    skills: ['Piercing Gaze'],
+    hostility: 'hostile',
+    alertness: 'watchful',
+    deathText: 'She sees herself in your blade, and there is one more statue.',
+  },
+  {
+    id: 'medusa-archer',
+    name: 'A Medusa Archer',
+    shortName: 'medusa archer',
+    keywords: ['medusa archer', 'archer', 'medusa'],
+    shortLook: 'A medusa sits sideways in the window slit with a horn bow across her knees. Her snakes are all looking in different directions, and nothing gets past them.',
+    description:
+      'A medusa sits sideways in the window slit with a horn bow across her knees. Her snakes are all looking in different directions, and nothing gets past them. She wears two coats and a blanket, for it is draughty up here. The arrows are tipped with slivers of somebody’s marble hand.',
+    roomText: 'A medusa archer swings down from the window slit and sets an arrow to the string.',
+    level: 20,
+    rank: 'normal',
+    type: 'marksman',
+    weakTo: { cold: 2 },
+    attributes: { might: 11, precision: 21, agility: 18, endurance: 13, wits: 13, resolve: 11 },
+    skills: ['Black Arrow'],
+    hostility: 'hostile',
+    alertness: 'keen',
+    deathText: 'The bow slides out of her hands, and goes down the stair one step at a time.',
+    loot: ['deep-draught'],
+  },
+  {
+    id: 'medusa-sculptor',
+    name: 'The Medusa Sculptor',
+    shortName: 'sculptor',
+    keywords: ['sculptor', 'medusa sculptor', 'medusa'],
+    shortLook: 'A medusa with arms like a blacksmith, in a leather apron white with dust. She is taking the fear off a stone face, with a chisel, because it spoils the line.',
+    description:
+      'A medusa with arms like a blacksmith, in a leather apron white with dust. She is taking the fear off a stone face, with a chisel, because it spoils the line. She works at this end of the cloister, well back from the frost, and has plainly been told off for how many she breaks. She looks you up and down, and reaches for a larger mallet.',
+    roomText: 'The medusa sculptor looks you over, and picks up a larger mallet.',
+    level: 21,
+    rank: 'normal',
+    type: 'brute',
+    weakTo: { cold: 2 },
+    attributes: { might: 21, precision: 16, agility: 11, endurance: 20, wits: 10, resolve: 12 },
+    skills: ['Dead Weight'],
+    hostility: 'hostile',
+    alertness: 'watchful',
+    deathText: 'She goes over backward among her statues, and is much the best of them.',
+  },
+  {
+    id: 'naga-brood-warden',
+    name: 'The Brood Warden',
+    shortName: 'brood warden',
+    keywords: ['brood warden', 'warden', 'naga warden', 'naga'],
+    shortLook: 'The largest naga you have ever seen lies coiled round the whole hatchery, with her chin on her own tail. She has four arms, and there is a warming pan in each.',
+    description:
+      'The largest naga you have ever seen lies coiled round the whole hatchery, with her chin on her own tail. She has four arms, and there is a warming pan in each. She knows every egg by its name, and says goodnight to each. One tray went cold on her watch, and she has worn a black ribbon since. She has decided that it was you.',
+    roomText: 'The Brood Warden uncoils from round the eggs, and goes on uncoiling.',
+    level: 21,
+    rank: 'mini-boss',
+    type: 'brute',
+    weakTo: { cold: 2 },
+    attributes: { might: 20, precision: 16, agility: 14, endurance: 21, wits: 8, resolve: 11 },
+    skills: ['Crushing Legs', 'Frenzy'],
+    hostility: 'hostile',
+    alertness: 'keen',
+    deathText: 'She folds herself round the warming pans one last time, and then is still.',
+    loot: ['sloughed-boots'],
+  },
+  {
+    id: 'gorgon-abbess',
+    name: 'The Gorgon Abbess',
+    shortName: 'abbess',
+    keywords: ['abbess', 'gorgon abbess', 'gorgon'],
+    shortLook: 'She stands at the front of the choir with a baton, in a black habit, with her eyes politely shut. The snakes of her hair are braided into a crown, and they are awake.',
+    description:
+      'She stands at the front of the choir with a baton, in a black habit, with her eyes politely shut. The snakes of her hair are braided into a crown, and they are awake. She conducts the stone singers every evening, and they have never once come in late. A hot brick is tied under each of her sleeves. "You are flat," she says, and opens her eyes.',
+    roomText: 'The Gorgon Abbess taps her baton twice, and opens her eyes.',
+    level: 21,
+    rank: 'mini-boss',
+    type: 'hexer',
+    weakTo: { cold: 2 },
+    attributes: { might: 9, precision: 16, agility: 14, endurance: 14, wits: 20, resolve: 17 },
+    skills: ['Piercing Gaze', 'Drink Deep'],
+    hostility: 'hostile',
+    alertness: 'keen',
+    deathText: 'The baton breaks. Along the stalls, very softly, the singers finish the verse.',
+    loot: ['serpent-queens-belt'],
+  },
+  {
+    id: 'gorgon-queen',
+    name: 'The Gorgon Queen',
+    shortName: 'gorgon queen',
+    keywords: ['gorgon queen', 'queen', 'gorgon'],
+    shortLook: 'She sits among the fires with furs to her chin, and a hundred snakes look at you before she does. Below the furs there is a great deal of her, and it goes three times round the room.',
+    description:
+      'She sits among the fires with furs to her chin, and a hundred snakes look at you before she does. Below the furs there is a great deal of her, and it goes three times round the room. The monks put her to sleep before there was a city, and kept her so with one cold stone and a bell. "I dreamed of snow," she says, "for a thousand years. I will not have it in here again." She says it as you might speak of rats. For all the fires, she is shivering.',
+    roomText: 'The Gorgon Queen lets the furs fall, and a hundred snakes turn toward you.',
+    level: 22,
+    rank: 'boss',
+    type: 'hexer',
+    weakTo: { cold: 2 },
+    attributes: { might: 12, precision: 18, agility: 14, endurance: 15, wits: 18, resolve: 16 },
+    skills: ['Piercing Gaze', 'Venom Bite'],
+    hostility: 'hostile',
+    alertness: 'keen',
+    deathText: 'The fires go out, one after another, all the way up through the church. High in the spire a bell shakes off its blankets, and it begins to snow.',
+    loot: ['serpent-queens-belt', 'sloughed-boots'],
+  },
+
   // Gnome Village.
 
   // Ylsrim.
@@ -1637,8 +1839,8 @@ const sources: MobSource[] = [
     "keywords": [
       "traveler"
     ],
-    "description": "He looks a bit worn down, but also a bit shifty. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "He looks a bit worn down, but also a bit shifty. It watches the way closely, alert for intruders.",
+    "description": "He looks a bit worn down, and also a bit shifty. Sand has got into every seam of his coat, and he keeps one hand on his pack. He asks where you are going before you can ask him where he has been.",
+    "shortLook": "He looks a bit worn down, and also a bit shifty. Sand has got into every seam of his coat, and he keeps one hand on his pack.",
     "roomText": "A traveler is here.",
     "level": 7,
     "rank": "normal",
@@ -1670,8 +1872,8 @@ const sources: MobSource[] = [
       "local",
       "armorer"
     ],
-    "description": "He buys and sells goods for armors. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "He buys and sells goods for armors. It watches the way closely, alert for intruders.",
+    "description": "Max is a broad, patient man with a tape measure round his neck and dents in his thumbs. He buys and sells armour, and he is looking at yours. You can see him working out what it would fetch.",
+    "shortLook": "Max is a broad, patient man with a tape measure round his neck and dents in his thumbs. He buys and sells armour, and he is looking at yours.",
     "roomText": "Max, the local armorer is here.",
     "level": 8,
     "rank": "normal",
@@ -1702,8 +1904,8 @@ const sources: MobSource[] = [
       "weapon",
       "vendor"
     ],
-    "description": "She buys and sells forged ironware. She watches the way closely, alert for intruders. Signs of past skirmishes mark her stance and gear.",
-    "shortLook": "She buys and sells forged ironware. She watches the way closely, alert for intruders.",
+    "description": "Shiela buys and sells forged iron, and she keeps the best of it behind her. Her forearms are freckled with old burns. She tests an edge on a hair from her own head while she talks to you.",
+    "shortLook": "Shiela buys and sells forged iron, and she keeps the best of it behind her. Her forearms are freckled with old burns.",
     "roomText": "Shiela tends the racks of ironware behind the counter.",
     "level": 8,
     "rank": "normal",
@@ -1828,8 +2030,8 @@ const sources: MobSource[] = [
     "keywords": [
       "yeti"
     ],
-    "description": "A huge, furry yeti rears up threateningly in front of you! It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A huge, furry yeti rears up threateningly in front of you! It watches the way closely, alert for intruders.",
+    "description": "A huge, furry yeti rears up in front of you, as wide as a doorway and half as tall again. Ice rattles in its coat when it moves. Its eyes are small, dark and not at all stupid.",
+    "shortLook": "A huge, furry yeti rears up in front of you, as wide as a doorway and half as tall again. Ice rattles in its coat when it moves.",
     "roomText": "A huge, furry yeti rears up threateningly in front of you!",
     "level": 12,
     "rank": "normal",
@@ -1858,8 +2060,8 @@ const sources: MobSource[] = [
     "keywords": [
       "seamas"
     ],
-    "description": "Seamas the Leprechaun eyes you cautiously, an evil grin upon his face. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "Seamas the Leprechaun eyes you cautiously, an evil grin upon his face. It watches the way closely, alert for intruders.",
+    "description": "Seamas the Leprechaun eyes you cautiously, an evil grin on his face. His buckled hat has been sat on many times, and his pockets clink. He is standing in deep snow and has left no footprints at all.",
+    "shortLook": "Seamas the Leprechaun eyes you cautiously, an evil grin on his face. His buckled hat has been sat on many times, and his pockets clink.",
     "roomText": "Seamas the Leprechaun eyes you cautiously, an evil grin upon his face.",
     "level": 9,
     "rank": "mini-boss",
@@ -1892,8 +2094,8 @@ const sources: MobSource[] = [
       "climber",
       "mountainclimber"
     ],
-    "description": "He wants to see what's on the other side of the mountain too. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "He wants to see what's on the other side of the mountain too. It watches the way closely, alert for intruders.",
+    "description": "He wants to see what is on the other side of the mountain, and he has wanted it for some time. His rope is frayed and his nose is peeling. He does not care to share the path.",
+    "shortLook": "He wants to see what is on the other side of the mountain, and he has wanted it for some time. His rope is frayed and his nose is peeling.",
     "roomText": "A mountain climber is making the same trek that you are.",
     "level": 11,
     "rank": "normal",
@@ -1924,8 +2126,8 @@ const sources: MobSource[] = [
     "keywords": [
       "imp"
     ],
-    "description": "The little bugger steals stuff and is generally obnoxious. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The little bugger steals stuff and is generally obnoxious. It watches the way closely, alert for intruders.",
+    "description": "The little bugger steals things and is proud of it. It is red, the size of a cat, and never in quite the place you last looked. It is wearing somebody's ring as a bracelet.",
+    "shortLook": "The little bugger steals things and is proud of it. It is red, the size of a cat, and never in quite the place you last looked.",
     "roomText": "A little imp runs along being annoying.",
     "level": 11,
     "rank": "normal",
@@ -1952,8 +2154,8 @@ const sources: MobSource[] = [
     "keywords": [
       "cyclops"
     ],
-    "description": "He looks like he's about to have dinner (maybe it's you?). It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "He looks like he's about to have dinner (maybe it's you?). It watches the way closely, alert for intruders.",
+    "description": "His one eye is as big as your head, and it has settled on you. He seems to be about to have dinner. There is a pot on the fire behind him, and it is empty.",
+    "shortLook": "His one eye is as big as your head, and it has settled on you. He seems to be about to have dinner.",
     "roomText": "A hungry cyclops snarls at you!",
     "level": 13,
     "rank": "normal",
@@ -1986,8 +2188,8 @@ const sources: MobSource[] = [
       "small",
       "elemental"
     ],
-    "description": "A small elemental, a resident of the canyon. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A small elemental, a resident of the canyon. It watches the way closely, alert for intruders.",
+    "description": "A scrap of wind, spark and grit has pulled itself together to about the height of your knee. It belongs to the canyon the way a pup belongs to a pack. It has noticed you, and it is brave.",
+    "shortLook": "A scrap of wind, spark and grit has pulled itself together to about the height of your knee. It belongs to the canyon the way a pup belongs to a pack.",
     "roomText": "A small, rather non-descript elemental.",
     "level": 11,
     "rank": "normal",
@@ -2018,8 +2220,8 @@ const sources: MobSource[] = [
       "elemental",
       "guardian"
     ],
-    "description": "You can't tell which kind of elemental it is, maybe it's a bit o' all of them? It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "You can't tell which kind of elemental it is, maybe it's a bit o' all of them? It watches the way closely, alert for intruders.",
+    "description": "You cannot tell which kind of elemental it is. Its arms are stone, water runs where its veins should be, and there is fire behind its eyes. It was set here to guard something, and it has not moved for a very long time.",
+    "shortLook": "You cannot tell which kind of elemental it is. Its arms are stone, water runs where its veins should be, and there is fire behind its eyes.",
     "roomText": "The elemental guardian of the canyon.",
     "level": 13,
     "rank": "mini-boss",
@@ -2053,8 +2255,8 @@ const sources: MobSource[] = [
       "large",
       "elemental"
     ],
-    "description": "A large elemental, a resident of the canyon. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A large elemental, a resident of the canyon. It watches the way closely, alert for intruders.",
+    "description": "It stands taller than a house, a slow storm of rock, flame and water in the rough shape of a man. The ground shifts under it when it turns. The small ones keep well out of its way.",
+    "shortLook": "It stands taller than a house, a slow storm of rock, flame and water in the rough shape of a man. The ground shifts under it when it turns.",
     "roomText": "A large elemental.",
     "level": 12,
     "rank": "normal",
@@ -2087,8 +2289,8 @@ const sources: MobSource[] = [
       "rainbow",
       "warrior"
     ],
-    "description": "The Rainbow Cult has received special powers for their service to the elemental forces. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The Rainbow Cult has received special powers for their service to the elemental forces. It watches the way closely, alert for intruders.",
+    "description": "The warriors of the Rainbow Cult gave themselves to the elements and were paid for it. Bands of colour crawl over this one's skin like oil on water. The smile you are given is a sorry one.",
+    "shortLook": "The warriors of the Rainbow Cult gave themselves to the elements and were paid for it. Bands of colour crawl over this one's skin like oil on water.",
     "roomText": "A warrior of the Rainbow Cult swears his loyalty.",
     "level": 13,
     "rank": "normal",
@@ -2120,8 +2322,8 @@ const sources: MobSource[] = [
       "medium",
       "elemental"
     ],
-    "description": "A medium elemental, a resident of the canyon. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A medium elemental, a resident of the canyon. It watches the way closely, alert for intruders.",
+    "description": "It is about your own size, and it seems to be taking your shape as a pattern. Dust and water turn slowly where its chest should be. It lifts a hand when you lift yours, a moment late.",
+    "shortLook": "It is about your own size, and it seems to be taking your shape as a pattern. Dust and water turn slowly where its chest should be.",
     "roomText": "A medium-sized elemental.",
     "level": 12,
     "rank": "normal",
@@ -2156,8 +2358,8 @@ const sources: MobSource[] = [
       "ice",
       "elemental"
     ],
-    "description": "It looks a little blue. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "It looks a little blue. It watches the way closely, alert for intruders.",
+    "description": "It looks a little blue. It hangs at about the height of your face and turns slowly, every point perfect, and it does not drift with the wind. It is humming something sad.",
+    "shortLook": "It looks a little blue. It hangs at about the height of your face and turns slowly, every point perfect, and it does not drift with the wind.",
     "roomText": "A frozen snowflake water elemental.",
     "level": 11,
     "rank": "normal",
@@ -2187,8 +2389,8 @@ const sources: MobSource[] = [
       "tiny",
       "elemental"
     ],
-    "description": "Rather small for an elemental form, looks like a reject. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "Rather small for an elemental form, looks like a reject. It watches the way closely, alert for intruders.",
+    "description": "It is rather small for an elemental, and lopsided, as if somebody had given up halfway. One side of it keeps going out. It makes up for this with a very bad temper.",
+    "shortLook": "It is rather small for an elemental, and lopsided, as if somebody had given up halfway. One side of it keeps going out.",
     "roomText": "A tiny elemental form wanders about.",
     "level": 11,
     "rank": "normal",
@@ -2220,8 +2422,8 @@ const sources: MobSource[] = [
       "particle",
       "elemental"
     ],
-    "description": "The magical manifestation of energy. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The magical manifestation of energy. It watches the way closely, alert for intruders.",
+    "description": "A single point of light darts about the air and leaves a thin bright line wherever it has been. It is magic with nothing round it. Your hair stands up when it comes near.",
+    "shortLook": "A single point of light darts about the air and leaves a thin bright line wherever it has been. It is magic with nothing round it.",
     "roomText": "A sub-atomic particle is too small for you to see.",
     "level": 11,
     "rank": "normal",
@@ -2253,8 +2455,8 @@ const sources: MobSource[] = [
       "mist",
       "elemental"
     ],
-    "description": "The magical mist is a cross between water and air. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The magical mist is a cross between water and air. It watches the way closely, alert for intruders.",
+    "description": "It is neither water nor air and cannot settle on one. It rolls toward you against the wind, and your clothes are wet before it arrives. There are shapes in it, if you are unwise enough to look.",
+    "shortLook": "It is neither water nor air and cannot settle on one. It rolls toward you against the wind, and your clothes are wet before it arrives.",
     "roomText": "The air is magically misty here.",
     "level": 12,
     "rank": "normal",
@@ -2283,8 +2485,8 @@ const sources: MobSource[] = [
     "keywords": [
       "magician"
     ],
-    "description": "The elemental magician has come here in search of the fabled Stone of Surrender which can be used to render opponents senseless. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The elemental magician has come here in search of the fabled Stone of Surrender which can be used to render opponents senseless. It watches the way closely, alert for intruders.",
+    "description": "The magician has come in search of the fabled Stone of Surrender, which is said to render opponents senseless. The search has gone on too long. Robes scorched at the hem and eyes that do not blink suggest you are taken for a rival.",
+    "shortLook": "The magician has come in search of the fabled Stone of Surrender, which is said to render opponents senseless. The search has gone on too long.",
     "roomText": "An elemental magician seeks magical stones for a spell.",
     "level": 13,
     "rank": "normal",
@@ -2316,8 +2518,8 @@ const sources: MobSource[] = [
       "lava",
       "elemental"
     ],
-    "description": "The magical lava beast is a cross between fire and earth. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The magical lava beast is a cross between fire and earth. It watches the way closely, alert for intruders.",
+    "description": "The lava beast is fire and earth in one skin, and the skin keeps cracking. It drags itself along on heavy arms and leaves burning handprints. You feel it on your face from ten paces away.",
+    "shortLook": "The lava beast is fire and earth in one skin, and the skin keeps cracking. It drags itself along on heavy arms and leaves burning handprints.",
     "roomText": "A lava beast spews from place to place.",
     "level": 12,
     "rank": "normal",
@@ -2348,7 +2550,7 @@ const sources: MobSource[] = [
     "keywords": [
       "illusionist"
     ],
-    "description": "He seeks their aid for a powerful new spell of deception. Shimmering phantoms curl around his fingertips. Signs of past skirmishes mark his stance and gear.",
+    "description": "He has come to the canyon for help with a powerful new spell of deception. Shimmering phantoms curl round his fingertips. There are three of him when you blink, and only one casts a shadow.",
     "shortLook": "He seeks their aid for a powerful new spell of deception. Shimmering phantoms curl around his fingertips.",
     "roomText": "The illusionist seeks the aid of the elemental forces.",
     "level": 12,
@@ -2380,8 +2582,8 @@ const sources: MobSource[] = [
       "blob",
       "elemental"
     ],
-    "description": "The magical blob of acid is a cross between lightning and water. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The magical blob of acid is a cross between lightning and water. It watches the way closely, alert for intruders.",
+    "description": "The blob is a cross between lightning and water, and it took the worst of both. It slides along with a steady hiss and leaves a groove in the rock behind it. Small sparks swim about inside it like fish.",
+    "shortLook": "The blob is a cross between lightning and water, and it took the worst of both. It slides along with a steady hiss and leaves a groove in the rock behind it.",
     "roomText": "A small blob of acid eats away at the stone aimlessly.",
     "level": 12,
     "rank": "normal",
@@ -2414,8 +2616,8 @@ const sources: MobSource[] = [
       "stone",
       "elemental"
     ],
-    "description": "It seems to be a small living pebble! It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "It seems to be a small living pebble! It watches the way closely, alert for intruders.",
+    "description": "It is a small, living pebble. It has no face, and yet it is clearly annoyed. It rocks back on itself, the way a thing does just before it throws itself at your shins.",
+    "shortLook": "It is a small, living pebble. It has no face, and yet it is clearly annoyed.",
     "roomText": "A small rock.",
     "level": 11,
     "rank": "normal",
@@ -2447,8 +2649,8 @@ const sources: MobSource[] = [
       "mud",
       "elemental"
     ],
-    "description": "The magical mud monster is a cross between water and earth. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The magical mud monster is a cross between water and earth. It watches the way closely, alert for intruders.",
+    "description": "Water and earth have met here and stood up. It has no neck and no fingers, only a wide slow mouth that keeps filling in. Boots, some of them quite good, stick out of its back.",
+    "shortLook": "Water and earth have met here and stood up. It has no neck and no fingers, only a wide slow mouth that keeps filling in.",
     "roomText": "A mud monster slops around.",
     "level": 12,
     "rank": "normal",
@@ -2477,8 +2679,8 @@ const sources: MobSource[] = [
       "dust",
       "elemental"
     ],
-    "description": "The magical dust cloud is a cross between air and earth. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "The magical dust cloud is a cross between air and earth. It watches the way closely, alert for intruders.",
+    "description": "It looks like any dust cloud, until it stops and waits for you. Grit circles in it fast enough to take the skin off. It gives a dry little cough, and you could swear it was a laugh.",
+    "shortLook": "It looks like any dust cloud, until it stops and waits for you. Grit circles in it fast enough to take the skin off.",
     "roomText": "A dust cloud blowing by makes you sneeze.",
     "level": 12,
     "rank": "normal",
@@ -2510,8 +2712,8 @@ const sources: MobSource[] = [
       "blue",
       "flame"
     ],
-    "description": "As you look you see what seems to be a face and almost a humanoid figure somehow trapped in the fire. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "As you look you see what seems to be a face and almost a humanoid figure somehow trapped in the fire. It watches the way closely, alert for intruders.",
+    "description": "As you look, you begin to see a face in the fire, and almost a body, as though somebody were trapped there. The flame is blue and makes no sound. The face is trying to tell you something, and the fire will not let it.",
+    "shortLook": "As you look, you begin to see a face in the fire, and almost a body, as though somebody were trapped there. The flame is blue and makes no sound.",
     "roomText": "The Blue Flame burns mysteriously here.",
     "level": 14,
     "rank": "mini-boss",
@@ -2541,8 +2743,8 @@ const sources: MobSource[] = [
     "keywords": [
       "magneto"
     ],
-    "description": "A humanoid figure seems to be held in the pull of the Magneto. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A humanoid figure seems to be held in the pull of the Magneto. It watches the way closely, alert for intruders.",
+    "description": "Iron filings, nails and broken blades wheel slowly round a thing you cannot quite see. Inside the pull of it hangs the shape of a man. Every buckle you own has begun to lean toward him.",
+    "shortLook": "Iron filings, nails and broken blades wheel slowly round a thing you cannot quite see. Inside the pull of it hangs the shape of a man.",
     "roomText": "The Magneto hums, and every bit of iron on you leans toward it.",
     "level": 13,
     "rank": "mini-boss",
@@ -2573,8 +2775,8 @@ const sources: MobSource[] = [
     "keywords": [
       "alchemist"
     ],
-    "description": "Rare herbs are rumored to grow only in the canyon. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "Rare herbs are rumored to grow only in the canyon. It watches the way closely, alert for intruders.",
+    "description": "Rare herbs are rumoured to grow only in the canyon, and the alchemist has a satchel full of them and stained fingers to show for it. Little bottles clink at the belt. One is already in hand, with the stopper out.",
+    "shortLook": "Rare herbs are rumoured to grow only in the canyon, and the alchemist has a satchel full of them and stained fingers to show for it. Little bottles clink at the belt.",
     "roomText": "An alchemist wanders by in search of magical herbs.",
     "level": 12,
     "rank": "mini-boss",
@@ -2607,8 +2809,8 @@ const sources: MobSource[] = [
       "puddle",
       "elemental"
     ],
-    "description": "It trickles along the ground and gets your feet wet. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "It trickles along the ground and gets your feet wet. It watches the way closely, alert for intruders.",
+    "description": "It trickles along the ground and gets your feet wet. There has been no rain. When you step back it follows, and it is a good deal deeper than it looks.",
+    "shortLook": "It trickles along the ground and gets your feet wet. There has been no rain.",
     "roomText": "A small puddle of water elemental.",
     "level": 12,
     "rank": "normal",
@@ -2737,8 +2939,8 @@ const sources: MobSource[] = [
       "familiar",
       "black cat"
     ],
-    "description": "A cat stares at you from the shadows. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "A cat stares at you from the shadows. It watches the way closely, alert for intruders.",
+    "description": "A cat stares at you from the shadows, black all over, with eyes the colour of old coins. It does not blink. It looks at you as if it were deciding what to tell somebody.",
+    "shortLook": "A cat stares at you from the shadows, black all over, with eyes the colour of old coins. It does not blink.",
     "roomText": "A cat stares at you from the shadows.",
     "level": 15,
     "rank": "normal",
@@ -2930,8 +3132,8 @@ const sources: MobSource[] = [
       "mist",
       "mistling"
     ],
-    "description": "It looks like a thin wisp of mist that has gained substance and size. It watches the way closely, alert for intruders. Signs of past skirmishes mark its stance and gear.",
-    "shortLook": "It looks like a thin wisp of mist that has gained substance and size. It watches the way closely, alert for intruders.",
+    "description": "It looks like a wisp of mist that has gained substance and size. It has long thin arms and no feet, and it makes no noise at all. The cold reaches you a moment before it does.",
+    "shortLook": "It looks like a wisp of mist that has gained substance and size. It has long thin arms and no feet, and it makes no noise at all.",
     "roomText": "A mistling emerges from the mist surrounding you.",
     "level": 17,
     "rank": "normal",
@@ -2951,6 +3153,893 @@ const sources: MobSource[] = [
     "alertness": "ordinary",
     "deathText": "The Mistling collapses and moves no more.",
     "loot": []
+  },
+  {
+    "id": "mahn-tor-2306",
+    "name": "The Swamp Wraith",
+    "shortName": "swamp wraith",
+    "keywords": [
+      "swamp wraith",
+      "wraith",
+      "warrior"
+    ],
+    "shortLook": "The mist pulls itself together into the shape of a great warrior, with nothing inside the helmet. Cold comes off him in waves.",
+    "description": "The mist pulls itself together into the shape of a great warrior, with nothing inside the helmet. Cold comes off him in waves. He seems to remember how to fight, and nothing else.",
+    "roomText": "The mist gathers into the shape of a warrior.",
+    "level": 20,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 7,
+      "precision": 13,
+      "agility": 13,
+      "endurance": 13,
+      "wits": 22,
+      "resolve": 19
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The warrior comes apart into ordinary mist."
+  },
+  {
+    "id": "mahn-tor-2307",
+    "twins": 2,
+    "name": "An Ogre Villager",
+    "shortName": "ogre villager",
+    "keywords": [
+      "ogre villager",
+      "ogre",
+      "villager"
+    ],
+    "shortLook": "An overworked ogre in rags shuffles past with its head down and a sack on its back. It sees you and cringes.",
+    "description": "An overworked ogre in rags shuffles past with its head down and a sack on its back. It sees you and cringes. Even a frightened ogre is nine feet tall, so it would be best not to corner it.",
+    "roomText": "An ogre villager is here, going about its chores.",
+    "level": 20,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 27,
+      "precision": 13,
+      "agility": 6,
+      "endurance": 24,
+      "wits": 5,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The ogre sits down heavily and does not get up."
+  },
+  {
+    "id": "mahn-tor-2308",
+    "twins": 2,
+    "name": "An Ogre Warrior",
+    "shortName": "ogre warrior",
+    "keywords": [
+      "ogre warrior",
+      "ogre",
+      "warrior"
+    ],
+    "shortLook": "A very large ogre stands here in thick fur armour, growling at nothing in particular. Then it finds you, and growls at that.",
+    "description": "A very large ogre stands here in thick fur armour, growling at nothing in particular. Then it finds you, and growls at that. Its spear was a young tree last week.",
+    "roomText": "An ogre warrior stands here, growling.",
+    "level": 21,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 28,
+      "precision": 13,
+      "agility": 7,
+      "endurance": 25,
+      "wits": 5,
+      "resolve": 12
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The warrior topples like the tree it was carrying."
+  },
+  {
+    "id": "mahn-tor-2309",
+    "twins": 1,
+    "name": "An Ogre Guard",
+    "shortName": "ogre guard",
+    "keywords": [
+      "ogre guard",
+      "ogre",
+      "guard"
+    ],
+    "shortLook": "An ogre stands at its post with a war club over one shoulder and both feet planted. It looks ready to die before it moves.",
+    "description": "An ogre stands at its post with a war club over one shoulder and both feet planted. It looks ready to die before it moves. It has been told to stand here, and it is not going to be talked out of it.",
+    "roomText": "An ogre guard is here, standing faithfully at its post.",
+    "level": 21,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 17,
+      "precision": 13,
+      "agility": 7,
+      "endurance": 28,
+      "wits": 7,
+      "resolve": 18
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The guard falls across its post, still more or less guarding it."
+  },
+  {
+    "id": "mahn-tor-2310",
+    "name": "The Ogre Shaman",
+    "shortName": "ogre shaman",
+    "keywords": [
+      "ogre shaman",
+      "ogre",
+      "shaman"
+    ],
+    "shortLook": "The shaman is wrapped in furs and hung with charms, teeth and the holy symbols of gods who did not help. He chants and waves his arms.",
+    "description": "The shaman is wrapped in furs and hung with charms, teeth and the holy symbols of gods who did not help. He chants and waves his arms. He sees you, snarls, and starts to chant your part.",
+    "roomText": "The ogre shaman is here, chanting and waving his arms.",
+    "level": 22,
+    "rank": "normal",
+    "type": "hexer",
+    "attributes": {
+      "might": 6,
+      "precision": 14,
+      "agility": 9,
+      "endurance": 13,
+      "wits": 29,
+      "resolve": 22
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The shaman stops in the middle of a word, and every charm on him rattles at once.",
+    "loot": [
+      "strong-draught"
+    ]
+  },
+  {
+    "id": "mahn-tor-2311",
+    "name": "The Ogre Chieftain",
+    "shortName": "chieftain",
+    "keywords": [
+      "chieftain",
+      "chief",
+      "ogre chieftain",
+      "ogre"
+    ],
+    "shortLook": "This is the biggest ogre you have ever seen, and he is sitting down. He gets up, and goes on getting up for some time.",
+    "description": "This is the biggest ogre you have ever seen, and he is sitting down. He gets up, and goes on getting up for some time. His gauntlets are better made than anything else in the village, and were plainly made for somebody else.",
+    "roomText": "The ogre chieftain is here, looking over what is his.",
+    "level": 23,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 29,
+      "precision": 14,
+      "agility": 8,
+      "endurance": 27,
+      "wits": 5,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The chieftain goes down, and the whole lodge jumps.",
+    "loot": [
+      "mahn-tor-2390"
+    ]
+  },
+  {
+    "id": "mahn-tor-2312",
+    "twins": 2,
+    "name": "A Plains Barbarian",
+    "shortName": "barbarian",
+    "keywords": [
+      "barbarian",
+      "plains barbarian"
+    ],
+    "shortLook": "A barbarian in heavy furs leans into the wind as if it were a wall put there to lean on. Ice has set in the beard.",
+    "description": "A barbarian in heavy furs leans into the wind as if it were a wall put there to lean on. Ice has set in the beard. The cold does not seem to have been mentioned to this one.",
+    "roomText": "A plains barbarian is here, clad in heavy furs.",
+    "level": 22,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 28,
+      "precision": 14,
+      "agility": 7,
+      "endurance": 26,
+      "wits": 5,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The barbarian drops into the snow, which begins at once to cover the body.",
+    "loot": [
+      "mahn-tor-2392"
+    ]
+  },
+  {
+    "id": "mahn-tor-2313",
+    "twins": 2,
+    "name": "A White Yeti",
+    "shortName": "white yeti",
+    "keywords": [
+      "white yeti",
+      "yeti"
+    ],
+    "shortLook": "A huge white ape crouches in the snow, with curved talons on the ends of its long arms. You notice the mouth first, because the rest is the colour of everything else.",
+    "description": "A huge white ape crouches in the snow, with curved talons on the ends of its long arms. You notice the mouth first, because the rest is the colour of everything else. It has been downwind of you for a while.",
+    "roomText": "A white yeti crouches here, snarling.",
+    "level": 23,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 25,
+      "precision": 14,
+      "agility": 24,
+      "endurance": 21,
+      "wits": 3,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The yeti rolls over, and from three steps away it is a snowdrift again.",
+    "loot": [
+      "mahn-tor-2361"
+    ]
+  },
+  {
+    "id": "mahn-tor-2314",
+    "twins": 1,
+    "name": "An Ice Worm",
+    "shortName": "ice worm",
+    "keywords": [
+      "ice worm",
+      "worm",
+      "iceworm"
+    ],
+    "shortLook": "A worm fifty feet long heaves up out of the snow, pale blue and ringed like a tree. Its mouth takes up the whole of one end.",
+    "description": "A worm fifty feet long heaves up out of the snow, pale blue and ringed like a tree. Its mouth takes up the whole of one end. Ice and sleet spray out of it as it comes straight at you.",
+    "roomText": "An ice worm burrows through the snow here.",
+    "level": 24,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 26,
+      "precision": 14,
+      "agility": 24,
+      "endurance": 22,
+      "wits": 4,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The worm thrashes once and freezes in the shape of its last thought."
+  },
+  {
+    "id": "mahn-tor-2315",
+    "twins": 2,
+    "name": "A Minotaur Citizen",
+    "shortName": "minotaur citizen",
+    "keywords": [
+      "minotaur citizen",
+      "citizen",
+      "minotaur"
+    ],
+    "shortLook": "A ragged, cold minotaur hurries along with its collar up and its ears flat. It is looking for somewhere warm.",
+    "description": "A ragged, cold minotaur hurries along with its collar up and its ears flat. It is looking for somewhere warm. It would much rather not be bothered, and it has a curved sword in case it is.",
+    "roomText": "A minotaur citizen hurries through the icy streets.",
+    "level": 24,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 30,
+      "precision": 14,
+      "agility": 8,
+      "endurance": 28,
+      "wits": 6,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The minotaur falls, and somewhere above you a shutter closes.",
+    "loot": [
+      "mahn-tor-2362"
+    ]
+  },
+  {
+    "id": "mahn-tor-2316",
+    "twins": 2,
+    "name": "A Minotaur Guard",
+    "shortName": "minotaur guard",
+    "keywords": [
+      "minotaur guard",
+      "guard",
+      "minotaur"
+    ],
+    "shortLook": "A minotaur in heavy furs stands watch with a battle axe, and steel shows where the furs part. Its breath comes out in two long plumes.",
+    "description": "A minotaur in heavy furs stands watch with a battle axe, and steel shows where the furs part. Its breath comes out in two long plumes. Strangers are not allowed in the city, and you are a stranger.",
+    "roomText": "A minotaur guard catches you trespassing.",
+    "level": 25,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 8,
+      "endurance": 32,
+      "wits": 8,
+      "resolve": 20
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The guard goes down on one knee, and then the rest of the way."
+  },
+  {
+    "id": "mahn-tor-2317",
+    "twins": 2,
+    "name": "A Minotaur Warrior",
+    "shortName": "minotaur warrior",
+    "keywords": [
+      "minotaur warrior",
+      "warrior",
+      "minotaur"
+    ],
+    "shortLook": "A huge minotaur with black fur and red eyes rests both hands on a halberd. Its armour has been hit a great many times and has not minded.",
+    "description": "A huge minotaur with black fur and red eyes rests both hands on a halberd. Its armour has been hit a great many times and has not minded. It is looking for intruders, and has now finished looking.",
+    "roomText": "A minotaur warrior is here, looking for intruders.",
+    "level": 25,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 31,
+      "precision": 15,
+      "agility": 8,
+      "endurance": 28,
+      "wits": 6,
+      "resolve": 14
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The halberd hits the ground first, and the warrior lands on it.",
+    "loot": [
+      "deep-draught"
+    ]
+  },
+  {
+    "id": "mahn-tor-2318",
+    "name": "The Minotaur Gatekeeper",
+    "shortName": "gatekeeper",
+    "keywords": [
+      "gatekeeper",
+      "minotaur gatekeeper",
+      "minotaur"
+    ],
+    "shortLook": "A minotaur stands to attention in front of the keep with snow piled on both horns. It looks thoroughly miserable.",
+    "description": "A minotaur stands to attention in front of the keep with snow piled on both horns. It looks thoroughly miserable. It has not been relieved since yesterday, and a single iron key hangs on a chain around its neck.",
+    "roomText": "The Gatekeeper stands rigid before the gates of the keep.",
+    "level": 26,
+    "rank": "mini-boss",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 9,
+      "endurance": 33,
+      "wits": 8,
+      "resolve": 21
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The Gatekeeper falls, and the key on its chain rings on the stone.",
+    "loot": [
+      "mahn-tor-2350"
+    ]
+  },
+  {
+    "id": "mahn-tor-2319",
+    "twins": 1,
+    "name": "A High Minotaur Guard",
+    "shortName": "high guard",
+    "keywords": [
+      "high guard",
+      "high minotaur guard",
+      "minotaur",
+      "guard"
+    ],
+    "shortLook": "This guard is dressed in blue steel from horn to hoof, and the visor is down. It moves very little and wastes none of it.",
+    "description": "This guard is dressed in blue steel from horn to hoof, and the visor is down. It moves very little and wastes none of it. Both hands are already on the sword.",
+    "roomText": "A minotaur of the high guard watches the hall.",
+    "level": 26,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 9,
+      "endurance": 33,
+      "wits": 8,
+      "resolve": 21
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "Blue steel folds up slowly on the marble."
+  },
+  {
+    "id": "mahn-tor-2320",
+    "twins": 1,
+    "name": "A Royal Minotaur Guard",
+    "shortName": "royal guard",
+    "keywords": [
+      "royal guard",
+      "royal minotaur guard",
+      "minotaur",
+      "guard"
+    ],
+    "shortLook": "A huge guard in red steel swings a glaive off its shoulder as you come in. The blade is as long as your arm.",
+    "description": "A huge guard in red steel swings a glaive off its shoulder as you come in. The blade is as long as your arm. Behind the visor something snorts, and it does not sound like a question.",
+    "roomText": "A minotaur of the royal guard takes you for an intruder.",
+    "level": 27,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 33,
+      "precision": 16,
+      "agility": 8,
+      "endurance": 30,
+      "wits": 6,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The royal guard crashes to the marble, and the noise goes all the way round the hall.",
+    "loot": [
+      "deep-draught"
+    ]
+  },
+  {
+    "id": "mahn-tor-2321",
+    "twins": 1,
+    "name": "An Elite Minotaur Guard",
+    "shortName": "elite guard",
+    "keywords": [
+      "elite guard",
+      "elite minotaur guard",
+      "minotaur",
+      "guard"
+    ],
+    "shortLook": "Crimson plate, crimson helm, and a morningstar the size of a bucket. The elite guard stand where nobody is supposed to come.",
+    "description": "Crimson plate, crimson helm, and a morningstar the size of a bucket. The elite guard stand where nobody is supposed to come. You are the first person this one has seen in a long time, and it has kept in practice.",
+    "roomText": "An elite guard in crimson plate turns toward you.",
+    "level": 28,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 20,
+      "precision": 16,
+      "agility": 9,
+      "endurance": 36,
+      "wits": 8,
+      "resolve": 22
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The crimson guard slides down the wall, and something small and metal clinks underneath.",
+    "loot": [
+      "mahn-tor-2359"
+    ]
+  },
+  {
+    "id": "mahn-tor-2323",
+    "name": "The Minotaur Butler",
+    "shortName": "butler",
+    "keywords": [
+      "butler",
+      "minotaur butler",
+      "minotaur"
+    ],
+    "shortLook": "A minotaur in a pressed black coat stands perfectly straight beside the fire. His horns have been polished.",
+    "description": "A minotaur in a pressed black coat stands perfectly straight beside the fire. His horns have been polished. He regards your boots, and then the rug, and then your boots.",
+    "roomText": "The butler stands here, awaiting orders that are not yours.",
+    "level": 26,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 19,
+      "precision": 15,
+      "agility": 9,
+      "endurance": 33,
+      "wits": 8,
+      "resolve": 21
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The butler straightens his cuffs, and only then falls over."
+  },
+  {
+    "id": "mahn-tor-2324",
+    "name": "The Minotaur Ring-Keeper",
+    "shortName": "ring-keeper",
+    "keywords": [
+      "ring-keeper",
+      "keeper",
+      "ring keeper",
+      "minotaur"
+    ],
+    "shortLook": "A huge minotaur fills the guard post, with a ring of coloured keys at his belt and spiked brass on his knuckles. The keys are red, black, white, brown, yellow, maroon, green and grey.",
+    "description": "A huge minotaur fills the guard post, with a ring of coloured keys at his belt and spiked brass on his knuckles. The keys are red, black, white, brown, yellow, maroon, green and grey. He counts them every time he moves, and he is not going to lose one to you.",
+    "roomText": "The Ring-Keeper stands guarding his post, and his keys.",
+    "level": 28,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 34,
+      "precision": 16,
+      "agility": 9,
+      "endurance": 31,
+      "wits": 6,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The Ring-Keeper falls, counting, and gets as far as six.",
+    "loot": [
+      "mahn-tor-2382"
+    ]
+  },
+  {
+    "id": "mahn-tor-2325",
+    "name": "Gorak",
+    "shortName": "gorak",
+    "keywords": [
+      "gorak",
+      "minotaur",
+      "warrior",
+      "master warrior"
+    ],
+    "shortLook": "Gorak is the master warrior of Mahn-Tor, and his armour creaks when he breathes in. Every weapon on the wall has his grip worn into it.",
+    "description": "Gorak is the master warrior of Mahn-Tor, and his armour creaks when he breathes in. Every weapon on the wall has his grip worn into it. He is delighted to see you, because he has run out of practice dummies.",
+    "roomText": "Gorak, the master warrior, is here practising.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 35,
+      "precision": 16,
+      "agility": 10,
+      "endurance": 32,
+      "wits": 6,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Gorak nods, as if you had finally got something right, and drops.",
+    "loot": [
+      "mahn-tor-2300"
+    ]
+  },
+  {
+    "id": "mahn-tor-2326",
+    "name": "Darkoth",
+    "shortName": "darkoth",
+    "keywords": [
+      "darkoth",
+      "minotaur",
+      "anti-paladin"
+    ],
+    "shortLook": "A black cloak, black steel, and a short black blade that makes the candles lean away from it. Darkoth is grinning.",
+    "description": "A black cloak, black steel, and a short black blade that makes the candles lean away from it. Darkoth is grinning. He took an oath once, word for word the same as Tyrgoth across the hall, and then crossed out the parts he did not like.",
+    "roomText": "Darkoth stands here in the dark, grinning.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "horror",
+    "attributes": {
+      "might": 10,
+      "precision": 16,
+      "agility": 16,
+      "endurance": 18,
+      "wits": 29,
+      "resolve": 25
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Darkoth goes on grinning for a moment after there is nobody behind it.",
+    "loot": [
+      "mahn-tor-2309"
+    ]
+  },
+  {
+    "id": "mahn-tor-2327",
+    "name": "Tyrgoth",
+    "shortName": "tyrgoth",
+    "keywords": [
+      "tyrgoth",
+      "minotaur",
+      "paladin"
+    ],
+    "shortLook": "A white-furred minotaur in gilded plate kneels in front of the idols, with a great mace laid beside him. You feel perfectly safe here.",
+    "description": "A white-furred minotaur in gilded plate kneels in front of the idols, with a great mace laid beside him. You feel perfectly safe here. That will last exactly as long as you keep your weapon where it is.",
+    "roomText": "Tyrgoth, the paladin, is here in silent prayer.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "sentinel",
+    "attributes": {
+      "might": 21,
+      "precision": 16,
+      "agility": 10,
+      "endurance": 36,
+      "wits": 9,
+      "resolve": 22
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "Tyrgoth finishes his prayer, and it seems to have been for you.",
+    "loot": [
+      "mahn-tor-2314"
+    ]
+  },
+  {
+    "id": "mahn-tor-2328",
+    "name": "Amyrok",
+    "shortName": "amyrok",
+    "keywords": [
+      "amyrok",
+      "minotaur",
+      "mage",
+      "archmage"
+    ],
+    "shortLook": "Amyrok is small for a minotaur, with loose robes and wire spectacles on the end of a long nose. The air around him hums.",
+    "description": "Amyrok is small for a minotaur, with loose robes and wire spectacles on the end of a long nose. The air around him hums. He has been waiting all week for something to try this on.",
+    "roomText": "Amyrok, the archmage, is here in the middle of a spell.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 7,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 16,
+      "wits": 36,
+      "resolve": 27
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The spell goes off a moment after Amyrok does, and scorches the ceiling.",
+    "loot": [
+      "mahn-tor-2318"
+    ]
+  },
+  {
+    "id": "mahn-tor-2329",
+    "name": "Sumaron",
+    "shortName": "sumaron",
+    "keywords": [
+      "sumaron",
+      "minotaur",
+      "cleric",
+      "master cleric"
+    ],
+    "shortLook": "A minotaur in glowing white robes looks up from his book and marks the place with one finger. He is goodness itself.",
+    "description": "A minotaur in glowing white robes looks up from his book and marks the place with one finger. He is goodness itself. He will heal you afterwards if there is enough left, and he says so quite sincerely.",
+    "roomText": "Sumaron, the master cleric, is here with a book.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 7,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 16,
+      "wits": 36,
+      "resolve": 27
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "Sumaron closes the book, and the light in his robes goes out.",
+    "loot": [
+      "mahn-tor-2324"
+    ]
+  },
+  {
+    "id": "mahn-tor-2330",
+    "name": "Nasturn",
+    "shortName": "nasturn",
+    "keywords": [
+      "nasturn",
+      "minotaur",
+      "druid"
+    ],
+    "shortLook": "Nasturn is dressed in leather and leaves, and wears no metal of any kind. He is watering something with teeth.",
+    "description": "Nasturn is dressed in leather and leaves, and wears no metal of any kind. He is watering something with teeth. He looks at you and smiles, and so do several of the plants.",
+    "roomText": "Nasturn, the druid, is here among his plants.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 7,
+      "precision": 16,
+      "agility": 12,
+      "endurance": 16,
+      "wits": 36,
+      "resolve": 27
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "Nasturn lies down among the pots, and they lean over him.",
+    "loot": [
+      "mahn-tor-2329"
+    ]
+  },
+  {
+    "id": "mahn-tor-2331",
+    "name": "Belrak",
+    "shortName": "belrak",
+    "keywords": [
+      "belrak",
+      "minotaur",
+      "ranger"
+    ],
+    "shortLook": "Belrak is lean for a minotaur, in green and brown, with a crossbow as wide as a door. He wears a slight smirk.",
+    "description": "Belrak is lean for a minotaur, in green and brown, with a crossbow as wide as a door. He wears a slight smirk. He heard you at the guard post, and he has been aiming at the door ever since.",
+    "roomText": "Belrak, the ranger, looks unhappy about having visitors.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "marksman",
+    "attributes": {
+      "might": 12,
+      "precision": 37,
+      "agility": 30,
+      "endurance": 15,
+      "wits": 11,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "The crossbow goes off into the ceiling, and Belrak goes the other way.",
+    "loot": [
+      "mahn-tor-2334"
+    ]
+  },
+  {
+    "id": "mahn-tor-2332",
+    "name": "Dorgar",
+    "shortName": "dorgar",
+    "keywords": [
+      "dorgar",
+      "minotaur",
+      "thief"
+    ],
+    "shortLook": "Something tall and thin, dressed all in black, is standing very still behind the saddles. Minotaurs are not made for hiding, and this one has practised.",
+    "description": "Something tall and thin, dressed all in black, is standing very still behind the saddles. Minotaurs are not made for hiding, and this one has practised. One of the purses on the heap behind him looks a lot like yours.",
+    "roomText": "Dorgar, the thief, is almost hidden in the shadows.",
+    "level": 29,
+    "rank": "mini-boss",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 16,
+      "precision": 30,
+      "agility": 35,
+      "endurance": 15,
+      "wits": 9,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Dorgar falls in a shower of small change.",
+    "loot": [
+      "mahn-tor-2336"
+    ]
+  },
+  {
+    "id": "mahn-tor-2333",
+    "name": "Mahn-Tor",
+    "shortName": "mahn-tor",
+    "keywords": [
+      "mahn-tor",
+      "minotaur",
+      "grand master",
+      "mahn",
+      "master"
+    ],
+    "shortLook": "Mahn-Tor stands up from the edge of the bed, and his horns brush the ceiling. He holds the largest axe you have ever seen, in one hand.",
+    "description": "Mahn-Tor stands up from the edge of the bed, and his horns brush the ceiling. He holds the largest axe you have ever seen, in one hand. He led his people across a sea, a wasteland and a mountain to be left alone here, and you have walked in on him in his bedroom.",
+    "roomText": "Mahn-Tor, the grand master of the minotaurs, looks down at you.",
+    "level": 30,
+    "rank": "boss",
+    "type": "brute",
+    "attributes": {
+      "might": 36,
+      "precision": 17,
+      "agility": 9,
+      "endurance": 32,
+      "wits": 7,
+      "resolve": 16
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "keen",
+    "deathText": "Mahn-Tor sinks to his knees, and his eyes are still level with yours. Then the great axe slips out of his hand.",
+    "loot": [
+      "mahn-tor-2345"
+    ]
   },
 
   // Saltreach.
@@ -3107,7 +4196,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'brute',
     twins: 1,
-    attributes: { might: 26, precision: 14, agility: 13, endurance: 26, wits: 4, resolve: 12 },
+    attributes: { might: 25, precision: 13, agility: 12, endurance: 25, wits: 4, resolve: 11 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'watchful',
@@ -3128,7 +4217,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'sentinel',
     twins: 1,
-    attributes: { might: 25, precision: 14, agility: 10, endurance: 29, wits: 4, resolve: 15 },
+    attributes: { might: 24, precision: 13, agility: 10, endurance: 28, wits: 4, resolve: 14 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'watchful',
@@ -3149,7 +4238,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'skirmisher',
     twins: 1,
-    attributes: { might: 20, precision: 24, agility: 25, endurance: 18, wits: 6, resolve: 10 },
+    attributes: { might: 18, precision: 22, agility: 23, endurance: 16, wits: 5, resolve: 9 },
     skills: ['Venomous Strike', 'Riding Cut'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3170,7 +4259,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'beast',
     twins: 1,
-    attributes: { might: 28, precision: 16, agility: 18, endurance: 24, wits: 4, resolve: 12 },
+    attributes: { might: 26, precision: 15, agility: 17, endurance: 23, wits: 4, resolve: 11 },
     skills: ['Savage Bite', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'watchful',
@@ -3191,7 +4280,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'brute',
     twins: 1,
-    attributes: { might: 30, precision: 16, agility: 13, endurance: 30, wits: 5, resolve: 14 },
+    attributes: { might: 27, precision: 15, agility: 12, endurance: 27, wits: 5, resolve: 13 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'watchful',
@@ -3211,7 +4300,7 @@ const sources: MobSource[] = [
     level: 26,
     rank: 'boss',
     type: 'brute',
-    attributes: { might: 34, precision: 20, agility: 15, endurance: 34, wits: 7, resolve: 18 },
+    attributes: { might: 28, precision: 16, agility: 12, endurance: 28, wits: 6, resolve: 15 },
     skills: ['Dead Weight', 'Crushing Legs', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3233,7 +4322,7 @@ const sources: MobSource[] = [
     level: 22,
     rank: 'mini-boss',
     type: 'sentinel',
-    attributes: { might: 22, precision: 18, agility: 12, endurance: 28, wits: 10, resolve: 20 },
+    attributes: { might: 19, precision: 15, agility: 10, endurance: 24, wits: 8, resolve: 17 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3252,7 +4341,7 @@ const sources: MobSource[] = [
     level: 23,
     rank: 'mini-boss',
     type: 'skirmisher',
-    attributes: { might: 20, precision: 27, agility: 27, endurance: 18, wits: 10, resolve: 14 },
+    attributes: { might: 17, precision: 22, agility: 22, endurance: 15, wits: 8, resolve: 12 },
     skills: ['Venomous Strike', 'Riding Cut'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3271,7 +4360,7 @@ const sources: MobSource[] = [
     level: 24,
     rank: 'mini-boss',
     type: 'brute',
-    attributes: { might: 30, precision: 18, agility: 14, endurance: 29, wits: 8, resolve: 16 },
+    attributes: { might: 26, precision: 15, agility: 12, endurance: 25, wits: 7, resolve: 14 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3290,7 +4379,7 @@ const sources: MobSource[] = [
     level: 24,
     rank: 'mini-boss',
     type: 'hexer',
-    attributes: { might: 10, precision: 18, agility: 16, endurance: 18, wits: 30, resolve: 28 },
+    attributes: { might: 8, precision: 15, agility: 13, endurance: 15, wits: 25, resolve: 23 },
     skills: ['Drink Deep', 'Starved Bite'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3309,7 +4398,7 @@ const sources: MobSource[] = [
     level: 25,
     rank: 'mini-boss',
     type: 'horror',
-    attributes: { might: 12, precision: 20, agility: 16, endurance: 22, wits: 32, resolve: 30 },
+    attributes: { might: 9, precision: 16, agility: 12, endurance: 17, wits: 25, resolve: 23 },
     skills: ['Starved Bite', 'Drink Deep'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3328,7 +4417,7 @@ const sources: MobSource[] = [
     level: 25,
     rank: 'normal',
     type: 'sentinel',
-    attributes: { might: 25, precision: 20, agility: 14, endurance: 30, wits: 10, resolve: 22 },
+    attributes: { might: 21, precision: 17, agility: 12, endurance: 25, wits: 8, resolve: 19 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3351,7 +4440,7 @@ const sources: MobSource[] = [
     type: 'beast',
     twins: 1,
     respawn: false,
-    attributes: { might: 32, precision: 22, agility: 26, endurance: 28, wits: 6, resolve: 14 },
+    attributes: { might: 27, precision: 18, agility: 22, endurance: 24, wits: 5, resolve: 12 },
     skills: ['Savage Bite', 'Wing Buffet'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3372,7 +4461,7 @@ const sources: MobSource[] = [
     type: 'skirmisher',
     twins: 1,
     respawn: false,
-    attributes: { might: 26, precision: 31, agility: 32, endurance: 24, wits: 8, resolve: 14 },
+    attributes: { might: 21, precision: 25, agility: 26, endurance: 19, wits: 6, resolve: 11 },
     skills: ['Venomous Strike', 'Vinegar Spray'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3393,7 +4482,7 @@ const sources: MobSource[] = [
     type: 'horror',
     twins: 1,
     respawn: false,
-    attributes: { might: 24, precision: 24, agility: 28, endurance: 26, wits: 28, resolve: 24 },
+    attributes: { might: 18, precision: 17, agility: 20, endurance: 19, wits: 20, resolve: 17 },
     skills: ['Starved Bite', 'Drink Deep'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3414,7 +4503,7 @@ const sources: MobSource[] = [
     type: 'sentinel',
     twins: 1,
     respawn: false,
-    attributes: { might: 32, precision: 24, agility: 18, endurance: 36, wits: 10, resolve: 24 },
+    attributes: { might: 25, precision: 19, agility: 14, endurance: 29, wits: 8, resolve: 19 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3435,7 +4524,7 @@ const sources: MobSource[] = [
     type: 'brute',
     twins: 1,
     respawn: false,
-    attributes: { might: 36, precision: 24, agility: 22, endurance: 34, wits: 8, resolve: 16 },
+    attributes: { might: 29, precision: 20, agility: 18, endurance: 28, wits: 6, resolve: 13 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3455,7 +4544,7 @@ const sources: MobSource[] = [
     rank: 'mini-boss',
     type: 'horror',
     respawn: false,
-    attributes: { might: 26, precision: 26, agility: 24, endurance: 34, wits: 34, resolve: 30 },
+    attributes: { might: 18, precision: 17, agility: 16, endurance: 23, wits: 23, resolve: 20 },
     skills: ['Drink Deep', 'Venomous Strike'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3475,7 +4564,7 @@ const sources: MobSource[] = [
     rank: 'mini-boss',
     type: 'brute',
     respawn: false,
-    attributes: { might: 40, precision: 24, agility: 20, endurance: 38, wits: 10, resolve: 20 },
+    attributes: { might: 31, precision: 19, agility: 16, endurance: 30, wits: 8, resolve: 16 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3495,7 +4584,7 @@ const sources: MobSource[] = [
     rank: 'boss',
     type: 'horror',
     respawn: false,
-    attributes: { might: 42, precision: 30, agility: 26, endurance: 42, wits: 34, resolve: 32 },
+    attributes: { might: 25, precision: 18, agility: 16, endurance: 25, wits: 20, resolve: 19 },
     skills: ['Dead Weight', 'Frenzy', 'Drink Deep'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3517,7 +4606,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'skirmisher',
     twins: 1,
-    attributes: { might: 30, precision: 36, agility: 38, endurance: 28, wits: 14, resolve: 18 },
+    attributes: { might: 23, precision: 28, agility: 29, endurance: 21, wits: 11, resolve: 14 },
     skills: ['Venomous Strike', 'Riding Cut'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3537,7 +4626,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'sentinel',
     twins: 1,
-    attributes: { might: 36, precision: 28, agility: 20, endurance: 40, wits: 10, resolve: 24 },
+    attributes: { might: 29, precision: 23, agility: 16, endurance: 33, wits: 8, resolve: 20 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3556,7 +4645,7 @@ const sources: MobSource[] = [
     level: 35,
     rank: 'normal',
     type: 'hexer',
-    attributes: { might: 16, precision: 30, agility: 30, endurance: 26, wits: 40, resolve: 34 },
+    attributes: { might: 12, precision: 23, agility: 23, endurance: 19, wits: 30, resolve: 25 },
     skills: ['Drink Deep', 'Starved Bite'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3575,7 +4664,7 @@ const sources: MobSource[] = [
     level: 35,
     rank: 'normal',
     type: 'brute',
-    attributes: { might: 42, precision: 26, agility: 24, endurance: 38, wits: 12, resolve: 18 },
+    attributes: { might: 35, precision: 21, agility: 20, endurance: 31, wits: 10, resolve: 15 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3595,7 +4684,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'brute',
     twins: 1,
-    attributes: { might: 44, precision: 28, agility: 22, endurance: 42, wits: 12, resolve: 20 },
+    attributes: { might: 35, precision: 22, agility: 18, endurance: 34, wits: 10, resolve: 16 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3614,7 +4703,7 @@ const sources: MobSource[] = [
     level: 36,
     rank: 'mini-boss',
     type: 'sentinel',
-    attributes: { might: 42, precision: 30, agility: 22, endurance: 46, wits: 16, resolve: 28 },
+    attributes: { might: 31, precision: 22, agility: 16, endurance: 34, wits: 12, resolve: 20 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3633,7 +4722,7 @@ const sources: MobSource[] = [
     level: 38,
     rank: 'boss',
     type: 'skirmisher',
-    attributes: { might: 38, precision: 46, agility: 46, endurance: 40, wits: 24, resolve: 26 },
+    attributes: { might: 24, precision: 30, agility: 29, endurance: 26, wits: 15, resolve: 17 },
     skills: ['Venomous Strike', 'Riding Cut', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3656,7 +4745,7 @@ const sources: MobSource[] = [
     type: 'skirmisher',
     twins: 1,
     fireVulnerable: true,
-    attributes: { might: 38, precision: 42, agility: 44, endurance: 38, wits: 22, resolve: 28 },
+    attributes: { might: 26, precision: 28, agility: 30, endurance: 26, wits: 15, resolve: 19 },
     skills: ['Venomous Strike', 'Starved Bite'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3677,7 +4766,7 @@ const sources: MobSource[] = [
     type: 'horror',
     twins: 1,
     fireVulnerable: true,
-    attributes: { might: 34, precision: 38, agility: 36, endurance: 42, wits: 44, resolve: 38 },
+    attributes: { might: 21, precision: 24, agility: 23, endurance: 27, wits: 28, resolve: 24 },
     skills: ['Drink Deep', 'Starved Bite'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3698,7 +4787,7 @@ const sources: MobSource[] = [
     type: 'brute',
     twins: 1,
     fireVulnerable: true,
-    attributes: { might: 48, precision: 34, agility: 26, endurance: 48, wits: 18, resolve: 28 },
+    attributes: { might: 36, precision: 25, agility: 19, endurance: 36, wits: 13, resolve: 21 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3719,7 +4808,7 @@ const sources: MobSource[] = [
     type: 'hexer',
     twins: 1,
     fireVulnerable: true,
-    attributes: { might: 24, precision: 38, agility: 34, endurance: 40, wits: 48, resolve: 44 },
+    attributes: { might: 16, precision: 25, agility: 23, endurance: 27, wits: 32, resolve: 30 },
     skills: ['Drink Deep', 'Starved Bite'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3739,7 +4828,7 @@ const sources: MobSource[] = [
     rank: 'mini-boss',
     type: 'sentinel',
     fireVulnerable: true,
-    attributes: { might: 38, precision: 38, agility: 32, endurance: 46, wits: 42, resolve: 44 },
+    attributes: { might: 25, precision: 25, agility: 21, endurance: 30, wits: 27, resolve: 28 },
     skills: ['Dead Weight', 'Drink Deep'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3759,7 +4848,7 @@ const sources: MobSource[] = [
     rank: 'mini-boss',
     type: 'hexer',
     fireVulnerable: true,
-    attributes: { might: 30, precision: 40, agility: 34, endurance: 44, wits: 48, resolve: 46 },
+    attributes: { might: 19, precision: 26, agility: 22, endurance: 28, wits: 31, resolve: 30 },
     skills: ['Drink Deep', 'Starved Bite'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3780,7 +4869,7 @@ const sources: MobSource[] = [
     type: 'horror',
     fireVulnerable: true,
     wardedBy: ['pale-cantor-left', 'pale-cantor-right'],
-    attributes: { might: 46, precision: 46, agility: 38, endurance: 50, wits: 50, resolve: 48 },
+    attributes: { might: 27, precision: 27, agility: 22, endurance: 29, wits: 29, resolve: 28 },
     skills: ['Dead Weight', 'Drink Deep', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3802,7 +4891,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'marksman',
     twins: 1,
-    attributes: { might: 36, precision: 48, agility: 44, endurance: 40, wits: 20, resolve: 28 },
+    attributes: { might: 27, precision: 37, agility: 34, endurance: 31, wits: 15, resolve: 21 },
     skills: ['Venomous Strike', 'Riding Cut'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3821,7 +4910,7 @@ const sources: MobSource[] = [
     level: 46,
     rank: 'mini-boss',
     type: 'marksman',
-    attributes: { might: 42, precision: 50, agility: 34, endurance: 48, wits: 22, resolve: 36 },
+    attributes: { might: 30, precision: 35, agility: 24, endurance: 34, wits: 16, resolve: 26 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3840,7 +4929,7 @@ const sources: MobSource[] = [
     level: 47,
     rank: 'mini-boss',
     type: 'marksman',
-    attributes: { might: 44, precision: 50, agility: 36, endurance: 50, wits: 24, resolve: 38 },
+    attributes: { might: 30, precision: 35, agility: 25, endurance: 35, wits: 17, resolve: 26 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3859,7 +4948,7 @@ const sources: MobSource[] = [
     level: 47,
     rank: 'mini-boss',
     type: 'marksman',
-    attributes: { might: 44, precision: 50, agility: 36, endurance: 50, wits: 24, resolve: 38 },
+    attributes: { might: 30, precision: 35, agility: 25, endurance: 35, wits: 17, resolve: 26 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3879,7 +4968,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'skirmisher',
     twins: 1,
-    attributes: { might: 44, precision: 48, agility: 50, endurance: 44, wits: 24, resolve: 32 },
+    attributes: { might: 31, precision: 34, agility: 35, endurance: 31, wits: 17, resolve: 23 },
     skills: ['Venomous Strike', 'Riding Cut'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3899,7 +4988,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'brute',
     twins: 1,
-    attributes: { might: 50, precision: 40, agility: 32, endurance: 50, wits: 20, resolve: 36 },
+    attributes: { might: 38, precision: 31, agility: 24, endurance: 38, wits: 15, resolve: 28 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3918,7 +5007,7 @@ const sources: MobSource[] = [
     level: 50,
     rank: 'boss',
     type: 'sentinel',
-    attributes: { might: 50, precision: 50, agility: 44, endurance: 50, wits: 36, resolve: 50 },
+    attributes: { might: 32, precision: 32, agility: 28, endurance: 31, wits: 23, resolve: 31 },
     skills: ['Dead Weight', 'Crushing Legs', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3940,7 +5029,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'brute',
     twins: 1,
-    attributes: { might: 48, precision: 38, agility: 26, endurance: 48, wits: 14, resolve: 28 },
+    attributes: { might: 40, precision: 31, agility: 22, endurance: 40, wits: 12, resolve: 23 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3959,7 +5048,7 @@ const sources: MobSource[] = [
     level: 47,
     rank: 'mini-boss',
     type: 'sentinel',
-    attributes: { might: 48, precision: 42, agility: 30, endurance: 50, wits: 18, resolve: 36 },
+    attributes: { might: 36, precision: 32, agility: 23, endurance: 37, wits: 13, resolve: 27 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3978,7 +5067,7 @@ const sources: MobSource[] = [
     level: 48,
     rank: 'mini-boss',
     type: 'brute',
-    attributes: { might: 50, precision: 42, agility: 30, endurance: 50, wits: 20, resolve: 36 },
+    attributes: { might: 38, precision: 32, agility: 22, endurance: 37, wits: 15, resolve: 27 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -3997,7 +5086,7 @@ const sources: MobSource[] = [
     level: 49,
     rank: 'mini-boss',
     type: 'sentinel',
-    attributes: { might: 50, precision: 44, agility: 32, endurance: 50, wits: 22, resolve: 40 },
+    attributes: { might: 37, precision: 32, agility: 23, endurance: 37, wits: 16, resolve: 29 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -4016,7 +5105,7 @@ const sources: MobSource[] = [
     level: 50,
     rank: 'boss',
     type: 'brute',
-    attributes: { might: 50, precision: 48, agility: 36, endurance: 50, wits: 28, resolve: 46 },
+    attributes: { might: 34, precision: 33, agility: 25, endurance: 34, wits: 19, resolve: 32 },
     skills: ['Dead Weight', 'Crushing Legs', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -4038,7 +5127,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'brute',
     respawn: false,
-    attributes: { might: 8, precision: 6, agility: 6, endurance: 8, wits: 3, resolve: 4 },
+    attributes: { might: 7, precision: 5, agility: 5, endurance: 7, wits: 3, resolve: 3 },
     skills: ['Dead Weight'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -4058,7 +5147,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'skirmisher',
     respawn: false,
-    attributes: { might: 7, precision: 10, agility: 11, endurance: 7, wits: 4, resolve: 4 },
+    attributes: { might: 5, precision: 8, agility: 9, endurance: 5, wits: 3, resolve: 3 },
     skills: ['Venomous Strike', 'Riding Cut'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -4078,7 +5167,7 @@ const sources: MobSource[] = [
     rank: 'normal',
     type: 'sentinel',
     respawn: false,
-    attributes: { might: 10, precision: 8, agility: 6, endurance: 12, wits: 4, resolve: 7 },
+    attributes: { might: 8, precision: 6, agility: 5, endurance: 9, wits: 3, resolve: 5 },
     skills: ['Dead Weight', 'Crushing Legs'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -4098,7 +5187,7 @@ const sources: MobSource[] = [
     rank: 'mini-boss',
     type: 'brute',
     respawn: false,
-    attributes: { might: 12, precision: 9, agility: 8, endurance: 12, wits: 5, resolve: 7 },
+    attributes: { might: 9, precision: 6, agility: 6, endurance: 9, wits: 4, resolve: 5 },
     skills: ['Dead Weight', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -4118,7 +5207,7 @@ const sources: MobSource[] = [
     rank: 'boss',
     type: 'sentinel',
     respawn: false,
-    attributes: { might: 14, precision: 12, agility: 10, endurance: 15, wits: 7, resolve: 10 },
+    attributes: { might: 9, precision: 8, agility: 6, endurance: 9, wits: 4, resolve: 6 },
     skills: ['Dead Weight', 'Crushing Legs', 'Frenzy'],
     hostility: 'hostile',
     alertness: 'keen',
@@ -5110,7 +6199,7 @@ const sources: MobSource[] = [
       "might": 16,
       "precision": 12,
       "agility": 8,
-      "endurance": 18,
+      "endurance": 17,
       "wits": 4,
       "resolve": 12
     },
@@ -5139,11 +6228,11 @@ const sources: MobSource[] = [
     "type": "horror",
     "attributes": {
       "might": 10,
-      "precision": 14,
-      "agility": 12,
+      "precision": 13,
+      "agility": 11,
       "endurance": 10,
-      "wits": 16,
-      "resolve": 14
+      "wits": 15,
+      "resolve": 13
     },
     "skills": [
       "Strike"
@@ -5172,7 +6261,7 @@ const sources: MobSource[] = [
       "might": 17,
       "precision": 12,
       "agility": 6,
-      "endurance": 20,
+      "endurance": 19,
       "wits": 6,
       "resolve": 12
     },
@@ -5199,12 +6288,12 @@ const sources: MobSource[] = [
     "rank": "mini-boss",
     "type": "beast",
     "attributes": {
-      "might": 20,
-      "precision": 13,
-      "agility": 14,
-      "endurance": 20,
+      "might": 18,
+      "precision": 12,
+      "agility": 12,
+      "endurance": 18,
       "wits": 3,
-      "resolve": 10
+      "resolve": 9
     },
     "skills": [
       "Strike"
@@ -5229,12 +6318,12 @@ const sources: MobSource[] = [
     "rank": "boss",
     "type": "hexer",
     "attributes": {
-      "might": 12,
-      "precision": 16,
-      "agility": 12,
-      "endurance": 16,
-      "wits": 22,
-      "resolve": 20
+      "might": 9,
+      "precision": 12,
+      "agility": 9,
+      "endurance": 12,
+      "wits": 17,
+      "resolve": 16
     },
     "skills": [
       "Strike"
@@ -5259,11 +6348,11 @@ const sources: MobSource[] = [
     "type": "marksman",
     "attributes": {
       "might": 10,
-      "precision": 18,
-      "agility": 14,
+      "precision": 17,
+      "agility": 13,
       "endurance": 10,
-      "wits": 14,
-      "resolve": 10
+      "wits": 13,
+      "resolve": 9
     },
     "skills": [
       "Strike"
@@ -5290,11 +6379,11 @@ const sources: MobSource[] = [
     "type": "horror",
     "attributes": {
       "might": 8,
-      "precision": 15,
-      "agility": 18,
+      "precision": 14,
+      "agility": 17,
       "endurance": 8,
-      "wits": 18,
-      "resolve": 12
+      "wits": 17,
+      "resolve": 11
     },
     "skills": [
       "Strike"
@@ -5321,7 +6410,7 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 12,
       "precision": 16,
-      "agility": 20,
+      "agility": 19,
       "endurance": 10,
       "wits": 10,
       "resolve": 8
@@ -5351,11 +6440,11 @@ const sources: MobSource[] = [
     "type": "hexer",
     "attributes": {
       "might": 6,
-      "precision": 16,
-      "agility": 12,
-      "endurance": 12,
-      "wits": 22,
-      "resolve": 16
+      "precision": 15,
+      "agility": 11,
+      "endurance": 11,
+      "wits": 20,
+      "resolve": 15
     },
     "skills": [
       "Strike"
@@ -5381,10 +6470,10 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "sentinel",
     "attributes": {
-      "might": 18,
+      "might": 17,
       "precision": 12,
       "agility": 8,
-      "endurance": 20,
+      "endurance": 19,
       "wits": 8,
       "resolve": 14
     },
@@ -5411,9 +6500,9 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "beast",
     "attributes": {
-      "might": 16,
+      "might": 17,
       "precision": 14,
-      "agility": 18,
+      "agility": 19,
       "endurance": 14,
       "wits": 4,
       "resolve": 10
@@ -5441,10 +6530,10 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "horror",
     "attributes": {
-      "might": 18,
-      "precision": 12,
+      "might": 19,
+      "precision": 13,
       "agility": 8,
-      "endurance": 20,
+      "endurance": 21,
       "wits": 8,
       "resolve": 12
     },
@@ -5473,7 +6562,7 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 14,
       "precision": 16,
-      "agility": 20,
+      "agility": 21,
       "endurance": 12,
       "wits": 8,
       "resolve": 10
@@ -5501,12 +6590,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "brute",
     "attributes": {
-      "might": 24,
-      "precision": 10,
-      "agility": 6,
-      "endurance": 22,
+      "might": 27,
+      "precision": 11,
+      "agility": 7,
+      "endurance": 24,
       "wits": 4,
-      "resolve": 10
+      "resolve": 11
     },
     "skills": [
       "Strike"
@@ -5531,12 +6620,12 @@ const sources: MobSource[] = [
     "rank": "mini-boss",
     "type": "horror",
     "attributes": {
-      "might": 12,
-      "precision": 16,
-      "agility": 14,
-      "endurance": 16,
-      "wits": 22,
-      "resolve": 18
+      "might": 10,
+      "precision": 14,
+      "agility": 12,
+      "endurance": 14,
+      "wits": 19,
+      "resolve": 15
     },
     "skills": [
       "Strike"
@@ -5544,37 +6633,6 @@ const sources: MobSource[] = [
     "hostility": "hostile",
     "alertness": "watchful",
     "deathText": "The Mist Matron goes down and does not get up."
-  },
-  {
-    "id": "mahn-tor-drowned-lord",
-    "name": "Mahn-Tor, the Drowned Lord",
-    "shortName": "mahn-tor",
-    "keywords": [
-      "mahn-tor",
-      "drowned lord",
-      "lord",
-      "warlord"
-    ],
-    "shortLook": "A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him.",
-    "description": "A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him. He fought the battle at the crossing and lost it, and the sea took him rather than let him rest. He has been waiting for someone to finish it.",
-    "roomText": "Mahn-Tor, the Drowned Lord is here.",
-    "level": 20,
-    "rank": "boss",
-    "type": "brute",
-    "attributes": {
-      "might": 24,
-      "precision": 14,
-      "agility": 8,
-      "endurance": 26,
-      "wits": 8,
-      "resolve": 18
-    },
-    "skills": [
-      "Strike"
-    ],
-    "hostility": "hostile",
-    "alertness": "watchful",
-    "deathText": "Mahn-Tor, the Drowned Lord goes down and does not get up."
   },
 ];
 

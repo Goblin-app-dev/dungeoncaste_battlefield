@@ -7,6 +7,8 @@
  *   npm run art -- chapel --try 4      draw seeds 1 to 4 as candidates only
  *   npm run art -- chapel --seed 3     draw one seed and put it in the game
  *   npm run art -- chapel --seed 3 --draft   draw one seed as a candidate only
+ *   npm run art -- --missing           draw what art/missing.json lists and the game lacks; stop and start it freely
+ *   npm run art -- --missing gothic    the same, only names with "gothic" in them
  *   npm run art -- --finish            finish the kept raw drawings again
  *   npm run art -- chapel --print      show the full prompt, for use elsewhere
  *   npm run art -- --verify            check the engine files against the pins
@@ -21,24 +23,30 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { finish } from '../art/finish.mjs';
 import { ENGINE, FRAMES, VERSION, buildPrompt } from '../art/style-v1.mjs';
-import { SUBJECTS } from '../art/subjects.mjs';
+import { SUBJECTS as KNOWN } from '../art/subjects.mjs';
 
 const HOME = process.env.ART_ENGINE ?? join(homedir(), 'Documents', 'watchtower-art-engine');
 const RAW = join(HOME, 'raw', VERSION);
 const MANIFEST = 'art/manifest.json';
 
 const args = process.argv.slice(2);
+/** Written by art-list.mjs. Named with their folder, as in `rooms/gothic-nave`. */
+const MISSING = existsSync('art/missing.json') ? JSON.parse(await readFile('art/missing.json', 'utf8')) : {};
+const SUBJECTS = { ...KNOWN, ...MISSING };
 const option = (name) => {
   const at = args.indexOf(name);
   return at < 0 ? undefined : Number(args[at + 1]);
 };
-const ids = args.includes('--all') || (args.includes('--finish') && !args.some((arg) => arg in SUBJECTS))
-  ? Object.keys(SUBJECTS)
+const only = args[args.indexOf('--missing') + 1];
+const ids = args.includes('--missing')
+  ? Object.keys(MISSING).filter((id) => (!only || only.startsWith('--') || id.includes(only)) && !existsSync(join('public/images', `${id}.jpg`)))
+  : args.includes('--all') || (args.includes('--finish') && !args.some((arg) => arg in SUBJECTS))
+  ? Object.keys(KNOWN)
   : args.filter((arg) => arg in SUBJECTS);
 
-const rawPath = (id, seed) => join(RAW, `${id}-${seed}.png`);
+const rawPath = (id, seed) => join(RAW, `${id.replace('/', '-')}-${seed}.png`);
 const gamePath = (id) =>
-  join('public/images', SUBJECTS[id].folder ?? (SUBJECTS[id].kind === 'mob' ? 'mobs' : 'rooms'), `${id}.jpg`);
+  join('public/images', SUBJECTS[id].folder ?? (SUBJECTS[id].kind === 'mob' ? 'mobs' : 'rooms'), `${id.split('/').at(-1)}.jpg`);
 
 function draw(id, seed) {
   const frame = FRAMES[SUBJECTS[id].kind];

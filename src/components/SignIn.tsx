@@ -3,8 +3,8 @@ import { PASSWORD_LEAST, PASSWORD_MOST, type Entry } from '../net/protocol';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
 import { ThemePicker } from './ThemePicker';
 
-/** Off: everyone plays in the shared world. The solo game's code is kept, so `true` brings it back. */
-const SOLO_PLAY: boolean = false;
+/** Everyone plays in the shared world. A developer's own page can still play alone, with ?solo in the address; a built page never can. */
+const SOLO_PLAY: boolean = import.meta.env.DEV && window.location.search.includes('solo');
 
 interface SignInProps {
   onJoin: (entry: Entry) => void;

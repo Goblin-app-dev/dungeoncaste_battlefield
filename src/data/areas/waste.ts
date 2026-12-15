@@ -51,7 +51,7 @@ export const waste: Area = {
           description: 'A timber loading dock and the towering Toymaker’s Warehouse loom west beyond the fault seam.',
         },
       ],
-      map: { x: 31, y: 10 },
+      map: { x: 31, y: 30 },
     },
     {
       id: 'waste-flats-west',
@@ -84,7 +84,7 @@ export const waste: Area = {
           description: 'A half-rendered stone archway hangs suspended to the north.',
         },
       ],
-      map: { x: 31, y: 9 },
+      map: { x: 31, y: 29 },
     },
     {
       id: 'waste-trench',
@@ -117,7 +117,7 @@ export const waste: Area = {
           description: 'A sunken circular basin opens to the east.',
         },
       ],
-      map: { x: 32, y: 10 },
+      map: { x: 32, y: 30 },
     },
     {
       id: 'waste-memory-seam',
@@ -156,7 +156,7 @@ export const waste: Area = {
           description: 'A mound of mismatched bleached bones rises to the east.',
         },
       ],
-      map: { x: 32, y: 9 },
+      map: { x: 32, y: 29 },
     },
     {
       id: 'waste-broken-arch',
@@ -183,7 +183,7 @@ export const waste: Area = {
           description: 'A wiped courtyard of blank flagstones lies east.',
         },
       ],
-      map: { x: 31, y: 8 },
+      map: { x: 31, y: 28 },
     },
     {
       id: 'waste-courtyard',
@@ -216,7 +216,7 @@ export const waste: Area = {
           description: 'A jagged, flickering ravine opens to the east.',
         },
       ],
-      map: { x: 32, y: 8 },
+      map: { x: 32, y: 28 },
     },
     {
       id: 'waste-basin',
@@ -243,7 +243,7 @@ export const waste: Area = {
           description: 'A mound of fused bones rises north.',
         },
       ],
-      map: { x: 33, y: 10 },
+      map: { x: 33, y: 30 },
     },
     {
       id: 'waste-bone-heap',
@@ -288,15 +288,15 @@ export const waste: Area = {
           description: 'A damp subterranean sinkhole drops down into the glowing mushroom forests of The Pale Deep.',
         },
       ],
-      map: { x: 33, y: 9 },
+      map: { x: 33, y: 29 },
     },
     {
       id: 'waste-ravine',
       name: 'The Glitching Ravine',
       terrain: 'canyon',
       description:
-        'Slick stone sewer-arches jut impossibly out of dry canyon walls here, dripping water that vanishes before it hits the dust. The stripped courtyard lies west, the fused bone-heap south, and the zero-sector core glows faintly to the southeast through a broken cleft.',
-      lookText: 'Dry canyon walls pierced by impossible sewer-arches dripping water that vanishes mid-air.',
+        "Arches of slick sewer brick jut out of the dry canyon walls, where no sewer could ever have been. The water that drips from them is gone before it meets the dust. A stripped courtyard lies west and a heap of fused bones south, and something glows faintly to the southeast, through a broken cleft.",
+      lookText: "Arches of slick sewer brick jut out of the dry canyon walls, where no sewer could ever have been. The water that drips from them is gone before it meets the dust.",
       ambience: 'Drops hiss into nothingness before reaching the ground.',
       keywords: ['ravine', 'glitching', 'canyon', 'arches'],
       objects: ['phantom-drips'],
@@ -315,7 +315,7 @@ export const waste: Area = {
           description: 'The fused bone-heap lies south.',
         },
       ],
-      map: { x: 33, y: 8 },
+      map: { x: 33, y: 28 },
     },
     {
       id: 'waste-core',
@@ -336,7 +336,7 @@ export const waste: Area = {
           description: 'The fused bone-heap lies west.',
         },
       ],
-      map: { x: 34, y: 9 },
+      map: { x: 34, y: 29 },
     },
   ],
   objects: [

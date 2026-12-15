@@ -664,6 +664,11 @@
     "seed": 1,
     "prompt": "ae513f4d3a4bdc62"
   },
+  "mobs/naga-cantor": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "ec470493bc2b7ca1"
+  },
   "oak-bobcat": {
     "style": "v1",
     "seed": 1,
@@ -828,6 +833,11 @@
     "style": "v1",
     "seed": 1,
     "prompt": "93dd14aef6374171"
+  },
+  "rooms/gothic-nave": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "3f963a0358266399"
   },
   "sand-lizard": {
     "style": "v1",

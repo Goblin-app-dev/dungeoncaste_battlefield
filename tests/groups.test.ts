@@ -84,7 +84,7 @@ describe('a group', () => {
 
 describe('following', () => {
   it('goes where the leader goes, until told to stop', () => {
-    const { ann, bob } = pair('temple-square');
+    const { ann, bob } = pair('west-gate');
     ann.does('west');
     expect(bob.player.state.locationId).toBe('gatehouse');
     bob.does('follow stop');
