@@ -15,8 +15,8 @@ export const midgaard: Area = {
     {
       "id": "temple-square",
       "name": "The Temple Square",
-      "description": "You are standing on the temple square. Huge marble steps lead up to the temple gate. The old Grunting Boar Inn is to the east, and to the west a road leaves the city for an old watchtower. Just south of here you see the market square, the center of Midgaard. A large fountain carved from blue-streaked marble is here, bubbling merrily.",
-      "lookText": "The temple square, with marble steps to the north, the Grunting Boar to the east, the market square to the south, and the watchtower road to the west. The fountain bubbles merrily.",
+      "description": "You are standing on the temple square. Huge marble steps lead up to the temple gate. The old Grunting Boar Inn is to the east. Just south of here you see the market square, the center of Midgaard. A large fountain carved from blue-streaked marble is here, bubbling merrily.",
+      "lookText": "The temple square, with marble steps to the north, the Grunting Boar to the east, and the market square to the south. The fountain bubbles merrily.",
       "ambience": "Water falls into water. Under it, very faintly, something hums.",
       "keywords": [
         "square",
@@ -66,19 +66,6 @@ export const midgaard: Area = {
             "market square"
           ],
           "description": "You see the Market Square."
-        },
-        {
-          "to": "gatehouse",
-          "label": "west",
-          "keywords": [
-            "west",
-            "road",
-            "out",
-            "watchtower",
-            "tower",
-            "gatehouse"
-          ],
-          "description": "The road runs out to an old watchtower. Levels 1 to 5."
         }
       ],
       "map": {
@@ -1103,8 +1090,8 @@ export const midgaard: Area = {
     {
       "id": "west-gate",
       "name": "Outside the West Gate",
-      "description": "You are just outside the west gate of Midgaard, where two small towers are built into the city wall. To the west, a dusty trail leads between the fields to the forest of Haon-Dor. Main Street lies through the gate to the east.",
-      "lookText": "The gate is east. A trail goes west, to the dark line of the forest.",
+      "description": "You are just outside the west gate of Midgaard, where two small towers are built into the city wall. To the west, a dusty road leads past a ruined stone gatehouse toward the forest of Haon-Dor. Main Street lies through the gate to the east.",
+      "lookText": "The gate is east. West runs the road past the ruined watchtower gatehouse toward the dark line of the forest.",
       "ambience": "Wind comes over the fields, with a smell of pine and something older.",
       "keywords": [
         "west gate",
@@ -1126,14 +1113,17 @@ export const midgaard: Area = {
           "description": "Through the gate you see Main Street."
         },
         {
-          "to": "haon-edge",
+          "to": "gatehouse",
           "label": "west",
           "keywords": [
             "west",
-            "forest edge",
-            "edge"
+            "gatehouse",
+            "watchtower",
+            "tower",
+            "road",
+            "forest"
           ],
-          "description": "A dusty road runs between the fields to the forest of Haon-Dor."
+          "description": "A dusty road leads west to the ruined watchtower gatehouse before the forest of Haon-Dor. Levels 1 to 5."
         }
       ],
       "map": {

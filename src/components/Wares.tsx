@@ -3,7 +3,7 @@ import { useState, type DragEvent } from 'react';
 import { describeCard } from '../engine/cards';
 import { TRADE_CARDS, cardPrice, ownsCard, scholarStock, tradeCards, tradeFee } from '../engine/deck';
 import { gearText } from '../engine/describe';
-import { goodsText, purse, sellable, shopStock } from '../engine/shop';
+import { goodsText, keeperBuys, purse, sellable, shopStock } from '../engine/shop';
 import { NUMBER_CARDS } from '../models/cards';
 import { buyPrice, money, sellPrice, wearTrouble } from '../models/gear';
 import { Coins } from './Coins';
@@ -68,31 +68,58 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
   const [shown, setShown] = useState<string | null>(null);
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [dropZone, setDropZone] = useState<'shop' | 'pack' | null>(null);
+  const [dragging, setDragging] = useState<{ side: 'shop' | 'pack'; item: ItemDefinition } | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const shownItem = shown ? world.items[shown] : undefined;
+
+  const canDropOn = (zone: 'shop' | 'pack'): boolean => {
+    if (!dragging) return true;
+    if (zone === 'shop') return dragging.side === 'pack' && keeperBuys(world, keeper, dragging.item);
+    return dragging.side === 'shop' && coins >= buyPrice(dragging.item);
+  };
 
   const onDragStart = (side: 'shop' | 'pack', item: ItemDefinition) => (event: DragEvent<HTMLButtonElement>) => {
     setHoverItem(null);
-    event.dataTransfer.setData('application/x-dc-shop', JSON.stringify({ side, name: side === 'pack' ? callIt(world, state.character, item) : item.name }));
+    setNotice(null);
+    setDragging({ side, item });
+    event.dataTransfer.setData(
+      'application/x-dc-shop',
+      JSON.stringify({ side, id: item.id, name: side === 'pack' ? callIt(world, state.character, item) : item.name }),
+    );
     event.dataTransfer.effectAllowed = 'move';
   };
 
   const allowDrop = (zone: 'shop' | 'pack') => (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
-    event.dataTransfer.dropEffect = 'move';
+    const ok = canDropOn(zone);
+    event.dataTransfer.dropEffect = ok ? 'move' : 'none';
     if (dropZone !== zone) setDropZone(zone);
   };
 
   const handleDrop = (target: 'shop' | 'pack') => (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     setDropZone(null);
+    const dragged = dragging;
+    setDragging(null);
     const raw = event.dataTransfer.getData('application/x-dc-shop');
     if (!raw) return;
     try {
-      const data = JSON.parse(raw) as { side: 'shop' | 'pack'; name: string };
+      const data = JSON.parse(raw) as { side: 'shop' | 'pack'; id?: string; name: string };
+      const item = (data.id ? world.items[data.id] : undefined) ?? dragged?.item;
       if (data.side === 'shop' && target === 'pack') {
+        if (item && coins < buyPrice(item)) {
+          setNotice(`You need ${money(buyPrice(item))} to buy ${known(item).name}.`);
+          return;
+        }
+        setNotice(null);
         onCommand(`buy ${data.name.toLowerCase()}`);
         setSelected(null);
       } else if (data.side === 'pack' && target === 'shop') {
+        if (item && !keeperBuys(world, keeper, item)) {
+          setNotice(`${keeper.name} will not buy ${known(item).name}.`);
+          return;
+        }
+        setNotice(null);
         onCommand(`sell ${data.name.toLowerCase()}`);
         setSelected(null);
       }
@@ -105,7 +132,15 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
     <div className="exchange">
       <div className="exchange__head">
         <span className="exchange__tip">Drag items between panes to Buy or Sell, or click an item below.</span>
+        <span className="exchange__purse">
+          Purse: <Coins amount={coins} />
+        </span>
       </div>
+      {notice && (
+        <p className="exchange__notice" role="alert">
+          {notice}
+        </p>
+      )}
 
       {/* Scholar cards (when visiting the Scholar) */}
       {cards.length > 0 && (
@@ -138,7 +173,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
       {(gear.length > 0 || own.length > 0 || !keeper.shop?.cards) && (
         <div className="exchange__cols">
           <section
-            className={`exchange__pane${dropZone === 'shop' ? ' is-drop-over' : ''}`}
+            className={`exchange__pane${dropZone === 'shop' ? (canDropOn('shop') ? ' is-drop-over' : ' is-drop-rejected') : ''}`}
             aria-label={`${keeper.name} inventory`}
             onDragOver={allowDrop('shop')}
             onDragLeave={() => setDropZone((z) => (z === 'shop' ? null : z))}
@@ -146,7 +181,13 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
           >
             <header className="exchange__pane-head">
               <h3>{keeper.name}</h3>
-              <span className="faint">{dropZone === 'shop' ? 'Drop here to Sell' : `${gear.length} items`}</span>
+              <span className="faint">
+                {dropZone === 'shop'
+                  ? canDropOn('shop')
+                    ? 'Drop here to Sell'
+                    : `${keeper.name} won't buy this`
+                  : `${gear.length} items`}
+              </span>
             </header>
             {gear.length === 0 ? (
               <p className="muted exchange__empty">Nothing in stock. Drag pack items here to sell.</p>
@@ -173,7 +214,10 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                         .join(' ')}
                       title={`${known(item).name} — ${money(price)}${wearTrouble(state.character, item) ? ' (above level)' : ''}\nDrag to Your Pack to buy, or click for options`}
                       onDragStart={onDragStart('shop', item)}
-                      onDragEnd={() => setDropZone(null)}
+                      onDragEnd={() => {
+                        setDropZone(null);
+                        setDragging(null);
+                      }}
                       onMouseEnter={(e) => setHoverItem({ item, x: e.clientX, y: e.clientY })}
                       onMouseMove={(e) => setHoverItem({ item, x: e.clientX, y: e.clientY })}
                       onMouseLeave={() => setHoverItem(null)}
@@ -198,7 +242,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
           </section>
 
           <section
-            className={`exchange__pane${dropZone === 'pack' ? ' is-drop-over' : ''}`}
+            className={`exchange__pane${dropZone === 'pack' ? (canDropOn('pack') ? ' is-drop-over' : ' is-drop-rejected') : ''}`}
             aria-label="Your pack"
             onDragOver={allowDrop('pack')}
             onDragLeave={() => setDropZone((z) => (z === 'pack' ? null : z))}
@@ -206,7 +250,13 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
           >
             <header className="exchange__pane-head">
               <h3>Your Pack</h3>
-              <span className="faint">{dropZone === 'pack' ? 'Drop here to Buy' : `${own.length} sellable`}</span>
+              <span className="faint">
+                {dropZone === 'pack'
+                  ? canDropOn('pack')
+                    ? 'Drop here to Buy'
+                    : 'Not enough CR'
+                  : `${own.length} items`}
+              </span>
             </header>
             {own.length === 0 ? (
               <p className="muted exchange__empty">Drag items from {keeper.name} here to buy.</p>
@@ -214,6 +264,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
               <div className="exchange__grid">
                 {own.map((item) => {
                   const price = sellPrice(item);
+                  const accepted = keeperBuys(world, keeper, item);
                   const tone = toneForItem(item);
                   const isSel = selected?.side === 'pack' && selected.item.id === item.id;
                   return (
@@ -221,19 +272,29 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       key={item.id}
                       type="button"
                       draggable
-                      className={`exchange__tile item-tile--${tone}${isSel ? ' is-selected' : ''}`}
-                      title={`${known(item).name} — sell for ${money(price)}\nDrag to ${keeper.name} to sell, or click for options`}
+                      className={`exchange__tile item-tile--${tone}${isSel ? ' is-selected' : ''}${!accepted ? ' is-unaccepted' : ''}`}
+                      title={
+                        accepted
+                          ? `${known(item).name} — sell for ${money(price)}\nDrag to ${keeper.name} to sell, or click for options`
+                          : `${known(item).name} — ${keeper.name} does not buy this item`
+                      }
                       onDragStart={onDragStart('pack', item)}
-                      onDragEnd={() => setDropZone(null)}
+                      onDragEnd={() => {
+                        setDropZone(null);
+                        setDragging(null);
+                      }}
                       onMouseEnter={(e) => setHoverItem({ item, x: e.clientX, y: e.clientY })}
                       onMouseMove={(e) => setHoverItem({ item, x: e.clientX, y: e.clientY })}
                       onMouseLeave={() => setHoverItem(null)}
                       onClick={() => setSelected(isSel ? null : { side: 'pack', item })}
-                      onDoubleClick={() => onCommand(`sell ${callIt(world, state.character, item)}`)}
+                      onDoubleClick={() => {
+                        if (accepted) onCommand(`sell ${callIt(world, state.character, item)}`);
+                        else setNotice(`${keeper.name} will not buy ${known(item).name}.`);
+                      }}
                     >
                       <ItemIcon item={item} size={46} className="exchange__icon" />
                       <span className="exchange__name">{itemLabels(world, state.character).get(item.id) ?? known(item).shortName}</span>
-                      <span className="exchange__price">{money(price)}</span>
+                      <span className="exchange__price">{accepted ? money(price) : 'Not bought'}</span>
                     </button>
                   );
                 })}
@@ -270,12 +331,19 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
               <button
                 type="button"
                 className="is-primary"
+                disabled={!keeperBuys(world, keeper, selected.item)}
                 onClick={() => {
                   onCommand(`sell ${callIt(world, state.character, selected.item)}`);
                   setSelected(null);
                 }}
               >
-                Sell for <Coins amount={sellPrice(selected.item)} />
+                {keeperBuys(world, keeper, selected.item) ? (
+                  <>
+                    Sell for <Coins amount={sellPrice(selected.item)} />
+                  </>
+                ) : (
+                  'Not bought here'
+                )}
               </button>
             )}
             <button type="button" onClick={() => setShown(selected.item.id)}>

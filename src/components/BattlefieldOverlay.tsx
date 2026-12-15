@@ -116,6 +116,7 @@ export function BattlefieldOverlay({
   const swallowClick = useRef(false);
   /** A piece of loot under the finger. */
   const lootRef = useRef<string | null>(null);
+  const [lootDrag, setLootDrag] = useState<{ itemId: string; x: number; y: number } | null>(null);
 
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
@@ -288,6 +289,7 @@ export function BattlefieldOverlay({
   const dropLoot = (event: React.PointerEvent<HTMLElement>) => {
     const itemId = lootRef.current;
     lootRef.current = null;
+    setLootDrag(null);
     if (!itemId) return;
     const under = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-loot-to]');
     const to = under?.dataset.lootTo;
@@ -298,12 +300,13 @@ export function BattlefieldOverlay({
     const spot = spots[index];
     if (!item || !spot) return null;
     const label = entry.qty > 1 ? `${known(item).name} x${entry.qty}` : known(item).name;
+    const isDraggingThis = lootDrag?.itemId === entry.itemId;
     return (
       <button
         key={entry.itemId}
         type="button"
-        className={`battlefield__loot ${rarityClass(item)}`}
-        title={`${label}: drag onto whoever should have it`}
+        className={`battlefield__loot ${rarityClass(item)}${isDraggingThis ? ' is-dragging' : ''}`}
+        title={`${label}: drag onto your character, an ally, or Inventory`}
         aria-label={`Take ${label}`}
         style={{
           left: `${(spot.col / bf.cols) * 100}%`,
@@ -315,10 +318,16 @@ export function BattlefieldOverlay({
           event.preventDefault();
           event.currentTarget.setPointerCapture?.(event.pointerId);
           lootRef.current = entry.itemId;
+          setLootDrag({ itemId: entry.itemId, x: event.clientX, y: event.clientY });
+        }}
+        onPointerMove={(event) => {
+          if (lootRef.current !== entry.itemId) return;
+          setLootDrag({ itemId: entry.itemId, x: event.clientX, y: event.clientY });
         }}
         onPointerUp={dropLoot}
         onPointerCancel={() => {
           lootRef.current = null;
+          setLootDrag(null);
         }}
         onClick={(event) => {
           // The keyboard's way of taking it.
@@ -601,19 +610,6 @@ export function BattlefieldOverlay({
             })}
           </div>
         )}
-        <div className="segmented" role="group" aria-label="Stage view">
-          <button
-            type="button"
-            disabled={held}
-            title={held ? 'The grid stays while anything here can fight' : 'Back to the room'}
-            onClick={() => onClose?.()}
-          >
-            Scene
-          </button>
-          <button type="button" className="is-active" aria-pressed>
-            Grid
-          </button>
-        </div>
         {dock ? (
           <WinControls
             className="battlefield__controls"
@@ -829,6 +825,15 @@ export function BattlefieldOverlay({
               <span>give them the next order</span>
             </button>
           )}
+        </div>
+      )}
+      {lootDrag && world.items[lootDrag.itemId] && (
+        <div
+          className="battlefield__loot-ghost"
+          aria-hidden="true"
+          style={{ left: `${lootDrag.x}px`, top: `${lootDrag.y}px` }}
+        >
+          <ItemIcon item={world.items[lootDrag.itemId]!} size={34} />
         </div>
       )}
     </div>

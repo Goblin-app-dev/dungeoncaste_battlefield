@@ -1,3 +1,4 @@
+import { Icon, type IconKind } from './Icons';
 import { known } from '../engine/lore';
 import { ARTS, ART_IDS } from '../data/combatSkills';
 import { tierOf, usable } from '../engine/artFight';
@@ -629,7 +630,11 @@ export function ActionPanel({
               onClick={() => run(action)}
             >
               <span className="action-card__icon" aria-hidden="true">
-                {action.face ? <Portrait of="people" id={action.face.id} name={action.face.name} /> : null}
+                {action.face ? (
+                  <Portrait of="people" id={action.face.id} name={action.face.name} />
+                ) : (
+                  <Icon kind={commandIcon(action.command)} size={20} />
+                )}
               </span>
               <span className="action-card__text">
                 <span className="action-card__title">{action.title}</span>
@@ -678,6 +683,9 @@ export function ActionPanel({
             title={action.ready === false ? 'Something has to come first' : action.command}
             onClick={() => run(action)}
           >
+            <span className="micro-card__icon" aria-hidden="true">
+              <Icon kind={commandIcon(action.command)} size={15} />
+            </span>
             <span className="micro-card__label">{action.title}</span>
             {keyOf(action) && <span className="micro-card__key">{keyOf(action)}</span>}
           </button>
@@ -723,6 +731,28 @@ interface RoomAction {
 }
 
 const TALK = new Set(['talk', 'ask', 'greet', 'hail']);
+
+/** Maps a room or utility command to a crisp monochrome icon from Icons.tsx. */
+function commandIcon(command: string): IconKind {
+  const lower = command.trim().toLowerCase();
+  const verb = lower.split(/\s+/)[0] ?? '';
+  if (lower.startsWith('search') || verb === 'scan') return 'perception';
+  if (verb === 'look' || verb === 'examine' || verb === 'read' || verb === 'inspect') return 'lore';
+  if (verb === 'recall' || verb === 'home') return 'map_altar';
+  if (verb === 'areas' || verb === 'map' || verb === 'travel') return 'tracking';
+  if (verb === 'affects' || verb === 'status') return 'shield';
+  if (verb === 'rest' || verb === 'meditate' || verb === 'sleep' || verb === 'drink') return 'meditation';
+  if (verb === 'list' || verb === 'buy' || verb === 'sell' || verb === 'shop') return 'map_shop';
+  if (verb === 'go' || verb === 'enter' || verb === 'climb' || verb === 'descend') return 'map_exit';
+  if (verb === 'open' || verb === 'unlock' || verb === 'pick') return 'lockpicking';
+  if (verb === 'get' || verb === 'take' || verb === 'loot') return 'coins';
+  if (verb === 'attack' || verb === 'kill' || verb === 'fight') return 'combat';
+  if (verb === 'stealth' || verb === 'hide' || verb === 'sneak') return 'stealth';
+  if (verb === 'pull' || verb === 'push' || verb === 'lever') return 'athletics';
+  if (verb === 'offer') return 'miniature';
+  if (TALK.has(verb)) return 'haggling';
+  return 'perception';
+}
 
 /** Commands every room has: they go in the grid, never on a card. */
 const GENERAL = new Set(['look', 'scan', 'search', 'search room', 'recall', 'affects', 'areas', 'get all']);

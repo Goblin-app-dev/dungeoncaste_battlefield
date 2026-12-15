@@ -17,13 +17,16 @@ import { Miniatures } from './Miniatures';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 
-/** Returns true if equipping this item improves net combat stats over the current slot. */
+/** Returns true if equipping this item improves net combat stats over the current slot (or fills an empty slot). */
 export function isGearUpgrade(world: World, state: GameState, item: ItemDefinition): boolean {
   if (!item.slot || wearTrouble(state.character, item)) return false;
+  const slots = slotsFor(item.slot);
+  if (slots.some((slot) => !state.character.equipment[slot])) return true;
   const rows = gearPreview(world, state, [item]);
   if (rows.length === 0) return false;
-  const score = rows.reduce((sum, row) => sum + (row.better ? 1 : -1), 0);
-  return score > 0;
+  const better = rows.filter((row) => row.better).length;
+  const worse = rows.length - better;
+  return better > 0 && better >= worse;
 }
 
 /** Exact anatomical Paper-Doll slot positions inside the 390×420 aspect-locked silhouette canvas (Mockup #3). */
@@ -431,7 +434,7 @@ export function InventoryPane({
             </div>
           </div>
 
-          <section className="etched-frame pack-panel" data-drop="pack" aria-label="Unequipped pack">
+          <section className="etched-frame pack-panel" data-drop="pack" data-loot-to="" aria-label="Unequipped pack">
             <h3 className="etched-head">Pack ({packEntries.length})</h3>
             {packEntries.length === 0 ? (
               <p className="muted pack-panel__empty">Pack is empty. Drag worn items here to unequip.</p>

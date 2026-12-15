@@ -20,9 +20,14 @@ export function LookCard({ id, name, look, onLook, onClose, children }: LookCard
     <Dialog className="look-card" labelledBy="look-card-title" onClose={onClose}>
       <header className="look-card__head">
         <Portrait of="people" id={id} name={name} />
-        <div>
+        <div className="look-card__title-wrap">
           <h2 id="look-card-title">{name}</h2>
           <p>{look}</p>
+        </div>
+        <div className="win-controls look-card__controls" role="group" aria-label={`${name} window controls`}>
+          <button type="button" className="win-btn win-btn--close" title="Close" aria-label={`Close ${name}`} onClick={onClose}>
+            ×
+          </button>
         </div>
       </header>
       {children}

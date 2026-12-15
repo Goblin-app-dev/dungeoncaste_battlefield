@@ -54,16 +54,29 @@ export const watchtower: Area = {
           ]
         },
         {
-          "to": "temple-square",
+          "to": "west-gate",
           "label": "east",
           "keywords": [
             "east",
             "city",
             "midgaard",
-            "square",
+            "west gate",
+            "gate",
             "back"
           ],
-          "description": "The road runs east, back to the city of Midgaard."
+          "description": "The road runs east, back to Midgaard's West Gate."
+        },
+        {
+          "to": "haon-edge",
+          "label": "west",
+          "keywords": [
+            "west",
+            "forest",
+            "forest edge",
+            "haon-dor",
+            "edge"
+          ],
+          "description": "The dusty road continues west to the edge of Haon-Dor Forest. Levels 3 to 6."
         },
         {
           "to": "watchtower-pond",

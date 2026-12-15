@@ -56,6 +56,22 @@ export function shopStock(world: World, state: GameState, keeper: GameObject): I
   return [...strengths, ...goods.filter((item) => item.level === undefined), ...gear];
 }
 
+/** True when this shopkeeper buys this kind of item. */
+export function keeperBuys(world: World, keeper: GameObject, item: ItemDefinition): boolean {
+  if (!keeper.shop || sellPrice(item) <= 0) return false;
+  if (keeper.shop.cards && !keeper.shop.slots?.length && !keeper.shop.goods?.length) return false;
+  const slots = keeper.shop.slots ?? [];
+  const goods = keeper.shop.goods ?? [];
+  if (item.slot && slots.includes(item.slot)) return true;
+  if (goods.includes(item.id)) return true;
+  const goodsItems = goods.flatMap((id) => world.items[id] ?? []);
+  if (item.food && goodsItems.some((each) => each.food)) return true;
+  if (item.draught && goodsItems.some((each) => each.draught)) return true;
+  // A general outfitter (carries both goods and equipment slots) buys trinkets, rings, and general gear.
+  if (goods.length > 0 && slots.length > 0 && (!item.slot || slots.includes(item.slot))) return true;
+  return false;
+}
+
 /** What a player could sell here: spare, and worth something. */
 export function sellable(world: World, state: GameState): ItemDefinition[] {
   return state.character.inventory
@@ -131,6 +147,9 @@ export function trade(world: World, state: GameState, verb: TradeVerb, asked: st
   }
   const price = offers(state, item) * count;
   if (price === 0) return `Nobody here would give you anything for the ${item.shortName}.`;
+  if (verb === 'sell' && !keepers.some((keeper) => keeperBuys(world, keeper, item))) {
+    return `${keepers[0]!.name} does not buy ${item.name}.`;
+  }
   if (verb === 'value') return `You would get ${money(price)} here for ${each} ${item.shortName}.`;
   if (spareQty(character, item) < 1) return `You are using the ${item.shortName}. Remove it first.`;
   if (spareQty(character, item) < count) return `You have only ${spareQty(character, item)} of the ${item.shortName} to sell.`;

@@ -29,14 +29,16 @@ export const haondor: Area = {
       ],
       "exits": [
         {
-          "to": "west-gate",
+          "to": "gatehouse",
           "label": "east",
           "keywords": [
             "east",
+            "gatehouse",
+            "watchtower",
             "west gate",
             "gate"
           ],
-          "description": "You see the road heading back to the walled city, Midgaard."
+          "description": "You see the road heading east past the ruined gatehouse toward Midgaard."
         },
         {
           "to": "haon-trail",

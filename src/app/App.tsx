@@ -28,7 +28,6 @@ import { dueTip } from '../engine/tips';
 import { CreditsDialog, HelpDialog } from '../components/HelpDialog';
 import { RoyalHelp } from '../components/RoyalHelp';
 import { WorldMap } from '../components/WorldMap';
-import { atScholar } from '../engine/deck';
 import { royalOf } from '../models/royals';
 import { LookCard, MessageForm } from '../components/LookCard';
 import { NewGame } from '../components/NewGame';
@@ -38,7 +37,7 @@ import { tooHard, zoneAhead, type Zone } from '../engine/zones';
 import { BugReport } from '../components/BugReport';
 import { TradeForm } from '../components/TradeForm';
 import { Coins } from '../components/Coins';
-import { purse } from '../engine/shop';
+import { purse, shopsHere } from '../engine/shop';
 import { PersonCard } from '../components/PersonCard';
 import { CharacterPanel, type PanelTab } from '../components/CharacterPanel';
 import { DockControls, DockablePanel, resetAllDockablePanels } from '../components/DockablePanel';
@@ -381,7 +380,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     if (result.meta === 'royals') setRoyalsOpen(true);
     if (result.meta === 'help') setHelping(true);
     if (result.meta === 'credits') setCrediting(true);
-    if (result.meta === 'list' && atScholar(world, state)) openCharacter('cards');
+    if (result.meta === 'list') {
+      const keeper = shopsHere(world, state)[0];
+      if (keeper) setLookingAt(keeper.id);
+    }
     if (result.meta === 'skills' || result.meta === 'cards') openCharacter(result.meta);
     if (result.meta === 'character' || result.meta === 'equipment') openCharacter('character');
     if (result.meta === 'inventory') openCharacter('inventory');
@@ -1476,6 +1478,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   type="button"
                   className={`workspace-tabs__tab${active ? ' is-active' : ''}`}
                   aria-current={active ? 'page' : undefined}
+                  data-loot-to={tab === 'inventory' ? '' : undefined}
                   onClick={() => (tab === null ? setCharacterOpen(false) : openCharacter(tab))}
                 >
                   {label}
@@ -1517,14 +1520,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                     </button>
                   );
                 })}
-              </div>
-              <div className="segmented" role="group" aria-label="Stage view">
-                <button type="button" className="is-active" aria-pressed>
-                  Scene
-                </button>
-                <button type="button" disabled title="The grid is laid over the room when a fight begins">
-                  Grid
-                </button>
               </div>
               <DockControls className="stage-head__controls" />
             </div>
@@ -2161,7 +2156,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
 
 /** One bar for every workspace, the same in a fight. Null is the stage itself. */
 const WORKSPACE_TABS: { tab: PanelTab | null; label: string }[] = [
-  { tab: null, label: 'Stage' },
+  { tab: null, label: 'Exploration' },
   { tab: 'character', label: 'Character' },
   { tab: 'skills', label: 'Skills' },
   { tab: 'cards', label: 'Deck' },

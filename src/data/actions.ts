@@ -996,6 +996,9 @@ const recall: ActionDefinition = {
   outcomes: { success: { tier: 'success', text: 'You think of the fountain.' } },
   resolve: ({ world, state }) => {
     if (inCombat(world, state)) return { tier: 'failure', text: MID_FIGHT };
+    if (state.locationId.startsWith('calib-')) {
+      return { tier: 'failure', text: 'The calibration wing containment field blocks your recall. Finish the run through the vestibule.' };
+    }
     if (state.locationId === world.startLocation) return { tier: 'neutral', text: 'You are by the fountain already.' };
     return {
       tier: 'success',

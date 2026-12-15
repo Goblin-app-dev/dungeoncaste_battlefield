@@ -747,10 +747,15 @@ export function removeBattlefieldUnit(state: GameState, id: string): void {
   if (unit) unit.dying = true;
 }
 
-/** A monster still standing on the grid. While there is one, the grid cannot be shut. */
+/** A hostile/engaged monster still fighting on the grid. Non-hostile bystanders do not lock the grid open. */
 export function enemiesOnField(state: GameState): boolean {
   return Object.values(state.battlefield?.units ?? {}).some(
-    (unit) => unit.side === 'monster' && !unit.dying && state.mobs[unit.id]?.alive && !state.mobs[unit.id]?.dormant,
+    (unit) =>
+      unit.side === 'monster' &&
+      !unit.dying &&
+      state.mobs[unit.id]?.alive &&
+      !state.mobs[unit.id]?.dormant &&
+      Boolean(state.mobs[unit.id]?.engaged),
   );
 }
 
