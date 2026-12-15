@@ -2953,6 +2953,193 @@ export const equipment: ItemDefinition[] = [
     "source": "drop"
   },
 
+  // Under Blizzard Pass.
+  {
+    "id": "blizzard-halls-scarlet-robe",
+    "name": "A Scarlet Robe",
+    "shortName": "scarlet robe",
+    "description": "A scarlet robe, neatly folded on the bench and left there.",
+    "keywords": [
+      "scarlet robe",
+      "scarlet",
+      "robe"
+    ],
+    "weight": 2,
+    "slot": "body",
+    "level": 12,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "wits": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-black-robe",
+    "name": "A Black Robe with Silver Bolts",
+    "shortName": "black robe",
+    "description": "A black robe with two silver lightning bolts down the back. It is hard to say what the owner thought of himself, but he thought it quite loudly.",
+    "keywords": [
+      "black robe",
+      "black",
+      "robe"
+    ],
+    "weight": 1,
+    "slot": "body",
+    "level": 13,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "resolve": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-shield",
+    "name": "A Heavy Painted Shield",
+    "shortName": "painted shield",
+    "description": "One shield has fallen from its nail. The paint shows a hero holding this shield, on which there is a smaller hero.",
+    "keywords": [
+      "painted shield",
+      "painted",
+      "shield"
+    ],
+    "weight": 8,
+    "slot": "shield",
+    "level": 13,
+    "source": "drop",
+    "size": "medium",
+    "stats": {
+      "endurance": 2
+    }
+  },
+  {
+    "id": "blizzard-halls-statuette",
+    "name": "A Small Gold Statuette",
+    "shortName": "statuette",
+    "description": "A small gold figure of a priest, with both hands over his own eyes.",
+    "keywords": [
+      "statuette",
+      "gold"
+    ],
+    "weight": 3,
+    "slot": "trinket",
+    "level": 13,
+    "source": "drop",
+    "stats": {
+      "resolve": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-pointed-hat",
+    "name": "A Tall Pointed Hat",
+    "shortName": "pointed hat",
+    "description": "A tall pointed hat, lying at the bottom of the pit. It is quite clean inside. It is best not to think about where the wizard went.",
+    "keywords": [
+      "pointed hat",
+      "hat",
+      "pointed"
+    ],
+    "weight": 2,
+    "slot": "head",
+    "level": 14,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "wits": 4
+    }
+  },
+  {
+    "id": "blizzard-halls-knife",
+    "name": "A Surgeon's Knife",
+    "shortName": "surgeon's knife",
+    "description": "A small, curved knife, still very clean. It is the only clean thing in the room.",
+    "keywords": [
+      "surgeon's knife",
+      "knife",
+      "surgeon"
+    ],
+    "weight": 1,
+    "slot": "weapon",
+    "level": 14,
+    "source": "drop",
+    "stats": {
+      "precision": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-guardian-band",
+    "name": "The Guardian's Armband",
+    "shortName": "guardian armband",
+    "description": "A band of cold light that closes round the arm and can be felt but hardly seen.",
+    "keywords": [
+      "guardian armband",
+      "armband",
+      "guardian"
+    ],
+    "weight": 2,
+    "slot": "arms",
+    "level": 14,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-necklace",
+    "name": "A Beautiful Necklace",
+    "shortName": "necklace",
+    "description": "A necklace of pale stones, laid out on black cloth as if for somebody who was expected.",
+    "keywords": [
+      "necklace"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "agility": 2,
+      "resolve": 2
+    }
+  },
+  {
+    "id": "blizzard-halls-storm-belt",
+    "name": "The Storm Giant's Belt",
+    "shortName": "giant belt",
+    "description": "It went round his wrist, or so it seems from the size of it. It hums before bad weather.",
+    "keywords": [
+      "giant belt",
+      "belt",
+      "giant"
+    ],
+    "weight": 4,
+    "kind": "heavy", "slot": "waist",
+    "level": 16,
+    "source": "drop",
+    "stats": {
+      "might": 4
+    }
+  },
+  {
+    "id": "blizzard-halls-black-rod",
+    "name": "Riatha's Black Rod",
+    "shortName": "black rod",
+    "description": "A black rod marked with a red pentacle. It is warm at one end.",
+    "keywords": [
+      "black rod",
+      "rod",
+      "black"
+    ],
+    "weight": 3,
+    "slot": "weapon",
+    "level": 16,
+    "source": "drop",
+    "rangeType": "reach",
+    "stats": {
+      "wits": 4,
+      "resolve": 1
+    }
+  },
+
   // Elemental Canyon.
   {
     "id": "elemental-canyon-9231",

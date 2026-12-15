@@ -376,6 +376,59 @@ export const quests: Quest[] = [
     }
   },
   {
+    "area": "Under Blizzard Pass",
+    "id": "nobody-told-them",
+    "name": "Nobody Told Them",
+    "level": 14,
+    "giver": "Mortimer, at the training center by the Woodside Store, taught most of the guardsmen who are still standing guard in the mountain.",
+    "stages": [
+      {
+        "text": "Climb in at the cliff window, and relieve a zombie guardsman of his duty.",
+        "kill": [
+          "blizzard-halls-zombie-guard"
+        ]
+      },
+      {
+        "text": "Defeat the Library Guardian, who does not know that the books are gone.",
+        "kill": [
+          "blizzard-halls-figure"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 320,
+      "coins": 160,
+      "gear": 14
+    }
+  },
+  {
+    "area": "Under Blizzard Pass",
+    "id": "the-last-acolyte",
+    "name": "The Last Acolyte",
+    "level": 16,
+    "after": "nobody-told-them",
+    "giver": "Mortimer wants somebody to go and tell Riatha that school is over.",
+    "stages": [
+      {
+        "text": "Find the red wand in the old laboratory.",
+        "seen": [
+          "blizzard-halls-red-wand"
+        ]
+      },
+      {
+        "text": "Cross the drawbridge, and defeat Riatha the Acolyte in her temple.",
+        "kill": [
+          "blizzard-halls-riatha"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 380,
+      "coins": 190,
+      "gear": 16
+    }
+  },
+  {
     "area": "The Orc Enclave",
     "id": "broken-packets",
     "name": "Broken Packets in the Enclave",

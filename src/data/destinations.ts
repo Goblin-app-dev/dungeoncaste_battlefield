@@ -110,7 +110,16 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Snowbound alpine pass prowled by yetis and mountain hazards.',
     keywords: ['blizzard pass', 'blizzard', 'pass', 'snow'],
     map: { x: 69.5, y: 15.0 },
-    connections: ['midennir'],
+    connections: ['midennir', 'blizzard-halls'],
+  },
+  {
+    id: 'blizzard-halls',
+    title: 'Under Blizzard Pass',
+    arrival: 'blizzard-halls-chamber',
+    hazard: 'Sorcerers’ halls inside the mountain: dead guardsmen, ogres and rivers of lava.',
+    keywords: ['under blizzard pass', 'blizzard halls', 'cliff window', 'halls'],
+    map: { x: 72.5, y: 9.5 },
+    connections: ['blizzard-pass'],
   },
   {
     id: 'orcs',

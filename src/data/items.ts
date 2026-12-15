@@ -505,6 +505,40 @@ export const items: ItemDefinition[] = [
     "value": 30
   },
 
+  // Under Blizzard Pass.
+  {
+    "id": "blizzard-halls-silver-key",
+    "name": "A Small Silver Key",
+    "shortName": "silver key",
+    "description": "A small silver key from the robing room. The wards are in the shape of an eye.",
+    "keywords": [
+      "silver key",
+      "key",
+      "silver"
+    ],
+    "weight": 1,
+    "price": 10, "keyFor": [
+      "blizzard-halls-lab-door",
+      "blizzard-halls-cell-door"
+    ]
+  },
+  {
+    "id": "blizzard-halls-red-wand",
+    "name": "A Long Red Wand",
+    "shortName": "red wand",
+    "description": "A long red wand, with a drawbridge of fire etched down one side of it, half open.",
+    "keywords": [
+      "red wand",
+      "wand",
+      "red",
+      "key"
+    ],
+    "weight": 4,
+    "price": 10, "keyFor": [
+      "blizzard-halls-drawbridge"
+    ]
+  },
+
   // Elemental Canyon.
   {
     "id": "elemental-canyon-9224",
@@ -694,7 +728,7 @@ export const items: ItemDefinition[] = [
       "iron key"
     ],
     "weight": 1,
-    "keyFor": [
+    "price": 10, "keyFor": [
       "mahn-tor-keep-gates"
     ]
   },
@@ -711,7 +745,7 @@ export const items: ItemDefinition[] = [
       "coloured keys"
     ],
     "weight": 1,
-    "keyFor": [
+    "price": 10, "keyFor": [
       "mahn-tor-red-door",
       "mahn-tor-yellow-door",
       "mahn-tor-black-door",
@@ -734,7 +768,7 @@ export const items: ItemDefinition[] = [
       "stone key"
     ],
     "weight": 1,
-    "keyFor": [
+    "price": 10, "keyFor": [
       "mahn-tor-stone-door"
     ]
   },

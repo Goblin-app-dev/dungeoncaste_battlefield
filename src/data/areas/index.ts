@@ -14,6 +14,7 @@ import { mahnTor } from './mahn-tor';
 import { sorcererTower } from './sorcerer-tower';
 import { redfernesResidence } from './redfernes-residence';
 import { elementalCanyon } from './elemental-canyon';
+import { blizzardHalls } from './blizzard-halls';
 import { blizzardPass } from './blizzard-pass';
 import { ylsrim } from './ylsrim';
 import { gnomeVillage } from './gnome-village';
@@ -44,6 +45,7 @@ export const areas: Area[] = [
   redfernesResidence,
   elementalCanyon,
   blizzardPass,
+  blizzardHalls,
   ylsrim,
   gnomeVillage,
   trollmoore,
