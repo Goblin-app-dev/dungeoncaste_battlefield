@@ -2653,7 +2653,7 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9223",
-    "twins": 2,
+    "twins": 3,
     "name": "A particle",
     "shortName": "particle",
     "keywords": [
@@ -2686,7 +2686,7 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9222",
-    "twins": 1,
+    "twins": 2,
     "name": "An elemental mist",
     "shortName": "elemental mist",
     "keywords": [
@@ -2844,7 +2844,7 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9217",
-    "twins": 2,
+    "twins": 4,
     "name": "A small rock",
     "shortName": "small rock",
     "keywords": [
@@ -2881,6 +2881,7 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9221",
+    "twins": 1,
     "name": "A mud monster",
     "shortName": "mud monster",
     "keywords": [
@@ -3040,6 +3041,7 @@ const sources: MobSource[] = [
   },
   {
     "id": "elemental-canyon-9214",
+    "twins": 2,
     "name": "A puddle",
     "shortName": "puddle",
     "keywords": [
@@ -3071,6 +3073,391 @@ const sources: MobSource[] = [
       "elemental-canyon-9216",
       "elemental-canyon-9224"
     ]
+  },
+
+  // Elemental Canyon: the rulers and their people.
+  {
+    "id": "elemental-canyon-9208",
+    "name": "The Earth Ruler",
+    "shortName": "earth ruler",
+    "keywords": [
+      "earth ruler",
+      "ruler",
+      "earth"
+    ],
+    "shortLook": "He looks as old as the earth, and the same shape. You cannot tell where he stops and the wall begins.",
+    "description": "He looks as old as the earth, and the same shape. You cannot tell where he stops and the wall begins. He knows every secret that was ever buried, and he is in no hurry to tell you one.",
+    "roomText": "The Ruler of the earth elementals sits here.",
+    "level": 15,
+    "rank": "mini-boss",
+    "type": "brute",
+    "attributes": {
+      "might": 22,
+      "precision": 11,
+      "agility": 5,
+      "endurance": 20,
+      "wits": 4,
+      "resolve": 10
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The Earth Ruler settles, like a hill after rain, and is only stones.",
+    "loot": [
+      "elemental-canyon-9201",
+      "elemental-canyon-9202"
+    ]
+  },
+  {
+    "id": "elemental-canyon-9209",
+    "name": "The Fire Ruler",
+    "shortName": "fire ruler",
+    "keywords": [
+      "fire ruler",
+      "ruler",
+      "fire"
+    ],
+    "shortLook": "It is hard to see where the throne leaves off and the Fire Ruler starts. He leans forward when he is interested, and things near him catch fire.",
+    "description": "It is hard to see where the throne leaves off and the Fire Ruler starts. He leans forward when he is interested, and things near him catch fire. He is becoming interested in you.",
+    "roomText": "The Ruler of the fire elementals sits on his blue throne.",
+    "level": 15,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 5,
+      "precision": 10,
+      "agility": 7,
+      "endurance": 10,
+      "wits": 23,
+      "resolve": 17
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The Fire Ruler burns down, and then low, and then out.",
+    "loot": [
+      "elemental-canyon-9203",
+      "elemental-canyon-9204"
+    ]
+  },
+  {
+    "id": "elemental-canyon-9210",
+    "name": "The Air Ruler",
+    "shortName": "air ruler",
+    "keywords": [
+      "air ruler",
+      "ruler",
+      "air"
+    ],
+    "shortLook": "Looking at her is like looking at the sky, and you catch yourself checking for rain. She has no face until she wants one.",
+    "description": "Looking at her is like looking at the sky, and you catch yourself checking for rain. She has no face until she wants one. She is choosing one now, and it looks rather like yours.",
+    "roomText": "The Ruler of the air elementals turns slowly above her throne.",
+    "level": 15,
+    "rank": "mini-boss",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 12,
+      "precision": 19,
+      "agility": 19,
+      "endurance": 12,
+      "wits": 5,
+      "resolve": 5
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The Air Ruler sighs, and the sigh goes on until there is nobody left to make it.",
+    "loot": [
+      "elemental-canyon-9205",
+      "elemental-canyon-9206"
+    ]
+  },
+  {
+    "id": "elemental-canyon-9211",
+    "name": "The Lightning Ruler",
+    "shortName": "lightning ruler",
+    "keywords": [
+      "lightning ruler",
+      "ruler",
+      "lightning"
+    ],
+    "shortLook": "There is a flash and a deafening bang, and when you can see again he is standing right in front of you, grinning. He does this to everybody.",
+    "description": "There is a flash and a deafening bang, and when you can see again he is standing right in front of you, grinning. He does this to everybody. He has been waiting all day for somebody to do it to.",
+    "roomText": "The Ruler of the lightning elementals stands by his board, grinning.",
+    "level": 15,
+    "rank": "mini-boss",
+    "type": "horror",
+    "attributes": {
+      "might": 6,
+      "precision": 11,
+      "agility": 11,
+      "endurance": 11,
+      "wits": 18,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "There is one last flash, and nobody is in it.",
+    "loot": [
+      "elemental-canyon-9207",
+      "elemental-canyon-9208"
+    ]
+  },
+  {
+    "id": "elemental-canyon-9212",
+    "name": "The Water Ruler",
+    "shortName": "water ruler",
+    "keywords": [
+      "water ruler",
+      "ruler",
+      "water"
+    ],
+    "shortLook": "As you look at her she turns to mist and drifts all round you. Just as you begin to mind, she pulls herself together again, a little nearer.",
+    "description": "As you look at her she turns to mist and drifts all round you. Just as you begin to mind, she pulls herself together again, a little nearer. She has the bottom of the sea in her eyes.",
+    "roomText": "The Ruler of the water elementals stands here, not quite still.",
+    "level": 15,
+    "rank": "mini-boss",
+    "type": "hexer",
+    "attributes": {
+      "might": 5,
+      "precision": 10,
+      "agility": 7,
+      "endurance": 10,
+      "wits": 23,
+      "resolve": 17
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The Water Ruler falls all at once, and runs away between the stones.",
+    "loot": [
+      "elemental-canyon-9209",
+      "elemental-canyon-9210"
+    ]
+  },
+  {
+    "id": "elemental-canyon-9215",
+    "twins": 2,
+    "name": "A Small Flame",
+    "shortName": "flame",
+    "keywords": [
+      "flame",
+      "fire"
+    ],
+    "shortLook": "A flame about as high as your knee comes hopping along the path with nothing under it. It stops when it sees you.",
+    "description": "A flame about as high as your knee comes hopping along the path with nothing under it. It stops when it sees you. Then it gets a good deal taller.",
+    "roomText": "A small flame hops about here.",
+    "level": 13,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 11,
+      "precision": 17,
+      "agility": 18,
+      "endurance": 11,
+      "wits": 5,
+      "resolve": 4
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The flame goes out with a small, rude noise."
+  },
+  {
+    "id": "elemental-canyon-9218",
+    "twins": 3,
+    "name": "A Small Spark",
+    "shortName": "spark",
+    "keywords": [
+      "spark",
+      "electricity",
+      "lightning"
+    ],
+    "shortLook": "A spark goes zipping from one place to another without troubling the places in between. It is hard work, at that speed, and it is hardly out of breath.",
+    "description": "A spark goes zipping from one place to another without troubling the places in between. It is hard work, at that speed, and it is hardly out of breath. It has decided that you are it.",
+    "roomText": "A small spark fizzes here, and then here.",
+    "level": 13,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 11,
+      "precision": 17,
+      "agility": 18,
+      "endurance": 11,
+      "wits": 5,
+      "resolve": 4
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The spark earths itself on a stone, and is still."
+  },
+  {
+    "id": "elemental-canyon-9225",
+    "twins": 3,
+    "name": "An Eddy",
+    "shortName": "eddy",
+    "keywords": [
+      "eddy",
+      "eddie",
+      "wind"
+    ],
+    "shortLook": "A twist of wind as tall as a man goes round and round here, full of leaves and somebody's hat. It picks at your buckles.",
+    "description": "A twist of wind as tall as a man goes round and round here, full of leaves and somebody's hat. It picks at your buckles. It would like your hat too.",
+    "roomText": "An eddy swirls bits of rubbish around here.",
+    "level": 14,
+    "rank": "normal",
+    "type": "skirmisher",
+    "attributes": {
+      "might": 12,
+      "precision": 18,
+      "agility": 19,
+      "endurance": 11,
+      "wits": 5,
+      "resolve": 4
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The eddy loses the thread, and the leaves come down one by one."
+  },
+  {
+    "id": "elemental-canyon-9235",
+    "twins": 1,
+    "name": "A Baby Rainbow Dragon",
+    "shortName": "baby dragon",
+    "keywords": [
+      "baby dragon",
+      "dragon",
+      "baby",
+      "rainbow dragon"
+    ],
+    "shortLook": "A dragon no bigger than a cart horse is rolling on its back, and its scales go through every colour as it rolls. It is only a baby.",
+    "description": "A dragon no bigger than a cart horse is rolling on its back, and its scales go through every colour as it rolls. It is only a baby. It has just noticed that you are the right size to play with.",
+    "roomText": "A baby rainbow dragon plays here among the elements.",
+    "level": 14,
+    "rank": "normal",
+    "type": "beast",
+    "attributes": {
+      "might": 18,
+      "precision": 10,
+      "agility": 17,
+      "endurance": 16,
+      "wits": 2,
+      "resolve": 6
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "wary",
+    "alertness": "watchful",
+    "deathText": "The baby dragon curls up small, and the colours go out of it one at a time."
+  },
+  {
+    "id": "elemental-canyon-9228",
+    "name": "The Ice Bandit",
+    "shortName": "ice bandit",
+    "keywords": [
+      "ice bandit",
+      "bandit",
+      "ice"
+    ],
+    "shortLook": "A man stands here inside a block of ice, with one arm out and a blade in it. He was robbing somebody when it happened.",
+    "description": "A man stands here inside a block of ice, with one arm out and a blade in it. He was robbing somebody when it happened. He is still trying to finish.",
+    "roomText": "The Ice Bandit stands here, cold and not quite still.",
+    "level": 14,
+    "rank": "normal",
+    "type": "brute",
+    "attributes": {
+      "might": 21,
+      "precision": 10,
+      "agility": 6,
+      "endurance": 19,
+      "wits": 4,
+      "resolve": 9
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The ice breaks, and the bandit inside it looks grateful."
+  },
+  {
+    "id": "elemental-canyon-9229",
+    "name": "The Rock Monster",
+    "shortName": "rock monster",
+    "keywords": [
+      "rock monster",
+      "monster",
+      "rock"
+    ],
+    "shortLook": "The shape of a man stands in the rock, up to the wrists in it. He considers you in stony silence.",
+    "description": "The shape of a man stands in the rock, up to the wrists in it. He considers you in stony silence. Then he pulls his hands out, and brings a good deal of the rock with him.",
+    "roomText": "The Rock Monster considers you in stony silence.",
+    "level": 14,
+    "rank": "normal",
+    "type": "sentinel",
+    "attributes": {
+      "might": 13,
+      "precision": 10,
+      "agility": 6,
+      "endurance": 22,
+      "wits": 5,
+      "resolve": 13
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The Rock Monster cracks from top to bottom, and there is nobody inside."
+  },
+  {
+    "id": "elemental-canyon-9230",
+    "name": "The Hurricane",
+    "shortName": "hurricane",
+    "keywords": [
+      "hurricane",
+      "wind"
+    ],
+    "shortLook": "A storm the size of a room roars up and down the tunnel, with a man in the middle of it. His mouth is open.",
+    "description": "A storm the size of a room roars up and down the tunnel, with a man in the middle of it. His mouth is open. It may be that he is the one making the noise.",
+    "roomText": "A hurricane rages up and down here.",
+    "level": 14,
+    "rank": "normal",
+    "type": "horror",
+    "attributes": {
+      "might": 6,
+      "precision": 10,
+      "agility": 10,
+      "endurance": 11,
+      "wits": 17,
+      "resolve": 15
+    },
+    "skills": [
+      "Strike"
+    ],
+    "hostility": "hostile",
+    "alertness": "watchful",
+    "deathText": "The wind falls, and the man in it says \"oh\", and is gone."
   },
 
   // Redferne's Residence.

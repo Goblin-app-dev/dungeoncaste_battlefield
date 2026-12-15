@@ -1,4 +1,5 @@
 import type { Area } from '../../models/types';
+import { canyonChamberObjects, canyonChamberRooms } from './elemental-canyon-chambers';
 
 /** The canyon, its four wings and the caldera, as the Area 12 (Elemental Canyon) design document lays them out. */
 export const elementalCanyon: Area = {
@@ -6,7 +7,7 @@ export const elementalCanyon: Area = {
   "terrain": "canyon",
   "levels": [
     11,
-    14
+    16
   ],
   "way": "by the orc barrier",
   "level": 12,
@@ -917,8 +918,8 @@ export const elementalCanyon: Area = {
     {
       "id": "elemental-canyon-9238",
       "name": "The Blue Flame's Crucible",
-      "description": "Weathered stone cairns stand silent in the cold shadow of the mountain peak, surrounding centuries of dry, exposed skeletal remains. A weathered vendor leans against a stack of crates, his brass counter scale glinting dully under the pale mountain sky.",
-      "lookText": "Weathered stone cairns stand silent in the cold shadow of the mountain peak, surrounding centuries of dry, exposed skeletal remains.",
+      "description": "The path ends in a bowl of black glass, melted smooth and still warm underfoot. This is the crucible of the Blue Flame. Everything here leans away from the middle of the floor, even the stone. The catwalk is north, and to the west a garden is on fire.",
+      "lookText": "The path ends in a bowl of black glass, melted smooth and still warm underfoot. This is the crucible of the Blue Flame.",
       "ambience": "A dry crackle of static hangs in the canyon air.",
       "keywords": [
         "fiery",
@@ -937,6 +938,14 @@ export const elementalCanyon: Area = {
             "north"
           ],
           "description": "The way leads north."
+        },
+        {
+          "to": "elemental-canyon-9242",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west to the Burning Gardens."
         }
       ],
       "map": {
@@ -1044,6 +1053,22 @@ export const elementalCanyon: Area = {
             "south"
           ],
           "description": "The way leads south."
+        },
+        {
+          "to": "elemental-canyon-9231",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The way leads east to Walking on the Bay."
+        },
+        {
+          "to": "elemental-canyon-9233",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north to the Green Shallows."
         }
       ],
       "map": {
@@ -1138,8 +1163,8 @@ export const elementalCanyon: Area = {
     {
       "id": "elemental-canyon-9223",
       "name": "The Dust-Choked Cavern",
-      "description": "A dead-end side pocket choked with dry sandstone powder that billows up at every footfall. Abandoned iron pickaxes and shattered timber support beams lie half-buried in dry grit.",
-      "lookText": "A dead-end side pocket choked with dry sandstone powder that billows up at every footfall.",
+      "description": "A low side cavern is choked with sandstone powder that billows up at every step. Abandoned pickaxes and broken props lie half buried in the grit. The way north is the one the miners used, and they seem to have had no time for the darker ones, south and east.",
+      "lookText": "A low side cavern is choked with sandstone powder that billows up at every step. Abandoned pickaxes and broken props lie half buried in the grit.",
       "ambience": "A dry crackle of static hangs in the canyon air.",
       "keywords": [
         "darker",
@@ -1159,6 +1184,22 @@ export const elementalCanyon: Area = {
             "north"
           ],
           "description": "The way leads north."
+        },
+        {
+          "to": "elemental-canyon-9224",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The way leads east to the Root of the Mountain."
+        },
+        {
+          "to": "elemental-canyon-9225",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south to the Darkest Caves."
         }
       ],
       "map": {
@@ -1190,6 +1231,14 @@ export const elementalCanyon: Area = {
             "west"
           ],
           "description": "The way leads west."
+        },
+        {
+          "to": "elemental-canyon-9224",
+          "label": "south",
+          "keywords": [
+            "south"
+          ],
+          "description": "The way leads south to the Root of the Mountain."
         }
       ],
       "map": {
@@ -1238,6 +1287,14 @@ export const elementalCanyon: Area = {
             "dragon's caldera"
           ],
           "description": "The way north leads to the Dragon's Caldera."
+        },
+        {
+          "to": "elemental-canyon-9246",
+          "label": "west",
+          "keywords": [
+            "west"
+          ],
+          "description": "The way leads west to the Electric Path."
         }
       ],
       "map": {
@@ -1325,15 +1382,33 @@ export const elementalCanyon: Area = {
             "mesa east"
           ],
           "description": "The way southeast leads to Mesa East."
+        },
+        {
+          "to": "elemental-canyon-9256",
+          "label": "east",
+          "keywords": [
+            "east"
+          ],
+          "description": "The way leads east to Floating over the Mesa."
+        },
+        {
+          "to": "elemental-canyon-9257",
+          "label": "north",
+          "keywords": [
+            "north"
+          ],
+          "description": "The way leads north to Floating over the Caldera."
         }
       ],
       "map": {
-        "x": 77,
-        "y": 0
+        "x": 80,
+        "y": 3
       }
-    }
+    },
+    ...canyonChamberRooms
   ],
   "objects": [
+    ...canyonChamberObjects,
     {
       "id": "leyline-conduits",
       "name": "Leyline Conduits",

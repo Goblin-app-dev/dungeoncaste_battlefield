@@ -37,7 +37,7 @@ All of these listen on this computer only.
 
 Working, tested, and playable end to end.
 
-- **538 rooms in 26 areas** (the full Mahn-Tor and Blizzard Pass are in). Monsters run from level 1 to 50, the level cap. New characters
+- **562 rooms in 26 areas** (the full Mahn-Tor, Blizzard Pass and Elemental Canyon are in). Monsters run from level 1 to 50, the level cap. New characters
   wake in `calib-cell`; everyone else's recall and death lead to `temple-square`. Each area's title, level range and
   way in are at the top of its file in `src/data/areas`.
 

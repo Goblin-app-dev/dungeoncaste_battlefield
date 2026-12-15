@@ -3140,6 +3140,199 @@ export const equipment: ItemDefinition[] = [
     }
   },
 
+  // Elemental Canyon: what its rulers wear.
+  {
+    "id": "elemental-canyon-9201",
+    "name": "The Earth Ring",
+    "shortName": "earth ring",
+    "description": "A dark ring that seems to drink up the light around it.",
+    "keywords": [
+      "earth ring",
+      "ring",
+      "earth"
+    ],
+    "weight": 1,
+    "slot": "ring",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9202",
+    "name": "A Stony Breastplate",
+    "shortName": "stony breastplate",
+    "description": "A breastplate cut from stone out of the deep earth. It is as warm as a wall in the evening.",
+    "keywords": [
+      "stony breastplate",
+      "breastplate",
+      "stone",
+      "stony"
+    ],
+    "weight": 14,
+    "slot": "body",
+    "level": 15,
+    "source": "drop",
+    "kind": "heavy",
+    "stats": {
+      "endurance": 3,
+      "might": 1
+    }
+  },
+  {
+    "id": "elemental-canyon-9203",
+    "name": "A Fiery Dagger",
+    "shortName": "fiery dagger",
+    "description": "A dagger made of fire, with a handle that thoughtfully is not.",
+    "keywords": [
+      "fiery dagger",
+      "dagger",
+      "fiery"
+    ],
+    "weight": 1,
+    "slot": "weapon",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "wits": 2,
+      "precision": 2
+    }
+  },
+  {
+    "id": "elemental-canyon-9204",
+    "name": "A Flame-Red Cape",
+    "shortName": "red cape",
+    "description": "A cape of thin red stuff that moves like a flame, even when you do not.",
+    "keywords": [
+      "red cape",
+      "cape",
+      "red",
+      "flame"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "wits": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9205",
+    "name": "The Wind Boots",
+    "shortName": "wind boots",
+    "description": "A pair of boots that look fast standing still.",
+    "keywords": [
+      "wind boots",
+      "boots",
+      "wind"
+    ],
+    "weight": 1,
+    "slot": "feet",
+    "level": 15,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "agility": 4
+    }
+  },
+  {
+    "id": "elemental-canyon-9206",
+    "name": "A Hurricane Helmet",
+    "shortName": "hurricane helmet",
+    "description": "A helmet that has come through a great many storms, and was the cause of some of them.",
+    "keywords": [
+      "hurricane helmet",
+      "helmet",
+      "hurricane"
+    ],
+    "weight": 4,
+    "slot": "head",
+    "level": 15,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "agility": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9207",
+    "name": "A Sparking Lightning Sword",
+    "shortName": "lightning sword",
+    "description": "A bolt of lightning hammered out into a sword. It spits.",
+    "keywords": [
+      "lightning sword",
+      "sword",
+      "lightning"
+    ],
+    "weight": 3,
+    "slot": "weapon",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "agility": 2,
+      "precision": 2
+    }
+  },
+  {
+    "id": "elemental-canyon-9208",
+    "name": "An Electric Shield",
+    "shortName": "electric shield",
+    "description": "A shield made entirely of something that buzzes.",
+    "keywords": [
+      "electric shield",
+      "shield",
+      "electric"
+    ],
+    "weight": 3,
+    "slot": "shield",
+    "level": 15,
+    "source": "drop",
+    "size": "medium",
+    "stats": {
+      "resolve": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9209",
+    "name": "An Icy Girth",
+    "shortName": "icy girth",
+    "description": "A broad belt of ice that bends and never melts.",
+    "keywords": [
+      "icy girth",
+      "girth",
+      "belt",
+      "icy"
+    ],
+    "weight": 3,
+    "slot": "waist",
+    "level": 15,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9210",
+    "name": "A Waterfall Cloak",
+    "shortName": "waterfall cloak",
+    "description": "A small waterfall, made up into a cloak. It falls all the time, and never gets to the floor.",
+    "keywords": [
+      "waterfall cloak",
+      "cloak",
+      "waterfall"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "resolve": 4
+    }
+  },
+
   // Elemental Canyon.
   {
     "id": "elemental-canyon-9231",
