@@ -481,6 +481,7 @@ export function BattlefieldOverlay({
           className={[
             'battlefield__token',
             isFriend ? 'is-player' : 'is-foe',
+            mob && (mob.def.rank === 'boss' || mob.def.rank === 'mini-boss') ? 'is-elite' : '',
             isActive ? 'is-selected' : '',
             reachableHere ? 'is-reachable' : '',
             note ? 'is-out-of-range' : '',

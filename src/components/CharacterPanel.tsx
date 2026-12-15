@@ -409,12 +409,8 @@ export function CharacterPanel({
         {tab === 'character' && (
           <div className="character__pane sheet">
             <header className="sheet__identity">
-              {/* A medallion: two metal rings and four studs, drawn in theme tokens. */}
+              {/* A medallion: the drawn iron frame (public/images/frames) laid over the portrait. */}
               <div className="medallion">
-                <span className="medallion__stud medallion__stud--n" aria-hidden="true" />
-                <span className="medallion__stud medallion__stud--e" aria-hidden="true" />
-                <span className="medallion__stud medallion__stud--s" aria-hidden="true" />
-                <span className="medallion__stud medallion__stud--w" aria-hidden="true" />
                 <div className="sheet__portrait">
                   <Portrait of="people" id={portraitOf(character).id} name={character.name} />
                 </div>

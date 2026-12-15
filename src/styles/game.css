@@ -11833,37 +11833,10 @@ html.no-anim *::after {
   box-shadow: inset 0 0 12px var(--bg-canvas);
 }
 
-.medallion__stud {
-  position: absolute;
-  z-index: 2;
-  inline-size: 11px;
-  block-size: 11px;
-  border: var(--edge) solid var(--bg-canvas);
-  background: linear-gradient(135deg, var(--text-dim), var(--border-strong));
-  transform: rotate(45deg);
-}
 
-.medallion__stud--n {
-  inline-size: 13px;
-  block-size: 13px;
-  top: -7px;
-  left: calc(50% - 7px);
-}
 
-.medallion__stud--s {
-  bottom: -6px;
-  left: calc(50% - 6px);
-}
 
-.medallion__stud--e {
-  right: -6px;
-  top: calc(50% - 6px);
-}
 
-.medallion__stud--w {
-  left: -6px;
-  top: calc(50% - 6px);
-}
 
 /* Steppers as drawn: a raised square key with a light rim and a thin plus. */
 .stepper {
@@ -11922,21 +11895,8 @@ html.no-anim *::after {
     block-size: 62px;
   }
 
-  .medallion__stud {
-    inline-size: 8px;
-    block-size: 8px;
-  }
 
-  .medallion__stud--n {
-    inline-size: 9px;
-    block-size: 9px;
-    top: -5px;
-    left: calc(50% - 5px);
-  }
 
-  .medallion__stud--s { bottom: -4px; left: calc(50% - 4px); }
-  .medallion__stud--e { right: -4px; top: calc(50% - 4px); }
-  .medallion__stud--w { left: -4px; top: calc(50% - 4px); }
 }
 
 /* Painted icons: small dark tiles with a thin rim, the size each place draws them at. */
@@ -12013,50 +11973,50 @@ img.relief.skill-row__mono--big {
     border-top: var(--edge) solid var(--border-subtle);
   }
 }
-
-/* Column labels: a short form where the columns are narrow. */
-.cols-narrow {
-  display: none;
-}
-
-@media (max-width: 959px) {
-  .cols-wide {
-    display: none;
-  }
-
-  .cols-narrow {
-    display: inline;
-  }
-}
-
-/* Coins on you, where the theme picker was; the picker lives in Options now. */
-.app-header__purse {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0 0.35rem;
-  font-family: var(--font-ai);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.app-header__purse .coins {
-  color: var(--accent-gold);
-  font-weight: 700;
-}
-
-.options-menu__panel .theme-picker {
-  justify-content: space-between;
-  padding: 0.3rem 0 0.4rem;
-  border-bottom: var(--edge) solid var(--border-subtle);
-  margin-bottom: 0.2rem;
-}
-
-/* The header and its drop-downs stay above loose windows (those start at 46 and climb as they are raised). */
-.app-header {
-  position: relative;
-  z-index: 100;
-}
+
+/* Column labels: a short form where the columns are narrow. */
+.cols-narrow {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .cols-wide {
+    display: none;
+  }
+
+  .cols-narrow {
+    display: inline;
+  }
+}
+
+/* Coins on you, where the theme picker was; the picker lives in Options now. */
+.app-header__purse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-ai);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.app-header__purse .coins {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.options-menu__panel .theme-picker {
+  justify-content: space-between;
+  padding: 0.3rem 0 0.4rem;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  margin-bottom: 0.2rem;
+}
+
+/* The header and its drop-downs stay above loose windows (those start at 46 and climb as they are raised). */
+.app-header {
+  position: relative;
+  z-index: 100;
+}
 
 /* Every window carries ─ □ ×. Docked ones show them at their top right; a row that stands as the
    window's title bar (the stage header, the battle board) draws them inline instead. */
@@ -12103,5 +12063,115 @@ img.relief.skill-row__mono--big {
 @media (min-width: 960px) {
   .skills-pane .skills-pane__head {
     padding-right: 6.25rem;
+  }
+}
+
+/* ── Drawn frames (art/frames → public/images/frames) ─────────────────────────────────────
+   Each frame is centred on its hole; the portrait is sized a little past the hole so the
+   ring's inner edge covers it. Allies wear steel, foes crimson-inlaid iron, bosses a crown. */
+.medallion {
+  background: none;
+  box-shadow: none;
+}
+
+.medallion::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url('/images/frames/portrait-player.webp') center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--bg-canvas) 80%, transparent));
+}
+
+.medallion .sheet__portrait {
+  inline-size: 69%;
+  block-size: 69%;
+  border: 0;
+}
+
+.battlefield__token::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+  pointer-events: none;
+  background: url('/images/frames/token-hostile.webp') center / contain no-repeat;
+  animation: bf-breathe 3s ease-in-out infinite;
+  transition: filter 160ms ease-out;
+}
+
+.battlefield__token.is-player::before {
+  background-image: url('/images/frames/token-ally.webp');
+}
+
+.battlefield__token.is-elite::before {
+  background-image: url('/images/frames/token-elite.webp');
+}
+
+.battlefield__token .portrait {
+  inline-size: 79%;
+  block-size: 79%;
+  box-shadow: 4px 8px 14px color-mix(in srgb, var(--board-shade) 80%, transparent);
+}
+
+.battlefield__token.is-player .portrait {
+  inline-size: 82%;
+  block-size: 82%;
+  box-shadow: 4px 8px 14px color-mix(in srgb, var(--board-shade) 80%, transparent);
+}
+
+.battlefield__token.is-elite .portrait {
+  inline-size: 77%;
+  block-size: 77%;
+}
+
+/* States glow around the frame, since it now hides rings drawn on the portrait. */
+.battlefield__token.is-selected::before {
+  filter: drop-shadow(0 0 4px var(--signal));
+}
+
+.battlefield__token.is-reachable::before {
+  filter: drop-shadow(0 0 5px var(--mob));
+}
+
+.battlefield__token.is-marked::before,
+.battlefield__token.is-open::before {
+  filter: drop-shadow(0 0 5px var(--gold));
+}
+
+.battlefield__name,
+.battlefield__bars {
+  z-index: 2;
+}
+
+/* The room scene's figures: round, framed like the board's tokens. */
+.being--person .portrait,
+.being--foe .portrait {
+  position: relative;
+  border-radius: 50%;
+}
+
+.being--person .portrait::after,
+.being--foe .portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url('/images/frames/token-ally.webp') center / contain no-repeat;
+}
+
+.being--foe .portrait::after {
+  background-image: url('/images/frames/token-hostile.webp');
+}
+
+.being--elite .portrait::after {
+  background-image: url('/images/frames/token-elite.webp');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battlefield__token::before {
+    animation: none;
   }
 }
