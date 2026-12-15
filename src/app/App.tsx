@@ -1850,7 +1850,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         </button>
         <button
           type="button"
-          className={characterOpen && panelTab !== 'map' ? 'is-active' : ''}
+          className={mobileTab === 'play' && characterOpen && panelTab !== 'map' ? 'is-active' : ''}
           onClick={() => {
             setMobileTab('play');
             openCharacter('character');
@@ -1860,7 +1860,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         </button>
         <button
           type="button"
-          className={characterOpen && panelTab === 'map' ? 'is-active' : ''}
+          className={mobileTab === 'play' && characterOpen && panelTab === 'map' ? 'is-active' : ''}
           onClick={() => {
             setMobileTab('play');
             openCharacter('map');
