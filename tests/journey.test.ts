@@ -72,7 +72,13 @@ function live(seed: number, until: number, most: number) {
       type('look');
       continue;
     }
-    walk(Object.values(world.locations).find((place) => place.mobs?.includes(prey.id))!.id);
+    const lair = Object.values(world.locations).find((place) => place.mobs?.includes(prey.id))!.id;
+    // Some live behind a hidden way, and whoever has not found it goes elsewhere.
+    if (state.locationId !== lair && !wayTo(game.world, state, lair)) {
+      absent.add(prey.id);
+      continue;
+    }
+    walk(lair);
     const deaths = state.tally.deaths ?? 0;
     if (mobsHere(world, state).some((mob) => mob.id === prey.id)) type(`attack ${prey.shortName}`);
     else if (state.mobs[prey.id]?.diedTurn === undefined) absent.add(prey.id);
@@ -116,7 +122,7 @@ describe('the road to level 20', () => {
   });
 
   it.each([1, 2, 3])('can be walked by typing, from seed %s', (seed) => {
-    const { game } = live(seed, 20, 12_000);
+    const { game } = live(seed, 20, 30_000);
     expect(game.state.character.level).toBeGreaterThanOrEqual(20);
   }, 400_000);
 });

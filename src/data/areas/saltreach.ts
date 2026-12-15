@@ -310,7 +310,8 @@ export const saltreach: Area = {
         "mussel-wall"
       ],
       "mobs": [
-        "salt-crawler~3"
+        "salt-crawler~3",
+        "salt-crawler~4"
       ],
       "exits": [
         {
@@ -547,7 +548,7 @@ export const saltreach: Area = {
       ],
       "map": {
         "x": 8,
-        "y": 7
+        "y": 6
       }
     },
     {

@@ -93,9 +93,10 @@ describe('following', () => {
   });
 
   it('shows the way through what the leader found, and needs a group', () => {
-    const { ann, bob, cat } = pair('hall');
+    const { realm, ann, bob, cat } = pair('hall');
     // The crows would not let anybody stop to open a door.
-    for (const each of [ann, bob]) for (const mob of Object.values(each.player.state.mobs)) mob.alive = false;
+    const { mobs } = realm.toFile();
+    for (const id of world.locations.hall!.mobs ?? []) mobs[id]!.alive = false;
     ann.player.state.discovered.push('trapdoor');
     ann.does('open trapdoor');
     ann.does('go trapdoor');
