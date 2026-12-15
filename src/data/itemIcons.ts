@@ -1,4 +1,6 @@
-import type { ItemId } from '../models/types';
+import { rarityOf } from '../engine/gearGen';
+import type { EquipSlot, ItemDefinition, ItemId } from '../models/types';
+import { tierIconUrl, type IconTier } from './tierIcons';
 
 /**
  * Painted 128×128 WebP icons for all 316 non-miniature items,
@@ -367,8 +369,131 @@ export const ITEM_ICON_FILE: Record<ItemId, string> = {
   "frostpeak-oath-signet": "cl_c09_01_silver_ring.webp",
 };
 
+/** Keyword-to-tier-icon-type rules for matching equipment & items to the 324 rarity-tiered ink-and-wash WebPs. */
+const NAME_TYPE_RULES: [RegExp, string][] = [
+  [/greatsword|bastard|claymore|zweihander/i, 'greatsword'],
+  [/shortsword|short sword|gladius/i, 'shortsword'],
+  [/longsword|broadsword|sword|blade|sabre|saber|cutlass/i, 'longsword'],
+  [/rapier|foil|estoc|epee/i, 'rapier'],
+  [/scimitar|falchion/i, 'scimitar'],
+  [/cleaver|chopper/i, 'cleaver'],
+  [/greataxe|great axe|battleaxe|battle-axe/i, 'greataxe'],
+  [/\baxe\b|hatchet|tomahawk/i, 'axe'],
+  [/warhammer|maul|hammer/i, 'warhammer'],
+  [/\bmace\b|club|cudgel|flail|pipe|baton/i, 'mace'],
+  [/\bpick\b|pickaxe/i, 'pick'],
+  [/wrench|spanner/i, 'wrench'],
+  [/halberd|glaive|polearm|bardiche|pike|gaff/i, 'halberd'],
+  [/spear|lance|javelin|trident|bayonet/i, 'spear'],
+  [/staff|stave|quarterstaff|crook|torch/i, 'staff'],
+  [/\bwhip\b|lash|scourge/i, 'whip'],
+  [/\bclaw\b|talon/i, 'claw'],
+  [/boomerang/i, 'boomerang'],
+  [/candlestick/i, 'candlestick'],
+  [/crossbow|arbalest|rifle/i, 'crossbow'],
+  [/longbow|warbow/i, 'longbow'],
+  [/shortbow|\bbow\b|sling/i, 'shortbow'],
+  [/\bwand\b|sceptre|scepter|rod/i, 'wand'],
+  [/dagger|shiv|knife|dirk|stiletto|kris|fang/i, 'dagger'],
+  [/tower shield|bulwark|pavise/i, 'tower-shield'],
+  [/heater|kite shield|round shield|shield/i, 'heater-shield'],
+  [/buckler|targe/i, 'buckler'],
+  [/crown|tiara/i, 'crown'],
+  [/circlet|diadem|headband/i, 'circlet'],
+  [/hood|cowl/i, 'hood'],
+  [/\bcap\b|coif|hat|beret/i, 'cap'],
+  [/helm|helmet|sallet|bascinet|mask/i, 'helm'],
+  [/cuirass|breastplate|plate|armour|armor/i, 'cuirass'],
+  [/hauberk|chainmail|mail|scale/i, 'hauberk'],
+  [/jerkin|coat|doublet|jacket|vest/i, 'jerkin'],
+  [/robe|cassock|mantle|garb/i, 'robe'],
+  [/shirt|tunic|t-shirt/i, 'shirt'],
+  [/vambrace/i, 'vambraces'],
+  [/bracer|armguard/i, 'bracers'],
+  [/sleeve|pauldron|shoulder/i, 'sleeves'],
+  [/greave|cuisses/i, 'greaves'],
+  [/trouser|jeans|legging|breeches|pants/i, 'trousers'],
+  [/sabaton/i, 'sabatons'],
+  [/boot/i, 'boots'],
+  [/shoe|slipper|sandal/i, 'shoes'],
+  [/gauntlet/i, 'gauntlets'],
+  [/knuckle|cestus/i, 'knuckles'],
+  [/glove|mitt/i, 'gloves'],
+  [/sash|cord/i, 'sash'],
+  [/belt|girdle/i, 'belt'],
+  [/wrist|cuff|wrap/i, 'wristband'],
+  [/cloak|cape|shawl|scarf/i, 'cloak'],
+  [/gorget|collar|torc/i, 'gorget'],
+  [/necklace|amulet|pendant|chain|medal/i, 'necklace'],
+  [/ring|signet|band/i, 'ring'],
+  [/locket|medallion|chronometer/i, 'locket'],
+  [/loupe|monocle|lens|glass/i, 'loupe'],
+  [/vial|phial/i, 'vial'],
+  [/crystal|orb|stone|gem/i, 'crystal'],
+  [/lamp|lantern/i, 'lamp'],
+  [/feather/i, 'feather'],
+  [/flower|blossom|herb/i, 'flower'],
+  [/bone|foot|tooth|skull/i, 'bone'],
+  [/charm|talisman|idol|trinket|eye/i, 'charm'],
+];
+
+const SLOT_DEFAULT_TYPE: Record<EquipSlot, string> = {
+  weapon: 'longsword',
+  ranged: 'shortbow',
+  shield: 'heater-shield',
+  head: 'helm',
+  neck: 'necklace',
+  body: 'jerkin',
+  arms: 'sleeves',
+  wrist: 'wristband',
+  hands: 'gloves',
+  waist: 'belt',
+  legs: 'trousers',
+  feet: 'boots',
+  ring: 'ring',
+  ring2: 'ring',
+  trinket: 'charm',
+};
+
+const EXACT_TIER_OVERRIDES: Record<string, [string, IconTier]> = {
+  't-shirt': ['shirt', 'white'],
+  jeans: ['trousers', 'white'],
+  loaf: ['bread', 'white'],
+  danish: ['pastry', 'blue'],
+  tinderbox: ['tinderbox', 'white'],
+  coins: ['coins', 'white'],
+};
+
+function rarityTierOf(item: ItemDefinition): IconTier {
+  const r = rarityOf(item);
+  if (r === 'legendary') return 'fabled';
+  if (r === 'rare') return 'blue';
+  return 'white';
+}
+
+function inferTierIcon(item: ItemDefinition): string | undefined {
+  // Keep dedicated numbered draught flasks (draught-health-1..6, etc.)
+  if (item.draught) return undefined;
+  const text = `${item.name} ${item.shortName} ${item.id}`;
+  const tier = rarityTierOf(item);
+  for (const [pattern, type] of NAME_TYPE_RULES) {
+    if (pattern.test(text)) return tierIconUrl(type, tier);
+  }
+  if (item.slot) return tierIconUrl(SLOT_DEFAULT_TYPE[item.slot], tier);
+  return undefined;
+}
+
 /** Public URL for an item's painted icon, or undefined to fall back to the monochrome SVG. */
-export function itemIconUrl(itemId: ItemId): string | undefined {
+export function itemIconUrl(itemId: ItemId, item?: ItemDefinition): string | undefined {
+  const exact = EXACT_TIER_OVERRIDES[itemId];
+  if (exact) {
+    const url = tierIconUrl(exact[0], exact[1]);
+    if (url) return url;
+  }
+  if (item && (item.slot || item.id.startsWith('gen'))) {
+    const tiered = inferTierIcon(item);
+    if (tiered) return tiered;
+  }
   const file = ITEM_ICON_FILE[itemId];
   return file ? `/images/items/${file}` : undefined;
 }

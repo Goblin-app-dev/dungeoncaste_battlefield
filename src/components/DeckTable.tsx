@@ -4,6 +4,7 @@ import { ROYAL_KITS, type CardRole } from '../data/skills';
 import { ASPECT_LEVEL } from '../engine/royalFight';
 import { ROLE_LABELS, arcanaOf, lockedCards, royalMatches, royalOf, sameRank, unlocksEarned, unlocksLeft } from '../models/royals';
 import type { GameState, SuitId } from '../models/types';
+import { skillIconSrc } from '../data/skillIcons';
 import { cardFace } from './CardPopup';
 import { Dialog } from './Dialog';
 import { Terms } from './Terms';
@@ -330,14 +331,20 @@ export function DeckTableBody({ state, fighting, onCommand, onClose }: DeckTable
                   <ul className="deck-table__ability-list">
                     {card.skills
                       .filter((skill) => !skill.later)
-                      .map((skill) => (
-                        <li key={skill.name}>
-                          <strong>{skill.name}</strong> <span className="faint">(Lv {skill.level})</span>
-                          <p>
-                            <Terms text={skill.text} />
-                          </p>
-                        </li>
-                      ))}
+                      .map((skill) => {
+                        const iconSrc = skillIconSrc(skill.name);
+                        return (
+                          <li key={skill.name}>
+                            <span className="deck-table__skill-head">
+                              {iconSrc && <img className="deck-table__skill-icon" src={iconSrc} alt="" draggable={false} />}
+                              <strong>{skill.name}</strong> <span className="faint">(Lv {skill.level})</span>
+                            </span>
+                            <p>
+                              <Terms text={skill.text} />
+                            </p>
+                          </li>
+                        );
+                      })}
                   </ul>
                 </>
               ) : (
@@ -350,16 +357,16 @@ export function DeckTableBody({ state, fighting, onCommand, onClose }: DeckTable
           {arcana ? (
             <div className="deck-table__arcana-details">
               <p>
-                <strong>Aura</strong> <span className="faint">(level 25, not working yet)</span>:{' '}
+                <strong>Aura</strong> <span className="faint">(Unlocks at Lv 25)</span>:{' '}
                 <Terms text={arcana.aura} />
               </p>
               <p>
-                <strong>Catalyst</strong> <span className="faint">(level 25, not working yet)</span>:{' '}
+                <strong>Catalyst</strong> <span className="faint">(Unlocks at Lv 25)</span>:{' '}
                 <Terms text={arcana.catalyst} />
               </p>
               <p>
                 <strong>{arcana.finisher.name}</strong>{' '}
-                <span className="faint">(level 40, not working yet)</span>:{' '}
+                <span className="faint">(Unlocks at Lv 40)</span>:{' '}
                 <Terms text={arcana.finisher.text} />
               </p>
             </div>

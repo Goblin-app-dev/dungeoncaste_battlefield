@@ -37,7 +37,7 @@ import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
-import { skillIconSrc } from '../data/skillIcons';
+import { artIconSrc, skillIconSrc, trainableIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 
@@ -343,6 +343,8 @@ export function ActionPanel({
 
     return (
       <section className="action-panel action-panel--combat" aria-label="Combat command panel">
+        {battlefield}
+
         <div className="fight-panel__header combat-bar">
           <BeatTimer beatMs={combatBeatMs} nextAt={nextCombatAt} />
           {onPace && (
@@ -406,8 +408,6 @@ export function ActionPanel({
           </p>
         )}
 
-        {battlefield}
-
         {/* The six Royal skills, 1 to 6, three to a row so every name is whole. */}
         {skills.length > 0 ? (
           <div className="action-cards action-cards--skills" aria-label="Combat abilities">
@@ -470,11 +470,12 @@ export function ActionPanel({
             {canAmbush && target && (
               <button
                 type="button"
-                className="micro-card"
+                className="micro-card micro-card--skill"
                 disabled={disabled}
                 title="Strike before you are seen"
                 onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}
               >
+                <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
                 <span className="micro-card__label">Ambush</span>
               </button>
             )}
@@ -482,11 +483,12 @@ export function ActionPanel({
               <button
                 key={id}
                 type="button"
-                className="micro-card"
+                className="micro-card micro-card--skill"
                 disabled={disabled || !target}
                 title={tierOf(state, id)?.says}
                 onClick={() => onCommand(ARTS[id].name.toLowerCase())}
               >
+                <img className="micro-card__icon" src={artIconSrc(id)} alt="" draggable={false} />
                 <span className="micro-card__label">{ARTS[id].name}</span>
                 <span className="micro-card__key">{tierOf(state, id)?.spirit ? `${tierOf(state, id)?.spirit} SP` : 'free'}</span>
               </button>
@@ -632,6 +634,8 @@ export function ActionPanel({
               <span className="action-card__icon" aria-hidden="true">
                 {action.face ? (
                   <Portrait of="people" id={action.face.id} name={action.face.name} />
+                ) : commandSkillArt(action.command) ? (
+                  <img src={commandSkillArt(action.command)!} alt="" draggable={false} />
                 ) : (
                   <Icon kind={commandIcon(action.command)} size={20} />
                 )}
@@ -683,9 +687,13 @@ export function ActionPanel({
             title={action.ready === false ? 'Something has to come first' : action.command}
             onClick={() => run(action)}
           >
-            <span className="micro-card__icon" aria-hidden="true">
-              <Icon kind={commandIcon(action.command)} size={15} />
-            </span>
+            {commandSkillArt(action.command) ? (
+              <img className="micro-card__icon" src={commandSkillArt(action.command)!} alt="" draggable={false} />
+            ) : (
+              <span className="micro-card__icon" aria-hidden="true">
+                <Icon kind={commandIcon(action.command)} size={15} />
+              </span>
+            )}
             <span className="micro-card__label">{action.title}</span>
             {keyOf(action) && <span className="micro-card__key">{keyOf(action)}</span>}
           </button>
@@ -731,6 +739,22 @@ interface RoomAction {
 }
 
 const TALK = new Set(['talk', 'ask', 'greet', 'hail']);
+
+/** Returns a painted trainable-skill WebP for skill-backed commands so room buttons match the painted icon set. */
+function commandSkillArt(command: string): string | undefined {
+  const lower = command.trim().toLowerCase();
+  const verb = lower.split(/\s+/)[0] ?? '';
+  if (lower.startsWith('search') || verb === 'scan') return trainableIconSrc('perception');
+  if (verb === 'look' || verb === 'examine' || verb === 'read' || verb === 'inspect') return trainableIconSrc('lore');
+  if (verb === 'areas' || verb === 'map' || verb === 'travel') return trainableIconSrc('tracking');
+  if (verb === 'rest' || verb === 'meditate' || verb === 'sleep') return trainableIconSrc('meditation');
+  if (verb === 'open' || verb === 'unlock' || verb === 'pick') return trainableIconSrc('lockpicking');
+  if (verb === 'attack' || verb === 'kill' || verb === 'fight') return trainableIconSrc('combat');
+  if (verb === 'stealth' || verb === 'hide' || verb === 'sneak') return trainableIconSrc('stealth');
+  if (verb === 'pull' || verb === 'push' || verb === 'lever') return trainableIconSrc('athletics');
+  if (verb === 'list' || verb === 'buy' || verb === 'sell' || verb === 'shop' || TALK.has(verb)) return trainableIconSrc('haggling');
+  return undefined;
+}
 
 /** Maps a room or utility command to a crisp monochrome icon from Icons.tsx. */
 function commandIcon(command: string): IconKind {

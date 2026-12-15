@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { known } from '../engine/lore';
 import { rarityClass } from '../engine/gearGen';
 import { gearText } from '../engine/describe';
@@ -20,20 +21,40 @@ interface ItemTooltipProps {
   hover: HoverItem;
 }
 
-/** Non-blocking hover stat-comparison card for pack, room loot, and shop items. */
+/** Non-blocking hover stat-comparison card that dynamically flips to stay inside the viewport. */
 export function ItemTooltip({ world, state, hover }: ItemTooltipProps) {
   const { item, x, y } = hover;
+  const ref = useRef<HTMLElement | null>(null);
+  const [size, setSize] = useState({ w: 280, h: 180 });
   const trouble = item.slot ? wearTrouble(state.character, item) : undefined;
   const changes = item.slot && !trouble ? gearPreview(world, state, [item]) : [];
   const does = item.slot ? gearText(known(item)) : goodsText(item);
   const tone = toneForItem(item);
 
-  // Clamp near viewport edges so tooltip never clips off-screen.
-  const left = typeof window !== 'undefined' ? Math.min(window.innerWidth - 280, Math.max(12, x + 14)) : x + 14;
-  const top = typeof window !== 'undefined' ? Math.min(window.innerHeight - 220, Math.max(12, y + 14)) : y + 14;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      setSize((prev) =>
+        Math.abs(prev.w - rect.width) > 2 || Math.abs(prev.h - rect.height) > 2
+          ? { w: rect.width, h: rect.height }
+          : prev,
+      );
+    }
+  }, [item.id, changes.length, does, trouble]);
+
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1366;
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 860;
+  const gap = 14;
+  const rawLeft = x + gap + size.w > vw - 12 ? x - size.w - gap : x + gap;
+  const rawTop = y + gap + size.h > vh - 12 ? y - size.h - gap : y + gap;
+  const left = Math.max(12, Math.min(vw - size.w - 12, rawLeft));
+  const top = Math.max(12, Math.min(vh - size.h - 12, rawTop));
 
   return (
     <aside
+      ref={ref}
       className={`item-tooltip item-tile--${tone}`}
       style={{ left, top }}
       role="tooltip"

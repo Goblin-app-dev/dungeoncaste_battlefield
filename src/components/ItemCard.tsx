@@ -38,6 +38,11 @@ export function ItemCard({ world, state, item, onCommand, onClose }: ItemCardPro
       <div className="item-card__head">
         <ItemIcon item={item} size={44} className="item-card__icon" />
         <h2 id="item-card-title" className={rarityClass(item)}>{known(item).name}{numberOf(world, state.character, item)}</h2>
+        <div className="win-controls look-card__controls" role="group" aria-label="Item dialog controls">
+          <button type="button" className="win-btn win-btn--close" title="Close" aria-label="Close item details" onClick={onClose}>
+            ×
+          </button>
+        </div>
       </div>
       <p>{item.description}</p>
       {does && (

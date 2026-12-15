@@ -11,10 +11,12 @@ export type ResizeEdge = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';
 
 const EDGES: ResizeEdge[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
 
-/** Shared focus stack so clicking any floating window brings it to the front. */
-let topZ = 46;
+/** Shared focus stack bounded below the header/toast/tooltip layer (46..75). */
+const MIN_FLOAT_Z = 46;
+const MAX_FLOAT_Z = 75;
+let topZ = MIN_FLOAT_Z;
 export function nextWindowZ(): number {
-  topZ += 1;
+  topZ = topZ >= MAX_FLOAT_Z ? MIN_FLOAT_Z + 1 : topZ + 1;
   return topZ;
 }
 
