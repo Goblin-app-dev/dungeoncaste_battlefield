@@ -823,11 +823,13 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     prevLevelRef.current = character.level;
     prevXpRef.current = character.xp;
 
+    /** What the last line of its kind named, so that a pop-up can say it too. */
+    const named = (line: RegExp) => [...log].reverse().map((entry) => line.exec(entry.text)).find(Boolean);
     if (state.achievements.length > prevAchRef.current) {
       pushToast({
         tone: 'achieve',
         title: 'Achievement Unlocked',
-        body: 'A new mark is recorded in your Character log.',
+        body: named(/^Achievement: (.+)\.$/)?.[1] ?? 'A new mark is recorded in your Character log.',
         actionLabel: 'View',
         onAction: () => openCharacter('character'),
       });
@@ -837,10 +839,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
 
     const cardCount = (state.heldCards?.length ?? 0) + (state.newCards?.length ?? 0);
     if (cardCount > prevHeldRef.current) {
+      const card = named(/^You earn the ([^:]+): (.+?)\. It is in your deck/);
       pushToast({
         tone: 'card',
-        title: 'New Card Found',
-        body: 'A card was added to your collection.',
+        title: card ? `New Card: ${card[1]}` : 'New Card Found',
+        body: card ? `${card[2]}.` : 'A card was added to your collection.',
         actionLabel: 'Open Deck',
         onAction: () => openCharacter('cards'),
       });

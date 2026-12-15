@@ -12974,3 +12974,14 @@ img.relief.skill-row__mono--big {
     line-height: 1.1;
   }
 }
+
+/* High contrast sets larger type, so the version makes room for the level and the purse. */
+:root[data-theme='contrast'] .app-header__version {
+  display: none;
+}
+
+/* A long surname is set a little tighter before it is ever cut. */
+.crowd:not(.crowd--combat) .being__name {
+  font-size: 0.62rem;
+  letter-spacing: -0.03em;
+}
