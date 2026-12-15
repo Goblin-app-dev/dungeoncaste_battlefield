@@ -110,7 +110,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7910.open",
               "op": "==",
               "value": true,
-              "message": "The oak is shut. You would have to open it first."
+              "message": "The oak door is shut. You would have to open it first."
             }
           ]
         },
@@ -144,7 +144,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7902.open",
               "op": "==",
               "value": true,
-              "message": "The ashen is shut. You would have to open it first."
+              "message": "The ash door is shut. You would have to open it first."
             }
           ]
         },
@@ -232,7 +232,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7913.open",
               "op": "==",
               "value": true,
-              "message": "The steel is shut. You would have to open it first."
+              "message": "The steel door is shut. You would have to open it first."
             }
           ]
         },
@@ -257,7 +257,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7905.open",
               "op": "==",
               "value": true,
-              "message": "The aspen is shut. You would have to open it first."
+              "message": "The aspen door is shut. You would have to open it first."
             }
           ]
         }
@@ -297,7 +297,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7910.open",
               "op": "==",
               "value": true,
-              "message": "The oak is shut. You would have to open it first."
+              "message": "The oak door is shut. You would have to open it first."
             }
           ]
         }
@@ -335,7 +335,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7902.open",
               "op": "==",
               "value": true,
-              "message": "The ashen is shut. You would have to open it first."
+              "message": "The ash door is shut. You would have to open it first."
             }
           ]
         }
@@ -476,7 +476,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7913.open",
               "op": "==",
               "value": true,
-              "message": "The steel is shut. You would have to open it first."
+              "message": "The steel door is shut. You would have to open it first."
             }
           ]
         }
@@ -516,7 +516,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7905.open",
               "op": "==",
               "value": true,
-              "message": "The aspen is shut. You would have to open it first."
+              "message": "The aspen door is shut. You would have to open it first."
             }
           ]
         }
@@ -554,7 +554,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7911-7912.open",
               "op": "==",
               "value": true,
-              "message": "The doors is shut. You would have to open it first."
+              "message": "The doors are shut. You would have to open them first."
             }
           ]
         },
@@ -679,7 +679,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7911-7912.open",
               "op": "==",
               "value": true,
-              "message": "The doors is shut. You would have to open it first."
+              "message": "The doors are shut. You would have to open them first."
             }
           ]
         }

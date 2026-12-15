@@ -1,4 +1,4 @@
-import { bestHealingDraught, nextDraught, draughtWait, hostileMobs, peekMobSkill, playerSpirit } from './combat';
+import { bestHealingDraught, nextDraught, draughtWait, hostileMobs, peekMobSkill, playerSpirit, royalSkillBlock } from './combat';
 import { scaled } from './foes';
 import { maxSpirit } from '../models/rework';
 import { isSupport, skillAim, skillCost, skillWait, skillsReady } from './royalFight';
@@ -102,8 +102,8 @@ export function evaluateAutoRules(
   if (foes.length === 0) return undefined;
 
   const targetMob = foes.find((f) => f.id === state.combatTarget) ?? foes[0]!;
-  const targetMaxHp = scaled(targetMob.def, targetMob.state.players).hp;
-  const targetHpPct = pctOf(targetMob.state.hp, targetMaxHp);
+  // Already scaled for the group by hostileMobs.
+  const targetHpPct = pctOf(targetMob.state.hp, targetMob.def.hp);
   const anyTelegraph = foes.some((f) => Boolean(peekMobSkill(state, f.def, f.state)));
 
   // Allies other than self, sorted by lowest HP percentage.
@@ -171,6 +171,8 @@ export function evaluateAutoRules(
       const skill = readySkills.find((s) => s.name === skillName);
       if (!skill) continue;
       if (skillWait(state, skill) > 0 || spirit < skillCost(state, skill)) continue;
+      // Out of reach: let a later rule have the beat.
+      if (royalSkillBlock(world, state, skill, targetMob.id)) continue;
 
       if (!skillAim(skill)) return skill.name;
       if (isSupport(skill)) {

@@ -1735,8 +1735,8 @@ const sources: MobSource[] = [
       "priestess",
       "priests"
     ],
-    "description": "Ix'Tala initiates priests into the Priests class as well as converts the wayward to the truth of the Dalin religion. To learn more about becoming a priest ask her to \"describe priests\". If you choose to become a priest, ask her to \"join priests\". Of course, you can convert by asking her to \"convert me\".",
-    "shortLook": "Ix'Tala initiates priests into the Priests class as well as converts the wayward to the truth of the Dalin religion. To learn more about becoming a priest ask her to \"describe priests\".",
+    "description": "Ix'Tala is high priestess of the Dalin religion. She stands very straight and speaks of the truth to anyone who will stop. Those who have wandered from it get the longest of her attention.",
+    "shortLook": "Ix'Tala, high priestess of the Dalin religion, stands here. She watches for the wayward.",
     "roomText": "Ix'Tala, high priestess of the Priests is here.",
     "level": 10,
     "rank": "normal",
@@ -1767,7 +1767,7 @@ const sources: MobSource[] = [
       "master",
       "warrior"
     ],
-    "description": "Roshd Burlyneck is the master warrior of the fighters. Immense in size, Roshd stands well over seven feet tall. Long brown hair streams out behind him, and his biceps are so large it would take several hand spans to fit around them. Roshd's armor is worn and covered in dirt as if he has just returned from combat. Roshd initiates new members into the ways of combat. If you choose to become a fighter, \"ask roshd to join\". Despite his devotion to his guild, Roshd will train outsiders in combat skills, if they are capable. For example: \"ask roshd to train blunt defense\".",
+    "description": "Roshd Burlyneck is the master warrior of the fighters. Immense in size, Roshd stands well over seven feet tall. Long brown hair streams out behind him, and his biceps are so large it would take several hand spans to fit around them. Roshd's armor is worn and covered in dirt as if he has just returned from combat. Roshd initiates new members into the ways of combat.",
     "shortLook": "Roshd Burlyneck is the master warrior of the fighters. Immense in size, Roshd stands well over seven feet tall.",
     "roomText": "Roshd Burlyneck, Master Warrior is here.",
     "level": 10,
