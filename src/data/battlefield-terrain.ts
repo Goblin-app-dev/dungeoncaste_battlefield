@@ -21,19 +21,19 @@ export const TERRAIN_LABELS: Record<TerrainId, string> = {
 /**
  * The plate each ground is drawn on, from `docs/archive/battlefield-map-assignments.txt`: one image
  * per terrain, laid under the squares while a fight runs. The plates are pencil on
- * white paper, so the board inverts them and the paper becomes the dark ground.
+ * white paper; the -dark copies are the same plates inverted, so the paper is the dark ground.
  */
 export const TERRAIN_PLATES: Record<TerrainId, string> = {
-  hall: '/images/battlefield/hall.jpg',
-  dungeon: '/images/battlefield/dungeon-grid.jpg',
-  cave: '/images/battlefield/cave.jpg',
-  street: '/images/battlefield/street.jpg',
-  forest: '/images/battlefield/forest.jpg',
-  ruins: '/images/battlefield/ruins-grid.jpg',
-  canyon: '/images/battlefield/canyon.jpg',
-  desert: '/images/battlefield/desert.jpg',
-  snow: '/images/battlefield/snow.jpg',
-  water: '/images/battlefield/water.jpg',
+  hall: '/images/battlefield/hall-dark.webp',
+  dungeon: '/images/battlefield/dungeon-grid-dark.webp',
+  cave: '/images/battlefield/cave-dark.webp',
+  street: '/images/battlefield/street-dark.webp',
+  forest: '/images/battlefield/forest-dark.webp',
+  ruins: '/images/battlefield/ruins-grid-dark.webp',
+  canyon: '/images/battlefield/canyon-dark.webp',
+  desert: '/images/battlefield/desert-dark.webp',
+  snow: '/images/battlefield/snow-dark.webp',
+  water: '/images/battlefield/water-dark.webp',
 };
 
 /** The plate for a ground; a field saved before plates existed falls back to the hall. */
@@ -46,9 +46,9 @@ export function plateFor(terrain: TerrainId | undefined): string {
  * the left, top, width and height of those tiles in it. What lies outside them stands round the grid.
  */
 const FITS: Record<string, [number, number, number, number, number, number]> = {
-  '/images/battlefield/hall.jpg': [1280, 800, 74.5, 63.5, 1130, 676.5],
-  '/images/battlefield/dungeon-grid.jpg': [884, 566, 42, 43, 800, 480],
-  '/images/battlefield/ruins-grid.jpg': [808, 514, 84, 66, 640, 384],
+  '/images/battlefield/hall-dark.webp': [1280, 800, 74.5, 63.5, 1130, 676.5],
+  '/images/battlefield/dungeon-grid-dark.webp': [884, 566, 42, 43, 800, 480],
+  '/images/battlefield/ruins-grid-dark.webp': [808, 514, 84, 66, 640, 384],
 };
 
 /** How to lay a tiled plate so its tiles are the squares: shares of the grid's own width and height. */

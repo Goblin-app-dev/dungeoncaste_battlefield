@@ -37,7 +37,7 @@ export const frostpeak: Area = {
           description: 'Broad frost-rimed steps climb north to the Outer Gatehouse.',
         },
       ],
-      map: { x: 37, y: 7 },
+      map: { x: 37, y: 27 },
     },
     {
       id: 'frostpeak-outer-gate',
@@ -72,7 +72,7 @@ export const frostpeak: Area = {
           ],
         },
       ],
-      map: { x: 37, y: 6 },
+      map: { x: 37, y: 26 },
     },
     {
       id: 'frostpeak-courtyard',
@@ -98,7 +98,7 @@ export const frostpeak: Area = {
           description: 'Tall iron-bound doors open north into the Giant Barracks.',
         },
       ],
-      map: { x: 37, y: 5 },
+      map: { x: 37, y: 25 },
     },
     {
       id: 'frostpeak-barracks',
@@ -134,7 +134,7 @@ export const frostpeak: Area = {
           ],
         },
       ],
-      map: { x: 37, y: 4 },
+      map: { x: 37, y: 24 },
     },
     {
       id: 'frostpeak-watch-hall',
@@ -170,7 +170,7 @@ export const frostpeak: Area = {
           ],
         },
       ],
-      map: { x: 37, y: 3 },
+      map: { x: 37, y: 23 },
     },
     {
       id: 'frostpeak-spire',
@@ -190,7 +190,7 @@ export const frostpeak: Area = {
           description: 'The black-iron doors lead south back into the Keep Watch-Hall.',
         },
       ],
-      map: { x: 37, y: 2 },
+      map: { x: 37, y: 22 },
     },
   ],
   objects: [

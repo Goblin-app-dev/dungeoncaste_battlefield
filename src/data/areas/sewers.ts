@@ -14,8 +14,8 @@ export const sewers: Area = {
     {
       "id": "sewer-junction",
       "name": "The Junction Under the Dump",
-      "description": "Humid concrete hub noticeably warmer than the surface air. Rung ladder leading upward to the surface.",
-      "lookText": "Humid concrete hub noticeably warmer than the surface air.",
+      "description": "The shaft from the dump opens into a round concrete junction, warmer than the street above and far wetter. Pipes lead off on three sides, each with its own smell. A metal ladder is bolted to the wall for anyone who thinks better of it.",
+      "lookText": "The shaft from the dump opens into a round concrete junction, warmer than the street above and far wetter. Pipes lead off on three sides, each with its own smell.",
       "ambience": "The concrete is warmer than the air.",
       "keywords": [
         "junction",
@@ -75,8 +75,8 @@ export const sewers: Area = {
     {
       "id": "sewer-quiet",
       "name": "The Ordinary Junction",
-      "description": "Concrete conduit junction muffled by unnatural dead acoustics. Water echoes cut off abruptly at the threshold.",
-      "lookText": "Concrete conduit junction muffled by unnatural dead acoustics.",
+      "description": "Three pipes meet in a chamber of plain concrete. It is the quiet that stops you. The water moves without a sound, and your own footsteps end the moment you make them, as if the wall were listening and did not want to miss anything.",
+      "lookText": "Three pipes meet in a chamber of plain concrete. It is the quiet that stops you.",
       "keywords": [
         "ordinary junction"
       ],
@@ -115,8 +115,8 @@ export const sewers: Area = {
     {
       "id": "sewer-mud",
       "name": "A Muddy Intersection",
-      "description": "Thigh-deep sludge choked with rotten refuse. North shaft opens directly beneath the Grubby Inn cellar.",
-      "lookText": "Thigh-deep sludge choked with rotten refuse.",
+      "description": "The sludge comes up to your thighs and does not want to give them back. Rotten refuse turns slowly on top. A shaft to the north lets down a smell of stale beer: the cellar of the Grubby Inn.",
+      "lookText": "The sludge comes up to your thighs and does not want to give them back. Rotten refuse turns slowly on top.",
       "keywords": [
         "muddy intersection"
       ],
@@ -164,8 +164,8 @@ export const sewers: Area = {
     {
       "id": "sewer-mudhole",
       "name": "The Mudhole",
-      "description": "Stagnant drain basin collecting thick sediment. A warped secondary pipe discharges greywater.",
-      "lookText": "Stagnant drain basin collecting thick sediment.",
+      "description": "The channel dies here in a wide basin of mud. An enormous drainpipe sticks out of the wall, bent out of true, and coughs up grey water every few breaths. The mud settles again behind each one, not quite the same shape as before.",
+      "lookText": "The channel dies here in a wide basin of mud. An enormous drainpipe sticks out of the wall, bent out of true, and coughs up grey water every few breaths.",
       "keywords": [
         "mudhole"
       ],
@@ -203,8 +203,8 @@ export const sewers: Area = {
     {
       "id": "sewer-weir",
       "name": "The Overflow Weir",
-      "description": "Humid concrete hub noticeably warmer than the surface air. Rung ladder leading upward to the surface.",
-      "lookText": "Humid concrete hub noticeably warmer than the surface air.",
+      "description": "Black water slides over a long stone weir and drops into the channel below with a steady roar. A narrow catwalk crosses above it, rusted through in places. The mudhole lies west, and the water runs away east to a pool.",
+      "lookText": "Black water slides over a long stone weir and drops into the channel below with a steady roar. A narrow catwalk crosses above it, rusted through in places.",
       "keywords": [
         "overflow weir"
       ],
@@ -242,8 +242,8 @@ export const sewers: Area = {
     {
       "id": "sewer-pool",
       "name": "The Pool in the Sewer",
-      "description": "Waist-deep swirling reservoir fed by multi-level collector pipes. Surface scums in undulating rings.",
-      "lookText": "Waist-deep swirling reservoir fed by multi-level collector pipes.",
+      "description": "Four pipes empty into a round reservoir, and the water goes round and round it, waist deep and bitterly cold. Scum rides the surface in rings. Now and then a ring breaks where nothing has touched it.",
+      "lookText": "Four pipes empty into a round reservoir, and the water goes round and round it, waist deep and bitterly cold. Scum rides the surface in rings.",
       "ambience": "Somebody is singing with their mouth full.",
       "keywords": [
         "pool"
@@ -282,8 +282,8 @@ export const sewers: Area = {
     {
       "id": "sewer-well",
       "name": "The Old Well",
-      "description": "Deep hand-carved stone shaft predating the surrounding concrete and brickwork by centuries. Clean seepage trickles down.",
-      "lookText": "Deep hand-carved stone shaft predating the surrounding concrete and brickwork by centuries.",
+      "description": "The brickwork stops at a shaft cut by hand through solid rock, centuries older than anything around it. Clean water trickles down the worn stone. Somebody built a whole sewer round this well and took care not to damage it.",
+      "lookText": "The brickwork stops at a shaft cut by hand through solid rock, centuries older than anything around it. Clean water trickles down the worn stone.",
       "keywords": [
         "old well"
       ],
@@ -322,8 +322,8 @@ export const sewers: Area = {
     {
       "id": "sewer-store",
       "name": "The Sewer Store Room",
-      "description": "Dry masonry depot featuring an ever-burning maintenance torch anchored into a mounting plate.",
-      "lookText": "Dry masonry depot featuring an ever-burning maintenance torch anchored into a mounting plate.",
+      "description": "A dry masonry room, and the first in this place that does not smell. One torch burns on an iron plate. It has no fuel and shows no sign of going out. A steel locker stands against the far wall.",
+      "lookText": "A dry masonry room, and the first in this place that does not smell. One torch burns on an iron plate.",
       "ambience": "The torch was lit recently. There is dust on the handle.",
       "keywords": [
         "store room"
@@ -361,8 +361,8 @@ export const sewers: Area = {
     {
       "id": "sewer-dry-cistern",
       "name": "The Dry Maintenance Cistern",
-      "description": "Humid concrete hub noticeably warmer than the surface air. Rung ladder leading upward to the surface.",
-      "lookText": "Humid concrete hub noticeably warmer than the surface air.",
+      "description": "The cistern was drained long ago, and its floor is cracked and pale as old bone. Steam pipes run round the walls, hot enough to keep it dry, and they knock every so often: three, then a pause, then three.",
+      "lookText": "The cistern was drained long ago, and its floor is cracked and pale as old bone. Steam pipes run round the walls, hot enough to keep it dry, and they knock every so often: three, then a pause, then three.",
       "keywords": [
         "dry maintenance cistern"
       ],
@@ -398,8 +398,8 @@ export const sewers: Area = {
     {
       "id": "sewer-watery",
       "name": "The Watery Sewer Bend",
-      "description": "Hip-deep elbow in the pipe network where chilled municipal runoff rushes around a tight brick turn.",
-      "lookText": "Hip-deep elbow in the pipe network where chilled municipal runoff rushes around a tight brick turn.",
+      "description": "The tunnel makes a tight turn, and all the rain that falls on Midgaard seems to come round it at once. The water is up to your hips, murky and cold, and it pushes. You cannot see what brushes past your legs.",
+      "lookText": "The tunnel makes a tight turn, and all the rain that falls on Midgaard seems to come round it at once. The water is up to your hips, murky and cold, and it pushes.",
       "keywords": [
         "watery sewer"
       ],
@@ -437,8 +437,8 @@ export const sewers: Area = {
     {
       "id": "sewer-grand",
       "name": "The Grand Sewer",
-      "description": "Colossal arterial conduit draining central Midgaard. The tunnel ceiling vaults overhead into thick shadow.",
-      "lookText": "Colossal arterial conduit draining central Midgaard.",
+      "description": "This is the great drain under the middle of Midgaard, a vault so high that the roof is lost in the dark. One vast pipe feeds it from above. Smaller pipes open north and west, and a black passage goes on to the south.",
+      "lookText": "This is the great drain under the middle of Midgaard, a vault so high that the roof is lost in the dark. One vast pipe feeds it from above.",
       "keywords": [
         "grand sewer"
       ],
@@ -486,8 +486,8 @@ export const sewers: Area = {
     {
       "id": "sewer-passage",
       "name": "The Dark Passageway",
-      "description": "Narrow, lightless bypass gallery slick with oily condensation. Low ceiling forces crawling or crouching posture.",
-      "lookText": "Narrow, lightless bypass gallery slick with oily condensation.",
+      "description": "The roof comes down until you have to stoop, then crawl. Every surface is slick with something that is not quite water. No light gets in from either end. You find the next turn with your hands.",
+      "lookText": "The roof comes down until you have to stoop, then crawl. Every surface is slick with something that is not quite water.",
       "keywords": [
         "dark passageway"
       ],
@@ -534,8 +534,8 @@ export const sewers: Area = {
     {
       "id": "sewer-ledge",
       "name": "A Ledge by a Dark Pool",
-      "description": "Slick stone shelf jutting out over a subterranean abyss. Sewer runoff plunges over the rim in a continuous curtain.",
-      "lookText": "Slick stone shelf jutting out over a subterranean abyss.",
+      "description": "The tunnel ends at a shelf of wet stone, and the sewer goes over the edge in one long curtain. Far below is a dark pool. You do not hear the water land. A fissure beside the fall leads down.",
+      "lookText": "The tunnel ends at a shelf of wet stone, and the sewer goes over the edge in one long curtain. Far below is a dark pool.",
       "keywords": [
         "ledge"
       ],
@@ -575,8 +575,8 @@ export const sewers: Area = {
     {
       "id": "sewer-valves",
       "name": "The Fissure Under the Ledge",
-      "description": "Vast subterranean pressure chamber dominated by a monolithic assembly of iron and brass piping.",
-      "lookText": "Vast subterranean pressure chamber dominated by a monolithic assembly of iron and brass piping.",
+      "description": "The fissure opens into a chamber the size of a church, and one wall of it is all iron and brass: valves, wheels, gauges, pipes as thick as trees. It is polished. Somebody still keeps this, and it is far too much machine for a sewer. The only way out is back up.",
+      "lookText": "The fissure opens into a chamber the size of a church, and one wall of it is all iron and brass: valves, wheels, gauges, pipes as thick as trees. It is polished.",
       "ambience": "A wheel turns a quarter, by itself, and under the city something answers.",
       "keywords": [
         "fissure",

@@ -2,6 +2,7 @@ import type { Area } from '../../models/types';
 import { calibration } from './calibration';
 import { deepcity } from './deepcity';
 import { dwarves } from './dwarves';
+import { gothicTemple } from './gothic-temple';
 import { haondor } from './haondor';
 import { midennir } from './midennir';
 import { midgaard } from './midgaard';
@@ -39,6 +40,7 @@ export const areas: Area[] = [
   dwarves,
   thalos,
   deepcity,
+  gothicTemple,
   mahnTor,
   sorcererTower,
   redfernesResidence,

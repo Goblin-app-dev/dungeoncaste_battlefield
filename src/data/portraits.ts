@@ -297,6 +297,17 @@ export const STAND_INS: Record<string, string> = {
   'temple-sentinel': 'mobs/skeleton',
   'drow-champion': 'people/split-brow',
   'matron-who-remembers': 'mobs/queen-spider',
+  'naga-hatchling': 'mobs/rock-viper',
+  'naga-acolyte': 'mobs/blackwater-snake',
+  'naga-temple-guard': 'mobs/blackwater-snake',
+  'naga-cantor': 'mobs/blackwater-snake',
+  'veiled-medusa': 'mobs/thalos-lamia',
+  'medusa-archer': 'mobs/thalos-lamia',
+  'medusa-sculptor': 'mobs/thalos-lamia',
+  'naga-brood-warden': 'mobs/rock-viper',
+  'gorgon-abbess': 'mobs/drow-priestess',
+  'gorgon-queen': 'mobs/thalos-lamia',
+  'dying-warden': 'people/grey-braid',
   'ylsrim-traveler': 'people/broken-nose',
   'ylsrim-max': 'people/forked-beard',
   'ylsrim-shiela': 'people/dark-curls',
@@ -419,6 +430,53 @@ export const STAND_INS: Record<string, string> = {
   'arena-wave-5': 'people/forked-beard',
 };
 
+/** Rooms whose nearest picture is not the one their area would give them. Looked up before `ROOMS_LIKE`. */
+const ROOM_LIKE: Record<string, string> = Object.fromEntries(
+  Object.entries({
+    'haon-cabin-yard': 'gnome-entrance hermit-hut stream-path saltreach-cottages',
+    'haon-cabin': 'tinker-workshop saltreach-smokehouse',
+    'haon-field': 'village-green gnome-commons mouse-meadow blizzard-pass-grassy saltreach-nets',
+    'haon-lake':
+      'stream-crossing watchtower-pond blizzard-pass-stream blizzard-pass-bridge blizzard-pass-waterfall saltreach-slipway saltreach-jetty saltreach-reef desert-oasis mahn-tor-2321 elemental-canyon-9228 elemental-canyon-9229 elemental-canyon-9230',
+    'haon-trail':
+      'saltreach-ridge saltreach-watchfire saltreach-headland saltreach-causeway mahn-tor-2309 mahn-tor-2308 mahn-tor-2310 mahn-tor-2311 mahn-tor-2312 mahn-tor-2313 mahn-tor-2317 mahn-tor-2318 mahn-tor-2319 trollmoore-hills-north trollmoore-hills-south',
+    'haon-fallen': 'watch-tower-ruin ravine-ledge blizzard-pass-r-land blizzard-pass-ravine',
+    'haon-clearing': 'inn-orchard blizzard-pass-shady mine-camp',
+    'like-forest': 'canopy-walk overgrown-path blizzard-pass-woods mahn-tor-2300 mahn-tor-2301 mahn-tor-2303 mahn-tor-2304 mahn-tor-2314',
+    'miden-crossroads': 'mahn-tor-2302 mahn-tor-2305 mahn-tor-2306',
+    'miden-carnage': 'mahn-tor-2307 trollmoore-bone-hollow',
+    'miden-mud': 'mud-ford wagon-graveyard mahn-tor-2332 mahn-tor-2333 mahn-tor-2335 mahn-tor-2337',
+    'arachnos-pool': 'mahn-tor-2327 mahn-tor-2328 mahn-tor-2329 mahn-tor-2330 mahn-tor-2331',
+    'orc-barrier': 'worg-den drill-yard redfernes-residence-7913',
+    'orc-study': 'orc-shrine',
+    'haon-cave': 'mahn-tor-2315 saltreach-cave saltreach-arch elemental-canyon-9220 ylsrim-sand-hole blizzard-pass-crevasse',
+    'mine-great': 'mahn-tor-2316 elemental-canyon-9223 elemental-canyon-9221 blizzard-pass-bottom frostpeak-ledge',
+    'mine-light': 'elemental-canyon-9222 elemental-canyon-9215 elemental-canyon-9216',
+    'mine-tunnel': 'slag-switchback ore-gallery ventilation-shaft flooded-seam',
+    'mine-chamber': 'blasting-locker hoist-platform ylsrim-pit-tunnel',
+    'mine-path':
+      'desert-road elemental-canyon-9201 elemental-canyon-9202 elemental-canyon-9204 elemental-canyon-9205 elemental-canyon-9206 elemental-canyon-9207 elemental-canyon-9219 elemental-canyon-9253 elemental-canyon-9254 blizzard-pass-pass blizzard-pass-blizzard blizzard-pass-pass2 blizzard-pass-n-pass blizzard-pass-pass3 blizzard-pass-s-pass blizzard-pass-e-pass blizzard-pass-valley ylsrim-sand-room',
+    'like-sewer': 'drainage-sump orc-crawlway',
+    'calib-cistern': 'cave-cistern sewer-dry-cistern thalos-bath',
+    'calib-vestibule': 'warden-alcove blizzard-pass-elemental redfernes-residence-7918',
+    'graveyard-end': 'cemetery-e cemetery-w cemetery-se elemental-canyon-9203',
+    'graveyard-road': 'cemetery-ne cemetery-sw',
+    'graveyard-north': 'cemetery-nw',
+    cellar: 'grubby-cellar redfernes-residence-7907 redfernes-residence-7908 redfernes-residence-7910 sorcerer-tower-potion sorcerer-tower-treasure',
+    'inn-bar': 'grubby-back thalos-tavern ylsrim-adv-hall',
+    bakery: 'redfernes-residence-7906',
+    chapel: 'ylsrim-church blizzard-pass-snow-temple',
+    hall: 'chief-hall dwarf-castle dwarf-barracks training-barracks ylsrim-fighter-hall ylsrim-fighter ylsrim-tower thalos-tower sorcerer-tower-base sorcerer-tower-black redfernes-residence-7909 frostpeak-barracks frostpeak-watch-hall',
+    'weapon-shop': 'ylsrim-weaponry',
+    armory: 'ylsrim-armory drow-hall',
+    'training-yard': 'midgaard-arena ylsrim-arena-pit',
+    'temple-square': 'ylsrim-bazaar ylsrim-s-bazaar thalos-market',
+    'street-east': 'ylsrim-kaliid3 ylsrim-kaliid4 ylsrim-kaliid5 ylsrim-kaliid6 drow-street',
+    'west-gate': 'ylsrim-kaliid7 thalos-gate blizzard-pass-gate frostpeak-outer-gate frostpeak-courtyard redfernes-residence-7900',
+    upper: 'gothic-belfry',
+  }).flatMap(([picture, rooms]) => rooms.split(' ').map((room) => [room, picture])),
+);
+
 /** The same for rooms, by what their ids begin with. The first that fits is used. */
 const ROOMS_LIKE: [RegExp, string][] = [
   [/^inn-reception$/, 'inn-hall'],
@@ -441,6 +499,9 @@ const ROOMS_LIKE: [RegExp, string][] = [
   [/^frostpeak/, 'graveyard-road'],
   [/^midgaard-arena/, 'gatehouse'],
   [/^thalos-(temple|hall)|^drow-(chamber|altar|temple)/, 'chapel'],
+  [/^gothic-(crypt|hatchery)/, 'cellar'],
+  [/^gothic-(ledge|bridge|garden|yard|cloister)/, 'graveyard-road'],
+  [/^gothic/, 'chapel'],
   [/^sewer/, 'like-sewer'],
   [/^haon-cave|^saltreach-(cave|arch)|^miden-(dark|tunnel|alcove|hq)|^orc-(hall|sick|throne|smooth|lab|cage|fork|cave-mouth)|^mine-(?!path)/, 'like-tunnel'],
   [/^dwarf-(store|cellar)|^saltreach-smokehouse/, 'cellar'],
@@ -456,7 +517,7 @@ const ROOMS_LIKE: [RegExp, string][] = [
   [/./, 'like-hall'],
 ];
 
-export const roomLike = (id: string) => ROOMS_LIKE.find(([rooms]) => rooms.test(id))![1];
+export const roomLike = (id: string) => ROOM_LIKE[id] ?? ROOMS_LIKE.find(([rooms]) => rooms.test(id))![1];
 
 export function isPortrait(id: string): boolean {
   return PORTRAITS.some((portrait) => portrait.id === id);

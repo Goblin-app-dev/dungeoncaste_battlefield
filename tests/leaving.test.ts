@@ -30,7 +30,8 @@ describe('leaving alone', () => {
   it('follows the Calibration Wing’s own rule for recall', () => {
     const game = createGame({ startAt: 'calib-cell' });
     playTurn(game, 'camp');
-    expect(game.state.locationId).toBe('temple-square');
+    // Its containment field blocks recall, so a new character camps where it is.
+    expect(game.state.locationId).toBe('calib-cell');
   });
 
   it('is refused in a fight', () => {

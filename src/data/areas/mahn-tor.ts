@@ -753,8 +753,8 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2331",
       "name": "The swampy path",
-      "description": "You tread lightly through the mirky water and sludge that makes up the path you follow. To the east, there is a thick wall of mist. You can see nothing within it. Harder ground rises to the north.",
-      "lookText": "You tread lightly through the mirky water and sludge that makes up the path you follow.",
+      "description": "You tread lightly along the path through murky water and sludge. To the east stands a thick wall of mist, and you can see nothing within it. Harder ground rises to the north.",
+      "lookText": "You tread lightly along the path through murky water and sludge. To the east stands a thick wall of mist, and you can see nothing within it.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
         "the",
@@ -1030,7 +1030,7 @@ export const mahnTor: Area = {
     {
       "id": "mahn-tor-2319",
       "name": "The hills above the shoreline",
-      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind blows hard across the rocks here and they have been worn smooth with time. Looking around, you notice that you can safely climb down towards the shore. The hills themselves stretch towards the north. The rough summit you stand upon leads west along the shoreline.",
+      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind blows hard across the rocks here and they have been worn smooth with time. Looking around, you notice that you can safely climb down towards the shore. The hills themselves stretch towards the north. The rough summit you stand upon leads west along the shoreline. To the east a cold moorland track drops away into the mist, toward the heather hills and black bogs of Trollmoore.",
       "lookText": "You stand on a rocky summit overlooking a rough shoreline below.",
       "ambience": "Cold mountain mist curls low over the frozen ground.",
       "keywords": [
@@ -1044,6 +1044,12 @@ export const mahnTor: Area = {
         "mahn-tor-2303~4"
       ],
       "exits": [
+        {
+          "to": "trollmoore-verge",
+          "label": "east",
+          "keywords": ["east", "moor", "trollmoore", "heather"],
+          "description": "A cold moorland track runs east toward the rolling heather hills and black bogs of Trollmoore. Levels 21 to 26."
+        },
         {
           "to": "mahn-tor-2315",
           "label": "north",

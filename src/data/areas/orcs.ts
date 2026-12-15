@@ -112,8 +112,8 @@ export const orcs: Area = {
     {
       "id": "orc-rock",
       "name": "A Small Clearing",
-      "description": "A cul-de-sac dominated by a jagged outcropping stained with old iron sediment.",
-      "lookText": "A cul-de-sac dominated by a jagged outcropping stained with old iron sediment.",
+      "description": "The clearing ends at a jagged rock, taller than two orcs and streaked rust-red down one side. The stain is old iron, you tell yourself. The grass round its foot has been worn away by a great many knees.",
+      "lookText": "The clearing ends at a jagged rock, taller than two orcs and streaked rust-red down one side. The stain is old iron, you tell yourself.",
       "keywords": [
         "rock clearing"
       ],
@@ -142,8 +142,8 @@ export const orcs: Area = {
     {
       "id": "orc-cave-mouth",
       "name": "A Cave Entrance",
-      "description": "A yawning jagged crevasse leading into the subterranean dark. Mounds of excavated tailings frame the entrance.",
-      "lookText": "A yawning jagged crevasse leading into the subterranean dark.",
+      "description": "A crack in the hillside yawns wide enough for a cart. Heaps of broken stone stand on either side of it, fresh from digging, and the barrow tracks all lead out full and go back empty. The dark inside smells of lamp oil.",
+      "lookText": "A crack in the hillside yawns wide enough for a cart. Heaps of broken stone stand on either side of it, fresh from digging, and the barrow tracks all lead out full and go back empty.",
       "keywords": [
         "cave entrance"
       ],
@@ -238,8 +238,8 @@ export const orcs: Area = {
     {
       "id": "orc-shrine",
       "name": "The Collapsed Watch-Niche",
-      "description": "Heavy boundary wall constructed from spiked lumber and wire. The skull-poles hum with a high, sharp resonance; strangely, every severed skull faces inward toward the enclave rather than outward toward intruders.",
-      "lookText": "Heavy boundary wall constructed from spiked lumber and wire.",
+      "description": "The roof of this guard post fell in long ago, and nobody dug it out. Somebody has cleared the corner, though, and set a stone basin there. The water in it is fresh. Whoever comes here comes alone, and does not want the others to know.",
+      "lookText": "The roof of this guard post fell in long ago, and nobody dug it out. Somebody has cleared the corner, though, and set a stone basin there.",
       "keywords": [
         "collapsed watch-niche"
       ],
@@ -266,8 +266,8 @@ export const orcs: Area = {
     {
       "id": "orc-hall",
       "name": "A Cave of Sleepers",
-      "description": "Heavy boundary wall constructed from spiked lumber and wire. The skull-poles hum with a high, sharp resonance; strangely, every severed skull faces inward toward the enclave rather than outward toward intruders.",
-      "lookText": "Heavy boundary wall constructed from spiked lumber and wire.",
+      "description": "Orcs lie in long rows on the floor of the cave, all on their backs, all breathing together. Dim lanterns hang over them. Not one stirs at your step. This is not how orcs sleep. It is how something kept would be put away for the night.",
+      "lookText": "Orcs lie in long rows on the floor of the cave, all on their backs, all breathing together. Dim lanterns hang over them.",
       "ambience": "Every sleeper breathes out together.",
       "keywords": [
         "orc cave"
@@ -306,8 +306,8 @@ export const orcs: Area = {
     {
       "id": "orc-sick",
       "name": "The Orc Sickroom",
-      "description": "Tightly packed straw bedding stained with antiseptic and chemical bile. Racks of sick-pallets hold discarded bandaging and empty ampoules.",
-      "lookText": "Tightly packed straw bedding stained with antiseptic and chemical bile.",
+      "description": "Sleeping pallets fill the cave from wall to wall, the straw stained yellow and stinking of medicine. Used bandages and empty glass ampoules lie where they were dropped. Nobody here was being made well.",
+      "lookText": "Sleeping pallets fill the cave from wall to wall, the straw stained yellow and stinking of medicine. Used bandages and empty glass ampoules lie where they were dropped.",
       "keywords": [
         "sickroom"
       ],
@@ -463,8 +463,8 @@ export const orcs: Area = {
     {
       "id": "orc-lab",
       "name": "The Laboratory",
-      "description": "A massive clinical research space featuring slate countertops, chemical glassware, and an expansive central lab-table.",
-      "lookText": "A massive clinical research space featuring slate countertops, chemical glassware, and an expansive central lab-table.",
+      "description": "Slate benches run the length of the room under racks of clean glass. Everything is labelled in one small, neat hand. In the middle, under the brightest lamp, stands a long metal table with a drain at each corner.",
+      "lookText": "Slate benches run the length of the room under racks of clean glass. Everything is labelled in one small, neat hand.",
       "ambience": "Something cries out in a crackling voice, and something else writes it down.",
       "keywords": [
         "laboratory"
@@ -512,8 +512,8 @@ export const orcs: Area = {
     {
       "id": "orc-cage",
       "name": "A Cage",
-      "description": "Reinforced iron cell holding a prisoner suspended in isolation.",
-      "lookText": "Reinforced iron cell holding a prisoner suspended in isolation.",
+      "description": "An iron cage hangs from the roof on one chain, high enough that its floor never touches the ground. There is a prisoner in it. Buckets stand underneath, and a chair, set close, where somebody has been sitting to watch.",
+      "lookText": "An iron cage hangs from the roof on one chain, high enough that its floor never touches the ground. There is a prisoner in it.",
       "keywords": [
         "cage"
       ],
@@ -541,8 +541,8 @@ export const orcs: Area = {
     {
       "id": "orc-theatre",
       "name": "The Operating Theatre",
-      "description": "A sunken medical amphitheatre dominated by a central hydraulic rack fitted with leather and chain restraints.",
-      "lookText": "A sunken medical amphitheatre dominated by a central hydraulic rack fitted with leather and chain restraints.",
+      "description": "Steps go down on every side to a round pit, with room on them for forty to stand and look. At the bottom is an operating table fitted with leather straps and chain. The straps are worn. The chain is for something stronger than an orc.",
+      "lookText": "Steps go down on every side to a round pit, with room on them for forty to stand and look. At the bottom is an operating table fitted with leather straps and chain.",
       "keywords": [
         "theatre"
       ],
@@ -589,8 +589,8 @@ export const orcs: Area = {
     {
       "id": "orc-study",
       "name": "Elstar's Study",
-      "description": "A fully appointed study paneled with damp dark mahogany, completely alienated from the subterranean cave outside.",
-      "lookText": "A fully appointed study paneled with damp dark mahogany, completely alienated from the subterranean cave outside.",
+      "description": "You step out of the cave and into a gentleman's study. The walls are panelled in dark mahogany, the carpet is good, and a desk of notes waits under a shaded lamp. Only the damp, creeping up the panels, knows it is underground.",
+      "lookText": "You step out of the cave and into a gentleman's study. The walls are panelled in dark mahogany, the carpet is good, and a desk of notes waits under a shaded lamp.",
       "ambience": "It smells of lavender, and under the lavender it does not.",
       "keywords": [
         "study"

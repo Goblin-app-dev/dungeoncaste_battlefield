@@ -78,8 +78,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-s-bazaar",
       "name": "The South Bazaar",
-      "description": "An open-air dining patio filled with rough-hewn date-palm tables, scented with cumin, mutton fat, and fermented goat milk.",
-      "lookText": "An open-air dining patio filled with rough-hewn date-palm tables, scented with cumin, mutton fat, and fermented goat milk.",
+      "description": "Long tables of rough palm wood stand under awnings, and half of Ylsrim seems to be eating at them. The air is thick with cumin, mutton fat and fermented goat's milk. Nobody asks your business, though several people look at your purse.",
+      "lookText": "Long tables of rough palm wood stand under awnings, and half of Ylsrim seems to be eating at them. The air is thick with cumin, mutton fat and fermented goat's milk.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -140,8 +140,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-weaponry",
       "name": "The Ylsrim Weaponry",
-      "description": "A forge-room cooled by drafting vents. Scimitars, weighted maces, and recurve bows line the limestone walls, freshly oiled against desert grit.",
-      "lookText": "A forge-room cooled by drafting vents. Scimitars, weighted maces, and recurve bows line the limestone walls, freshly oiled against desert grit.",
+      "description": "Draughts from the cellar keep the forge-room cool enough to stand in. Scimitars, weighted maces and recurve bows hang along the limestone walls, every one freshly oiled against the grit. The central bazaar is back to the east.",
+      "lookText": "Draughts from the cellar keep the forge-room cool enough to stand in. Scimitars, weighted maces and recurve bows hang along the limestone walls, every one freshly oiled against the grit.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -170,8 +170,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-kaliid4",
       "name": "Kaliid Road North of the Bazaar",
-      "description": "The primary thoroughfare of Ylsrim, paved with dry sandstone blocks worn smooth by desert boots and pack dromedaries.",
-      "lookText": "The primary thoroughfare of Ylsrim, paved with dry sandstone blocks worn smooth by desert boots and pack dromedaries.",
+      "description": "Kaliid Road is the spine of Ylsrim, paved in sandstone worn smooth by boots and dromedaries. It runs east toward the church and west toward the fighters' hall. The bazaar is loud to the south. The adventurers' hall stands to the north.",
+      "lookText": "Kaliid Road is the spine of Ylsrim, paved in sandstone worn smooth by boots and dromedaries. It runs east toward the church and west toward the fighters' hall.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "kaliid",
@@ -224,8 +224,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-kaliid3",
       "name": "Kaliid Road by the Church",
-      "description": "Fine desert grit accumulates against the southern building foundations along the stone masonry outside the heavy cedar doors of the church.",
-      "lookText": "Fine desert grit accumulates against the southern building foundations along the stone masonry outside the heavy cedar doors of the church.",
+      "description": "The road ends at the church, whose cedar doors are the only wood of any size you have seen in the city. Fine sand drifts against its foundations, and somebody has swept it back this morning. The street returns to the west.",
+      "lookText": "The road ends at the church, whose cedar doors are the only wood of any size you have seen in the city. Fine sand drifts against its foundations, and somebody has swept it back this morning.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "kaliid",
@@ -290,8 +290,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-adv-hall",
       "name": "The Adventurers' Hall",
-      "description": "A wide circular administrative rotunda displaying municipal postings, regional bounties, and caravan safety declarations.",
-      "lookText": "A wide circular administrative rotunda displaying municipal postings, regional bounties, and caravan safety declarations.",
+      "description": "Notices cover the walls of this round hall three deep: bounties, caravans wanting guards, caravans wanting finding. The newest are mostly the last kind. A stair curls up inside the wall to the tower.",
+      "lookText": "Notices cover the walls of this round hall three deep: bounties, caravans wanting guards, caravans wanting finding. The newest are mostly the last kind.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -327,8 +327,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-tower",
       "name": "Ylsrim Tower",
-      "description": "A fortified observation platform exposed to the desert wind, looking out across the scrub toward the distant plains. In the center rests the Tower Stargate Astrolabe (ylsrim-tower-stargate), a bronze and slate navigational wheel.",
-      "lookText": "A fortified observation platform exposed to the desert wind, looking out across the scrub toward the distant plains. In the center rests the Tower Stargate Astrolabe (ylsrim-tower-stargate), a bronze and slate navigational wheel.",
+      "description": "The desert wind has the top of the tower to itself. From here you can see across the scrub to the edge of the distant plains. In the middle of the floor stands the Stargate, a great wheel of bronze and slate marked like an astrolabe, and it ticks.",
+      "lookText": "The desert wind has the top of the tower to itself. From here you can see across the scrub to the edge of the distant plains.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "ylsrim",
@@ -357,8 +357,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-kaliid5",
       "name": "Kaliid Road near the Fighters' Hall",
-      "description": "The road widens beneath dried-palm banners. The thud of wooden practice staves and rhythmic combat shouting drift over the northern parapet.",
-      "lookText": "The road widens beneath dried-palm banners. The thud of wooden practice staves and rhythmic combat shouting drift over the northern parapet.",
+      "description": "The road widens under banners of dried palm. Over the wall to the north come the crack of wooden staves and somebody shouting the count. Passers-by step round the sand thrown up over the parapet without looking.",
+      "lookText": "The road widens under banners of dried palm. Over the wall to the north come the crack of wooden staves and somebody shouting the count.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "kaliid",
@@ -404,8 +404,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-fighter-hall",
       "name": "The Hall of Fighters",
-      "description": "A bustling guild facility constructed around limestone pillars. Weapon racks, medicine benches, and sign-in ledgers cover the perimeter.",
-      "lookText": "A bustling guild facility constructed around limestone pillars. Weapon racks, medicine benches, and sign-in ledgers cover the perimeter.",
+      "description": "Limestone pillars hold up a hall that smells of sweat, oil and liniment. Racks of weapons and benches for the wounded share the walls, and a sign-in ledger lies open by the door. Stairs go down to the sand-pit, where the noise is coming from.",
+      "lookText": "Limestone pillars hold up a hall that smells of sweat, oil and liniment. Racks of weapons and benches for the wounded share the walls, and a sign-in ledger lies open by the door.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -538,8 +538,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-kaliid6",
       "name": "Kaliid Road South of the Bank",
-      "description": "Flanked by the heavy, reinforced mud-brick walls of the civic vault. Dust devils curl along the curb.",
-      "lookText": "Flanked by the heavy, reinforced mud-brick walls of the civic vault. Dust devils curl along the curb.",
+      "description": "The bank's vault takes up a whole side of the street, a blank wall of mud brick as thick as a man is tall. Dust devils wander along the foot of it. It has no windows, and there is a fresh patch in the brick at about shoulder height.",
+      "lookText": "The bank's vault takes up a whole side of the street, a blank wall of mud brick as thick as a man is tall. Dust devils wander along the foot of it.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "kaliid",
@@ -578,8 +578,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-kaliid7",
       "name": "The Western Edge of Ylsrim",
-      "description": "The cobblestone breaks down into packed caliche and drifting sand. The western mud-brick wall is partially collapsed, exposing the open wilderness.",
-      "lookText": "The cobblestone breaks down into packed caliche and drifting sand. The western mud-brick wall is partially collapsed, exposing the open wilderness.",
+      "description": "The paving breaks up into hard earth and blown sand, and the city stops. Part of the western wall has fallen outward. Nobody has rebuilt it, and the desert has started to come in through the gap.",
+      "lookText": "The paving breaks up into hard earth and blown sand, and the city stops. Part of the western wall has fallen outward.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "the",
@@ -615,8 +615,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-sand-room",
       "name": "A Sandy Desert Outside Ylsrim",
-      "description": "Rolling, windswept dunes stretching beneath the blinding sun. Footprints wash away quickly in the moving grit.",
-      "lookText": "Rolling, windswept dunes stretching beneath the blinding sun. Footprints wash away quickly in the moving grit.",
+      "description": "Dunes roll away in every direction under a sun that fills half the sky. The wind takes your footprints almost before you have made them. A patch of shadow to one side turns out to be a hole.",
+      "lookText": "Dunes roll away in every direction under a sun that fills half the sky. The wind takes your footprints almost before you have made them.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "sandy",
@@ -655,8 +655,8 @@ export const ylsrim: Area = {
     {
       "id": "ylsrim-sand-hole",
       "name": "A Dark Hole in the Sand",
-      "description": "A collapsed natural sinkhole that cuts through the surface crust into cool, hollow caliche bedrock. Shaded from the heat.",
-      "lookText": "A collapsed natural sinkhole that cuts through the surface crust into cool, hollow caliche bedrock. Shaded from the heat.",
+      "description": "The crust gave way here and dropped into cool, hollow rock. After the dunes the shade feels like water. A tunnel runs east, and the marks on its walls were made from the inside, by someone digging out.",
+      "lookText": "The crust gave way here and dropped into cool, hollow rock. After the dunes the shade feels like water.",
       "ambience": "Hot desert air rattles the canvas awnings and carries the scent of dust and spice.",
       "keywords": [
         "dark",

@@ -10,7 +10,7 @@ export const trollmoore: Area = {
   title: 'Trollmoore',
   terrain: 'water',
   levels: [21, 26],
-  way: 'east from the dwarven mountain gate, or through the Trollmoore portal',
+  way: 'east from the hills south of the Keep of Mahn-Tor, or through the Trollmoore portal',
   level: 23,
   rooms: [
     // --- ROLLING HILLS (5 rooms, roaming trolls) ---
@@ -19,17 +19,17 @@ export const trollmoore: Area = {
       name: 'The Cairn-Marked Verge',
       terrain: 'forest',
       description:
-        'A cold wind sweeps across low rolling hills of brown heather and exposed grey rock. A tall cairn of stacked slate marks the boundary where the mountain road ends and Trollmoore begins. Eastward the tussock ridge rises toward an ancient burial mound; southward a mud-rutted cart track drops toward the black mire.',
-      lookText: 'A tall slate cairn overlooks rolling heather hills sinking eastward into black peat bog.',
+        'A cold wind sweeps across low rolling hills of brown heather and exposed grey rock. A tall cairn of stacked slate marks the boundary where the track down from the hills below the Keep of Mahn-Tor ends and Trollmoore begins. Eastward the tussock ridge rises toward an ancient burial mound; southward a mud-rutted cart track drops toward the black mire. Westward the track climbs back into the hills below the Keep of Mahn-Tor.',
+      lookText: 'A tall slate cairn overlooks rolling heather hills sinking eastward into black peat bog. The track west climbs toward the Keep of Mahn-Tor.',
       ambience: 'Mist drags slowly over the heather, smelling of wet peat and iron.',
       keywords: ['verge', 'cairn', 'hills', 'trollmoore'],
       objects: ['moore-cairn'],
       exits: [
         {
-          to: 'dwarf-gate',
+          to: 'mahn-tor-2319',
           label: 'west',
-          keywords: ['west', 'mountain', 'dwarves', 'gate'],
-          description: 'The mountain road climbs west back toward the dwarven gate.',
+          keywords: ['west', 'mountain', 'keep', 'mahn-tor', 'hills'],
+          description: 'The track climbs west into the hills below the Keep of Mahn-Tor.',
         },
         {
           to: 'trollmoore-hills-north',
@@ -50,7 +50,7 @@ export const trollmoore: Area = {
           description: 'Northward the heather stops along a razor-straight seam where The Waste begins.',
         },
       ],
-      map: { x: 31, y: 12 },
+      map: { x: 31, y: 32 },
     },
     {
       id: 'trollmoore-hills-north',
@@ -83,7 +83,7 @@ export const trollmoore: Area = {
           description: 'Rotting oak pilings lead south down into the black swamp.',
         },
       ],
-      map: { x: 32, y: 12 },
+      map: { x: 32, y: 32 },
     },
     {
       id: 'trollmoore-hills-south',
@@ -116,7 +116,7 @@ export const trollmoore: Area = {
           description: 'Tall black sedge and standing water swallow the track to the south.',
         },
       ],
-      map: { x: 31, y: 13 },
+      map: { x: 31, y: 33 },
     },
     {
       id: 'trollmoore-barrow-slope',
@@ -149,7 +149,7 @@ export const trollmoore: Area = {
           description: 'Mossy stone steps descend into the burial chambers beneath the mound.',
         },
       ],
-      map: { x: 33, y: 12 },
+      map: { x: 33, y: 32 },
     },
     {
       id: 'trollmoore-reed-edge',
@@ -176,7 +176,7 @@ export const trollmoore: Area = {
           description: 'Skeletal grey alders rise from tea-brown bog water to the east.',
         },
       ],
-      map: { x: 31, y: 14 },
+      map: { x: 31, y: 34 },
     },
 
     // --- TROLLMOORE SWAMP & BOSS LAIR (7 rooms) ---
@@ -216,7 +216,7 @@ export const trollmoore: Area = {
           description: 'A thicket of drowned alder trunks stands to the south.',
         },
       ],
-      map: { x: 32, y: 13 },
+      map: { x: 32, y: 33 },
     },
     {
       id: 'trollmoore-mire',
@@ -254,7 +254,7 @@ export const trollmoore: Area = {
           description: 'A dry hummock littered with bleached bones lies south.',
         },
       ],
-      map: { x: 33, y: 13 },
+      map: { x: 33, y: 33 },
     },
     {
       id: 'trollmoore-drowned-alders',
@@ -286,7 +286,7 @@ export const trollmoore: Area = {
           description: 'A bone-ringed hummock rises out of the mire to the east.',
         },
       ],
-      map: { x: 32, y: 14 },
+      map: { x: 32, y: 34 },
     },
     {
       id: 'trollmoore-bone-hollow',
@@ -318,7 +318,7 @@ export const trollmoore: Area = {
           description: 'Giant lashed rib-bones frame the approach to a sunken lair to the east.',
         },
       ],
-      map: { x: 33, y: 14 },
+      map: { x: 33, y: 34 },
     },
     {
       id: 'trollmoore-iron-seep',
@@ -344,7 +344,7 @@ export const trollmoore: Area = {
           description: 'Giant rib-bones mark the sunken lair’s mouth to the south.',
         },
       ],
-      map: { x: 34, y: 13 },
+      map: { x: 34, y: 33 },
     },
     {
       id: 'trollmoore-lair-mouth',
@@ -376,7 +376,7 @@ export const trollmoore: Area = {
           description: 'The mud ramp descends east into the root-vaulted hollow of the Bog-King.',
         },
       ],
-      map: { x: 34, y: 14 },
+      map: { x: 34, y: 34 },
     },
     {
       id: 'trollmoore-boss-lair',
@@ -398,7 +398,7 @@ export const trollmoore: Area = {
           description: 'The mud ramp climbs west back to the mouth of the sunken lair.',
         },
       ],
-      map: { x: 35, y: 14 },
+      map: { x: 35, y: 34 },
     },
 
     // --- 3-ROOM BURIAL CHAMBERS (5 Undead Minibosses) ---
@@ -428,7 +428,7 @@ export const trollmoore: Area = {
           description: 'A carved stone archway opens east into the Hall of Bog-Kings.',
         },
       ],
-      map: { x: 33, y: 11 },
+      map: { x: 33, y: 31 },
     },
     {
       id: 'trollmoore-barrow-2',
@@ -456,7 +456,7 @@ export const trollmoore: Area = {
           description: 'A low doorway framed in interlocked skulls opens east into the Sunken Ossuary.',
         },
       ],
-      map: { x: 34, y: 11 },
+      map: { x: 34, y: 31 },
     },
     {
       id: 'trollmoore-barrow-3',
@@ -486,7 +486,7 @@ export const trollmoore: Area = {
           revealedBy: 'trollmoore-vault-seal',
         },
       ],
-      map: { x: 35, y: 11 },
+      map: { x: 35, y: 31 },
     },
 
     // --- HIDDEN TREASURE CHAMBER (Unlocked by killing all 5 undead minibosses; 3x gear drop rate + rich hoard chests) ---
@@ -511,7 +511,7 @@ export const trollmoore: Area = {
           description: 'The unsealed granite doorway leads west back into the Sunken Ossuary.',
         },
       ],
-      map: { x: 36, y: 11 },
+      map: { x: 36, y: 31 },
     },
   ],
   objects: [

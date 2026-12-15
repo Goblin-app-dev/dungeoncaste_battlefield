@@ -5,7 +5,7 @@ import { inCompassOrder } from '@/models/world';
 
 const ENTRANCES = [
   'training-yard', 'gatehouse', 'haon-edge', 'plains-cross', 'sewer-junction',
-  'orc-barrier', 'mine-path', 'dwarf-gate', 'desert-road', 'drow-entrance',
+  'orc-barrier', 'mine-path', 'dwarf-gate', 'desert-road', 'drow-entrance', 'gothic-ledge',
   'saltreach-verge', 'gnome-entrance', 'ylsrim-bazaar', 'blizzard-pass-pass', 'elemental-canyon-9201',
   'redfernes-residence-7900', 'sorcerer-tower-base', 'mahn-tor-2300',
   'trollmoore-verge', 'waste-threshold', 'toymaker-dock', 'pale-descent',

@@ -511,5 +511,45 @@ export const quests: Quest[] = [
       "coins": 210,
       "gear": 19
     }
+  },
+  {
+    "area": "Gothic Temple",
+    "id": "bring-back-the-winter",
+    "name": "Bring Back the Winter",
+    "level": 20,
+    "giver": "Warden Corvin, on the chasm ledge, is turning to stone and would like it to have been worth it.",
+    "stages": [
+      {
+        "text": "Learn what the serpents fear: read the bronze plaque in the porch and the chained bestiary in the scriptorium.",
+        "seen": [
+          "bronze-plaque",
+          "chained-bestiary"
+        ]
+      },
+      {
+        "text": "Find what the monks kept cold, past the frost in the cloister.",
+        "seen": [
+          "winter-heart"
+        ]
+      },
+      {
+        "text": "Defeat the Gorgon Abbess in the choir and the Brood Warden in the hatchery.",
+        "kill": [
+          "gorgon-abbess",
+          "naga-brood-warden"
+        ]
+      },
+      {
+        "text": "End the Gorgon Queen in her sanctum, and let the winter back in.",
+        "kill": [
+          "gorgon-queen"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 460,
+      "coins": 230,
+      "gear": 21
+    }
   }
 ];
