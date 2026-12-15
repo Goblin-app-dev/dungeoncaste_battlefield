@@ -429,6 +429,12 @@ export interface MobState {
   wandering?: boolean;
   /** On a server, how many players are in the fight with it. Missing when nobody is. */
   players?: number;
+  /** One-time Phase-2 rollback trigger for boss encounters like The Orc Chief. */
+  phase2RollbackTriggered?: boolean;
+  /** Current boss phase (e.g. 2 after Orc Chief's corrupted-packet rollback). */
+  phase?: number;
+  /** Override look text when a boss swaps loadout/state mid-fight. */
+  lookText?: string;
 }
 
 export interface GameLocation {

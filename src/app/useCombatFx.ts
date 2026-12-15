@@ -9,6 +9,7 @@ export interface FxMob {
   maxHp: number;
   statuses?: { label: string }[];
   target?: string;
+  phase?: number;
 }
 
 /** Someone on the player's side, the player first. */
@@ -31,7 +32,7 @@ export interface FloatPop {
 export interface HitFx {
   id: number;
   key: string;
-  kind: 'slash-player' | 'slash-foe' | 'attacker' | 'heal' | 'buff' | 'debuff';
+  kind: 'slash-player' | 'slash-foe' | 'attacker' | 'heal' | 'buff' | 'debuff' | 'glitch';
 }
 
 export interface CombatFx {
@@ -73,6 +74,7 @@ export function useCombatFx({
   const [fx, setFx] = useState<HitFx[]>([]);
   const prevHp = useRef<Map<string, number>>(new Map());
   const prevStatuses = useRef<Map<string, Set<string>>>(new Map());
+  const prevPhase = useRef<Map<string, number>>(new Map());
   const lastHealIdRef = useRef<string | undefined>(undefined);
   const popSeq = useRef(0);
   const activeTimers = useRef<Set<number>>(new Set());
@@ -98,6 +100,7 @@ export function useCombatFx({
     if (!active) return;
     const nextHp = new Map<string, number>();
     const nextStatuses = new Map<string, Set<string>>();
+    const nextPhase = new Map<string, number>();
     const phase1Pops: FloatPop[] = [];
     const phase1Fx: HitFx[] = [];
     const phase2Pops: FloatPop[] = [];
@@ -126,6 +129,12 @@ export function useCombatFx({
     for (const mob of mobs) {
       const key = mob.id;
       nextHp.set(key, mob.hp);
+      if (mob.phase !== undefined) nextPhase.set(key, mob.phase);
+      const beforePhase = prevPhase.current.get(key);
+      if (mob.phase === 2 && beforePhase !== 2) {
+        pushFx(phase1Fx, key, 'glitch');
+        pushPop(phase1Pops, key, 'buff', 'DESYNC 85%');
+      }
       const before = prevHp.current.get(key);
       if (before !== undefined && mob.hp < before) {
         mobWasHurt = true;
@@ -201,6 +210,7 @@ export function useCombatFx({
 
     prevHp.current = nextHp;
     prevStatuses.current = nextStatuses;
+    prevPhase.current = nextPhase;
 
     const hasPhase1 = phase1Pops.length > 0 || phase1Fx.length > 0;
     const hasPhase2 = phase2Pops.length > 0 || phase2Fx.length > 0;

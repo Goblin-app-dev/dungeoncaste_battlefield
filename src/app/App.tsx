@@ -271,6 +271,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       hp: mob.state.hp,
       maxHp: scaled(mob.def, mob.state.players).hp,
       rank: mob.def.rank,
+      phase: mob.state.phase,
       telegraph: fighting ? peekMobSkill(state, mob.def, mob.state) : undefined,
       target: fighting ? (mob.state.target ?? character.name) : undefined,
       statuses: mobStatuses,
@@ -883,6 +884,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       if (freshEntries.some((e) => e.tone === 'aid' && /(heals you for|gives you |^You give )/.test(e.text))) playSound('heal', audioOn);
       // Money changing hands, not merely being counted or priced.
       if (freshEntries.some((e) => /(You (take|sell|buy|find|collect|pick up)\b[^.]*\d CR\b|(gives you|holds) [\d,]+ CR\b)/.test(e.text))) playSound('coin', audioOn);
+      // Orc Chief corrupted-packet rollback glitch + confused grunt.
+      if (freshEntries.some((e) => e.text.includes("Entity 'orc-chief' state desync"))) {
+        playSound('sfx_orc_rollback_glitch', audioOn);
+        window.setTimeout(() => playSound('sfx_orc_chief_confused_grunt', audioOn), 480);
+      }
       // Over the blow that did it.
       if (freshEntries.some((e) => e.tone === 'kill')) playSound('foeDeath', audioOn);
       // A foe's swing or shot going past. The player's own misses all begin "You" or "Your".
@@ -909,6 +915,31 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, character.level, state.achievements.length, state.heldCards?.length, state.newCards?.length, online?.company.offer, revision, soundOn]);
+
+  // Area 12 (Orc Enclave) room-entry audio cues.
+  const prevOrcRoomRef = useRef(state.locationId);
+  useEffect(() => {
+    const prev = prevOrcRoomRef.current;
+    prevOrcRoomRef.current = state.locationId;
+    if (prev === state.locationId) return;
+    const audioOn = soundOn || localStorage.getItem('watchtower-sound') !== 'off';
+    if (!audioOn) return;
+    switch (state.locationId) {
+      case 'orc-clearing':
+        playSound('sfx_orc_bird_glitch_cutoff', true);
+        break;
+      case 'orc-hall':
+        playSound('sfx_orc_unison_exhale', true);
+        break;
+      case 'orc-barrier':
+      case 'skull-poles':
+        playSound('sfx_orc_barrier_hum', true);
+        break;
+      case 'orc-lab':
+        playSound('sfx_orc_lab_crackle', true);
+        break;
+    }
+  }, [state.locationId, soundOn]);
 
   // Swapping between blade and bow, whether you asked for it or a foe closed.
   const readiedRef = useRef(character.readied);

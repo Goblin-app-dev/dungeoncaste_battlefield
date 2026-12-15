@@ -386,6 +386,7 @@ export function BattlefieldOverlay({
       mine.some((item) => item.kind === 'heal') ? 'being--healed' : '',
       mine.some((item) => item.kind === 'buff') ? 'being--buffed' : '',
       mine.some((item) => item.kind === 'debuff') ? 'being--debuffed' : '',
+      mine.some((item) => item.kind === 'glitch') ? 'glitch-packet-jitter' : '',
     ]
       .filter(Boolean)
       .join(' ');

@@ -926,9 +926,9 @@ const sources: MobSource[] = [
     name: 'The Orc Chief',
     shortName: 'chief',
     keywords: ['chief', 'orc'],
-    shortLook: 'He wears a wreath of oak leaves to show he is a leader, and carries a heavy cudgel to show he is a warrior. You wonder how good he is at both.',
+    shortLook: 'He wears a wreath of oak leaves to show he is a leader, and hefts a Jagged Iron War-Cleaver to show he is a warrior. You wonder how good he is at both.',
     description:
-      'He wears a wreath of oak leaves to show he is a leader, and carries a heavy cudgel to show he is a warrior. You wonder how good he is at both. He has put himself between you and the sickroom. "Not them," he says, in your language, and he has plainly practised it. "Not again."',
+      'He wears a wreath of oak leaves to show he is a leader, and hefts a Jagged Iron War-Cleaver to show he is a warrior. You wonder how good he is at both. He has put himself between you and the sickroom. "Not them," he says, in your language, and he has plainly practised it. "Not again."',
     roomText: 'The orc chief gets up from an armchair, and goes on getting up.',
     level: 11,
     rank: 'boss',

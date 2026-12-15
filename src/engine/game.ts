@@ -373,7 +373,7 @@ function takeTurn(game: Game, typed: string): TurnResult {
     const { target, long } = parsed;
     const own = long ? longLookOf(game.world, state.character) : shortLookOf(state.character);
     if (target) state.lastTarget = target.ref;
-    log(state, 'narrative', (target && shortLook(game.world, target)) ?? own);
+    log(state, 'narrative', (target && target.ref.type === 'mob' && state.mobs[target.ref.id]?.lookText) || (target && shortLook(game.world, target)) || own);
     return since(state, before);
   }
 

@@ -115,6 +115,7 @@ export type FoeTag =
   | 'silenced'
   | 'tethered'
   | 'blind'
+  | 'confused'
   /** Not shown: Bleed does more to it. */
   | 'scythed';
 

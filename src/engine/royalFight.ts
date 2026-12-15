@@ -40,7 +40,7 @@ export const STATE = {
 };
 
 /** These end when the notes say. The rest must outlast `SKILL_REST`, or no skill could build on another. */
-const BRIEF: FoeTag[] = ['prone', 'silenced', 'blind'];
+const BRIEF: FoeTag[] = ['prone', 'silenced', 'blind', 'confused'];
 
 export const hasRoyal = (state: GameState, card: string) =>
   lockedCards(state.character).includes(card);

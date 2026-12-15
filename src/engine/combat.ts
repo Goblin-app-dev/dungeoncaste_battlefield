@@ -452,6 +452,53 @@ function plainBlow(world: World, state: GameState): number {
 }
 
 /** Small harms add up over the beats, so that none is rounded away, or up to a whole point. */
+const ORC_CHIEF_PHASE2_SKILLS: MobSkill[] = [
+  { name: 'Bronze Cleave', every: 2, cost: 20, power: 1.35 },
+  { name: 'Concussive Overhead Chop', every: 3, cost: 25, power: 1.45, gives: 'stagger', beats: 1 },
+];
+
+/**
+ * Triggers The Orc Chief's one-time Corrupted-Packet Phase-2 Rollback when his HP
+ * drops to or below 50% of max HP while still alive.
+ */
+export function maybeTriggerOrcChiefRollback(
+  world: World,
+  state: GameState,
+  mobId: MobId,
+  mob: MobState,
+): boolean {
+  if (mobId !== 'orc-chief' || !mob.alive || mob.hp <= 0 || mob.phase2RollbackTriggered) {
+    return false;
+  }
+  const base = world.mobs[mobId];
+  if (!base) return false;
+  const maxHp = scaled(base, mob.players).hp;
+  if (mob.hp > maxHp * 0.5) return false;
+
+  mob.phase2RollbackTriggered = true;
+  mob.phase = 2;
+  mob.hp = Math.round(maxHp * 0.85);
+  delete mob.tags;
+  delete mob.telegraph;
+  mob.lookText =
+    'The Orc Chief stands panting, gripping a notched bronze battleaxe he was not holding seconds ago, looking wildly between his palms.';
+  addTags(state, mob, { confused: 1 }, 0);
+
+  log(
+    state,
+    'narrative',
+    "[SYSTEM] Warning: Entity 'orc-chief' state desync. Rolling back to cached snapshot...",
+    'skill',
+  );
+  log(
+    state,
+    'narrative',
+    `The Orc Chief shouts: "Wait—what?! Where'd my cleaver go?! Didn't you just—?!"`,
+    'foe',
+  );
+  return true;
+}
+
 function harm(foe: LiveMob, amount: number, spare = 0): number {
   const owed = amount + (foe.state.carry ?? 0) + 1e-9;
   foe.state.carry = owed - Math.floor(owed);
@@ -481,6 +528,7 @@ function wear(
   const damage = harm(foe, amount);
   if (damage === 0) return [];
   log(state, 'success', `The ${foe.def.shortName} takes ${damage} from ${from}. It has ${foe.state.hp} left.`, 'skill');
+  if (foe.state.hp > 0) maybeTriggerOrcChiefRollback(world, state, foe.id, foe.state);
   return foe.state.hp === 0 ? [fell(world, state, foe.id, 'success')] : [];
 }
 
@@ -810,6 +858,7 @@ function offBlow(world: World, state: GameState, mobId: MobId): ActionOutcome | 
       (1 - foeArmour(world, state, def, mob) / 100),
   );
   mob.hp -= Math.min(mob.hp, damage);
+  if (mob.hp > 0) maybeTriggerOrcChiefRollback(world, state, mobId, mob);
   return mob.hp > 0
     ? { tier: 'success', tone: 'you', text: `Your ${blade.shortName} takes ${damage}. It has ${mob.hp} left.` }
     : fell(world, state, mobId, 'success');
@@ -1067,6 +1116,7 @@ export function ambush(world: World, state: GameState, mobId: MobId): ActionOutc
   mob.hp -= Math.min(mob.hp, damage);
   if (mob.hp <= 0) return named('Ambush', fell(world, state, mobId, critical ? 'critical-success' : 'success'));
   addTags(state, mob, { bleed: 3, prone: 1 }, plainBlow(world, state));
+  maybeTriggerOrcChiefRollback(world, state, mobId, mob);
   return {
     tier: critical ? 'critical-success' : 'success',
     tone: critical ? 'crit' : 'you',
@@ -1139,6 +1189,7 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
         mob.hp -= Math.min(mob.hp, damage);
         const critical = rolled === 'critical';
         if (critical && hasRoyal(state, 'king of spades')) addTags(state, mob, { bleed: 3 }, plainBlow(world, state));
+        if (mob.hp > 0) maybeTriggerOrcChiefRollback(world, state, mobId, mob);
         const tier = critical ? 'critical-success' : 'success';
         said.push(
           mob.hp > 0
@@ -1267,6 +1318,7 @@ export function strikeMob(
   if (critical && hasRoyal(state, 'king of spades')) {
     addTags(state, mob, { bleed: 3 }, plainBlow(world, state));
   }
+  if (mob.hp > 0) maybeTriggerOrcChiefRollback(world, state, mobId, mob);
   const tier = critical ? 'critical-success' : 'success';
 
   if (mob.hp > 0) {
@@ -1520,9 +1572,10 @@ export function peekMobSkill(state: GameState, def: MobDefinition, mob: MobState
  * counts for its healing only while the monster is hurt. A silenced monster can still do what needs no voice.
  */
 function chosenSkill(def: MobDefinition, mob: MobState, beats: number, spirit: number, hushed: boolean): MobSkill | undefined {
+  const pool = def.id === 'orc-chief' && mob.phase === 2 ? ORC_CHIEF_PHASE2_SKILLS : def.skills;
   const hurt = 1 - mob.hp / def.hp;
   const worth = (skill: MobSkill) => skill.power * (1 + (skill.aim ?? 0) / 100) * (1 + 2 * (skill.heals ?? 0) * hurt);
-  return def.skills
+  return pool
     .filter((each) => !(hushed && each.vocal) && beats % each.every === 0 && spirit >= each.cost)
     .sort((one, other) => worth(other) - worth(one))[0];
 }
@@ -1591,6 +1644,11 @@ export function mobSwings(
     if (hasTag(state, mob, 'prone')) {
       delete mob.tags!.prone;
       log(state, 'narrative', `${def.name} is still getting up.`, 'miss');
+      continue;
+    }
+    if (hasTag(state, mob, 'confused')) {
+      delete mob.tags!.confused;
+      log(state, 'narrative', `${def.name} stares in disbelief at the notched bronze battleaxe in his hands and loses his swing.`, 'miss');
       continue;
     }
     if (hasRoyal(state, 'queen of spades') && fight.beat % 10 === 5) {

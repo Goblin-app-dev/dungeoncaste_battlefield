@@ -9626,6 +9626,26 @@
   animation: being-lunge-left 420ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
+@keyframes glitch-packet-jitter {
+  0% { transform: translateX(0); filter: none; }
+  15% { transform: translateX(-12px); filter: contrast(1.5); clip-path: inset(10% 0 55% 0); }
+  30% { transform: translateX(8px); filter: invert(0.2) contrast(1.4); clip-path: inset(45% 0 20% 0); }
+  45% { transform: translateX(-12px); filter: contrast(1.6); clip-path: inset(0 0 0 0); }
+  65% { transform: translateX(6px); filter: contrast(1.2); }
+  85% { transform: translateX(-4px); filter: none; }
+  100% { transform: translateX(0); filter: none; }
+}
+
+.glitch-packet-jitter {
+  animation: glitch-packet-jitter 600ms steps(2, end) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-packet-jitter {
+    animation: none;
+  }
+}
+
 .battlefield__token.being--attacking .portrait {
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--gold) 65%, transparent),
