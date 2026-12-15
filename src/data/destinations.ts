@@ -191,7 +191,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Carved stone halls defended by armoured dwarven sentries.',
     keywords: ['dwarves', 'dwarf', 'kingdom'],
     map: { x: 77.0, y: 24.5 },
-    connections: ['mines', 'sorcerer-tower', 'mahn-tor'],
+    connections: ['mines', 'sorcerer-tower', 'mahn-tor', 'trollmoore'],
   },
   {
     id: 'sorcerer-tower',
@@ -228,6 +228,24 @@ const ENTRIES: DestinationEntry[] = [
     keywords: ['keep of mahn-tor', 'mahn-tor', 'mahn', 'keep'],
     map: { x: 91.0, y: 11.5 },
     connections: ['dwarves'],
+  },
+  {
+    id: 'trollmoore',
+    title: 'Trollmoore',
+    arrival: 'trollmoore-verge',
+    hazard: 'Mist-choked swamp and rolling hills stalked by roaming trolls, undead barrow-lords, and Boss Troll Ulgath.',
+    keywords: ['trollmoore', 'moore', 'swamp', 'trolls', 'barrow'],
+    map: { x: 94.5, y: 24.5 },
+    connections: ['dwarves', 'waste'],
+  },
+  {
+    id: 'waste',
+    title: 'The Waste',
+    arrival: 'waste-threshold',
+    hazard: 'Bleached wasteland stripped clean by failing code — hunt all 13 corrupted chimeras before the sector countdown hits zero.',
+    keywords: ['the waste', 'waste', 'chimeras', 'purge'],
+    map: { x: 95.5, y: 16.5 },
+    connections: ['trollmoore'],
   },
 ];
 

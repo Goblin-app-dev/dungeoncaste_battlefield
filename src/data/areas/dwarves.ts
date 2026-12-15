@@ -46,6 +46,12 @@ export const dwarves: Area = {
           keywords: ['keep of mahn-tor', 'keep', 'mahn-tor', 'mahn', 'tor'],
           description: 'A steep, windless pine trail climbs higher into the frozen peaks toward Mahn-Tor.',
         },
+        {
+          to: 'trollmoore-verge',
+          label: 'trollmoore',
+          keywords: ['trollmoore', 'moore', 'swamp', 'hills'],
+          description: 'A cold, mist-draped moorland track descends east toward the rolling hills and black bogs of Trollmoore.',
+        },
       ],
       map: { x: 30, y: 5 },
     },

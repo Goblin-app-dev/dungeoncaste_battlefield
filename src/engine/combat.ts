@@ -70,6 +70,7 @@ import { lockedCards } from '../models/royals';
 import { COINS, GEAR_AGAIN, gearPower, gearSoak, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
 import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
+import { tickWastePurge } from './waste';
 import {
   PLAYER_UNIT,
   canUseMonsterSkill,
@@ -893,10 +894,27 @@ function skillTimes(state: GameState, mob: MobState, skill: ActiveSkill): number
 /** For what a kill leaves, worked out apart from the fight's draws. */
 const lootDraw = (state: GameState, place: number) => drawAt(state.seed, place + (state.tally.kills ?? 0));
 
-/** One kill in five leaves a piece of gear made for the monster's level. */
-function gearFrom(state: GameState, def: MobDefinition): string[] {
-  if (lootDraw(state, 9_000_000) >= 0.2) return [];
-  return [genId(def.level, 1 + Math.floor(lootDraw(state, 7_000_000) * 1e6))];
+/** The five undead barrow-lords in Trollmoore whose defeat unseals the hidden treasure chamber. */
+export const TROLLMOORE_MINIBOSSES = [
+  'barrow-seneschal',
+  'grave-warden',
+  'ashen-jarl',
+  'drowned-skald',
+  'peat-lich',
+] as const;
+
+export const TROLLMOORE_VAULT_SEAL = 'trollmoore-vault-seal';
+
+/** One kill in five leaves a piece of gear made for the monster's level; boosted in treasure vaults. */
+function gearFrom(world: World, state: GameState, def: MobDefinition): string[] {
+  const boost = world.locations[state.locationId]?.lootBoost ?? 1;
+  const chance = Math.min(95, 20 * boost);
+  if (lootDraw(state, 9_000_000) >= chance) return [];
+  const drops = [genId(def.level, 1 + Math.floor(lootDraw(state, 7_000_000) * 1e6))];
+  if (boost > 1 && lootDraw(state, 9_500_000) < Math.min(80, 10 * boost)) {
+    drops.push(genId(def.level, 1 + Math.floor(lootDraw(state, 7_500_000) * 1e6)));
+  }
+  return drops;
 }
 
 /** Loot is unique: a respawned mob does not drop what the world already holds. */
@@ -1332,7 +1350,7 @@ export function takeSpoils(
   dropGround = true,
 ): Pick<ActionOutcome, 'text' | 'effects'> {
   const miniature = miniatureId(def.id);
-  const dropped = dropGround ? [...lootFrom(world, state, def), ...gearFrom(state, def)] : [];
+  const dropped = dropGround ? [...lootFrom(world, state, def), ...gearFrom(world, state, def)] : [];
   if (dropped.length > 0) {
     const pile = (state.ground[state.locationId] ??= []);
     for (const itemId of dropped) {
@@ -1354,10 +1372,22 @@ export function takeSpoils(
   const dropText = dropped.map((itemId) => world.items[itemId]?.name ?? itemId).join(', ');
   const personalText = personal.join(', ');
 
+  let vaultNote = '';
+  const slainKind = kindOf(def.id);
+  if (
+    (TROLLMOORE_MINIBOSSES as readonly string[]).includes(slainKind) &&
+    !state.discovered.includes(TROLLMOORE_VAULT_SEAL) &&
+    TROLLMOORE_MINIBOSSES.every((id) => id === slainKind || (state.tally[`kill:${id}`] ?? 0) > 0)
+  ) {
+    state.discovered.push(TROLLMOORE_VAULT_SEAL);
+    vaultNote =
+      ' With all five barrow-lords laid to rest, a deep grinding rumble echoes from the Sunken Ossuary — the hidden treasure chamber has unsealed!';
+  }
+
   return {
     text: `${def.deathText ?? `${def.name} falls and does not rise.`}${
       personalText ? ` You take ${personalText}.` : ''
-    }${dropText ? ` It drops ${dropText} on the ground.` : ''}`,
+    }${dropText ? ` It drops ${dropText} on the ground.` : ''}${vaultNote}`,
     // Experience comes from giving the miniature to the temple.
     effects: dropsCard(state, def.rank) ? [{ type: 'findCard', rank: def.rank }] : [],
   };
@@ -1640,6 +1670,9 @@ export function tickWorld(world: World, state: GameState): void {
         state.mobs[mobId] = { hp: def.hp, alive: true };
       }
     }
+  }
+  for (const message of tickWastePurge(world, state)) {
+    log(state, 'discovery', message);
   }
 }
 

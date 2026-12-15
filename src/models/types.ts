@@ -140,6 +140,8 @@ export interface GameObject {
   reveals?: Partial<Record<ActionId, ObjectId[]>>;
   /** Items granted when this object is opened. */
   contents?: ItemId[];
+  /** Bonus high-chance generated gear rolls granted on first opening (e.g. hidden treasure vaults). */
+  richLoot?: { level: number; rolls: number };
   /** Data-driven overrides keyed by action id. */
   responses?: Record<ActionId, string>;
   /** Prose for cutting this object open; only objects with it accept CUT. */
@@ -432,6 +434,8 @@ export interface GameLocation {
   sheltered?: boolean;
   /** Tutorial and safe zones where mobs never wander in or out. */
   noWander?: boolean;
+  /** Multiplier applied to generated gear drop chances for kills in this room. */
+  lootBoost?: number;
   name: string;
   /** Shown on entry. */
   description: string;
@@ -733,6 +737,14 @@ export interface GameState {
   firsts: string[];
   /** The room your body lies in, until you go back for it. */
   corpse?: LocationId;
+  /** Active timed purge state for The Waste (hunt down all corrupted chimeras before the sector resets). */
+  wastePurge?: {
+    deadline: number;
+    limit: number;
+    total: number;
+    cleared?: boolean;
+    attempts: number;
+  };
   /** Things already done, as "action:object", so they stop being suggested. */
   tried?: string[];
   /** Percent of health at which each happens by itself in a fight. Missing means never. */

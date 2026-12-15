@@ -1,4 +1,5 @@
 import { loreOf, readAs } from '../engine/lore';
+import { wasteStatus } from '../engine/waste';
 import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
@@ -462,6 +463,22 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
 
   // Build active status/stack pills and unspent-points/cards alert badge for the player portrait.
   const selfStatuses: StatusPill[] = [];
+  const waste = wasteStatus(world, state);
+  if (waste.inWaste || waste.active) {
+    if (waste.cleared) {
+      selfStatuses.push({
+        label: `Waste Purged · ${waste.total}/${waste.total}`,
+        tone: 'good',
+        title: 'All corrupted chimeras in The Waste have been purged.',
+      });
+    } else if (waste.active) {
+      selfStatuses.push({
+        label: `Waste Purge · ${waste.turnsLeft}t · ${waste.remaining}/${waste.total}`,
+        tone: waste.turnsLeft <= 25 ? 'bad' : 'skill',
+        title: `Hunt down all ${waste.remaining} remaining corrupted chimeras in The Waste within ${waste.turnsLeft} ${waste.turnsLeft === 1 ? 'turn' : 'turns'} before the sector resets.`,
+      });
+    }
+  }
   if (state.stealth) {
     selfStatuses.push({
       label: state.unseen === state.locationId ? 'Unseen' : 'Stealth',

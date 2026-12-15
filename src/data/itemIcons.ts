@@ -324,6 +324,16 @@ export const ITEM_ICON_FILE: Record<ItemId, string> = {
   "sorcerer-tower-orb": "cl_c22_12_crystal_ball.webp",
   "sorcerer-tower-potion": "cl_c11_11_strength_potion.webp",
   "sea-pearl": "mx_vol18_15_pearl_of_the_deep.webp",
+  "seneschal-buckler": "cl_c06_16_ash_shield.webp",
+  "jarl-greataxe": "cl_c02_05_great_axe.webp",
+  "skald-torc": "mx_vol34_07_crescent_moonstone_torc.webp",
+  "peat-lich-band": "mx_vol19_11_ring_of_intellect.webp",
+  "mire-hide-cuirass": "mx_vol07_heavy_chestplate.webp",
+  "bog-king-cleaver": "uf_weapons_axe_00003.webp",
+  "chitin-static-helm": "cl_c07_03_closed_knight_helmet.webp",
+  "waste-core-band": "mx_vol34_05_obsidian_tension_ring.webp",
+  "null-spliced-blade": "cl_c01_16_ash_sword.webp",
+  "waste-purge-medal": "mx_vol29_09_basalt_rune.webp",
 };
 
 /** Public URL for an item's painted icon, or undefined to fall back to the monochrome SVG. */

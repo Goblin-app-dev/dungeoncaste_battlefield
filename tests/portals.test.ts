@@ -5,7 +5,7 @@ import { inCompassOrder } from '@/models/world';
 
 const ENTRANCES = [
   'training-yard', 'graveyard-north', 'arachnos-edge', 'haon-edge', 'plains-cross', 'sewer-junction',
-  'orc-barrier', 'mine-path', 'dwarf-gate', 'desert-road', 'drow-entrance',
+  'orc-barrier', 'mine-path', 'dwarf-gate', 'desert-road', 'drow-entrance', 'trollmoore-verge', 'waste-threshold',
 ];
 
 describe('the ring of portals', () => {

@@ -22,6 +22,8 @@ import { blizzardPass } from './blizzard-pass';
 import { ylsrim } from './ylsrim';
 import { gnomeVillage } from './gnome-village';
 import { saltreach } from './saltreach';
+import { trollmoore } from './trollmoore';
+import { waste } from './waste';
 
 /** Every area. A new one is a file here and a line in this list. */
 export const areas: Area[] = [
@@ -48,4 +50,6 @@ export const areas: Area[] = [
   blizzardPass,
   ylsrim,
   gnomeVillage,
+  trollmoore,
+  waste,
 ];

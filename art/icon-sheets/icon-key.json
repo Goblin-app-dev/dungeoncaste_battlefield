@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-category-samples",
   "totals": {
-    "slicedIcons": 144,
-    "pendingIcons": 180,
+    "slicedIcons": 156,
+    "pendingIcons": 168,
     "totalPlannedIcons": 324
   },
   "byId": {
@@ -2324,7 +2324,7 @@
       "col": 1,
       "index": 1,
       "iconFile": "art/icon-sheets/icons/white/leather-cap-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "hedge-hood-white": {
       "id": "hedge-hood-white",
@@ -2340,7 +2340,7 @@
       "col": 2,
       "index": 2,
       "iconFile": "art/icon-sheets/icons/white/hedge-hood-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "steel-sallet-white": {
       "id": "steel-sallet-white",
@@ -2356,7 +2356,7 @@
       "col": 3,
       "index": 3,
       "iconFile": "art/icon-sheets/icons/white/steel-sallet-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-greathelm-white": {
       "id": "iron-greathelm-white",
@@ -2372,7 +2372,7 @@
       "col": 4,
       "index": 4,
       "iconFile": "art/icon-sheets/icons/white/iron-greathelm-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "iron-circlet-white": {
       "id": "iron-circlet-white",
@@ -2388,7 +2388,7 @@
       "col": 1,
       "index": 5,
       "iconFile": "art/icon-sheets/icons/white/iron-circlet-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "unrevised-crown-white": {
       "id": "unrevised-crown-white",
@@ -2404,7 +2404,7 @@
       "col": 2,
       "index": 6,
       "iconFile": "art/icon-sheets/icons/white/unrevised-crown-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "padded-vest-white": {
       "id": "padded-vest-white",
@@ -2420,7 +2420,7 @@
       "col": 3,
       "index": 7,
       "iconFile": "art/icon-sheets/icons/white/padded-vest-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "studded-jerkin-white": {
       "id": "studded-jerkin-white",
@@ -2436,7 +2436,7 @@
       "col": 4,
       "index": 8,
       "iconFile": "art/icon-sheets/icons/white/studded-jerkin-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "chain-hauberk-white": {
       "id": "chain-hauberk-white",
@@ -2452,7 +2452,7 @@
       "col": 1,
       "index": 9,
       "iconFile": "art/icon-sheets/icons/white/chain-hauberk-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "brigandine-white": {
       "id": "brigandine-white",
@@ -2468,7 +2468,7 @@
       "col": 2,
       "index": 10,
       "iconFile": "art/icon-sheets/icons/white/brigandine-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "plate-cuirass-white": {
       "id": "plate-cuirass-white",
@@ -2484,7 +2484,7 @@
       "col": 3,
       "index": 11,
       "iconFile": "art/icon-sheets/icons/white/plate-cuirass-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "traveler-robe-white": {
       "id": "traveler-robe-white",
@@ -2500,7 +2500,7 @@
       "col": 4,
       "index": 12,
       "iconFile": "art/icon-sheets/icons/white/traveler-robe-white.png",
-      "status": "pending_quota"
+      "status": "generated"
     },
     "scale-coif-blue": {
       "id": "scale-coif-blue",
@@ -6423,7 +6423,7 @@
           "name": "Oiled Leather Cap",
           "iconFile": "art/icon-sheets/icons/white/leather-cap-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6452,7 +6452,7 @@
           "name": "Hedge Hood",
           "iconFile": "art/icon-sheets/icons/white/hedge-hood-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6481,14 +6481,14 @@
           "name": "Steel Sallet Helm",
           "iconFile": "art/icon-sheets/icons/white/steel-sallet-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-greathelm-white",
           "name": "Iron Greathelm",
           "iconFile": "art/icon-sheets/icons/white/iron-greathelm-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6531,7 +6531,7 @@
           "name": "Iron Circlet",
           "iconFile": "art/icon-sheets/icons/white/iron-circlet-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6560,7 +6560,7 @@
           "name": "Tarnished Crown",
           "iconFile": "art/icon-sheets/icons/white/unrevised-crown-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6589,7 +6589,7 @@
           "name": "Padded Vest",
           "iconFile": "art/icon-sheets/icons/white/padded-vest-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6618,7 +6618,7 @@
           "name": "Studded Leather Jerkin",
           "iconFile": "art/icon-sheets/icons/white/studded-jerkin-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6647,14 +6647,14 @@
           "name": "Chainmail Hauberk",
           "iconFile": "art/icon-sheets/icons/white/chain-hauberk-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "brigandine-white",
           "name": "Blackened Brigandine",
           "iconFile": "art/icon-sheets/icons/white/brigandine-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6697,7 +6697,7 @@
           "name": "Iron Plate Cuirass",
           "iconFile": "art/icon-sheets/icons/white/plate-cuirass-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -6726,7 +6726,7 @@
           "name": "Woven Robe",
           "iconFile": "art/icon-sheets/icons/white/traveler-robe-white.png",
           "sheetCode": "C05-W",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [
@@ -9173,84 +9173,84 @@
           "name": "Oiled Leather Cap",
           "iconType": "cap.png",
           "iconFile": "art/icon-sheets/icons/white/leather-cap-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "hedge-hood-white",
           "name": "Hedge Hood",
           "iconType": "hood.png",
           "iconFile": "art/icon-sheets/icons/white/hedge-hood-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "steel-sallet-white",
           "name": "Steel Sallet Helm",
           "iconType": "helm.png",
           "iconFile": "art/icon-sheets/icons/white/steel-sallet-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-greathelm-white",
           "name": "Iron Greathelm",
           "iconType": "helm.png",
           "iconFile": "art/icon-sheets/icons/white/iron-greathelm-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "iron-circlet-white",
           "name": "Iron Circlet",
           "iconType": "circlet.png",
           "iconFile": "art/icon-sheets/icons/white/iron-circlet-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "unrevised-crown-white",
           "name": "Tarnished Crown",
           "iconType": "crown.png",
           "iconFile": "art/icon-sheets/icons/white/unrevised-crown-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "padded-vest-white",
           "name": "Padded Vest",
           "iconType": "shirt.png",
           "iconFile": "art/icon-sheets/icons/white/padded-vest-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "studded-jerkin-white",
           "name": "Studded Leather Jerkin",
           "iconType": "jerkin.png",
           "iconFile": "art/icon-sheets/icons/white/studded-jerkin-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "chain-hauberk-white",
           "name": "Chainmail Hauberk",
           "iconType": "hauberk.png",
           "iconFile": "art/icon-sheets/icons/white/chain-hauberk-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "brigandine-white",
           "name": "Blackened Brigandine",
           "iconType": "hauberk.png",
           "iconFile": "art/icon-sheets/icons/white/brigandine-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "plate-cuirass-white",
           "name": "Iron Plate Cuirass",
           "iconType": "cuirass.png",
           "iconFile": "art/icon-sheets/icons/white/plate-cuirass-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         },
         {
           "id": "traveler-robe-white",
           "name": "Woven Robe",
           "iconType": "robe.png",
           "iconFile": "art/icon-sheets/icons/white/traveler-robe-white.png",
-          "status": "pending_quota"
+          "status": "generated"
         }
       ],
       "blue": [

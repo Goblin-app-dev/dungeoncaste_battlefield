@@ -1,6 +1,8 @@
 import { worthTo } from '../models/rework';
 import { armourWords, temperWords } from '../engine/temper';
 import { dinChance } from '../engine/din';
+import { drawAt } from '../engine/chance';
+import { genId } from '../engine/gearGen';
 import type {
   ActionContext,
   ActionDefinition,
@@ -328,8 +330,15 @@ const open: ActionDefinition = {
     if (sprung) return sprung;
 
     const object = objectTarget(ctx);
-    const contents = object?.contents ?? [];
+    const contents = [...(object?.contents ?? [])];
     const looted = stateOf(ctx, 'looted') === true;
+    if (object?.richLoot && !looted) {
+      const base = [...object.id].reduce((sum, ch) => sum * 31 + ch.charCodeAt(0), 17) & 0x7fffffff;
+      for (let i = 0; i < object.richLoot.rolls; i += 1) {
+        const roll = drawAt(ctx.state.seed, 8_000_000 + base + i * 97);
+        contents.push(genId(object.richLoot.level, 1 + Math.floor(roll * 1e6)));
+      }
+    }
     const effects: NonNullable<ActionOutcome['effects']> = setState(ctx, 'open', true);
     if (locked) effects.push(...setState(ctx, 'locked', false));
     let extra = '';
