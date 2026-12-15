@@ -24,6 +24,10 @@ import { gnomeVillage } from './gnome-village';
 import { saltreach } from './saltreach';
 import { trollmoore } from './trollmoore';
 import { waste } from './waste';
+import { toymaker } from './toymaker';
+import { paleDeep } from './pale-deep';
+import { ironFront } from './iron-front';
+import { frostpeak } from './frostpeak';
 
 /** Every area. A new one is a file here and a line in this list. */
 export const areas: Area[] = [
@@ -52,4 +56,8 @@ export const areas: Area[] = [
   gnomeVillage,
   trollmoore,
   waste,
+  toymaker,
+  paleDeep,
+  ironFront,
+  frostpeak,
 ];

@@ -1,5 +1,7 @@
 import { loreOf, readAs } from '../engine/lore';
 import { wasteStatus } from '../engine/waste';
+import { frostpeakStatus } from '../engine/frostpeak';
+import { waveLevelFor } from '../engine/arena';
 import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
@@ -478,6 +480,30 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         title: `Hunt down all ${waste.remaining} remaining corrupted chimeras in The Waste within ${waste.turnsLeft} ${waste.turnsLeft === 1 ? 'turn' : 'turns'} before the sector resets.`,
       });
     }
+  }
+  const frostpeak = frostpeakStatus(world, state);
+  if (frostpeak.inFrostpeak || frostpeak.active) {
+    if (frostpeak.saved) {
+      selfStatuses.push({
+        label: 'Frostpeak · Prisoner Saved',
+        tone: 'good',
+        title: 'Jarl-King Thrym has fallen and Prisoner Astrid is free.',
+      });
+    } else if (frostpeak.active) {
+      selfStatuses.push({
+        label: `Frostpeak Rescue · ${frostpeak.turnsLeft}t left`,
+        tone: frostpeak.turnsLeft <= 20 ? 'bad' : 'skill',
+        title: `Fight through all three keyed giant checkpoints and slay Jarl-King Thrym within ${frostpeak.turnsLeft} ${frostpeak.turnsLeft === 1 ? 'turn' : 'turns'} to save Prisoner Astrid.`,
+      });
+    }
+  }
+  if (state.arena?.active) {
+    const lv = waveLevelFor(state.arena.baseLevel, state.arena.wave - 1);
+    selfStatuses.push({
+      label: `Arena · Wave ${state.arena.wave}/${state.arena.totalWaves} (Lv ${lv})`,
+      tone: state.arena.wave >= 4 ? 'bad' : 'skill',
+      title: `Midgaard Arena 5-wave gauntlet — Wave ${state.arena.wave} of ${state.arena.totalWaves} (no rest between waves).`,
+    });
   }
   if (state.stealth) {
     selfStatuses.push({

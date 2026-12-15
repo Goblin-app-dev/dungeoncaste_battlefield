@@ -172,6 +172,8 @@ export interface ItemTrait {
 }
 
 export interface ItemDefinition {
+  /** True for weapons imbued with fire; bypasses Pale One physical resistance. */
+  fire?: boolean;
   /** Made gear only: its extras in the order Lore reads them, and its plain name. */
   traits?: ItemTrait[];
   base?: string;
@@ -336,6 +338,10 @@ export interface MobDefinition {
   respawn?: number | false;
   /** Squares it may cross in one beat of a fight. Derived from its description when missing. */
   move?: number;
+  /** High physical/standard damage reduction (55%) that is completely bypassed by fire/burning. */
+  fireVulnerable?: boolean;
+  /** Living miniboss/guardian IDs whose magic ward blocks 95% of damage against this mob until all are slain. */
+  wardedBy?: MobId[];
 }
 
 /** The side of the room a unit stands on, and the side the player came in from. */
@@ -744,6 +750,21 @@ export interface GameState {
     total: number;
     cleared?: boolean;
     attempts: number;
+  };
+  /** Active timed hostage-rescue trial for Frostpeak Citadel (reach & slay Jarl-King Thrym before the prisoner is executed). */
+  frostpeakTrial?: {
+    deadline: number;
+    limit: number;
+    outcome?: 'saved' | 'failed';
+    attempts: number;
+  };
+  /** Active 5-wave level-scaled gauntlet in the Midgaard Arena (no rest between waves). */
+  arena?: {
+    wave: number;
+    totalWaves: number;
+    baseLevel: number;
+    active: boolean;
+    wins: number;
   };
   /** Things already done, as "action:object", so they stop being suggested. */
   tried?: string[];

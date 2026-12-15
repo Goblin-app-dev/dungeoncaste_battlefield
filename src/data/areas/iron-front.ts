@@ -1,0 +1,447 @@
+import type { Area } from '../../models/types';
+
+/**
+ * The Iron Front — WWI Battlefield (levels 46 to 50, endgame capstone).
+ * Dropped straight into a muddy, shell-torn No Man's Land: take out all 3 concrete machine-gun
+ * bunkers to breach the command tunnel blast door, then fight through the subterranean tunnels
+ * to confront and kill The Iron General (lv 50).
+ */
+export const ironFront: Area = {
+  title: 'The Iron Front',
+  terrain: 'ruins',
+  levels: [46, 50],
+  way: 'north from the Whispering Nave of The Pale Deep, or through the iron front portal',
+  level: 48,
+  noWander: true,
+  rooms: [
+    // --- DROP ZONE & NO MAN'S LAND (4 rooms) ---
+    {
+      id: 'iron-front-crater',
+      name: 'The Shell-Crater Drop',
+      description:
+        'You drop knee-deep into cold, rainwater-filled mud at the bottom of a fresh artillery crater. Overhead, grey flare-smoke drifts across a scarred expanse of barbed wire, splintered duckboards, and three concrete machine-gun bunkers spitting crossfire from the northern ridge. A faded field order is pinned to a broken timber post. South climbs back through a shattered rift toward The Pale Deep; muddy crawl-trenches branch west, north, and east toward the three bunkers.',
+      lookText: 'A flooded artillery crater in No Man’s Land facing three concrete machine-gun bunkers on the ridge.',
+      ambience: 'Distant artillery thuds shake fine grit down the crater walls while machine guns chatter north.',
+      keywords: ['crater', 'drop', 'iron front', 'no mans land'],
+      objects: ['field-orders-post'],
+      exits: [
+        {
+          to: 'pale-descent',
+          label: 'south',
+          keywords: ['south', 'rift', 'pale deep', 'out'],
+          description: 'A jagged stone rift leads south back toward the Fungal Sinkhole.',
+        },
+        {
+          to: 'frostpeak-ledge',
+          label: 'up',
+          keywords: ['up', 'frostpeak', 'mountain', 'citadel', 'giants'],
+          description: 'A steep snow-lashed mountain switchback climbs up toward Frostpeak Citadel.',
+        },
+        {
+          to: 'iron-front-wire-west',
+          label: 'west',
+          keywords: ['west', 'wire', 'trench'],
+          description: 'A shell-blasted sap trench crawls west through tangled barbed wire.',
+        },
+        {
+          to: 'iron-front-wire-centre',
+          label: 'north',
+          keywords: ['north', 'wire', 'centre', 'center'],
+          description: 'Broken duckboards lead north across No Man’s Land toward the centre bunker.',
+        },
+        {
+          to: 'iron-front-wire-east',
+          label: 'east',
+          keywords: ['east', 'wire', 'trench'],
+          description: 'Mud-choked shell holes run east toward the eastern pillbox.',
+        },
+      ],
+      map: { x: 35, y: 7 },
+    },
+    {
+      id: 'iron-front-wire-west',
+      name: 'Western Wire Trench',
+      description:
+        'Coils of rusted barbed wire snag on shattered rifle stocks along a shallow mud trench. Tracers zip low overhead from the concrete embrasure directly north. The drop crater lies east, and the West Bunker’s firing slit looms north.',
+      lookText: 'A shallow mud trench tangled in barbed wire beneath the West Bunker’s firing slit.',
+      ambience: 'Bullets snap sharply off the lip of the trench.',
+      keywords: ['west', 'wire', 'trench'],
+      objects: ['barbed-wire-west'],
+      mobs: ['trench-rifleman'],
+      exits: [
+        {
+          to: 'iron-front-crater',
+          label: 'east',
+          keywords: ['east', 'crater'],
+          description: 'The shell-crater drop lies east.',
+        },
+        {
+          to: 'iron-front-bunker-west',
+          label: 'north',
+          keywords: ['north', 'bunker', 'west bunker'],
+          description: 'A sandbagged breach leads north straight into the West Machine-Gun Bunker.',
+        },
+      ],
+      map: { x: 34, y: 7 },
+    },
+    {
+      id: 'iron-front-wire-centre',
+      name: "No Man's Land — Centre Line",
+      description:
+        'Waterlogged duckboards zigzag between flooded shell holes and blackened tree stumps. Straight ahead stands the central concrete pillbox and, set deep into the hillside behind it, a massive steel blast door leading into the Command Tunnels — sealed tight until all three machine-gun bunkers are knocked out. The drop crater lies south, the Centre Bunker north, and flanking trenches lead west and east.',
+      lookText: 'Waterlogged duckboards facing the Centre Bunker and the sealed steel blast door of the Command Tunnels.',
+      ambience: 'Rain patters onto dented helmets and spent brass casings.',
+      keywords: ['centre', 'center', 'no mans land', 'duckboards'],
+      objects: ['tunnel-blast-door'],
+      mobs: ['trench-rifleman~2'],
+      exits: [
+        {
+          to: 'iron-front-crater',
+          label: 'south',
+          keywords: ['south', 'crater'],
+          description: 'The shell-crater drop lies south.',
+        },
+        {
+          to: 'iron-front-bunker-centre',
+          label: 'north',
+          keywords: ['north', 'bunker', 'centre bunker'],
+          description: 'Muddy steps climb north into the Centre Machine-Gun Bunker.',
+        },
+        {
+          to: 'iron-front-bunker-west',
+          label: 'west',
+          keywords: ['west', 'west bunker'],
+          description: 'A communication trench runs west to the West Bunker.',
+        },
+        {
+          to: 'iron-front-bunker-east',
+          label: 'east',
+          keywords: ['east', 'east bunker'],
+          description: 'A communication trench runs east to the East Bunker.',
+        },
+      ],
+      map: { x: 35, y: 6 },
+    },
+    {
+      id: 'iron-front-wire-east',
+      name: 'Eastern Shell-Hole Approach',
+      description:
+        'A jagged chain of overlapping shell craters cuts east toward a concrete pillbox perched on the muddy ridge. Broken telegraph wire sparks faintly in the puddles. The drop crater lies west, and the East Bunker rises north.',
+      lookText: 'Overlapping mud craters and snapped telegraph wire beneath the East Bunker.',
+      ambience: 'Wind whistles through shredded sandbags along the ridge.',
+      keywords: ['east', 'craters', 'approach'],
+      objects: ['telegraph-wire'],
+      exits: [
+        {
+          to: 'iron-front-crater',
+          label: 'west',
+          keywords: ['west', 'crater'],
+          description: 'The shell-crater drop lies west.',
+        },
+        {
+          to: 'iron-front-bunker-east',
+          label: 'north',
+          keywords: ['north', 'bunker', 'east bunker'],
+          description: 'A mud-slick ramp leads north into the East Machine-Gun Bunker.',
+        },
+      ],
+      map: { x: 36, y: 7 },
+    },
+
+    // --- 3 MACHINE-GUN BUNKERS ---
+    {
+      id: 'iron-front-bunker-west',
+      name: 'West Machine-Gun Bunker',
+      description:
+        'Thick poured-concrete walls stink of cordite and boiling coolant water. A heavy tripod-mounted machine gun commands the narrow firing slit, ringed by stacked canvas ammo belts. Exits lead south to the western trench and east toward the centre line.',
+      lookText: 'A cordite-choked concrete pillbox housing the West Machine-Gun nest.',
+      ambience: 'Hot brass casings clink across the concrete floor.',
+      keywords: ['west bunker', 'bunker', 'pillbox'],
+      objects: ['ammo-crates-west'],
+      mobs: ['bunker-mg-west'],
+      exits: [
+        {
+          to: 'iron-front-wire-west',
+          label: 'south',
+          keywords: ['south', 'trench', 'wire'],
+          description: 'The western wire trench lies south.',
+        },
+        {
+          to: 'iron-front-wire-centre',
+          label: 'east',
+          keywords: ['east', 'centre', 'line'],
+          description: 'A communication trench runs east toward the centre line.',
+        },
+      ],
+      map: { x: 34, y: 6 },
+    },
+    {
+      id: 'iron-front-bunker-centre',
+      name: 'Centre Machine-Gun Bunker',
+      description:
+        'The largest of the three concrete pillboxes anchors the ridge, its floor knee-deep in spent brass and torn ration tins. Behind the gun platform sits a riveted steel blast bulkhead leading north into the Command Tunnels — bolted shut by the bunker line until all three machine-gun nests are silenced. South drops back to the centre line.',
+      lookText: 'The central concrete pillbox with a heavy steel blast bulkhead guarding the Command Tunnels north.',
+      ambience: 'Cordite smoke hangs thick beneath the low concrete ceiling.',
+      keywords: ['centre bunker', 'center bunker', 'bunker', 'pillbox', 'bulkhead'],
+      objects: ['bunker-bulkhead'],
+      mobs: ['bunker-mg-centre'],
+      exits: [
+        {
+          to: 'iron-front-wire-centre',
+          label: 'south',
+          keywords: ['south', 'centre', 'line'],
+          description: 'The muddy centre line lies south.',
+        },
+        {
+          to: 'iron-front-tunnel-1',
+          label: 'tunnels',
+          keywords: ['tunnels', 'north', 'blast door', 'bulkhead', 'down'],
+          description: 'With all three bunkers silenced, the steel blast bulkhead stands blown open into the Command Tunnels.',
+          hidden: true,
+          revealedBy: 'iron-front-bunkers-cleared',
+        },
+      ],
+      map: { x: 35, y: 5 },
+    },
+    {
+      id: 'iron-front-bunker-east',
+      name: 'East Machine-Gun Bunker',
+      description:
+        'Reinforced concrete slabs scarred by mortar hits enclose a cramped eastern firing post. Crates of stick grenades and canvas ammo belts stack high against the damp wall. Exits lead south to the eastern craters and west to the centre line.',
+      lookText: 'A mortar-scarred eastern concrete pillbox stacked with ammo belts and grenade crates.',
+      ambience: 'Damp plaster flakes from the concrete ceiling with every distant shell.',
+      keywords: ['east bunker', 'bunker', 'pillbox'],
+      objects: ['ammo-crates-east'],
+      mobs: ['bunker-mg-east'],
+      exits: [
+        {
+          to: 'iron-front-wire-east',
+          label: 'south',
+          keywords: ['south', 'craters', 'east'],
+          description: 'The eastern shell-hole approach lies south.',
+        },
+        {
+          to: 'iron-front-wire-centre',
+          label: 'west',
+          keywords: ['west', 'centre', 'line'],
+          description: 'A communication trench runs west to the centre line.',
+        },
+      ],
+      map: { x: 36, y: 6 },
+    },
+
+    // --- COMMAND TUNNELS (3 underground rooms) & GENERAL'S HQ ---
+    {
+      id: 'iron-front-tunnel-1',
+      name: 'Command Tunnel — Blast Gallery',
+      terrain: 'dungeon',
+      description:
+        'Beyond the blown bulkhead, a timber-shored concrete tunnel descends deep beneath the ridge. Caged electric bulbs flicker wildly along the ceiling while muddy footprints lead deeper north. South climbs back out to the Centre Bunker; the gallery continues north.',
+      lookText: 'A timber-shored subterranean concrete tunnel lit by flickering caged bulbs.',
+      ambience: 'Every overhead shell sends a muted boom and a trickle of chalk dust through the beams.',
+      keywords: ['tunnel', 'gallery', 'blast'],
+      objects: ['flickering-bulbs'],
+      mobs: ['trench-stormtrooper'],
+      exits: [
+        {
+          to: 'iron-front-bunker-centre',
+          label: 'south',
+          keywords: ['south', 'bunker', 'out'],
+          description: 'The blown steel bulkhead leads south back into the Centre Bunker.',
+        },
+        {
+          to: 'iron-front-tunnel-2',
+          label: 'north',
+          keywords: ['north', 'tunnel', 'junction'],
+          description: 'The concrete gallery descends north toward the signal junction.',
+        },
+      ],
+      map: { x: 35, y: 4 },
+    },
+    {
+      id: 'iron-front-tunnel-2',
+      name: 'Command Tunnel — Signal Junction',
+      terrain: 'dungeon',
+      description:
+        'Thick bundles of field-telephone cable run along iron brackets into a shattered switchboard alcove. Sandbagged firing baffles choke the corridor into a brutal kill-zone. South leads back to the blast gallery, and north pushes into the Sapper Chokepoint.',
+      lookText: 'A concrete tunnel junction packed with tangled field-telephone cables and sandbag baffles.',
+      ambience: 'A dead field telephone clicks softly in the dim light.',
+      keywords: ['junction', 'signal', 'switchboard', 'tunnel'],
+      objects: ['field-switchboard'],
+      mobs: ['trench-stormtrooper~2', 'tunnel-sapper'],
+      exits: [
+        {
+          to: 'iron-front-tunnel-1',
+          label: 'south',
+          keywords: ['south', 'gallery'],
+          description: 'The blast gallery lies south.',
+        },
+        {
+          to: 'iron-front-tunnel-3',
+          label: 'north',
+          keywords: ['north', 'chokepoint', 'tunnel'],
+          description: 'Narrow concrete baffles lead north toward the Sapper Chokepoint.',
+        },
+      ],
+      map: { x: 35, y: 3 },
+    },
+    {
+      id: 'iron-front-tunnel-3',
+      name: 'Command Tunnel — Sapper Chokepoint',
+      terrain: 'dungeon',
+      description:
+        'Heavy steel blast-shields bolted across the gallery leave only a narrow firing lane in front of an oak-and-iron officer’s door. An officer’s footlocker sits beside a stack of shell casings. South returns to the signal junction, and north opens directly into the General’s Command Bunker.',
+      lookText: 'Steel blast-shields guarding the iron-bound door of the General’s Command Bunker north.',
+      ambience: 'Boots pace slowly on the other side of the northern command door.',
+      keywords: ['chokepoint', 'sapper', 'shields', 'tunnel'],
+      objects: ['officer-footlocker'],
+      mobs: ['tunnel-sapper~2'],
+      exits: [
+        {
+          to: 'iron-front-tunnel-2',
+          label: 'south',
+          keywords: ['south', 'junction'],
+          description: 'The signal junction lies south.',
+        },
+        {
+          to: 'iron-front-hq',
+          label: 'north',
+          keywords: ['north', 'hq', 'command', 'general', 'bunker'],
+          description: 'The heavy iron-bound door opens north into the General’s Command Bunker.',
+        },
+      ],
+      map: { x: 35, y: 2 },
+    },
+    {
+      id: 'iron-front-hq',
+      name: "The General's Command Bunker",
+      terrain: 'dungeon',
+      description:
+        'Deep beneath the shattered ridge sits a reinforced concrete war room. A long map table pinned with red and black trench flags dominates the floor beneath a steady brass lamp. Standing behind it in mud-hemmed greatcoat and blackened steel stands The Iron General, waiting with sabre drawn. The only exit leads south back into the tunnels.',
+      lookText: 'A deep concrete war room centered on a flag-pinned trench map table where The Iron General waits.',
+      ambience: 'Even forty feet underground, the ceiling hums with the rhythm of the front.',
+      keywords: ['hq', 'command', 'bunker', 'war room', 'general'],
+      objects: ['trench-map-table'],
+      mobs: ['iron-general'],
+      exits: [
+        {
+          to: 'iron-front-tunnel-3',
+          label: 'south',
+          keywords: ['south', 'tunnels', 'out'],
+          description: 'The officer’s door leads south back into the Sapper Chokepoint.',
+        },
+      ],
+      map: { x: 35, y: 1 },
+    },
+  ],
+  objects: [
+    {
+      id: 'field-orders-post',
+      name: 'Pinned Field Orders',
+      shortName: 'orders',
+      description:
+        'Rain-soaked dispatch paper nailed to a splintered post: "OBJECTIVE — SILENCE ALL THREE MACHINE-GUN BUNKERS (WEST, CENTRE, EAST) TO BLOW THE COMMAND TUNNEL BULKHEAD, PUSH THROUGH THE TUNNELS, AND ELIMINATE THE IRON GENERAL."',
+      keywords: ['orders', 'post', 'dispatch', 'paper'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'barbed-wire-west',
+      name: 'Tangled Barbed Wire',
+      shortName: 'wire',
+      description: 'Rusty coils of Concertina wire strung across iron pickets, snagged with shredded wool coats.',
+      keywords: ['wire', 'barbed wire', 'pickets'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'tunnel-blast-door',
+      name: 'Reinforced Tunnel Approach',
+      shortName: 'approach',
+      description: 'Concrete blast walls jutting from the hillside behind the Centre Bunker; the tunnel bulkhead inside stays bolted until all three machine-gun bunkers are taken out.',
+      keywords: ['approach', 'blast door', 'walls'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'telegraph-wire',
+      name: 'Snapped Telegraph Wire',
+      shortName: 'wire',
+      description: 'Black insulated field cable severed by shrapnel, spitting faint sparks into a muddy puddle.',
+      keywords: ['wire', 'telegraph', 'cable'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'ammo-crates-west',
+      name: 'West Bunker Ammo Crates',
+      shortName: 'crates',
+      description: 'Green-painted wooden boxes packed with cloth machine-gun belts and oil cans.',
+      keywords: ['crates', 'ammo', 'belts'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'bunker-bulkhead',
+      name: 'Steel Tunnel Bulkhead',
+      shortName: 'bulkhead',
+      description: 'A thick riveted steel hatch set into the north wall of the Centre Bunker. Three red indicator lamps above it go dark as the West, Centre, and East machine-gun bunkers fall.',
+      keywords: ['bulkhead', 'hatch', 'door', 'lamps'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'ammo-crates-east',
+      name: 'East Bunker Grenade Crates',
+      shortName: 'crates',
+      description: 'Splintered wooden crates stamped with ordnance numbers and packed with straw.',
+      keywords: ['crates', 'grenades', 'ammo'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'flickering-bulbs',
+      name: 'Caged Tunnel Bulbs',
+      shortName: 'bulbs',
+      description: 'Wire-caged glass bulbs hanging from damp concrete rafters, dimming with every distant detonation.',
+      keywords: ['bulbs', 'lights', 'wires'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'field-switchboard',
+      name: 'Shattered Field Switchboard',
+      shortName: 'switchboard',
+      description: 'A battered brass-and-oak telephone switchboard with dozens of dangling patch cords.',
+      keywords: ['switchboard', 'telephone', 'cords'],
+      actions: ['examine'],
+      fixed: true,
+    },
+    {
+      id: 'officer-footlocker',
+      name: "Officer's Supply Footlocker",
+      shortName: 'footlocker',
+      description: 'A mud-splattered steel supply trunk bolted beside the tunnel blast-shields.',
+      keywords: ['footlocker', 'trunk', 'locker'],
+      actions: ['examine', 'open', 'close', 'pick_lock', 'attack'],
+      state: { locked: true, open: false, hp: 20 },
+      difficulty: 'hard',
+      breakDifficulty: 'hard',
+      hp: 20,
+      fixed: true,
+      numberCard: true,
+      contents: ['twin-draught'],
+      richLoot: { level: 49, rolls: 2 },
+      lootNote: 'Inside sit pristine high-grade field gear and emergency rations.',
+    },
+    {
+      id: 'trench-map-table',
+      name: 'Flag-Pinned Trench Map Table',
+      shortName: 'map table',
+      description: 'A long oak table spread with linen sector maps marked in grease pencil, showing every bunker and tunnel along the Iron Front.',
+      keywords: ['table', 'map', 'flags'],
+      actions: ['examine'],
+      fixed: true,
+    },
+  ],
+};

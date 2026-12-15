@@ -1,0 +1,108 @@
+{
+  "version": "1.0.0",
+  "description": "Dungeoncaste UI Skill Icons — all 49 skills (11 Basic, 13 Combat Arts, 25 Royal Card Skills) in the locked @basic_white_equip_style greyscale charcoal/ink sketch + muted watercolor style, sliced to 128x128 WebP for public/images/skills/.",
+  "style": {
+    "styleHandle": "@basic_white_equip_style",
+    "referenceImage": "media_1797285164230_3b3aaf3d.jpg",
+    "uiMockupReference": "docs/ui-screens/44-combat-royal-skills.jpg",
+    "finish": "Greyscale charcoal/ink sketch with crisp dark outlines, subtle midtone grain, and light muted translucent watercolor blush (matching white weapon icons)."
+  },
+  "totals": {
+    "basicSkills": 11,
+    "combatArts": 13,
+    "cardSkills": 25,
+    "totalSkills": 49,
+    "sheets": 5
+  },
+  "sheets": [
+    {
+      "sheetCode": "SK01",
+      "file": "art/skill-icons/01-basic-skills.jpg",
+      "grid": { "columns": 4, "rows": 3 },
+      "status": "pending_quota",
+      "skills": [
+        { "index": 1, "row": 1, "col": 1, "group": "basic", "key": "lockpicking", "name": "Lockpicking", "file": "lockpicking.webp", "prompt": "Iron lockpicks and tension wrench working a weathered padlock" },
+        { "index": 2, "row": 1, "col": 2, "group": "basic", "key": "stealth", "name": "Stealth", "file": "stealth.webp", "prompt": "Hooded shadow silhouette stepping silently behind a dark cloak" },
+        { "index": 3, "row": 1, "col": 3, "group": "basic", "key": "perception", "name": "Perception", "file": "perception.webp", "prompt": "Sharp watchful eye framed by faint charcoal rays" },
+        { "index": 4, "row": 1, "col": 4, "group": "basic", "key": "athletics", "name": "Athletics", "file": "athletics.webp", "prompt": "Grappling hook and climbing rope taut over cracked stone" },
+        { "index": 5, "row": 2, "col": 1, "group": "basic", "key": "lore", "name": "Lore", "file": "lore.webp", "prompt": "Open leather-bound tome with ink quill and faint rune diagram" },
+        { "index": 6, "row": 2, "col": 2, "group": "basic", "key": "disarm", "name": "Disarm", "file": "disarm.webp", "prompt": "Iron pliers snipping a taut bronze tripwire on a dart trap" },
+        { "index": 7, "row": 2, "col": 3, "group": "basic", "key": "haggling", "name": "Haggling", "file": "haggling.webp", "prompt": "Tarnished brass merchant balance scale with stacked coins" },
+        { "index": 8, "row": 2, "col": 4, "group": "basic", "key": "firstaid", "name": "First Aid", "file": "firstaid.webp", "prompt": "Rolled linen bandage, herbal sprig, and small apothecary vial" },
+        { "index": 9, "row": 3, "col": 1, "group": "basic", "key": "tracking", "name": "Tracking", "file": "tracking.webp", "prompt": "Boot and beast footprints in mud beside a broken twig" },
+        { "index": 10, "row": 3, "col": 2, "group": "basic", "key": "meditation", "name": "Meditation", "file": "meditation.webp", "prompt": "Calm seated figure with subtle concentric stillness rings" },
+        { "index": 11, "row": 3, "col": 3, "group": "basic", "key": "combat", "name": "Combat", "file": "combat.webp", "prompt": "Crossed weathered steel longswords over a dented iron buckler" },
+        { "index": 12, "row": 3, "col": 4, "group": "combat", "key": "Kick", "name": "Kick", "file": "kick.webp", "prompt": "Heavy iron-shod boot driving forward with charcoal impact lines" }
+      ]
+    },
+    {
+      "sheetCode": "SK02",
+      "file": "art/skill-icons/02-combat-arts.jpg",
+      "grid": { "columns": 4, "rows": 3 },
+      "status": "pending_quota",
+      "skills": [
+        { "index": 1, "row": 1, "col": 1, "group": "combat", "key": "Boxing", "name": "Boxing", "file": "boxing.webp", "prompt": "Cloth-wrapped clenched fist striking forward with impact burst" },
+        { "index": 2, "row": 1, "col": 2, "group": "combat", "key": "Cleave", "name": "Cleave", "file": "cleave.webp", "prompt": "Heavy broadsword sweeping in a wide jagged slashing arc" },
+        { "index": 3, "row": 1, "col": 3, "group": "combat", "key": "Dual Wield", "name": "Dual Wield", "file": "dual-wield.webp", "prompt": "Twin crossed curved daggers with parallel motion trails" },
+        { "index": 4, "row": 1, "col": 4, "group": "combat", "key": "Pierce", "name": "Pierce", "file": "pierce.webp", "prompt": "Slender spearhead punching straight through cracked iron plate" },
+        { "index": 5, "row": 2, "col": 1, "group": "combat", "key": "Bash", "name": "Bash", "file": "bash.webp", "prompt": "Heavy iron heater shield slamming forward with shockwave cracks" },
+        { "index": 6, "row": 2, "col": 2, "group": "combat", "key": "Push", "name": "Push", "file": "push.webp", "prompt": "Armoured gauntlet shoving outward with forceful wind lines" },
+        { "index": 7, "row": 2, "col": 3, "group": "combat", "key": "Trip", "name": "Trip", "file": "trip.webp", "prompt": "Low sweeping boot hooking an opponent's ankle off balance" },
+        { "index": 8, "row": 2, "col": 4, "group": "combat", "key": "Sweep", "name": "Sweep", "file": "sweep.webp", "prompt": "Halberd blade whirling in a full circular ground-level sweep" },
+        { "index": 9, "row": 3, "col": 1, "group": "combat", "key": "Taunt", "name": "Taunt", "file": "taunt.webp", "prompt": "Shouting helmed warrior with jagged charcoal sound waves" },
+        { "index": 10, "row": 3, "col": 2, "group": "combat", "key": "Parry", "name": "Parry", "file": "parry.webp", "prompt": "Two steel blades clashing at an angle with a bright spark" },
+        { "index": 11, "row": 3, "col": 3, "group": "combat", "key": "Dodge", "file": "dodge.webp", "prompt": "Agile cloaked figure sidestepping a swift blade slash" },
+        { "index": 12, "row": 3, "col": 4, "group": "combat", "key": "Turtle", "name": "Turtle", "file": "turtle.webp", "prompt": "Braced tower shield planted firm in stone with defensive lines" }
+      ]
+    },
+    {
+      "sheetCode": "SK03",
+      "file": "art/skill-icons/03-card-skills-spades-hearts.jpg",
+      "grid": { "columns": 4, "rows": 3 },
+      "status": "pending_quota",
+      "skills": [
+        { "index": 1, "row": 1, "col": 1, "group": "card", "key": "Sever", "name": "Sever", "file": "sever.webp", "prompt": "Razor blade slicing cleanly through chain links with crimson blush" },
+        { "index": 2, "row": 1, "col": 2, "group": "card", "key": "Gale Cleave", "name": "Gale Cleave", "file": "gale-cleave.webp", "prompt": "Sweeping sword blade trailing pale grey wind-vortex arcs" },
+        { "index": 3, "row": 1, "col": 3, "group": "card", "key": "Frost Lash", "name": "Frost Lash", "file": "frost-lash.webp", "prompt": "Coiled whip crusted with pale ice shards and frosty mist" },
+        { "index": 4, "row": 1, "col": 4, "group": "card", "key": "Rime Squall", "name": "Rime Squall", "file": "rime-squall.webp", "prompt": "Swirling tempest of sharp icicles and pale sleet" },
+        { "index": 5, "row": 2, "col": 1, "group": "card", "key": "Shadow Lunge", "name": "Shadow Lunge", "file": "shadow-lunge.webp", "prompt": "Dark dagger thrusting out of a ragged ink-shadow wisp" },
+        { "index": 6, "row": 2, "col": 2, "group": "card", "key": "Riposte", "name": "Riposte", "file": "riposte.webp", "prompt": "Rapier deflecting a blow and counter-thrusting cleanly" },
+        { "index": 7, "row": 2, "col": 3, "group": "card", "key": "Tide Surge", "name": "Tide Surge", "file": "tide-surge.webp", "prompt": "Cresting dark wave with pale sea-foam surge" },
+        { "index": 8, "row": 2, "col": 4, "group": "card", "key": "Sympathetic Lance", "name": "Sympathetic Lance", "file": "sympathetic-lance.webp", "prompt": "Slender pale spirit lance trailing a glowing thread" },
+        { "index": 9, "row": 3, "col": 1, "group": "card", "key": "Soul Tether", "name": "Soul Tether", "file": "soul-tether.webp", "prompt": "Two linked pale ethereal chains binding a heart sigil" },
+        { "index": 10, "row": 3, "col": 2, "group": "card", "key": "Spring of Grace", "name": "Spring of Grace", "file": "spring-of-grace.webp", "prompt": "Gentle fountain of pale luminous droplets rising from a chalice" },
+        { "index": 11, "row": 3, "col": 3, "group": "card", "key": "Riptide Ward", "name": "Riptide Ward", "file": "riptide-ward.webp", "prompt": "Swirling ring of water forming a translucent protective shield" },
+        { "index": 12, "row": 3, "col": 4, "group": "card", "key": "Undertow", "name": "Undertow", "file": "undertow.webp", "prompt": "Downward-pulling whirlpool of dark currents and foam" }
+      ]
+    },
+    {
+      "sheetCode": "SK04",
+      "file": "art/skill-icons/04-card-skills-diamonds-clubs.jpg",
+      "grid": { "columns": 4, "rows": 3 },
+      "status": "pending_quota",
+      "skills": [
+        { "index": 1, "row": 1, "col": 1, "group": "card", "key": "Mending Tide", "name": "Mending Tide", "file": "mending-tide.webp", "prompt": "Soft glowing wave cradling a mended heart emblem" },
+        { "index": 2, "row": 1, "col": 2, "group": "card", "key": "Crushing Blow", "name": "Crushing Blow", "file": "crushing-blow.webp", "prompt": "Heavy iron warhammer smashing downward into splintered stone" },
+        { "index": 3, "row": 1, "col": 3, "group": "card", "key": "Pinpoint Spike", "name": "Pinpoint Spike", "file": "pinpoint-spike.webp", "prompt": "Sharp crystal-stone spike erupting upward to a needle point" },
+        { "index": 4, "row": 1, "col": 4, "group": "card", "key": "Spire Thrust", "name": "Spire Thrust", "file": "spire-thrust.webp", "prompt": "Jagged granite lance thrusting diagonally through rock" },
+        { "index": 5, "row": 2, "col": 1, "group": "card", "key": "Obsidian Sanctum", "name": "Obsidian Sanctum", "file": "obsidian-sanctum.webp", "prompt": "Fortified hexagon of dark obsidian slabs forming a dome" },
+        { "index": 6, "row": 2, "col": 2, "group": "card", "key": "Shrapnel Snare", "name": "Shrapnel Snare", "file": "shrapnel-snare.webp", "prompt": "Jagged iron caltrops and splintered stone shards on the ground" },
+        { "index": 7, "row": 2, "col": 3, "group": "card", "key": "Brace Impact", "name": "Brace Impact", "file": "brace-impact.webp", "prompt": "Armoured iron pauldrons and shield absorbing a heavy shockwave" },
+        { "index": 8, "row": 2, "col": 4, "group": "card", "key": "Cinder Smash", "name": "Cinder Smash", "file": "cinder-smash.webp", "prompt": "Charred iron mace impacting with a muted blush of orange embers" },
+        { "index": 9, "row": 3, "col": 1, "group": "card", "key": "Pyre Detonation", "name": "Pyre Detonation", "file": "pyre-detonation.webp", "prompt": "Bursting charcoal flame pillar with subtle warm ash sparks" },
+        { "index": 10, "row": 3, "col": 2, "group": "card", "key": "Searing Brand", "name": "Searing Brand", "file": "searing-brand.webp", "prompt": "Heated iron branding sigil glowing faintly with muted ember edge" },
+        { "index": 11, "row": 3, "col": 3, "group": "card", "key": "Blazing Ring", "name": "Blazing Ring", "file": "blazing-ring.webp", "prompt": "Circular ring of low charcoal fire and curling smoke" },
+        { "index": 12, "row": 3, "col": 4, "group": "card", "key": "Meteor Charge", "name": "Meteor Charge", "file": "meteor-charge.webp", "prompt": "Armoured figure charging forward inside a comet trail of ash and sparks" }
+      ]
+    },
+    {
+      "sheetCode": "SK05",
+      "file": "art/skill-icons/05-roar-of-defiance.jpg",
+      "grid": { "columns": 1, "rows": 1 },
+      "status": "pending_quota",
+      "skills": [
+        { "index": 1, "row": 1, "col": 1, "group": "card", "key": "Roar of Defiance", "name": "Roar of Defiance", "file": "roar-of-defiance.webp", "prompt": "Fierce roaring warrior silhouette radiating shockwaves and muted embers" }
+      ]
+    }
+  ]
+}

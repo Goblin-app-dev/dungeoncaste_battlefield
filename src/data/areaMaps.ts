@@ -65,7 +65,8 @@ export const AREA_MAPS: Record<string, IllustratedAreaMap> = {
       'street-east-end': { x: 74, y: 46 },
       'weapon-shop': { x: 74, y: 32 },
       'east-gate': { x: 88, y: 45 },
-      dump: { x: 52, y: 82 },
+      'midgaard-arena': { x: 40, y: 82 },
+      dump: { x: 64, y: 82 },
     },
   },
   'the training yard': {

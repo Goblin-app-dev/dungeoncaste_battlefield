@@ -71,6 +71,8 @@ import { COINS, GEAR_AGAIN, gearPower, gearSoak, gearEvasion, handWeapon, heldSh
 import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
 import { tickWastePurge } from './waste';
+import { tickFrostpeakTrial } from './frostpeak';
+import { tickArena } from './arena';
 import {
   PLAYER_UNIT,
   canUseMonsterSkill,
@@ -905,6 +907,25 @@ export const TROLLMOORE_MINIBOSSES = [
 
 export const TROLLMOORE_VAULT_SEAL = 'trollmoore-vault-seal';
 
+export const TOYMAKER_HALTED = 'toymaker-production-halted';
+export const IRON_FRONT_BUNKERS = ['bunker-mg-west', 'bunker-mg-centre', 'bunker-mg-east'] as const;
+export const IRON_FRONT_TUNNELS_OPEN = 'iron-front-bunkers-cleared';
+export const PALE_CANTORS = ['pale-cantor-left', 'pale-cantor-right'] as const;
+
+/** True when a boss's wardedBy miniboss guardians are still alive. */
+export function isWardedByMinibosses(state: GameState, def: MobDefinition): boolean {
+  return Boolean(def.wardedBy?.some((id) => state.mobs[id]?.alive));
+}
+
+/** True when the player's current blow carries fire/burning (bypasses Pale One DR). */
+export function isFireBlow(world: World, state: GameState, skill?: ActiveSkill): boolean {
+  const weapon = handWeapon(world, state.character);
+  if (weapon?.fire || (weapon?.powers?.burn ?? 0) > 0) return true;
+  if (gearPower(world, state.character, 'burn') > 0) return true;
+  if (skill && (skill.detonate || /burn|fire|flame|scorch|ember/i.test(skill.name))) return true;
+  return false;
+}
+
 /** One kill in five leaves a piece of gear made for the monster's level; boosted in treasure vaults. */
 function gearFrom(world: World, state: GameState, def: MobDefinition): string[] {
   const boost = world.locations[state.locationId]?.lootBoost ?? 1;
@@ -1170,6 +1191,9 @@ export function strikeMob(
 
   const critical = result === 'critical';
   const times = skill ? skillTimes(state, mob, skill) : 1;
+  const warded = isWardedByMinibosses(state, def);
+  const paleResisted = !warded && Boolean(def.fireVulnerable) && !isFireBlow(world, state, skill);
+  const wardFactor = warded ? 0.05 : paleResisted ? 0.45 : 1;
   const damage = whole(
     state,
     'done',
@@ -1177,7 +1201,8 @@ export function strikeMob(
       (critical ? 2 : 1) *
       times *
       (1 + damageBonus(world, state, mob, skill) / 100) *
-      (1 - foeArmour(world, state, def, mob) / 100),
+      (1 - foeArmour(world, state, def, mob) / 100) *
+      wardFactor,
   );
   // The tether heals by what the blow took, not by what it might have.
   const taken = Math.min(mob.hp, damage);
@@ -1198,10 +1223,15 @@ export function strikeMob(
   const tier = critical ? 'critical-success' : 'success';
 
   if (mob.hp > 0) {
+    const wardNote = warded
+      ? ' The Pale Cantors’ magic ward turns nearly the whole blow aside — kill both guardians first!'
+      : paleResisted
+        ? ' Its dense pale hide resists steel — use fire!'
+        : '';
     return {
       tier,
       tone: critical ? 'crit' : 'you',
-      text: `You ${critical ? 'critically ' : ''}${yourBlow(handWeapon(world, state.character), damage, scaled(def, mob.players).hp)} the ${def.shortName} for ${damage}. It has ${mob.hp} left.`,
+      text: `You ${critical ? 'critically ' : ''}${yourBlow(handWeapon(world, state.character), damage, scaled(def, mob.players).hp)} the ${def.shortName} for ${damage}. It has ${mob.hp} left.${wardNote}`,
     };
   }
 
@@ -1380,8 +1410,40 @@ export function takeSpoils(
     TROLLMOORE_MINIBOSSES.every((id) => id === slainKind || (state.tally[`kill:${id}`] ?? 0) > 0)
   ) {
     state.discovered.push(TROLLMOORE_VAULT_SEAL);
-    vaultNote =
+    vaultNote +=
       ' With all five barrow-lords laid to rest, a deep grinding rumble echoes from the Sunken Ossuary — the hidden treasure chamber has unsealed!';
+  }
+  if (
+    (PALE_CANTORS as readonly string[]).includes(slainKind) &&
+    PALE_CANTORS.every((id) => id === slainKind || !state.mobs[id]?.alive)
+  ) {
+    vaultNote += ' Both Pale Cantors have fallen — the magic ward shielding The Pale Sovereign shatters!';
+  }
+  if (
+    (IRON_FRONT_BUNKERS as readonly string[]).includes(slainKind) &&
+    !state.discovered.includes(IRON_FRONT_TUNNELS_OPEN) &&
+    IRON_FRONT_BUNKERS.every((id) => id === slainKind || (state.tally[`kill:${id}`] ?? 0) > 0)
+  ) {
+    state.discovered.push(IRON_FRONT_TUNNELS_OPEN);
+    vaultNote +=
+      ' All three machine-gun bunkers are silent! The steel blast bulkhead inside the Centre Bunker blows open into the Command Tunnels!';
+  }
+  if (
+    slainKind === 'boss-chunky' &&
+    state.discovered.includes(TOYMAKER_HALTED) &&
+    !state.tried?.includes('quest:toymaker-done')
+  ) {
+    (state.tried ??= []).push('quest:toymaker-done');
+    const qRewards: string[] = [];
+    if (world.items['geppo-chronometer']) {
+      addItem(state.character, 'geppo-chronometer');
+      qRewards.push(world.items['geppo-chronometer']!.name);
+    }
+    if (world.items[COINS]) {
+      addItem(state.character, COINS, 3500);
+      qRewards.push(money(3500));
+    }
+    vaultNote += ` With production halted and Chunky destroyed, Master Geppo’s workshop falls quiet at last! You receive ${qRewards.join(', ')}.`;
   }
 
   return {
@@ -1672,6 +1734,12 @@ export function tickWorld(world: World, state: GameState): void {
     }
   }
   for (const message of tickWastePurge(world, state)) {
+    log(state, 'discovery', message);
+  }
+  for (const message of tickFrostpeakTrial(world, state)) {
+    log(state, 'discovery', message);
+  }
+  for (const message of tickArena(world, state)) {
     log(state, 'discovery', message);
   }
 }

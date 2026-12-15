@@ -551,4 +551,33 @@ export const items: ItemDefinition[] = [
     weight: 1,
     value: 45,
   },
+
+  // Frostpeak Citadel checkpoint keys (mandatory to unlock the 3 giant fortress gates).
+  {
+    id: 'frostpeak-gate-key',
+    name: 'Giant Iron Gatehouse Key',
+    shortName: 'gatehouse key',
+    description: 'A forearm-long iron key pried from Gate-Captain Skaldor, forged for the Outer Portcullis of Frostpeak Citadel.',
+    keywords: ['key', 'gatehouse key', 'gate key', 'iron key'],
+    weight: 3,
+    keyFor: ['frostpeak-outer-portcullis'],
+  },
+  {
+    id: 'frostpeak-barracks-key',
+    name: 'Jarl’s Bastion Key',
+    shortName: 'bastion key',
+    description: 'A frost-rimmed bronze key taken from Barracks-Jarl Hrimnir, fitting the heavy Inner Bastion Gate.',
+    keywords: ['key', 'bastion key', 'barracks key', 'bronze key'],
+    weight: 3,
+    keyFor: ['frostpeak-inner-gate'],
+  },
+  {
+    id: 'frostpeak-warden-key',
+    name: 'Warden’s Spire Key',
+    shortName: 'spire key',
+    description: 'A jagged black-iron key carried by Jailer-Giant Varg, unlocking the iron doors to the Execution Spire.',
+    keywords: ['key', 'spire key', 'warden key', 'jailer key'],
+    weight: 3,
+    keyFor: ['frostpeak-throne-door'],
+  },
 ];

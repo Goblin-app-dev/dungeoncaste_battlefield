@@ -3,6 +3,7 @@ import { armourWords, temperWords } from '../engine/temper';
 import { dinChance } from '../engine/din';
 import { drawAt } from '../engine/chance';
 import { genId } from '../engine/gearGen';
+import { startArena } from '../engine/arena';
 import type {
   ActionContext,
   ActionDefinition,
@@ -817,7 +818,38 @@ const pull: ActionDefinition = {
   needsTarget: true,
   outcomes: { neutral: { tier: 'neutral', text: '{Target} does not move.' } },
   resolve: (ctx) => {
-    const custom = objectTarget(ctx)?.responses?.pull;
+    const object = objectTarget(ctx);
+    if (object?.id === 'arena-bell') {
+      return { tier: 'success', text: startArena(ctx.world, ctx.state) };
+    }
+    if (object?.id === 'master-breaker') {
+      if (stateOf(ctx, 'halted') === true || ctx.state.discovered.includes('toymaker-production-halted')) {
+        return { tier: 'neutral', text: 'The Master Production Breaker is already thrown down; the assembly belt stands dead and silent.' };
+      }
+      if (!ctx.state.discovered.includes('toymaker-production-halted')) {
+        ctx.state.discovered.push('toymaker-production-halted');
+      }
+      let extra = '';
+      if ((ctx.state.tally['kill:boss-chunky'] ?? 0) > 0 && !ctx.state.tried?.includes('quest:toymaker-done')) {
+        (ctx.state.tried ??= []).push('quest:toymaker-done');
+        extra = ' With Chunky already destroyed, Master Geppo’s workshop is finally safe! You receive Geppo’s Master Chronometer and 3,500 CR.';
+        return {
+          tier: 'success',
+          text: `You heave the red iron handle down with a shower of blue sparks. The roaring assembly conveyor grinds to a halt across the warehouse!${extra}`,
+          effects: [
+            ...setState(ctx, 'halted', true),
+            { type: 'addItem', itemId: 'geppo-chronometer' },
+            { type: 'addItem', itemId: COINS, qty: 3500 },
+          ],
+        };
+      }
+      return {
+        tier: 'success',
+        text: 'You heave the red iron handle down with a shower of blue sparks. The roaring assembly conveyor grinds to a halt across the warehouse — now only Chunky remains on the Prototype Showcase north!',
+        effects: setState(ctx, 'halted', true),
+      };
+    }
+    const custom = object?.responses?.pull;
     if (custom) return { tier: 'neutral', text: custom };
     return {
       tier: 'neutral',
@@ -934,6 +966,9 @@ const rest: ActionDefinition = {
   needsTarget: false,
   outcomes: { success: { tier: 'success', text: 'You rest.' } },
   resolve: (ctx) => {
+    if (ctx.state.arena?.active) {
+      return { tier: 'failure', text: 'The crowd roars — there is no rest between waves in the Arena!' };
+    }
     if (inCombat(ctx.world, ctx.state)) return { tier: 'failure', text: MID_FIGHT };
     const { hp } = ctx.state.character;
     if (hp.current >= hp.max && ctx.state.character.spirit === undefined) {

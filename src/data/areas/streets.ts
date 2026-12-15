@@ -355,9 +355,9 @@ export const streets: Area = {
       id: 'dump',
       name: 'The Dump',
       description:
-        'The dump, where the people from the city drop their garbage. Through the garbage you can see a large junction of pipes, looks like the entrance to the sewer system. North of here you see the common square.',
-      lookText: 'Heaps of what the city did not want, and a grate in the ground. The training yard is north.',
-      ambience: 'A heap settles. Then another does, nearer.',
+        'The dump, shifted to the southeastern edge of the city where Midgaard drops its refuse. Through the garbage you can see a large junction of pipes, looks like the entrance to the sewer system. North lies the training yard, and west rises the stone wall of the Midgaard Fighting Arena.',
+      lookText: 'Heaps of what the city did not want, a sewer grate in the ground, and the Fighting Arena to the west.',
+      ambience: 'A heap settles. From the west comes the muffled roar of an arena crowd.',
       keywords: ['dump', 'refuse'],
       objects: ['gleaner', 'refuse-heap', 'sewer-grate'],
       exits: [
@@ -368,6 +368,12 @@ export const streets: Area = {
           description: 'You see the training yard.',
         },
         {
+          to: 'midgaard-arena',
+          label: 'west',
+          keywords: ['west', 'arena', 'pit', 'fighting'],
+          description: 'Stone arches open west into the sunken sands of the Midgaard Fighting Arena.',
+        },
+        {
           to: 'sewer-junction',
           label: 'down',
           keywords: ['down', 'junction', 'pipes'],
@@ -375,7 +381,29 @@ export const streets: Area = {
           description: 'Rungs go down into the dark, through the garbage.',
         },
       ],
-      map: { x: 20, y: 12 },
+      map: { x: 21, y: 12 },
+    },
+    {
+      id: 'midgaard-arena',
+      name: 'The Midgaard Fighting Arena',
+      terrain: 'ruins',
+      sheltered: false,
+      noWander: true,
+      description:
+        'A sunken oval pit of raked pale sand sits in the southwestern quarter of Midgaard, ringed by weathered limestone tiers and a heavy iron challenger’s gate. A brass Arena Bell hangs beside the sand — pull it to face five progressively harder, level-matched waves with no rest between rounds for arena loot. East lies the city dump.',
+      lookText: 'A sunken sand-floored fighting arena ringed by limestone tiers and a brass challenger’s bell.',
+      ambience: 'Spectators murmur from the upper tiers, waiting for the brass bell to ring.',
+      keywords: ['arena', 'pit', 'fighting', 'colosseum'],
+      objects: ['arena-bell', 'arena-board'],
+      exits: [
+        {
+          to: 'dump',
+          label: 'east',
+          keywords: ['east', 'dump', 'out'],
+          description: 'The city dump lies back to the east.',
+        },
+      ],
+      map: { x: 19, y: 12 },
     },
   ],
 
@@ -563,6 +591,24 @@ export const streets: Area = {
       fixed: true,
       responses: { listen: 'Dripping, and a slow dragging that keeps time with it.' },
       refusals: { attack: 'Iron as thick as your thumb, set in stone. You would break first.' },
+    },
+    {
+      id: 'arena-bell',
+      name: 'Brass Arena Bell',
+      shortName: 'bell',
+      description: 'A heavy brass pit-bell bolted to a scarred oak post. Pull the bell rope to begin a five-wave, level-matched gauntlet with no rest between waves.',
+      keywords: ['bell', 'rope', 'arena bell', 'gong'],
+      actions: ['examine', 'pull'],
+      fixed: true,
+    },
+    {
+      id: 'arena-board',
+      name: 'Arena Rules Plaque',
+      shortName: 'plaque',
+      description: 'Chiseled into weathered limestone: "FIVE WAVES — NO REST. Wave 1 starts below your level; Wave 5 rises above it. Survive all five to claim arena champion loot."',
+      keywords: ['plaque', 'board', 'rules', 'sign'],
+      actions: ['examine'],
+      fixed: true,
     },
   ],
 };
