@@ -98,7 +98,7 @@ export const achievementPools: AchievementDefinition[] = [
 
   one(2, 'under-the-dust', 'Under the Dust', 'A child walked across the hall and did not walk back.', been('cellar')),
   one(2, 'steady-hands', 'Steady Hands', 'Some locks bite. Look before you touch.', (state) =>
-    Object.values(state.objectStates).some((each) => each.trap === 'disarmed'),
+    Object.values(state.objectStates).some((entry) => entry?.trap === 'disarmed'),
   ),
   one(2, 'someone-elses-post', "Someone Else's Post", 'A wall that is not quite solid, and a seal nobody broke.', (state) =>
     state.character.inventory.some(

@@ -183,7 +183,7 @@ export const midgaard: Area = {
       "id": "portal-room",
       "name": "The Ring of Portals",
       "description": "A round chamber behind the altar, ringed with standing arches, and each arch holds a view of somewhere else. A brass plate in the floor names them. The altar is back to the east.",
-      "lookText": "Arches in a ring: training yard (2 to 3), the Western Marches (1 to 5), Haon-Dor (3 to 6), plains (5 to 8), sewers (7 to 10), orcs (9 to 12), mines (11 to 14), dwarves (13 to 16), desert (15 to 18), drow (17 to 20). The altar is east.",
+      "lookText": "Arches in a ring: training yard (2 to 3), the Western Marches (1 to 5), Haon-Dor (3 to 6), plains (5 to 8), sewers (7 to 10), orcs (9 to 12), mines (11 to 14), dwarves (13 to 16), Saltreach (5 to 8), gnomes (5 to 8), Ylsrim (7 to 10), Blizzard Pass (9 to 12), Elemental Canyon (11 to 14), Redferne (13 to 16), desert (15 to 18), sorcerer (15 to 18), drow (17 to 20), Mahn-Tor (17 to 20). The altar is east.",
       "ambience": "Each arch has its own weather, and none of it comes through.",
       "keywords": [
         "ring of portals",
@@ -327,6 +327,104 @@ export const midgaard: Area = {
             "deep city"
           ],
           "description": "Through it, a dark that has been lit on purpose. Levels 17 to 20.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "saltreach-verge",
+          "label": "saltreach portal",
+          "keywords": [
+            "saltreach portal",
+            "saltreach",
+            "coast"
+          ],
+          "description": "Through it, grey surf and gulls over a shingle beach. Levels 5 to 8.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "gnome-entrance",
+          "label": "gnome portal",
+          "keywords": [
+            "gnome portal",
+            "gnome village",
+            "gnomes"
+          ],
+          "description": "Through it, a hillside of small round doors and ticking chimneys. Levels 5 to 8.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "ylsrim-bazaar",
+          "label": "ylsrim portal",
+          "keywords": [
+            "ylsrim portal",
+            "ylsrim",
+            "bazaar"
+          ],
+          "description": "Through it, awnings and hot light over a crowded bazaar. Levels 7 to 10.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "blizzard-pass-pass",
+          "label": "blizzard portal",
+          "keywords": [
+            "blizzard portal",
+            "blizzard pass",
+            "blizzard"
+          ],
+          "description": "Through it, snow blowing sideways across a mountain road. Levels 9 to 12.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "elemental-canyon-9201",
+          "label": "canyon portal",
+          "keywords": [
+            "canyon portal",
+            "elemental canyon",
+            "canyon"
+          ],
+          "description": "Through it, a dry canyon crackling with static. Levels 11 to 14.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "redfernes-residence-7900",
+          "label": "redferne portal",
+          "keywords": [
+            "redferne portal",
+            "redferne's residence",
+            "redferne",
+            "residence"
+          ],
+          "description": "Through it, a great hall above the clouds. Levels 13 to 16.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "sorcerer-tower-base",
+          "label": "sorcerer portal",
+          "keywords": [
+            "sorcerer portal",
+            "tower of the sorcerer",
+            "sorcerer",
+            "sorcerer tower"
+          ],
+          "description": "Through it, the foot of a black tower under a red sky. Levels 15 to 18.",
+          "portal": true,
+          "known": true
+        },
+        {
+          "to": "mahn-tor-2300",
+          "label": "mahn-tor portal",
+          "keywords": [
+            "mahn-tor portal",
+            "mahn-tor",
+            "keep"
+          ],
+          "description": "Through it, mist rolling over the walls of a mountain keep. Levels 17 to 20.",
           "portal": true,
           "known": true
         },
@@ -1660,7 +1758,7 @@ export const midgaard: Area = {
       "id": "portal-plate",
       "name": "Brass Plate",
       "shortName": "plate",
-      "description": "TRAINING YARD, 2 to 3. WESTERN MARCHES, 1 to 5. HAON-DOR, 3 to 6. PLAINS, 5 to 8. SEWERS, 7 to 10. ORCS, 9 to 12. MINES, 11 to 14. DWARVES, 13 to 16. DESERT, 15 to 18. DROW, 17 to 20.",
+      "description": "TRAINING YARD, 2 to 3. WESTERN MARCHES, 1 to 5. HAON-DOR, 3 to 6. PLAINS, 5 to 8. SEWERS, 7 to 10. ORCS, 9 to 12. MINES, 11 to 14. DWARVES, 13 to 16. DESERT, 15 to 18. DROW, 17 to 20. SALTREACH, 5 to 8. GNOMES, 5 to 8. YLSRIM, 7 to 10. BLIZZARD PASS, 9 to 12. ELEMENTAL CANYON, 11 to 14. REDFERNE, 13 to 16. SORCERER, 15 to 18. MAHN-TOR, 17 to 20.",
       "keywords": [
         "plate",
         "brass plate",

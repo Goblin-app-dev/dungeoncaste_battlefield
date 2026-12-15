@@ -1,5 +1,4 @@
 import { bestHealingDraught, nextDraught, draughtWait, hostileMobs, peekMobSkill, playerSpirit, royalSkillBlock } from './combat';
-import { scaled } from './foes';
 import { maxSpirit } from '../models/rework';
 import { isSupport, skillAim, skillCost, skillWait, skillsReady } from './royalFight';
 import type { GameState, World } from '../models/types';

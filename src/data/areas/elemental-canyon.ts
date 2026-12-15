@@ -100,10 +100,11 @@ export const elementalCanyon: Area = {
         "mountainside",
         "tombs"
       ],
-      "objects": [],
+      "objects": [
+        "elixir-vendor"
+      ],
       "mobs": [
-        "elemental-canyon-9201~3",
-        "elemental-canyon-9238"
+        "elemental-canyon-9201~3"
       ],
       "exits": [
         {
