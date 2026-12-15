@@ -86,15 +86,15 @@ export function SignIn({ onJoin, onAlone, refused }: SignInProps) {
             </button>
           </form>
           {SOLO_PLAY && (
-            <p className="choose__alone">
+            <div className="choose__alone">
               <button type="button" onClick={() => onAlone(false)}>
                 Play alone
-              </button>{' '}
+              </button>
               <button type="button" onClick={() => onAlone(true)}>
                 New solo game
-              </button>{' '}
-              That game is kept in this browser only, and needs no account.
-            </p>
+              </button>
+              <p className="auth-card__note">A solo game is kept in this browser only, and needs no account.</p>
+            </div>
           )}
         </section>
       </main>

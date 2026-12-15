@@ -420,8 +420,22 @@
 }
 
 .choose__alone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
   margin-top: 1rem;
-  color: var(--text-dim);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.choose__alone button {
+  padding-inline: 0.4rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.choose__alone .auth-card__note {
+  grid-column: 1 / -1;
 }
 
 .choose__trouble {
@@ -2718,6 +2732,10 @@
   .vital {
     flex: 1;
     grid-template-columns: auto 1fr;
+    gap: 0.1rem 0.35rem;
+  }
+
+  .vital__xp-row {
     gap: 0.1rem 0.35rem;
   }
 
@@ -9921,6 +9939,7 @@
 .battlefield__bars .is-foe-health::after { background: var(--foe-ring); }
 .options-menu {
   position: relative;
+  display: flex;
 }
 .options-menu__panel {
   position: absolute;
