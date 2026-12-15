@@ -589,7 +589,7 @@ function lingering(world: World, state: GameState): ActionOutcome[] {
     if (!foe.state.alive || !skill) continue;
     const touched = each && (!each.when || hasTag(state, foe.state, each.when));
     const share = (skill.lingers === 'harm' ? skill.power : 0) + (touched ? (each.harm ?? 0) : 0);
-    if (share > 0) deaths.push(...wear(world, state, foe, blow * share, skill.name));
+    if (share > 0) deaths.push(...wear(world, state, foe, blow * share * weakness(foe.def, undefined, skill), skill.name));
     if (touched) addTags(state, foe.state, each.give, blow);
     if (left === 0) addTags(state, foe.state, each?.last, blow);
   }
@@ -853,6 +853,7 @@ function offBlow(world: World, state: GameState, mobId: MobId): ActionOutcome | 
     'done',
     between(state, blade.damage ?? playerDamage(world, state)) *
       OFF_HAND *
+      weakness(def, blade) *
       (rolled === 'critical' ? 2 : 1) *
       (1 + damageBonus(world, state, mob) / 100) *
       (1 - foeArmour(world, state, def, mob) / 100),
@@ -951,9 +952,13 @@ export function skillWorth(world: World, state: GameState, mobId: MobId, skill: 
   if (!mob) return 0;
   const open = (1 + damageBonus(world, state, mob, skill) / 100) * (1 + extraCritical(world, state, mob, skill) / 100);
   const foes = skill.all ? Math.max(1, hostileMobs(world, state).length) : 1;
+  const def = world.mobs[mobId];
+  const weapon = handWeapon(world, state.character);
+  // Against a plain blow, which a cold weapon has doubled already.
+  const weak = def ? weakness(def, weapon, skill) / weakness(def, weapon) : 1;
   const stays = skill.lingers === 'harm' ? skill.power * 3 : 0;
   const each = skill.each && (!skill.each.when || hasTag(state, mob, skill.each.when)) ? (skill.each.harm ?? 0) * skill.each.beats : 0;
-  return skillTimes(state, mob, skill) * open * foes + stays + each;
+  return (skillTimes(state, mob, skill) * open * foes + stays) * weak + each;
 }
 
 /** The player's strongest attacks usable on this foe now, strongest first. Skills that add no harm are not attacks. */
@@ -1011,6 +1016,14 @@ export function isFireBlow(world: World, state: GameState, skill?: ActiveSkill):
   if (gearPower(world, state.character, 'burn') > 0) return true;
   if (skill && (skill.detonate || /burn|fire|flame|scorch|ember/i.test(skill.name))) return true;
   return false;
+}
+
+/** A skill that chills is made of cold: Frost Lash, Rime Squall, and any other that leaves Chill. */
+const isColdSkill = (skill?: ActiveSkill): boolean => skill?.foe?.chill !== undefined;
+
+/** How many times the usual harm a blow does this monster, for what it is weak to. Cold counts once, from the weapon or the skill. */
+export function weakness(def: MobDefinition, weapon?: ItemDefinition, skill?: ActiveSkill): number {
+  return def.weakTo && (weapon?.cold || isColdSkill(skill)) ? def.weakTo.cold : 1;
 }
 
 /** How often a mini-boss or boss leaves a fabled piece on top of its rare one. */
@@ -1109,6 +1122,7 @@ export function ambush(world: World, state: GameState, mobId: MobId): ActionOutc
     'done',
     between(state, playerDamage(world, state)) *
       share *
+      weakness(def, handWeapon(world, state.character)) *
       (critical ? 2 : 1) *
       (1 + damageBonus(world, state, mob) / 100) *
       (1 - foeArmour(world, state, def, mob) / 100),
@@ -1183,6 +1197,7 @@ function artOps(world: World, state: GameState, mobId: MobId, name: string, ops:
           'done',
           (between(state, playerDamage(world, state)) * op.share + extra) *
             (rolled === 'critical' ? 2 : 1) *
+            weakness(def, handWeapon(world, state.character)) *
             (1 + damageBonus(world, state, mob) / 100) *
             (1 - foeArmour(world, state, def, mob, op.armour) / 100),
         );
@@ -1292,6 +1307,7 @@ export function strikeMob(
   const warded = isWardedByMinibosses(state, def);
   const paleResisted = !warded && Boolean(def.fireVulnerable) && !isFireBlow(world, state, skill);
   const wardFactor = warded ? 0.05 : paleResisted ? 0.45 : 1;
+  const weak = weakness(def, handWeapon(world, state.character), skill);
   const damage = whole(
     state,
     'done',
@@ -1300,7 +1316,8 @@ export function strikeMob(
       times *
       (1 + damageBonus(world, state, mob, skill) / 100) *
       (1 - foeArmour(world, state, def, mob) / 100) *
-      wardFactor,
+      wardFactor *
+      weak,
   );
   // The tether heals by what the blow took, not by what it might have.
   const taken = Math.min(mob.hp, damage);
@@ -1326,7 +1343,9 @@ export function strikeMob(
       ? ' The Pale Cantors’ magic ward turns nearly the whole blow aside — kill both guardians first!'
       : paleResisted
         ? ' Its dense pale hide resists steel — use fire!'
-        : '';
+        : weak > 1
+          ? ' The cold goes in twice as deep.'
+          : '';
     return {
       tier,
       tone: critical ? 'crit' : 'you',
@@ -1698,7 +1717,7 @@ export function mobSwings(
       if (happens(state, chance)) {
         log(state, 'success', `You parry ${def.name}.`, 'aid');
         if (parrying.riposte) {
-          const done = harm(foe, plainBlow(world, state) * (1 - foeArmour(world, state, def, mob) / 100), 1);
+          const done = harm(foe, plainBlow(world, state) * weakness(def, handWeapon(world, state.character)) * (1 - foeArmour(world, state, def, mob) / 100), 1);
           if (done > 0) log(state, 'success', `Your riposte takes ${done} from the ${def.shortName}.`, 'you');
         }
         continue;

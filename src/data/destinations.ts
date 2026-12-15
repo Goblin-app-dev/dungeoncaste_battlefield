@@ -182,7 +182,16 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Subterranean drow city of lethal spells and blades.',
     keywords: ['deepcity', 'deep city', 'city below', 'drow'],
     map: { x: 89.5, y: 89.0 },
-    connections: ['thalos'],
+    connections: ['thalos', 'gothic-temple'],
+  },
+  {
+    id: 'gothic-temple',
+    title: 'Gothic Temple',
+    arrival: 'gothic-ledge',
+    hazard: 'A drowned church over the chasm, kept hot by naga and medusas who cannot bear the cold.',
+    keywords: ['gothic temple', 'gothic', 'church', 'naga', 'medusa', 'medusas', 'gorgon'],
+    map: { x: 63.5, y: 66 },
+    connections: ['deepcity'],
   },
   {
     id: 'mahn-tor',

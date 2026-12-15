@@ -555,4 +555,37 @@ export const people: GameObject[] = [
     shop: { goods: ['strong-draught', 'deep-draught', 'last-draught', 'twin-draught'] },
     responses: { listen: 'The scale ticks once, though nothing is on it.' },
   }),
+  person({
+    id: 'dying-warden',
+    name: 'Warden Corvin',
+    shortName: 'corvin',
+    shortLook: 'A warden in dented mail sits against the rock, with a shield across their knees. From the waist down they are stone.',
+    description:
+      'A warden in dented mail sits against the rock, with a shield across their knees. From the waist down they are stone, and it is creeping up as you watch, a finger’s width at a time. They have the calm of somebody who has finished being frightened. A naga’s tail lies beside them, snapped clean off, with ice still in the break.',
+    keywords: ['corvin', 'warden', 'knight', 'dying warden'],
+    greeting: '"Don’t look so sad, it doesn’t hurt. Ask me what you like while I have a mouth. Ask about the cold first."',
+    topics: [
+      {
+        name: 'the cold',
+        keywords: ['cold', 'ice', 'frost', 'winter', 'weakness'],
+        says: '"There were six of us, and five had good steel. Nia had a frost charm meant for keeping fish. Hers were the only ones that broke. They’re half stone themselves, see. Chill them and they go slow, and then they crack."',
+      },
+      {
+        name: 'the temple',
+        keywords: ['temple', 'church', 'monks', 'spire'],
+        says: '"The monks kept something cold in there, to keep something else asleep. It’s past the cloister, where the frost is. Not one of the snakes will go in after you. I had that from a book in the scriptorium, just before the book had a knife in it."',
+      },
+      {
+        name: 'the Queen',
+        keywords: ['queen', 'gorgon', 'medusas', 'naga'],
+        says: '"Under the choir, through the crypt. She has an Abbess upstairs and a Warden with the eggs, and she’ll wear out anyone who hits her with plain iron. She’s afraid of weather. Be weather."',
+      },
+      {
+        name: 'the snakeskin',
+        keywords: ['snakeskin', 'belt', 'boots', 'skin'],
+        says: '"The big ones shed, and the skin makes a fine belt, or boots. The Queen and her two favourites keep the best of it. Take some home. Somebody ought to get something out of this."',
+      },
+    ],
+    responses: { listen: 'A small dry creak, like a pond freezing.' },
+  }),
 ];
