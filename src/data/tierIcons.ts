@@ -210,7 +210,7 @@ export const TIER_ICONS: Record<string, Partial<Record<IconTier, string>>> = {
   "greaves": {
     "white": "leather-greaves-white.webp",
     "blue": "stone-greaves-blue.webp",
-    "fabled": "obsidian-greaves-fabled.webp"
+    "fabled": "imperial-leggings-fabled.webp"
   },
   "shoes": {
     "white": "leather-shoes-white.webp",
