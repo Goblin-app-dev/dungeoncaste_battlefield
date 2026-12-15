@@ -33,7 +33,7 @@ export function DeathModal({ notice, soundEnabled, onRise }: DeathModalProps) {
 
   return (
     <div className="death-backdrop" role="dialog" aria-modal="true" aria-labelledby="death-modal-title">
-      <img className="death-backdrop__art" src="/images/ui/death.webp" alt="" aria-hidden="true" />
+      <img className="death-backdrop__art" src="/images/ui/death.webp?v=3" alt="" aria-hidden="true" />
       <div className="death-card">
         <p className="death-card__kicker">Defeated</p>
         <h2 id="death-modal-title" className="death-card__title">

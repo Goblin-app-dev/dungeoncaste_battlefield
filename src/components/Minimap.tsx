@@ -145,6 +145,12 @@ function ChamberIcon({ kind, x, y }: { kind: RoomBadge; x: number; y: number }) 
   }
 }
 
+/** How wide, in pixels, a drawn map must be before its place names stop landing on each other. */
+const NAMES_FIT = 900;
+
+/** A phone opens the map close up, around you. The whole town at once would be too small to read. */
+const startZoom = () => (window.innerWidth < 600 ? 2.75 : 1);
+
 /**
  * Illustrated WorldMap-style Room Map with organic Fog of War revealing hand-drawn
  * graphite/ink artwork as rooms are explored, clickable pins, and click-to-pathfind.
@@ -168,7 +174,9 @@ function IllustratedAreaView({
   onTravel?: (locationId: string) => void;
   pathTarget?: LocationId | null;
 }) {
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(startZoom);
+  // Too small to hold every name: then only yours and the one you point at are written.
+  const [crowded, setCrowded] = useState(false);
   const [hovered, setHovered] = useState<LocationId | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const middle = useRef<{ x: number; y: number } | null>(null);
@@ -242,6 +250,7 @@ function IllustratedAreaView({
   const centre = () => {
     const box = viewport.current;
     if (!box) return;
+    setCrowded(box.clientWidth * zoom < NAMES_FIT);
     const herePin = illustrated.pins[state.locationId] ?? { x: 50, y: 50 };
     const at = middle.current ?? { x: herePin.x / 100, y: herePin.y / 100 };
     box.scrollLeft = at.x * box.scrollWidth - box.clientWidth / 2;
@@ -332,12 +341,12 @@ function IllustratedAreaView({
           <button type="button" aria-label="Zoom in" disabled={zoom >= 3} onClick={() => zoomTo(zoom + 0.25)}>
             +
           </button>
-          {zoom !== 1 && (
+          {zoom !== startZoom() && (
             <button
               type="button"
               onClick={() => {
                 middle.current = null;
-                setZoom(1);
+                setZoom(startZoom());
               }}
             >
               Reset
@@ -354,7 +363,7 @@ function IllustratedAreaView({
         onPointerUp={endPan}
         onPointerCancel={endPan}
       >
-        <div className="area-map__canvas" style={{ width: `${Math.round(zoom * 100)}%` }}>
+        <div className={`area-map__canvas${crowded ? ' is-crowded' : ''}`} style={{ width: `${Math.round(zoom * 100)}%` }}>
           <img src={illustrated.image} alt={illustrated.alt} className="area-map__image" draggable={false} onLoad={centre} />
 
           {/* Billowing organic Fog of War veil: clears organically around every discovered room */}
