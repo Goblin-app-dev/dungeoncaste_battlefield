@@ -155,6 +155,8 @@ export type MobSource = Omit<MobDefinition, 'rank' | 'armour' | 'hp' | 'spirit' 
   skills: MobSkillName[];
   /** How many more there are of it. A room names them `<id>~2`, `<id>~3`. */
   twins?: number;
+  /** Percent of its usual health it starts with, for one that gets some back partway through the fight. */
+  startsWith?: number;
 };
 
 /** Every one of a kind. Each lives and dies by itself, and is the same in everything else. */
@@ -174,7 +176,7 @@ function kitFor(source: MobSource, rank: MobRank): MobSkill[] {
   return [...own, ...added];
 }
 
-export function makeMob(source: MobSource): MobDefinition {
+export function makeMob({ startsWith = 100, ...source }: MobSource): MobDefinition {
   const rank = source.rank ?? 'normal';
   const armour = rank === 'training' || !source.type ? 0 : ARCHETYPES[source.type].armour;
   const average = averageAt(source.level);
@@ -198,7 +200,7 @@ export function makeMob(source: MobSource): MobDefinition {
   const high = Math.max(low, Math.round(blow * 2) - low);
   // Damage comes in whole numbers, so health makes up what rounding took; armour lowers both alike.
   const rounding = blow / ((low + high) / 2);
-  const hp = average.hp * side * ((isHit + CRITICALS) / (even + CRITICALS)) * lean * rounding * (1 - armour / 100);
+  const hp = average.hp * side * ((isHit + CRITICALS) / (even + CRITICALS)) * lean * rounding * (1 - armour / 100) * (startsWith / 100);
 
   return {
     ...source,

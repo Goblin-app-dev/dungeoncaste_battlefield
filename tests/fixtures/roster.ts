@@ -8,7 +8,7 @@ import type { ArmourKind, AttributeId, Character, ShieldSize } from '@/models/ty
 import { playCard } from '@/engine/cards';
 import { attempt, between } from '@/engine/chance';
 import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
-import { inCombat, playerAttackBonus, playerDamage, playerDefence } from '@/engine/combat';
+import { inCombat, isFireBlow, playerAttackBonus, playerDamage, playerDefence } from '@/engine/combat';
 import { harmTimes, insight, strength } from '@/engine/royalFight';
 import { makeMob, type Average } from '@/engine/foes';
 import { stepPlayerTowardTarget } from './grid';
@@ -93,6 +93,14 @@ export function averageOf(level: number, count = 1500): Average {
   return { level, hp: mean(total.hp), attack: mean(total.attack), dodge: mean(total.dodge), damage: mean(total.damage) };
 }
 
+/** The fire brand that hangs at the way into The Pale Deep, for whoever comes to the Pale Ones with plain steel. */
+function takeBrand({ state }: Game) {
+  const brand = world.items['pitchfire-torch']!;
+  if (isFireBlow(world, state) || state.character.level < brand.level!) return;
+  addItem(state.character, brand.id);
+  equipItem(world, state.character, brand);
+}
+
 /** Fights a monster alone with random characters of a level, in the real engine. */
 export function trial(mobId: string, level = world.mobs[mobId]!.level, count = 600) {
   const room = Object.values(world.locations).find((place) => place.mobs?.includes(mobId))!;
@@ -105,6 +113,7 @@ export function trial(mobId: string, level = world.mobs[mobId]!.level, count = 6
     state.locationId = room.id;
     for (const id of room.mobs!) if (id !== mobId) state.mobs[id]!.alive = false;
     state.mobs[mobId]!.dormant = false;
+    if (world.mobs[mobId]!.fireVulnerable) takeBrand(game);
     const { max } = state.character.hp;
     playTurn(game, `attack ${world.mobs[mobId]!.shortName}`);
     let health = max;

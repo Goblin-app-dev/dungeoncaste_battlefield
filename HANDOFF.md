@@ -65,9 +65,9 @@ Working, tested, and playable end to end.
 - **About 1350 tests across 78 files**, `tsc --noEmit` silent, `npm run build` clean.
 - **Save schema** `SAVE_VERSION = 2` (`src/storage/save.ts`); older versions are refused and
   the player starts fresh.
-- **Service worker** `public/sw.js`, `VERSION = 'v137'`. Bump by one on every build that
+- **Service worker** `public/sw.js`, `VERSION = 'v147'`. Bump by one on every build that
   ships, or returning players keep the old bundle.
-- **Art**: pictures are drawn one at a time, about 12 minutes each (`node scripts/generate-art.mjs <id>`), and most of the new ones are
+- **Art**: pictures are drawn one at a time, 13 to 18 minutes each (`node scripts/generate-art.mjs <id>`, or `--missing [part of a name]` for everything on `art/missing.json` with no file yet; stop and restart it freely), and most of the new ones are
   still to come. Until then `STAND_INS` and `roomLike` in `src/data/portraits.ts` lend a likeness. A picture's own file always comes first.
 - Twelve-step roadmap from the original plan is complete through step 12: foundation, models,
   keywords, action library, interpreter, rules, first playable location, narrative interface,
@@ -430,6 +430,6 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 - The room map opens at 275% on phones and hides place names when the drawing is under 900px wide.
 - The files in the AAA art package are named one off from what they show. Look at a picture before using it.
 - Eight level 44 to 50 items have a stat above the limit of 5 in `tests/economy.test.ts`. The owner has to say which is right.
-- Full suite, 2026-12-15: 47 tests fail here and on `origin/main` alike. Most are monsters that win too often or too
-  seldom for their rank (`tests/balance.test.ts`); some still expect the west exit from Temple Square that 19e184d took away. Run the group and royal fights alone: they time out beside other work.
+- A monster has exactly the stat points of its level (`pointsAt`). `AVERAGE` in `src/engine/foes.ts` was measured again this day; measure it again when starting gear, stats or skills change.
+- Run the group and royal fights alone: they time out beside other work, the art engine above all.
 - A monster's short look is two sentences, and its description is three or more. Run `tests/looks.test.ts` after changing either.

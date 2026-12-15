@@ -667,7 +667,7 @@
   "mobs/naga-cantor": {
     "style": "v1",
     "seed": 1,
-    "prompt": "ec470493bc2b7ca1"
+    "prompt": "1bdf30c847df0ebf"
   },
   "oak-bobcat": {
     "style": "v1",
@@ -834,10 +834,50 @@
     "seed": 1,
     "prompt": "93dd14aef6374171"
   },
+  "rooms/gothic-baptistery": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "99ed094798f75dc4"
+  },
+  "rooms/gothic-belfry": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "6f8bc8a47ad8708b"
+  },
+  "rooms/gothic-bridge": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "83f106c1c189d480"
+  },
+  "rooms/gothic-crossing": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "a48918b1a26f5cb7"
+  },
+  "rooms/gothic-garden": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "bf89cb98713771eb"
+  },
+  "rooms/gothic-ledge": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "e7ec571929924362"
+  },
   "rooms/gothic-nave": {
     "style": "v1",
     "seed": 1,
     "prompt": "3f963a0358266399"
+  },
+  "rooms/gothic-porch": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "7074d6bba020d003"
+  },
+  "rooms/gothic-yard": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "4bc95081f7642a39"
   },
   "sand-lizard": {
     "style": "v1",

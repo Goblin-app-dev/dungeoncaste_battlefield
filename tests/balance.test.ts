@@ -51,8 +51,9 @@ describe('monsters', () => {
   it.each(mobs.filter((mob) => kindOf(mob.id) === mob.id && !mob.id.startsWith('arena-wave-')).map((mob) => [mob.id, mob.rank] as const))('%s is as hard as a %s should be', (id, rank) => {
     const { wins } = trial(id, undefined, 400);
     expect(wins).toBeGreaterThan(bands[rank][0]);
-    // One that waits to be struck gives away the first blow.
-    expect(wins).toBeLessThan(bands[rank][1] + (world.mobs[id]!.hostility === 'hostile' ? 0 : 0.1));
+    // One that waits to be struck gives away the first blow, and one met with the fire it fears is meant to feel it.
+    const { hostility, fireVulnerable } = world.mobs[id]!;
+    expect(wins).toBeLessThan(bands[rank][1] + (hostility === 'hostile' && !fireVulnerable ? 0 : 0.1));
   }, 300_000);
 
   it('are much easier from a level above and harder from a level below', () => {

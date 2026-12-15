@@ -587,53 +587,17 @@
     "scene": "The Altar, in an underground city of dark elves, with nobody in it. A view in front of a highly and freshly bloodstained altar. Engraved on the top of the altar is a giant spider with a human head. Above you is an enormous illusion of a woman turning into a giant spider and back again.",
     "folder": "rooms"
   },
-  "rooms/gothic-ledge": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "A rock ledge as wide as a cart along the lip of a bottomless underground chasm. A rope bridge leaves from its far end toward a tall black Gothic church spire that rises out of the dark on the other side."
-  },
   "rooms/gothic-bridge": {
     "seed": 1,
     "kind": "room",
     "folder": "rooms",
-    "scene": "A long sagging bridge of planks and rope over a black chasm, seen from one end. A smooth groove is worn down the middle of every plank, and halfway across it swerves round a patch of frost. The black church stands at the far end."
-  },
-  "rooms/gothic-garden": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "A dead garden of black grass crowded with life-size stone people, caught running, shielding their faces and falling, none on a pedestal. One is a robed mage with an arm flung out. The pointed porch of a Gothic church stands behind them."
-  },
-  "rooms/gothic-yard": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "A small churchyard inside a spiked iron fence, its old headstones leaning together. Every grave has been dug open from below and holds a nest of ash with a coiled hollow pressed in it. One headstone is much taller than the rest."
-  },
-  "rooms/gothic-porch": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "A deep Gothic church porch, pointed arches set one inside another. The great double doors are hung with three layers of stitched animal hides, and a bronze plaque is bolted to the wall beside them."
-  },
-  "rooms/gothic-belfry": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "The inside of a stone church spire with a huge bronze bell wrapped in blankets and tied with cord. Narrow window slits ring the wall, a sheaf of arrows stacked under each."
-  },
-  "rooms/gothic-crossing": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "The crossing of a Gothic church, four enormous clustered pillars under a high vault. The floor between them is one big mosaic of hooded monks carrying a great ice stone, bordered by stiff snakes with women’s faces."
+    "scene": "A long sagging bridge of planks and rope over a black chasm, seen from one end. A smooth winding groove is worn down the middle of the planks, and a few planks halfway across are rimed with thin frost, their rope hung with small icicles. The black church stands at the far end."
   },
   "rooms/gothic-baptistery": {
     "seed": 1,
     "kind": "room",
     "folder": "rooms",
-    "scene": "An eight-sided tiled chapel filled by a huge round marble font. A wood fire burns under the font, steam rolls off the water, and thin wet snake trails run over the rim and across the tiles."
+    "scene": "An eight-sided tiled chapel filled by a huge round marble font raised on short stone legs and brim-full of dark water, steam drifting off the still surface. Logs glow on the floor in the gap underneath it. Thin wet trails wind across the tiles."
   },
   "rooms/gothic-scriptorium": {
     "seed": 1,
@@ -694,12 +658,6 @@
     "kind": "mob",
     "folder": "mobs",
     "scene": "A massive cobra-person, heavy wide hood flared, the blunt face of a pit viper with a broad jaw, slit eyes and fangs. Thick overlapping scales like roof slates armour the neck and shoulders, cracked across one shoulder. A carved wooden church door is held in front as a shield."
-  },
-  "mobs/naga-cantor": {
-    "seed": 1,
-    "kind": "mob",
-    "folder": "mobs",
-    "scene": "A very old white cobra-person, ragged pale hood flared wide, a wrinkled scaled snake face lifted in song with eyes closed, jaws stretched open far too wide to show two long fangs and a forked tongue. A long scaled snake’s neck rises out of a rotten choir robe."
   },
   "mobs/veiled-medusa": {
     "seed": 1,
