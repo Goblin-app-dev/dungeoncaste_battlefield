@@ -14,8 +14,8 @@ export const gnomeVillage: Area = {
     {
       "id": "gnome-entrance",
       "name": "Entrance to Gnome Village",
-      "description": "Dusty ascending lane lined with standardized round-roofed cottages leading from plains-cross connects south to plains-cross, north to village-green.",
-      "lookText": "Dusty ascending lane lined with standardized round-roofed cottages leading from plains-cross connects south to plains-cross, north to village-green.",
+      "description": "A dusty lane climbs from the crossroads between round-roofed cottages, every one the same size, the same shape and the same exact distance from the next. The village green lies north. Somewhere ahead a great many small hammers are keeping time.",
+      "lookText": "A dusty lane climbs from the crossroads between round-roofed cottages, every one the same size, the same shape and the same exact distance from the next. The village green lies north.",
       "keywords": [
         "entrance to gnome village"
       ],
@@ -47,8 +47,8 @@ export const gnomeVillage: Area = {
     {
       "id": "village-green",
       "name": "The Village Green",
-      "description": "Tarnished brass sundial centerpiece bearing a tiny stamped 10023 on its base ringed by round-roofed cottages Elder Nissa.",
-      "lookText": "Tarnished brass sundial centerpiece bearing a tiny stamped 10023 on its base ringed by round-roofed cottages Elder Nissa.",
+      "description": "A tarnished brass sundial stands in the middle of the green, and all the round-roofed cottages face it. Elder Nissa keeps it company. If you bend close you can make out a number stamped small in the base: 10023. The shadow on the dial is not where the sun says it should be.",
+      "lookText": "A tarnished brass sundial stands in the middle of the green, and all the round-roofed cottages face it. Elder Nissa keeps it company.",
       "keywords": [
         "village green"
       ],
@@ -181,8 +181,8 @@ export const gnomeVillage: Area = {
     {
       "id": "stream-path",
       "name": "Path by the Stream",
-      "description": "A path follows the stream below the village. The air smells of struck flint.",
-      "lookText": "A path follows the stream below the village.",
+      "description": "A path follows the stream below the village. The water runs very clear over stones laid in a pattern. The air smells of struck flint.",
+      "lookText": "A path follows the stream below the village. The water runs very clear over stones laid in a pattern.",
       "keywords": [
         "path by the stream"
       ],
@@ -218,8 +218,8 @@ export const gnomeVillage: Area = {
     {
       "id": "stream-crossing",
       "name": "On the Stream",
-      "description": "Slick weir masonry crosses the stream in a broken line, and a small roof shows on the far side.",
-      "lookText": "Slick weir masonry crosses the stream in a broken line, and a small roof shows on the far side.",
+      "description": "An old weir crosses the stream in a broken line, its stones slick and some of them missing. A small roof shows through the trees on the western side. To the east the ground opens into a field that rustles.",
+      "lookText": "An old weir crosses the stream in a broken line, its stones slick and some of them missing. A small roof shows through the trees on the western side.",
       "keywords": [
         "on the stream"
       ],
@@ -264,8 +264,8 @@ export const gnomeVillage: Area = {
     {
       "id": "hermit-hut",
       "name": "A Small Hermit Hut",
-      "description": "A secluded workshop outbuilding, with a reinforced strongbox under the bench.",
-      "lookText": "A secluded workshop outbuilding, with a reinforced strongbox under the bench.",
+      "description": "The hut is one room, and most of it is workbench. Springs, files and half-made things lie in neat rows, and there is only one stool. A reinforced strongbox has been pushed as far under the bench as it will go.",
+      "lookText": "The hut is one room, and most of it is workbench. Springs, files and half-made things lie in neat rows, and there is only one stool.",
       "keywords": [
         "small hermit hut"
       ],
@@ -323,8 +323,8 @@ export const gnomeVillage: Area = {
     {
       "id": "iron-gateway",
       "name": "The Iron Gateway",
-      "description": "An iron gateway closes the road above the village, with clockwork standing on either side of it.",
-      "lookText": "An iron gateway closes the road above the village, with clockwork standing on either side of it.",
+      "description": "An iron gateway closes the road above the village. Clockwork stands on each side of it, polished, upright and perfectly still, until you notice that both heads have turned to keep you in view.",
+      "lookText": "An iron gateway closes the road above the village. Clockwork stands on each side of it, polished, upright and perfectly still, until you notice that both heads have turned to keep you in view.",
       "keywords": [
         "iron gateway"
       ],
@@ -362,8 +362,8 @@ export const gnomeVillage: Area = {
     {
       "id": "overgrown-path",
       "name": "The Overgrown Path",
-      "description": "Steep terraces choked with bramble climb round behind the gateway.",
-      "lookText": "Steep terraces choked with bramble climb round behind the gateway.",
+      "description": "Old garden terraces climb the hill behind the gateway, steep and choked with bramble. Nobody has used this way for years, and the thorns have had time to plan. Through them to the northwest you can hear dripping water.",
+      "lookText": "Old garden terraces climb the hill behind the gateway, steep and choked with bramble. Nobody has used this way for years, and the thorns have had time to plan.",
       "keywords": [
         "overgrown path"
       ],
@@ -436,8 +436,8 @@ export const gnomeVillage: Area = {
     {
       "id": "mine-adit",
       "name": "The Timbered Adit",
-      "description": "Central mine entry damp cedar shoring timbers and iron rail-spikes smell of wet slate and ozone. 6).",
-      "lookText": "Central mine entry damp cedar shoring timbers and iron rail-spikes smell of wet slate and ozone.",
+      "description": "Damp cedar timbers hold up the mouth of the mine, and a pair of iron rails runs in over wet slate. The air smells of rain and lightning. Passages lead off west, north and east.",
+      "lookText": "Damp cedar timbers hold up the mouth of the mine, and a pair of iron rails runs in over wet slate. The air smells of rain and lightning.",
       "keywords": [
         "timbered adit"
       ],
@@ -492,8 +492,8 @@ export const gnomeVillage: Area = {
     {
       "id": "drainage-sump",
       "name": "The Drainage Sump",
-      "description": "Ankle-deep rust-tinted water drains into brass floor grates while copper suction pipes thrum steadily. 6, Vocal).",
-      "lookText": "Ankle-deep rust-tinted water drains into brass floor grates while copper suction pipes thrum steadily.",
+      "description": "Rust-red water stands ankle deep over brass gratings, and copper pipes suck at it with a steady thrum. The gnomes built this to run for ever, and it is running. They did not plan for the colour of the water.",
+      "lookText": "Rust-red water stands ankle deep over brass gratings, and copper pipes suck at it with a steady thrum. The gnomes built this to run for ever, and it is running.",
       "keywords": [
         "drainage sump"
       ],
@@ -539,8 +539,8 @@ export const gnomeVillage: Area = {
     {
       "id": "flooded-seam",
       "name": "The Flooded Copper Seam",
-      "description": "Half-submerged ore carts and slick slate ledges ring a glowing verdigris vein 6).",
-      "lookText": "Half-submerged ore carts and slick slate ledges ring a glowing verdigris vein 6).",
+      "description": "Ore carts lie half drowned among ledges of slick slate. A vein of copper green runs through the rock all round you, and it glows, faintly, in time with something. The water is quite still except where the light touches it.",
+      "lookText": "Ore carts lie half drowned among ledges of slick slate. A vein of copper green runs through the rock all round you, and it glows, faintly, in time with something.",
       "keywords": [
         "flooded copper seam"
       ],
@@ -588,8 +588,8 @@ export const gnomeVillage: Area = {
     {
       "id": "ventilation-shaft",
       "name": "The Air-Bellows Drift",
-      "description": "Leather-and-brass bellows clack in unhurried strokes above a narrow maintenance catwalk. 6, Vocal).",
-      "lookText": "Leather-and-brass bellows clack in unhurried strokes above a narrow maintenance catwalk.",
+      "description": "A narrow catwalk runs above a row of bellows, leather and brass, each taller than you. They rise and fall with unhurried clacks and push the air down into the dark. Someone left in a hurry and dropped a satchel on the way.",
+      "lookText": "A narrow catwalk runs above a row of bellows, leather and brass, each taller than you. They rise and fall with unhurried clacks and push the air down into the dark.",
       "keywords": [
         "air-bellows drift"
       ],
@@ -645,8 +645,8 @@ export const gnomeVillage: Area = {
     {
       "id": "ore-gallery",
       "name": "The Copper-Seam Gallery",
-      "description": "Twin ore-cart rails with stamped 10023 cart axles cross a vaulted granite drift, where a distinct low electrical hum resonates from the verdigris veins. 6).",
-      "lookText": "Twin ore-cart rails with stamped 10023 cart axles cross a vaulted granite drift, where a distinct low electrical hum resonates from the verdigris veins.",
+      "description": "Two lines of cart rails cross a vaulted gallery of granite, and every axle on the abandoned carts is stamped with the same number: 10023. Veins of copper green run through the walls. They hum, low and electric, and you feel it in your teeth.",
+      "lookText": "Two lines of cart rails cross a vaulted gallery of granite, and every axle on the abandoned carts is stamped with the same number: 10023. Veins of copper green run through the walls.",
       "keywords": [
         "copper-seam gallery"
       ],
@@ -701,8 +701,8 @@ export const gnomeVillage: Area = {
     {
       "id": "slag-switchback",
       "name": "The Slag-Cart Switchback",
-      "description": "Crushed granite switchbacks wind past overturned slag barrows and rusted lantern hooks. 6, Vocal).",
-      "lookText": "Crushed granite switchbacks wind past overturned slag barrows and rusted lantern hooks.",
+      "description": "The track climbs through crushed granite in short, steep turns, past barrows of slag tipped on their sides. Rusted hooks line the wall where the lanterns hung. Somebody took the lanterns, and left the hooks bent.",
+      "lookText": "The track climbs through crushed granite in short, steep turns, past barrows of slag tipped on their sides. Rusted hooks line the wall where the lanterns hung.",
       "keywords": [
         "slag-cart switchback"
       ],
@@ -739,8 +739,8 @@ export const gnomeVillage: Area = {
     {
       "id": "blasting-locker",
       "name": "The Powder and Assay Alcove",
-      "description": "Slate-lined alcove stacked with wax-sealed blasting kegs and brass assay scales. 7 trinket).",
-      "lookText": "Slate-lined alcove stacked with wax-sealed blasting kegs and brass assay scales.",
+      "description": "The alcove is lined with slate so that a spark cannot start here. Kegs of blasting powder stand sealed with wax, next to brass scales fine enough to weigh a hair and an assay chest. Walk softly, and think twice about fire.",
+      "lookText": "The alcove is lined with slate so that a spark cannot start here. Kegs of blasting powder stand sealed with wax, next to brass scales fine enough to weigh a hair and an assay chest.",
       "keywords": [
         "powder and assay alcove"
       ],
@@ -787,8 +787,8 @@ export const gnomeVillage: Area = {
     {
       "id": "hoist-platform",
       "name": "The Winch and Hoist Platform",
-      "description": "Iron cable winches and a suspended timber catwalk overlook the Bore-Chamber ordinary alertness grants an Ambush opening against the Bore-Chamber's hexer escort. 7).",
-      "lookText": "Iron cable winches and a suspended timber catwalk overlook the Bore-Chamber ordinary alertness grants an Ambush opening against the Bore-Chamber's hexer escort.",
+      "description": "Iron cables run over great winches toward the Bore-Chamber to the north, and a timber catwalk hangs out over the drop. From up here you can see what waits there before it sees you. If you go quietly, the first blow could be yours.",
+      "lookText": "Iron cables run over great winches toward the Bore-Chamber to the north, and a timber catwalk hangs out over the drop. From up here you can see what waits there before it sees you.",
       "keywords": [
         "winch and hoist platform"
       ],
@@ -842,8 +842,8 @@ export const gnomeVillage: Area = {
     {
       "id": "mine-shaft",
       "name": "The Bore-Chamber",
-      "description": "A persistent low electrical hum vibrates through the rock chamber. The Corrupted Bore-Golem (corrupted-bore-golem, Lv.",
-      "lookText": "A persistent low electrical hum vibrates through the rock chamber.",
+      "description": "The whole chamber hums, and the hum comes up through your boots. This is where the gnomes brought their bore-golem, iron and stone, to dig for them. The seam it was digging has got into it. Along the far wall the rock rises and falls, as if it breathed.",
+      "lookText": "The whole chamber hums, and the hum comes up through your boots. This is where the gnomes brought their bore-golem, iron and stone, to dig for them.",
       "keywords": [
         "bore-chamber"
       ],
