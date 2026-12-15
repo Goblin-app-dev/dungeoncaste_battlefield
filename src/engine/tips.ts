@@ -35,7 +35,6 @@ const RULES: Rule[] = [
       title: 'First steps',
       lines: [
         'Open the crate. The buttons by the command box offer the next thing to do.',
-        'If you know this game already, type recall to leave for the city now.',
       ],
     }),
   },
