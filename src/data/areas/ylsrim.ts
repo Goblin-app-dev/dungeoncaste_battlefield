@@ -531,8 +531,8 @@ export const ylsrim: Area = {
         }
       ],
       "map": {
-        "x": 66,
-        "y": 9
+        "x": 67,
+        "y": 10
       }
     },
     {

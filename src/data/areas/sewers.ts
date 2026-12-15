@@ -236,7 +236,7 @@ export const sewers: Area = {
       ],
       "map": {
         "x": 18,
-        "y": 14
+        "y": 15
       }
     },
     {
@@ -392,7 +392,7 @@ export const sewers: Area = {
       ],
       "map": {
         "x": 21,
-        "y": 15
+        "y": 16
       }
     },
     {

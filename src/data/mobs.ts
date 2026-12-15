@@ -3141,9 +3141,9 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 4,
       "precision": 4,
-      "agility": 2,
-      "endurance": 14,
-      "wits": 2,
+      "agility": 1,
+      "endurance": 13,
+      "wits": 1,
       "resolve": 10
     },
     "skills": ["Strike"],
@@ -3169,9 +3169,9 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 4,
       "precision": 4,
-      "agility": 2,
-      "endurance": 14,
-      "wits": 2,
+      "agility": 1,
+      "endurance": 13,
+      "wits": 1,
       "resolve": 10
     },
     "skills": ["Strike"],
@@ -3196,9 +3196,9 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 4,
       "precision": 4,
-      "agility": 2,
-      "endurance": 14,
-      "wits": 2,
+      "agility": 1,
+      "endurance": 13,
+      "wits": 1,
       "resolve": 10
     },
     "skills": ["Strike"],
@@ -3222,10 +3222,10 @@ const sources: MobSource[] = [
     "type": "skirmisher",
     "attributes": {
       "might": 6,
-      "precision": 4,
+      "precision": 3,
       "agility": 10,
-      "endurance": 4,
-      "wits": 4,
+      "endurance": 3,
+      "wits": 3,
       "resolve": 8
     },
     "skills": [
@@ -3254,9 +3254,9 @@ const sources: MobSource[] = [
       "might": 8,
       "precision": 6,
       "agility": 7,
-      "endurance": 4,
-      "wits": 5,
-      "resolve": 6
+      "endurance": 3,
+      "wits": 4,
+      "resolve": 5
     },
     "skills": [
       "Strike"
@@ -3281,12 +3281,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "brute",
     "attributes": {
-      "might": 6,
-      "precision": 7,
-      "agility": 7,
-      "endurance": 9,
-      "wits": 3,
-      "resolve": 10
+      "might": 5,
+      "precision": 6,
+      "agility": 6,
+      "endurance": 8,
+      "wits": 2,
+      "resolve": 9
     },
     "skills": [
       "Strike"
@@ -3312,12 +3312,12 @@ const sources: MobSource[] = [
     "rank": "mini-boss",
     "type": "sentinel",
     "attributes": {
-      "might": 10,
-      "precision": 10,
-      "agility": 12,
-      "endurance": 5,
-      "wits": 8,
-      "resolve": 3
+      "might": 9,
+      "precision": 9,
+      "agility": 11,
+      "endurance": 4,
+      "wits": 7,
+      "resolve": 2
     },
     "skills": [
       "Strike"
@@ -3341,12 +3341,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "skirmisher",
     "attributes": {
-      "might": 6,
+      "might": 5,
       "precision": 10,
       "agility": 13,
-      "endurance": 5,
+      "endurance": 4,
       "wits": 8,
-      "resolve": 6
+      "resolve": 5
     },
     "skills": [
       "Strike"
@@ -3371,12 +3371,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "skirmisher",
     "attributes": {
-      "might": 6,
+      "might": 5,
       "precision": 10,
       "agility": 13,
-      "endurance": 5,
+      "endurance": 4,
       "wits": 8,
-      "resolve": 6
+      "resolve": 5
     },
     "skills": [
       "Strike"
@@ -3404,10 +3404,10 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "sentinel",
     "attributes": {
-      "might": 9,
-      "precision": 8,
+      "might": 10,
+      "precision": 9,
       "agility": 6,
-      "endurance": 7,
+      "endurance": 8,
       "wits": 6,
       "resolve": 6
     },
@@ -3472,9 +3472,9 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "beast",
     "attributes": {
-      "might": 10,
-      "precision": 8,
-      "agility": 8,
+      "might": 12,
+      "precision": 10,
+      "agility": 10,
       "endurance": 5,
       "wits": 3,
       "resolve": 2
@@ -3538,9 +3538,9 @@ const sources: MobSource[] = [
     "rank": "mini-boss",
     "type": "hexer",
     "attributes": {
-      "might": 8,
-      "precision": 7,
-      "agility": 6,
+      "might": 7,
+      "precision": 6,
+      "agility": 5,
       "endurance": 10,
       "wits": 9,
       "resolve": 11
@@ -3603,10 +3603,10 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "beast",
     "attributes": {
-      "might": 7,
-      "precision": 11,
-      "agility": 9,
-      "endurance": 6,
+      "might": 9,
+      "precision": 16,
+      "agility": 13,
+      "endurance": 8,
       "wits": 1,
       "resolve": 1
     },
@@ -3632,12 +3632,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "skirmisher",
     "attributes": {
-      "might": 8,
-      "precision": 12,
-      "agility": 15,
-      "endurance": 7,
-      "wits": 10,
-      "resolve": 8
+      "might": 7,
+      "precision": 11,
+      "agility": 13,
+      "endurance": 5,
+      "wits": 9,
+      "resolve": 6
     },
     "skills": [
       "Strike"
@@ -3661,12 +3661,12 @@ const sources: MobSource[] = [
     "rank": "mini-boss",
     "type": "skirmisher",
     "attributes": {
-      "might": 7,
-      "precision": 11,
-      "agility": 14,
-      "endurance": 6,
-      "wits": 9,
-      "resolve": 7
+      "might": 6,
+      "precision": 10,
+      "agility": 13,
+      "endurance": 5,
+      "wits": 8,
+      "resolve": 6
     },
     "skills": [
       "Strike"
@@ -3690,12 +3690,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "skirmisher",
     "attributes": {
-      "might": 7,
-      "precision": 11,
-      "agility": 14,
-      "endurance": 6,
-      "wits": 9,
-      "resolve": 7
+      "might": 6,
+      "precision": 10,
+      "agility": 13,
+      "endurance": 5,
+      "wits": 8,
+      "resolve": 6
     },
     "skills": [
       "Strike"
@@ -3721,10 +3721,10 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 11,
       "precision": 10,
-      "agility": 8,
+      "agility": 7,
       "endurance": 9,
-      "wits": 8,
-      "resolve": 8
+      "wits": 7,
+      "resolve": 7
     },
     "skills": [
       "Strike"
@@ -3750,10 +3750,10 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 11,
       "precision": 10,
-      "agility": 8,
+      "agility": 7,
       "endurance": 9,
-      "wits": 8,
-      "resolve": 8
+      "wits": 7,
+      "resolve": 7
     },
     "skills": [
       "Strike"
@@ -3777,12 +3777,12 @@ const sources: MobSource[] = [
     "rank": "mini-boss",
     "type": "hexer",
     "attributes": {
-      "might": 10,
-      "precision": 9,
-      "agility": 8,
-      "endurance": 12,
-      "wits": 11,
-      "resolve": 13
+      "might": 8,
+      "precision": 7,
+      "agility": 6,
+      "endurance": 11,
+      "wits": 10,
+      "resolve": 12
     },
     "skills": [
       "Strike"
@@ -3809,10 +3809,10 @@ const sources: MobSource[] = [
     "attributes": {
       "might": 11,
       "precision": 10,
-      "agility": 8,
+      "agility": 7,
       "endurance": 9,
-      "wits": 8,
-      "resolve": 8
+      "wits": 7,
+      "resolve": 7
     },
     "skills": [
       "Strike"
@@ -3837,12 +3837,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "skirmisher",
     "attributes": {
-      "might": 9,
-      "precision": 13,
-      "agility": 16,
-      "endurance": 8,
-      "wits": 11,
-      "resolve": 9
+      "might": 7,
+      "precision": 11,
+      "agility": 14,
+      "endurance": 6,
+      "wits": 9,
+      "resolve": 7
     },
     "skills": [
       "Strike"
@@ -3867,12 +3867,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "skirmisher",
     "attributes": {
-      "might": 9,
-      "precision": 13,
-      "agility": 16,
-      "endurance": 8,
-      "wits": 11,
-      "resolve": 9
+      "might": 7,
+      "precision": 11,
+      "agility": 14,
+      "endurance": 6,
+      "wits": 9,
+      "resolve": 7
     },
     "skills": [
       "Strike"
@@ -3897,12 +3897,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "hexer",
     "attributes": {
-      "might": 11,
-      "precision": 10,
-      "agility": 9,
-      "endurance": 13,
-      "wits": 12,
-      "resolve": 14
+      "might": 10,
+      "precision": 8,
+      "agility": 7,
+      "endurance": 11,
+      "wits": 9,
+      "resolve": 12
     },
     "skills": [
       "Strike"
@@ -3927,12 +3927,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "sentinel",
     "attributes": {
-      "might": 13,
-      "precision": 12,
-      "agility": 10,
-      "endurance": 11,
-      "wits": 10,
-      "resolve": 10
+      "might": 12,
+      "precision": 11,
+      "agility": 8,
+      "endurance": 10,
+      "wits": 8,
+      "resolve": 8
     },
     "skills": [
       "Strike"
@@ -3956,12 +3956,12 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "beast",
     "attributes": {
-      "might": 15,
-      "precision": 13,
-      "agility": 13,
-      "endurance": 10,
-      "wits": 8,
-      "resolve": 7
+      "might": 13,
+      "precision": 12,
+      "agility": 12,
+      "endurance": 8,
+      "wits": 6,
+      "resolve": 6
     },
     "skills": [
       "Strike"
@@ -3989,9 +3989,9 @@ const sources: MobSource[] = [
       "might": 13,
       "precision": 13,
       "agility": 10,
-      "endurance": 10,
-      "wits": 7,
-      "resolve": 7
+      "endurance": 9,
+      "wits": 6,
+      "resolve": 6
     },
     "skills": [
       "Strike"
@@ -4016,12 +4016,12 @@ const sources: MobSource[] = [
     "rank": "boss",
     "type": "hexer",
     "attributes": {
-      "might": 15,
-      "precision": 16,
-      "agility": 12,
-      "endurance": 11,
-      "wits": 11,
-      "resolve": 10
+      "might": 13,
+      "precision": 14,
+      "agility": 10,
+      "endurance": 9,
+      "wits": 9,
+      "resolve": 8
     },
     "skills": [
       "Strike"

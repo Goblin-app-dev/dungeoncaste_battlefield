@@ -25,9 +25,8 @@ import { Realm } from '../server/realm';
 import { enter } from './fixtures/realm';
 import { randomCharacter } from './fixtures/roster';
 
-const ROOM = Object.values(world.locations).find(
-  (place) => (place.mobs ?? []).filter((id) => world.mobs[id]!.rank !== 'training').length >= 2,
-)!;
+// A skeleton and a zombie, side by side.
+const ROOM = world.locations['graveyard-road']!;
 const [AIMED, BESIDE] = ROOM.mobs! as [string, string];
 
 type Tags = Partial<Record<FoeTag, number>>;
