@@ -96,10 +96,12 @@ export const GEAR_MOST = {
   evasion: 20,
   /** Percent added to any one skill. */
   skill: 15,
-  /** Stat points in all, and in any one stat. */
-  stats: 10,
-  stat: 5,
 };
+
+/** The most stat points that everything worn can add: in all, and in any one stat. More for the gear of the late game. */
+export function gearStatMost(level: number): { all: number; one: number } {
+  return level >= 40 ? { all: 18, one: 8 } : { all: 10, one: 5 };
+}
 
 /** A plain weapon of a level: it averages the level and three and a half, so it keeps up with health. */
 export function weaponDamage(level: number): [number, number] {
@@ -231,11 +233,12 @@ export function gearSkill(world: World, character: Character, skill: SkillId): n
 
 /** Points that gear adds to a stat. Past the limit in all, what is worn higher on the body counts first. */
 export function gearStat(world: World, character: Character, wanted: AttributeId): number {
-  let left = GEAR_MOST.stats;
+  const most = gearStatMost(character.level);
+  let left = most.all;
   const given: Partial<Record<AttributeId, number>> = {};
   for (const item of wornItems(world, character)) {
     for (const [id, points] of Object.entries(item.stats ?? {}) as [AttributeId, number][]) {
-      const added = Math.min(points, left, GEAR_MOST.stat - (given[id] ?? 0));
+      const added = Math.min(points, left, most.one - (given[id] ?? 0));
       given[id] = (given[id] ?? 0) + added;
       left -= added;
     }
@@ -300,6 +303,3 @@ const MONEY: Record<MobRank, number> = { training: 1.5, normal: 2.2, 'mini-boss'
 export function moneyFrom(rank: MobRank, level: number, draw: number): number {
   return Math.max(1, Math.round(MONEY[rank] * level * (0.75 + draw / 200)));
 }
-
-/** Percent chance that a monster killed before leaves its gear again. The first time it always does. */
-export const GEAR_AGAIN: Record<MobRank, number> = { training: 10, normal: 20, 'mini-boss': 35, boss: 50 };

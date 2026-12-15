@@ -1,3 +1,4 @@
+import { plainId } from '@/engine/gearGen';
 import { describe, expect, it } from 'vitest';
 import { combatRound, playTurn, type Game } from '@/engine/game';
 import { towerGame } from './fixtures/tower';
@@ -32,9 +33,9 @@ describe('the graveyard', () => {
     playTurn(game, 'attack skeleton');
     fightUntil(game, () => !game.state.mobs.skeleton!.alive);
     expect(game.state.log.map((entry) => entry.text).join(' ')).toContain('comes apart');
-    expect(game.state.ground['graveyard-road']?.map((entry) => entry.itemId)).toContain('rusty-blade');
+    expect(game.state.ground['graveyard-road']?.map((entry) => plainId(entry.itemId))).toContain('rusty-blade');
     playTurn(game, 'take rusty blade');
-    expect(game.state.character.inventory.map((entry) => entry.itemId)).toContain('rusty-blade');
+    expect(game.state.character.inventory.map((entry) => plainId(entry.itemId))).toContain('rusty-blade');
   });
 
   it('keeps fight lines out of the story scroll', () => {

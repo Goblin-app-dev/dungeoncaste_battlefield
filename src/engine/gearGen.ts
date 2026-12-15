@@ -1,6 +1,9 @@
 /**
  * Generated gear. An item's id is `gen:<level>:<seed>`, and the same id always makes the same
  * item, so a save only has to remember the id and nothing else.
+ *
+ * Gear written for a monster is rolled the same way. `own:<item>:<tier>:<seed>` is that item, with
+ * its own name, place and level, and the extras its tier gives it.
  */
 import type { AttributeId, ItemDefinition, PowerId, SkillId } from '../models/types';
 
@@ -104,6 +107,19 @@ const NEW_SUFFIXES: Affix[] = [
 const ALL_PREFIXES = [...PREFIXES, ...NEW_PREFIXES];
 const ALL_SUFFIXES = [...SUFFIXES, ...NEW_SUFFIXES];
 
+/** Puts one extra on a piece, as large as its level makes it. */
+function give(item: ItemDefinition, affix: Affix, level: number, roll: (most: number) => number): void {
+  item.traits = [...(item.traits ?? []), { word: affix.word, stat: affix.stat, skill: affix.skill, soak: affix.soak, evasion: affix.evasion, ...(affix.power ? { power: affix.power } : {}) }];
+  if (affix.power) {
+    const [start, step, limit] = SIZES[affix.power];
+    item.powers = { ...item.powers, [affix.power]: Math.min(limit, Math.round(start + step * Math.floor(level / 5)) + roll(2)) };
+  }
+  if (affix.stat) item.stats = { ...item.stats, [affix.stat]: 1 + Math.floor(level / 10) + roll(2) };
+  if (affix.skill) item.bonus = { ...item.bonus, [affix.skill]: 3 + Math.floor(level / 5) + roll(3) };
+  if (affix.soak) item.soak = 2 + Math.floor(level / 10);
+  if (affix.evasion) item.evasion = 2 + Math.floor(level / 10);
+}
+
 /** A small seeded stream, so the same seed always rolls the same item. */
 function stream(seed: number): (most: number) => number {
   let at = (seed * 2654435761) >>> 0 || 1;
@@ -193,15 +209,7 @@ export function generate(id: string): ItemDefinition | undefined {
     );
     const affix = pool[roll(pool.length)]!;
     used.push(affix.word);
-    item.traits = [...(item.traits ?? []), { word: affix.word, stat: affix.stat, skill: affix.skill, soak: affix.soak, evasion: affix.evasion, ...(affix.power ? { power: affix.power } : {}) }];
-    if (affix.power) {
-      const [start, step, limit] = SIZES[affix.power];
-      item.powers = { ...item.powers, [affix.power]: Math.min(limit, Math.round(start + step * Math.floor(level / 5)) + roll(2)) };
-    }
-    if (affix.stat) item.stats = { ...item.stats, [affix.stat]: 1 + Math.floor(level / 10) + roll(2) };
-    if (affix.skill) item.bonus = { ...item.bonus, [affix.skill]: 3 + Math.floor(level / 5) + roll(3) };
-    if (affix.soak) item.soak = 2 + Math.floor(level / 10);
-    if (affix.evasion) item.evasion = 2 + Math.floor(level / 10);
+    give(item, affix, level, roll);
     if (prefix && !front) front = affix.word;
     if (!prefix && !back) back = affix.word;
   }
@@ -216,6 +224,77 @@ export function generate(id: string): ItemDefinition | undefined {
   return item;
 }
 
+/* ------------------------------------------------- gear written for a monster */
+
+const OWN = /^own:(.+):([012]):(\d+)$/;
+const TIER_WORDS: Record<Rarity, string> = { common: '', rare: 'Fine', legendary: 'Fabled' };
+
+/** The tier that a draw from 0 to 100 gives an ordinary monster's piece. */
+export function tierAt(draw: number): Rarity {
+  let at = draw;
+  return RARITIES[ODDS.findIndex((share) => (at -= share) < 0)] ?? 'legendary';
+}
+
+/** The item that a rolled piece was made from, or the same id for anything else. */
+export const plainId = (id: string): string => OWN.exec(id)?.[1] ?? id;
+
+/** One roll of a written piece. Plain ones are all alike, so they stack, with the written piece itself if that has no extras. */
+export function ownId(item: ItemDefinition, tier: Rarity, seed: number): string {
+  if (tier !== 'common') return `own:${item.id}:${RARITIES.indexOf(tier)}:${seed}`;
+  return rarityOf(item) === 'common' ? item.id : `own:${item.id}:0:0`;
+}
+
+/** A written name with its tier in front, so it can be told apart wherever only the name is written. */
+export const tierName = (name: string, tier: Rarity): string =>
+  tier === 'common' ? name : `${TIER_WORDS[tier]} ${name.replace(/^(?:an?|the|some) /i, '')}`;
+
+/** Whether an extra of a written piece is the one this affix gives. */
+const hasOwn = (item: ItemDefinition, affix: Affix): boolean =>
+  Boolean(
+    (affix.stat && item.stats?.[affix.stat]) ||
+      (affix.skill && item.bonus?.[affix.skill]) ||
+      (affix.power && item.powers?.[affix.power]) ||
+      (affix.soak && item.soak) ||
+      (affix.evasion && item.evasion),
+  );
+
+/** Rolls a written piece. The extras it was written with come first, so that it stays the thing it was. */
+export function generateOwn(id: string, written: (id: string) => ItemDefinition | undefined): ItemDefinition | undefined {
+  const match = OWN.exec(id);
+  const from = match && written(match[1]!);
+  if (!match || !from?.slot) return undefined;
+  const tier = RARITIES[Number(match[2])]!;
+  const level = from.level ?? 1;
+  const roll = stream(Number(match[3]) + level * 7919);
+  const [fewest, most] = MODIFIERS[Number(match[2])]!;
+  const affixes = fewest + roll(most - fewest + 1);
+
+  const item: ItemDefinition = { ...from, id, name: tierName(from.name, tier), shortName: tierName(from.shortName, tier).toLowerCase(), source: 'drop', rarity: tier, traits: [] };
+  for (const extra of ['stats', 'bonus', 'powers', 'soak', 'evasion'] as const) delete item[extra];
+  if (tier !== 'common') item.keywords = [...from.keywords, TIER_WORDS[tier].toLowerCase(), item.shortName];
+
+  const weapon = from.slot === 'weapon' || from.slot === 'ranged';
+  const all = [...ALL_PREFIXES, ...ALL_SUFFIXES];
+  const own = all.filter((affix) => hasOwn(from, affix));
+  const rest = all.filter(
+    (affix) =>
+      !own.includes(affix) &&
+      !((from.kind || from.size) && (affix.soak || affix.evasion)) &&
+      (!affix.on || (affix.on === 'weapon') === weapon),
+  );
+  for (let count = 0; count < affixes; count += 1) {
+    const pool = own.length > 0 ? own : rest;
+    give(item, pool.splice(roll(pool.length), 1)[0]!, level, roll);
+  }
+  // However many stats it raises, they come to no more than two would.
+  const raised = Object.entries(item.stats ?? {}) as [AttributeId, number][];
+  if (raised.length > 2) {
+    item.stats = Object.fromEntries(raised.map(([stat, points]) => [stat, Math.max(1, Math.floor((points * 2) / raised.length))]));
+  }
+  if (tier !== 'common') MADE.set(item.name.toLowerCase(), item);
+  return item;
+}
+
 const escaped = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Matches the name of any generated item, so the log can colour one it has never met. */
 export const GENERATED_NAME = `(?:Fabled )?(?:(?:${ALL_PREFIXES.map((a) => escaped(a.word)).join('|')}) )?(?:${BASES.map((b) => b.name).join('|')})(?: (?:${ALL_SUFFIXES.map((a) => a.word).join('|')}))?`;
@@ -224,5 +303,6 @@ export const GENERATED_NAME = `(?:Fabled )?(?:(?:${ALL_PREFIXES.map((a) => escap
 export function nameRarity(name: string): Rarity {
   const lower = name.toLowerCase();
   const count = [...ALL_PREFIXES, ...ALL_SUFFIXES].filter((affix) => lower.includes(affix.word.toLowerCase())).length;
+  if (lower.startsWith('fine ')) return 'rare';
   return lower.startsWith('fabled ') ? 'legendary' : count === 0 ? 'common' : 'rare';
 }

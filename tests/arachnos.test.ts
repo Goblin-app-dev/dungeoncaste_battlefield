@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { plainId } from '@/engine/gearGen';
 import { world } from '@/data/world';
 import { combatRound, playTurn } from '@/engine/game';
 import { towerGame } from './fixtures/tower';
@@ -50,9 +51,9 @@ describe('arachnos', () => {
     expect(game.state.log.map((entry) => entry.text).join(' ')).toContain(
       'every web in the forest goes slack',
     );
-    expect((game.state.ground['arachnos-lair'] ?? []).map((entry) => entry.itemId)).toContain('queen-venom');
+    expect((game.state.ground['arachnos-lair'] ?? []).map((entry) => plainId(entry.itemId))).toContain('queen-venom');
     playTurn(game, 'take venom');
-    expect(game.state.character.inventory.map((entry) => entry.itemId)).toContain('queen-venom');
+    expect(game.state.character.inventory.map((entry) => plainId(entry.itemId))).toContain('queen-venom');
   });
 
   it('keeps the wrapped spider out of sight until a cocoon is cut open', () => {

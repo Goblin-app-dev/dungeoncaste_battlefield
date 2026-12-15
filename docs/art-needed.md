@@ -5,7 +5,7 @@ and run it again. Everything here plays with a stand-in picture until its own fi
 
 | What | How many | Size | Folder |
 | --- | --- | --- | --- |
-| Room pictures | 298 | 1024×416 | public/images/rooms/ |
+| Room pictures | 295 | 1024×416 | public/images/rooms/ |
 | Monster portraits | 156 | 640×640 | public/images/mobs/ |
 | People portraits | 9 | 640×640 | public/images/people/ |
 | Zone maps | 13 | 1536×1024 | public/images/maps/ |
@@ -141,11 +141,8 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 ### Gothic Temple
 
-- `gothic-bridge.jpg` — **The Rope Bridge.** A long sagging bridge of planks and rope over a black chasm, seen from one end. A smooth winding groove is worn down the middle of the planks, and a few planks halfway across are rimed with thin frost, their rope hung with small icicles. The black church stands at the far end.
-- `gothic-baptistery.jpg` — **The Baptistery.** An eight-sided tiled chapel filled by a huge round marble font raised on short stone legs and brim-full of dark water, steam drifting off the still surface. Logs glow on the floor in the gap underneath it. Thin wet trails wind across the tiles.
-- `gothic-scriptorium.jpg` — **The Scriptorium.** A vaulted writing room with two rows of slanted desks, a petrified stone monk seated at each. The shelves are empty and burnt, and one thick book is chained to a lectern with a knife driven through it.
-- `gothic-choir.jpg` — **The Choir.** Carved wooden choir stalls facing each other across a strip of carpet, filled with stone singers whose mouths are open, all staring at the viewer. A conductor’s stand is in the middle, and a stair goes down behind.
-- `gothic-cloister.jpg` — **The Cloister.** A covered Gothic walk round a square of dead grass littered with half-carved statues, chisels and a mallet. The far side is thick with white frost round a small low door, and snake tracks in the dirt stop short of it.
+- `gothic-scriptorium.jpg` — **The Scriptorium.** A medieval Gothic writing room under low ribbed vaults, with two rows of slanted wooden desks and a weathered stone statue of a hooded monk bent over each, quill in hand. The shelves are empty and burnt, and in front one thick book is chained to a lectern with a knife driven through it.
+- `gothic-choir.jpg` — **The Choir.** A medieval Gothic choir under high pointed arches. Tall carved wooden stalls with spired canopies face each other across a strip of carpet, and in every stall stands a weathered grey stone statue of a hooded monk with its mouth open, chipped and cracked. A music stand is in the middle, and a stair goes down behind.
 - `gothic-winter-cell.jpg` — **The Winter Cell.** A bare stone cell furred all over with frost. A boulder of clear ice as big as a cow stands on an altar with a small light inside it, and a long oak casket rimed with ice lies at its foot.
 - `gothic-crypt.jpg` — **The Crypt.** A low vaulted crypt running back into darkness, a stone bishop lying on each tomb. Squat iron stoves stand glowing between the tombs, joined by pipes, and a bronze arch opens at the far end.
 - `gothic-hatchery.jpg` — **The Hatchery.** A low brick vault full of long rows of copper warming pans, each holding a leathery egg the size of a pumpkin with a small name card. One tray by the door is cold, its eggs split, with a black ribbon laid over them.

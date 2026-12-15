@@ -128,9 +128,9 @@ export const AVERAGE: Average[] = [
   { level: 25, hp: 243.8, attack: 13.3, dodge: 29.6, damage: 40.4 },
   { level: 30, hp: 317.5, attack: 16.9, dodge: 28.8, damage: 47.2 },
   { level: 35, hp: 387.5, attack: 17.6, dodge: 31.5, damage: 60.3 },
-  { level: 40, hp: 471.7, attack: 16.4, dodge: 34.3, damage: 74.7 },
-  { level: 45, hp: 559.4, attack: 19.2, dodge: 34.3, damage: 85.1 },
-  { level: 50, hp: 650.6, attack: 24.2, dodge: 35.1, damage: 96.3 },
+  { level: 40, hp: 477.8, attack: 17, dodge: 35.1, damage: 75.9 },
+  { level: 45, hp: 566.1, attack: 19.5, dodge: 35.3, damage: 86.7 },
+  { level: 50, hp: 656.9, attack: 25, dodge: 35.6, damage: 98 },
 ];
 
 export function averageAt(level: number): Average {

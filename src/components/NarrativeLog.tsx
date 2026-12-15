@@ -1,5 +1,5 @@
 import { knownName } from '../engine/lore';
-import { GENERATED_NAME, nameRarity, rarityClass } from '../engine/gearGen';
+import { GENERATED_NAME, RARITIES, nameRarity, ownId, tierName, rarityClass } from '../engine/gearGen';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { skillIconSrc } from '../data/skillIcons';
 import { world } from '../data/world';
@@ -94,7 +94,7 @@ function renderCombatLine(entry: LogEntry) {
           </span>
         )}
         {isHeal && <span className="combat-log__heal-badge">♥ +HP</span>}
-        <span className="combat-log__body">{withNumbers(body)}</span>
+        <span className="combat-log__body">{entry.tone === 'kill' ? withDrops(body) : withNumbers(body)}</span>
         {chips.length > 0 && (
           <span className="combat-log__chips">
             {chips.map((chip, i) => (
@@ -122,11 +122,34 @@ const CARD_RE = /\b(?:(?:[2-9]|10|jack|queen|king) of (?:spades|hearts|diamonds|
 const ITEM_NAMES = Object.values(world.items)
   .filter((item) => !item.miniature && item.id !== 'coins' && item.name.length >= 4)
   .sort((a, b) => b.name.length - a.name.length);
-const ITEM_BY_LOWER = new Map(ITEM_NAMES.map((item) => [item.name.toLowerCase(), item]));
+/** Gear that monsters leave. Under its bare name it is the plain piece, whatever it was written with. */
+const DROPPED = new Set(
+  Object.values(world.mobs).flatMap((mob) => mob.loot ?? []).filter((id) => world.items[id]?.slot),
+);
+const ITEM_BY_LOWER = new Map(
+  ITEM_NAMES.map((item) => [item.name.toLowerCase(), DROPPED.has(item.id) ? world.items[ownId(item, 'common', 0)]! : item]),
+);
+const LOG_NAMES = [
+  ...ITEM_NAMES.filter((item) => DROPPED.has(item.id)).flatMap((item) => RARITIES.slice(1).map((tier) => tierName(item.name, tier))),
+  ...ITEM_NAMES.map((item) => item.name),
+];
 const ITEM_RE = new RegExp(
-  `\\b(${[...ITEM_NAMES.map((item) => item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), GENERATED_NAME].join('|')})\\b`,
+  `\\b(${[...LOG_NAMES.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), GENERATED_NAME].join('|')})\\b`,
   'gi',
 );
+
+/** A kill names what it dropped, each piece in the colour of its tier. */
+const withDrops = (text: string): React.ReactNode =>
+  text.split(ITEM_RE).map((piece, index) => {
+    const rarity = ITEM_BY_LOWER.has(piece.toLowerCase()) ? 'common' : nameRarity(piece);
+    return index % 2 === 1 && rarity !== 'common' ? (
+      <span key={index} className={`rarity-${rarity}`}>
+        {knownName(piece)}
+      </span>
+    ) : (
+      <Fragment key={index}>{withNumbers(piece)}</Fragment>
+    );
+  });
 
 /** Every line that says a monster is in the room, so that it can stand out wherever it is told. */
 const FOES = new RegExp(

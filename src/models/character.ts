@@ -10,7 +10,7 @@ import type {
 } from './types';
 import { SKILL_ATTRIBUTES } from '../data/skills';
 import { POINT_PERCENT, RATING_MOST, SKILL_BASE } from './difficulty';
-import { EQUIP_SLOTS, GEAR_MOST, gearSkill, gearStat, sellPrice, COINS } from './gear';
+import { EQUIP_SLOTS, gearSkill, gearStat, gearStatMost, sellPrice, COINS } from './gear';
 import { CHECK_PERCENT, STAT_MOST, evenStats, healthAt, statPercent } from './stats';
 
 export { EQUIP_SLOTS } from './gear';
@@ -108,7 +108,7 @@ export function attributeValue(world: World, character: Character, attribute: At
   for (const effect of character.effects) {
     total += effect.modifiers?.attributes?.[attribute] ?? 0;
   }
-  return Math.min(STAT_MOST + GEAR_MOST.stat, total);
+  return Math.min(STAT_MOST + gearStatMost(character.level).one, total);
 }
 
 export function inventoryQty(character: Character, itemId: ItemId): number {

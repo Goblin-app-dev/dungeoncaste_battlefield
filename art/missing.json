@@ -587,35 +587,17 @@
     "scene": "The Altar, in an underground city of dark elves, with nobody in it. A view in front of a highly and freshly bloodstained altar. Engraved on the top of the altar is a giant spider with a human head. Above you is an enormous illusion of a woman turning into a giant spider and back again.",
     "folder": "rooms"
   },
-  "rooms/gothic-bridge": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "A long sagging bridge of planks and rope over a black chasm, seen from one end. A smooth winding groove is worn down the middle of the planks, and a few planks halfway across are rimed with thin frost, their rope hung with small icicles. The black church stands at the far end."
-  },
-  "rooms/gothic-baptistery": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "An eight-sided tiled chapel filled by a huge round marble font raised on short stone legs and brim-full of dark water, steam drifting off the still surface. Logs glow on the floor in the gap underneath it. Thin wet trails wind across the tiles."
-  },
   "rooms/gothic-scriptorium": {
     "seed": 1,
     "kind": "room",
     "folder": "rooms",
-    "scene": "A vaulted writing room with two rows of slanted desks, a petrified stone monk seated at each. The shelves are empty and burnt, and one thick book is chained to a lectern with a knife driven through it."
+    "scene": "A medieval Gothic writing room under low ribbed vaults, with two rows of slanted wooden desks and a weathered stone statue of a hooded monk bent over each, quill in hand. The shelves are empty and burnt, and in front one thick book is chained to a lectern with a knife driven through it."
   },
   "rooms/gothic-choir": {
     "seed": 1,
     "kind": "room",
     "folder": "rooms",
-    "scene": "Carved wooden choir stalls facing each other across a strip of carpet, filled with stone singers whose mouths are open, all staring at the viewer. A conductor’s stand is in the middle, and a stair goes down behind."
-  },
-  "rooms/gothic-cloister": {
-    "seed": 1,
-    "kind": "room",
-    "folder": "rooms",
-    "scene": "A covered Gothic walk round a square of dead grass littered with half-carved statues, chisels and a mallet. The far side is thick with white frost round a small low door, and snake tracks in the dirt stop short of it."
+    "scene": "A medieval Gothic choir under high pointed arches. Tall carved wooden stalls with spired canopies face each other across a strip of carpet, and in every stall stands a weathered grey stone statue of a hooded monk with its mouth open, chipped and cracked. A music stand is in the middle, and a stair goes down behind."
   },
   "rooms/gothic-winter-cell": {
     "seed": 1,

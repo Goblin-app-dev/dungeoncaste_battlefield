@@ -35,7 +35,18 @@ A shield says its `size`. It has no soak: it takes the damage of blows after war
 back over ten beats away from a fight. It takes a share of `17 + 5 x level`: buckler 8% (and +2% evasion), heater 14%, tower
 20% (but 3% easier to hit and 5 off stealth). `node scripts/gear.mjs` compares them; `node scripts/balance.mjs` after any change.
 
-A monster leaves everything in its `loot` the first time you kill it, and its gear again only sometimes (`GEAR_AGAIN`).
+## What monsters leave
+
+All gear is white (no extras), blue (one or two) or orange (three or four). `gearFrom` in `src/engine/combat.ts` decides what falls:
+
+- A monster with gear in its `loot` leaves that and no other. The first kill gives every piece; after that one kill in five
+  gives one, and a mini-boss or boss always gives one. Any other monster leaves a piece made for its level, as often.
+- Each drop rolls its tier: 75, 21 and 4 in a hundred. A mini-boss or boss never leaves white, and adds an orange piece 15% or
+  30% of the time.
+- A written piece keeps its name, place, level, kind and damage. The extras in `src/data/equipment.ts` are its theme: they are
+  rolled first, at the size its level gives, and others only after them. Blue is called “Fine …” and orange “Fabled …”. Its id is
+  `own:<item>:<tier>:<seed>` (`generateOwn` in `src/engine/gearGen.ts`); `plainId` gives the item it came from.
+- Loot that is not worn (keys, notes, draughts) falls until somebody has it.
 
 ## Money
 
@@ -54,6 +65,8 @@ three where there are none, up to two levels above the buyer, so a shop grows wi
 After any draught, another can be drunk 10 beats later, counted inside one fight. Pell shows the two strengths nearest the buyer. Everything with
 a `price` sells for 40% of it. Tansy in the market keeps money and things (`deposit`, `withdraw`, `balance`; 30 different things), and a death does not
 touch them. A guild has the same, shared, with 60 (`guild deposit`, `guild log`, `guild access`).
+
+Everything worn can add 5 points to one stat and 10 in all. From level 40 that is 8 and 18.
 
 ## Difficulty
 

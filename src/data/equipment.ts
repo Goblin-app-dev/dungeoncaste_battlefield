@@ -3304,10 +3304,9 @@ export const equipment: ItemDefinition[] = [
       "ring"
     ],
     "weight": 1,
-    "slot": "hands",
+    "slot": "ring",
     "level": 16,
-    "source": "drop",
-    "kind": "light"
+    "source": "drop"
   },
 
   // Keep of Mahn-Tor.

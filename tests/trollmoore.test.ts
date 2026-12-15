@@ -78,12 +78,12 @@ describe('Trollmoore (lv 21-26)', () => {
       const sNormal = createGameState(world, { seed: 100 + i });
       sNormal.locationId = 'trollmoore-barrow-3';
       takeSpoils(world, sNormal, normalMob);
-      normalDrops += (sNormal.ground['trollmoore-barrow-3'] ?? []).filter((e) => e.itemId.startsWith('gen')).length;
+      normalDrops += (sNormal.ground['trollmoore-barrow-3'] ?? []).filter((e) => world.items[e.itemId]!.slot).length;
 
       const sVault = createGameState(world, { seed: 100 + i });
       sVault.locationId = 'trollmoore-vault';
       takeSpoils(world, sVault, normalMob);
-      vaultDrops += (sVault.ground['trollmoore-vault'] ?? []).filter((e) => e.itemId.startsWith('gen')).length;
+      vaultDrops += (sVault.ground['trollmoore-vault'] ?? []).filter((e) => world.items[e.itemId]!.slot).length;
     }
 
     expect(vaultDrops).toBeGreaterThan(normalDrops * 2);

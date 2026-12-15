@@ -1,6 +1,6 @@
 import { SPIRIT_SHARE_PER_BEAT, draughtShare, maxSpirit } from '../models/rework';
 import { offWeapon } from '../models/gear';
-import { genId, pieceOf } from './gearGen';
+import { genId, ownId, pieceOf, tierAt, type Rarity } from './gearGen';
 import { ARTS, type ArtId, type ArtOp } from '../data/combatSkills';
 import { ART_PREFIX, artBlock, tierOf, twoHandPenalty, usable } from './artFight';
 import {
@@ -69,7 +69,7 @@ import {
   wardTimes,
 } from './royalFight';
 import { lockedCards } from '../models/royals';
-import { COINS, GEAR_AGAIN, gearPower, gearSoak, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
+import { COINS, gearPower, gearSoak, gearEvasion, handWeapon, heldShield, money, moneyFrom, takeOnShield, weaponDamage, placesFor } from '../models/gear';
 import { loreOf } from './notice';
 import { goHome, mobIdsIn, wanderStep } from './din';
 import { tickWastePurge } from './waste';
@@ -1029,25 +1029,36 @@ export function weakness(def: MobDefinition, weapon?: ItemDefinition, skill?: Ac
 /** How often a mini-boss or boss leaves a fabled piece on top of its rare one. */
 export const FABLED_CHANCE: Partial<Record<MobRank, number>> = { 'mini-boss': 0.15, boss: 0.3 };
 
-/** One kill in five leaves a piece of gear made for the monster's level; boosted in treasure vaults. */
+/**
+ * One kill in five leaves a piece of gear, and a mini-boss or boss always does; boosted in treasure vaults.
+ * A monster with gear of its own leaves that, in a tier rolled each time, and all of it the first time it is
+ * killed. Any other leaves a piece made for its level.
+ */
 function gearFrom(world: World, state: GameState, def: MobDefinition): string[] {
+  const own = (def.loot ?? []).map((id) => world.items[id]).filter((item): item is ItemDefinition => Boolean(item?.slot));
+  const first = own.length > 0 && !state.tally[`kill:${kindOf(def.id)}`];
   const seed = 1 + Math.floor(lootDraw(state, 7_000_000) * 1e6);
+  // One of its own pieces, or one for its level, in this tier or in whatever tier comes up.
+  const piece = (place: number, tier?: Rarity, item = own[place % own.length]): string => {
+    if (item) return ownId(item, tier ?? tierAt(lootDraw(state, 7_700_000 + place * 100_000)), seed + place);
+    return tier ? pieceOf(def.level, seed + place, tier) : genId(def.level, seed + place);
+  };
+  const pick = seed % Math.max(1, own.length);
   const fabled = FABLED_CHANCE[def.prize ?? def.rank];
   if (fabled !== undefined) {
-    const bonus = lootDraw(state, 9_000_000) < fabled * 100 ? [pieceOf(def.level, seed + 500_000, 'legendary')] : [];
-    return [pieceOf(def.level, seed, 'rare'), ...bonus];
+    const drops = first ? own.map((item, index) => piece(index, 'rare', item)) : [piece(pick, 'rare')];
+    if (lootDraw(state, 9_000_000) < fabled * 100) drops.push(piece(pick + 1, 'legendary'));
+    return drops;
   }
   const boost = world.locations[state.locationId]?.lootBoost ?? 1;
-  const chance = Math.min(95, 20 * boost);
-  if (lootDraw(state, 9_000_000) >= chance) return [];
-  const drops = [genId(def.level, seed)];
-  if (boost > 1 && lootDraw(state, 9_500_000) < Math.min(80, 10 * boost)) {
-    drops.push(genId(def.level, 1 + Math.floor(lootDraw(state, 7_500_000) * 1e6)));
-  }
+  const drops = first
+    ? own.map((item, index) => piece(index, undefined, item))
+    : lootDraw(state, 9_000_000) < Math.min(95, 20 * boost) ? [piece(pick)] : [];
+  if (drops.length > 0 && boost > 1 && lootDraw(state, 9_500_000) < Math.min(80, 10 * boost)) drops.push(piece(pick + 1));
   return drops;
 }
 
-/** Loot is unique: a respawned mob does not drop what the world already holds. */
+/** Loot that is not worn is unique: a respawned mob does not drop what the world already holds. */
 function lootFrom(world: World, state: GameState, def: MobDefinition): string[] {
   const onGround = new Set(
     Object.entries(state.ground)
@@ -1056,12 +1067,9 @@ function lootFrom(world: World, state: GameState, def: MobDefinition): string[] 
       .flatMap(([, pile]) => pile)
       .map((entry) => entry.itemId),
   );
-  const known = (state.tally[`kill:${kindOf(def.id)}`] ?? 0) > 0;
-  return (def.loot ?? []).filter((itemId, index) => {
+  return (def.loot ?? []).filter((itemId) => {
     const item = world.items[itemId];
-    if (!item || hasItem(state.character, itemId) || onGround.has(itemId)) return false;
-    // Gear sells for far more than a kill pays, so the same monster does not hand it over every time.
-    return !item.slot || !known || lootDraw(state, 7_000_000 + index * 100_000) < GEAR_AGAIN[def.rank];
+    return item && !item.slot && !hasItem(state.character, itemId) && !onGround.has(itemId);
   });
 }
 

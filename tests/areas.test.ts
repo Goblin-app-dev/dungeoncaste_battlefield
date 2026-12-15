@@ -5,7 +5,7 @@ import { DESTINATIONS } from '@/data/destinations';
 import { mobs } from '@/data/mobs';
 import { quests } from '@/data/quests';
 import { world } from '@/data/world';
-import { generate, rarityOf } from '@/engine/gearGen';
+import { rarityOf } from '@/engine/gearGen';
 import { combatRound, createGame, playTurn } from '@/engine/game';
 import { ALTARS, claimQuests } from '@/engine/quests';
 import type { World } from '@/models/types';
@@ -77,9 +77,9 @@ describe('bosses', () => {
       for (let beat = 0; beat < 80 && !(game.state.tally[`kill:${bare(mob.id)}`] ?? 0); beat += 1) if (!combatRound(game)) playTurn(game, `kill ${mob.shortName}`);
       const piles = Object.values(game.state.ground).flat();
       const carried = game.state.character.inventory.map((entry) => entry.itemId);
-      const gear = [...piles.map((entry) => entry.itemId), ...carried].filter((id) => id.startsWith('gen'));
+      const gear = [...piles.map((entry) => entry.itemId), ...carried].filter((id) => /^(?:gen|own)/.test(id));
       expect(game.state.tally[`kill:${bare(mob.id)}`] ?? 0, `${mob.id} was not killed`).toBeGreaterThan(0);
-      expect(gear.some((id) => rarityOf(generate(id)!) !== 'common'), mob.id).toBe(true);
+      expect(gear.some((id) => rarityOf(world.items[id]!) !== 'common'), mob.id).toBe(true);
     }
   });
 });

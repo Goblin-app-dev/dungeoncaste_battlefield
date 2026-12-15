@@ -8,7 +8,7 @@ import { slipIn } from '@/engine/notice';
 import { mendMob, playerRecovery, recoveryPercent } from '@/engine/recovery';
 import { shopStock } from '@/engine/shop';
 import { addItem, attributeValue, createCharacter, inventoryQty } from '@/models/character';
-import { COINS, EQUIP_SLOTS, GEAR_MOST, buyPrice, sellPrice } from '@/models/gear';
+import { COINS, EQUIP_SLOTS, buyPrice, gearStatMost, sellPrice } from '@/models/gear';
 import { equipItem, fullHealth, unequipSlot } from '@/models/progression';
 import { evenStats } from '@/models/stats';
 import { fromSaveFile, toSaveFile } from '@/storage/save';
@@ -24,7 +24,11 @@ describe('equipment', () => {
     for (const item of gear) {
       expect(item.level, item.id).toBeGreaterThan(0);
       expect(item.source, item.id).toBeDefined();
-      for (const value of Object.values(item.stats ?? {})) expect(value, item.id).toBeLessThanOrEqual(GEAR_MOST.stat);
+      const points = Object.values(item.stats ?? {});
+      const most = gearStatMost(item.level!);
+      for (const value of points) expect(value, item.id).toBeLessThanOrEqual(most.one);
+      // Nothing promises more than it can give.
+      expect(points.reduce((sum, value) => sum + value, 0), item.id).toBeLessThanOrEqual(most.all);
     }
   });
 
