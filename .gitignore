@@ -11,3 +11,4 @@ dev-dist
 server-data
 *.env
 !*.env.example
+art/inbox

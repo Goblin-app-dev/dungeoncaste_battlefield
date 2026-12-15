@@ -1,31 +1,8 @@
-#!/usr/bin/env node
-/**
- * Draws item icons on this computer, in the painted style of the others in public/images/items.
- *
- *   node scripts/draw-icons.mjs                 draw every icon below that the game lacks
- *   node scripts/draw-icons.mjs plate-cuisses   draw these again
- *   node scripts/draw-icons.mjs jeans --seed 3  the same, from another seed
- */
-import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { mkdir } from 'node:fs/promises';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
 import sharp from 'sharp';
-import { ENGINE } from '../art/style-v1.mjs';
 
-const HOME = process.env.ART_ENGINE ?? join(homedir(), 'Documents', 'watchtower-art-engine');
-const RAW = join(HOME, 'raw', 'icons');
-const OUT = 'public/images/items';
-const SIZE = 384;
-
-const STYLE = [
-  'Fantasy role-playing game inventory icon, hand-painted digital illustration with rich colour, crisp highlights, soft shading and a thin dark outline.',
-  'One item alone, centred, the whole of it in view, on a plain flat pure white background. No person, no text, no shadow on the ground.',
-];
+/** The item icons made from docs/gemini-icons.md, in the order of its sheets: nine to a sheet, left to right, top row first. */
 const LEGS = 'Nobody is wearing them and there are no shoes, no boots and no feet.';
-
-const ICONS = {
+export const ICONS = {
   'leg-leather': `A pair of empty brown leather trousers with stitched seams, laced at the waist, both legs hanging straight down. ${LEGS}`,
   'leg-dark-leather': `A pair of empty black oiled leather trousers with small buckled straps round the thighs, both legs hanging straight down. ${LEGS}`,
   'leg-cloth': `A pair of empty loose grey-green woollen trousers with a drawstring waist and patched knees. ${LEGS}`,
@@ -70,7 +47,7 @@ const ICONS = {
 };
 
 /** Clears the white around the drawing, and any wide patch of pure white it encloses, such as a gap between legs. */
-async function cutOut(input, output) {
+export async function cutOut(input, output) {
   const { data, info } = await sharp(input).removeAlpha().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width, height } = info;
   const paleness = (at) => Math.min(data[at * 4], data[at * 4 + 1], data[at * 4 + 2]);
@@ -116,31 +93,4 @@ async function cutOut(input, output) {
     .extend({ top: 6, bottom: 6, left: 6, right: 6, background: '#00000000' })
     .webp({ quality: 88 })
     .toFile(output);
-}
-
-const args = process.argv.slice(2);
-const named = args.filter((arg) => arg in ICONS);
-const seed = args.includes('--seed') ? args[args.indexOf('--seed') + 1] : '1';
-const file = (id) => join(OUT, `dc_${id}.webp`);
-await mkdir(RAW, { recursive: true });
-for (const id of named.length ? named : Object.keys(ICONS).filter((each) => !existsSync(file(each)))) {
-  const raw = join(RAW, `${id}-${seed}.png`);
-  if (!existsSync(raw)) {
-    const { status, stderr } = spawnSync(
-      join(HOME, ENGINE.program.file),
-      [
-        ...Object.entries(ENGINE.files).flatMap(([flag, name]) => [flag, join(HOME, name)]),
-        ...Object.entries(ENGINE.settings).flatMap(([flag, value]) => [flag, String(value)]),
-        '--mmap', '-W', String(SIZE), '-H', String(SIZE), '-s', seed, '-p', [STYLE[0], ICONS[id], STYLE[1]].join(' '), '-o', raw,
-      ],
-      { encoding: 'utf8', maxBuffer: 1 << 28 },
-    );
-    if (status !== 0) {
-      console.error(`${id}: exit ${status}\n${stderr?.slice(-1500)}`);
-      process.exitCode = 1;
-      continue;
-    }
-  }
-  await cutOut(raw, file(id));
-  console.log(`${id} seed ${seed}`);
 }

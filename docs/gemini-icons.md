@@ -1,7 +1,7 @@
 # Item icons to make in Gemini
 
 Paste the prompt below into Gemini with image generation on. It makes sheet 1; answer "next" for each of the other four.
-Save the sheets as `sheet-1.png` to `sheet-5.png`. Each cell is cut out by its place on the sheet, so the order matters.
+Save the sheets as `sheet-1.png` to `sheet-5.png` in `art/inbox/icons`, then run `node scripts/import-gemini.mjs`. Each cell is cut out by its place on the sheet, so the order matters.
 
 ```text
 I need 41 inventory icons for a dark fantasy role-playing game, made as five image sheets. Make sheet 1 now as one image. Each time I say "next", make the following sheet as a new image in exactly the same style.
@@ -78,4 +78,4 @@ SHEET 5 (five items; leave the last four cells plain white)
 Make sheet 1 now.
 ```
 
-The cells follow the order of `ICONS` in `scripts/draw-icons.mjs`, nine to a sheet, so cell n of sheet s is icon `(s - 1) * 9 + n`.
+The cells follow the order of `ICONS` in `art/icons.mjs`, nine to a sheet, so cell n of sheet s is icon `(s - 1) * 9 + n`.

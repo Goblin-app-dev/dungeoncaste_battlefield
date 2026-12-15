@@ -431,7 +431,7 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 - The files in the AAA art package are named one off from what they show. Look at a picture before using it.
 - Gear can add 5 to one stat and 10 in all, or 8 and 18 from level 40 (`gearStatMost` in `src/models/gear.ts`; the owner’s ruling).
 - Gear written for a monster rolls its tier and extras on each drop and keeps its name and kind (“What monsters leave” in `docs/equipment.md`; the owner’s ruling).
-- Item icons that begin with `dc_` are drawn here by `scripts/draw-icons.mjs`. Things for the legs must not show a foot.
+- Pictures come from Gemini: `docs/gemini-pictures.md` and `docs/gemini-icons.md` are the prompts, and `scripts/import-gemini.mjs` puts what is in `art/inbox` into the game. Icons made that way begin with `dc_`. Things for the legs must not show a foot.
 - A monster has exactly the stat points of its level (`pointsAt`). `AVERAGE` in `src/engine/foes.ts` was measured again this day; measure it again when starting gear, stats or skills change.
 - Run the group and royal fights alone: they time out beside other work, the art engine above all.
 - A monster's short look is two sentences, and its description is three or more. Run `tests/looks.test.ts` after changing either.

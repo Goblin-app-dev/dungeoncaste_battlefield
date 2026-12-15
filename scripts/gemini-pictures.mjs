@@ -65,7 +65,10 @@ Written by \`node scripts/gemini-pictures.mjs\`: do not edit it by hand. ${wide.
 1. Start a new chat and attach \`public/images/rooms/chapel.jpg\` and \`public/images/mobs/ghoul.jpg\`, the two approved pictures.
 2. Paste the opening text for places or for portraits.
 3. Paste one batch, and say "next" until it is done. Start a new chat for each batch, so that the style does not drift.
-4. Save each picture under the name below its batch.
+4. Save the batch into a folder of its own in \`art/inbox\`, named as the batch is: \`places-1\`, \`portraits-3\`. The names Gemini gives do not
+   matter, only that the pictures are saved in order. To redo one, or bring in part of a batch, name files by number, as in \`4.png\`.
+5. \`node scripts/import-gemini.mjs\` puts them in the game under the names listed below each batch. Do not write this list
+   again until the pictures made from it are in, because the batches would no longer match.
 
 ## Opening text for places
 
