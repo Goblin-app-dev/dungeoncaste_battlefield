@@ -69,7 +69,7 @@ const ICONS = {
   'boot-studded': 'A pair of dark brown leather ankle boots covered in round steel studs.',
 };
 
-/** Clears the white that touches the edge, leaving any white inside the drawing alone. */
+/** Clears the white around the drawing, and any wide patch of pure white it encloses, such as a gap between legs. */
 async function cutOut(input, output) {
   const { data, info } = await sharp(input).removeAlpha().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width, height } = info;
@@ -84,6 +84,23 @@ async function cutOut(input, output) {
   };
   for (let x = 0; x < width; x += 1) visit(x, 0), visit(x, height - 1);
   for (let y = 0; y < height; y += 1) visit(0, y), visit(width - 1, y);
+  // A highlight is small or not quite white; a patch this wide is the page showing through.
+  const looked = new Uint8Array(width * height);
+  for (let start = 0; start < width * height; start += 1) {
+    if (looked[start] || paleness(start) < 250) continue;
+    looked[start] = 1;
+    const patch = [start];
+    for (let i = 0; i < patch.length; i += 1) {
+      const x = patch[i] % width;
+      const beside = [patch[i] - width, patch[i] + width, x > 0 ? patch[i] - 1 : -1, x < width - 1 ? patch[i] + 1 : -1];
+      for (const at of beside) {
+        if (at < 0 || at >= width * height || looked[at] || paleness(at) < 250) continue;
+        looked[at] = 1;
+        patch.push(at);
+      }
+    }
+    if (patch.length >= 200) visit(start % width, Math.floor(start / width));
+  }
   while (queue.length) {
     const at = queue.pop();
     // Fades out over the last of the edge, so no pale rim is left.
