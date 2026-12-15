@@ -218,6 +218,8 @@ export interface ItemDefinition {
   /** Drunk at any time. It mends by its `level`, or gives back this much spirit. */
   /** `both` restores health and spirit together, less of each. */
   draught?: { mends: true } | { spirit: number; both?: true };
+  /** For a draught: how many drinks one bottle holds (1 if unset). Higher tiers hold more; every drink is as strong. */
+  drinks?: number;
   /** What a shop asks for something that is not worn. It gives less. */
   price?: number;
   weight?: number;
@@ -567,6 +569,8 @@ export interface ActionDefinition {
 export interface InventoryEntry {
   itemId: ItemId;
   qty: number;
+  /** For a draught: drinks left in the one opened bottle of this stack. The others are full. */
+  drinks?: number;
   /** Per-copy state, e.g. { open: true } once a letter has been unfolded. */
   state?: Record<string, StateValue>;
   /** Permanently bound to a single owner via jokerbind (personal vault or destroy only). */

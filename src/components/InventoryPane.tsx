@@ -447,7 +447,7 @@ export function InventoryPane({
                       className={`item-tile item-tile--${tone}${trouble ? ' is-locked' : ''}`}
                       title={[
                         titleOf(item),
-                        item.slot ? gearText(known(item)) : (goodsText(state, item) ?? 'misc'),
+                        item.slot ? gearText(known(item)) : (goodsText(item) ?? 'misc'),
                         sellPrice(item) > 0 ? `Worth ${money(sellPrice(item))}` : '',
                         trouble ? `Cannot wear: ${trouble}` : 'Click to inspect · Right-click or double-click to equip · Drag to slot or player',
                       ]

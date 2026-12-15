@@ -250,7 +250,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
             <ItemIcon item={selected.item} size={26} />
             <div>
               <strong>{known(selected.item).name}</strong>
-              <span className="faint"> · {goodsText(state, selected.item) ?? gearText(known(selected.item))}</span>
+              <span className="faint"> · {goodsText(selected.item) ?? gearText(known(selected.item))}</span>
             </div>
           </div>
           <div className="exchange__bar-actions">

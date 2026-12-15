@@ -17,6 +17,7 @@ import type {
   ActionOutcome,
   Aid,
   AutoId,
+  Effect,
   GameState,
   InventoryEntry,
   ItemDefinition,
@@ -233,16 +234,51 @@ export function playerSpirit(state: GameState): number {
   return state.character.spirit ?? maxSpirit(state.character);
 }
 
-/** The best healing draught to drink automatically: least that mends everything, or else the strongest. */
+/** The three kinds of draught: health, spirit, or both at once. */
+export type DraughtKind = 'health' | 'spirit' | 'twin';
+
+export function draughtKind(item: ItemDefinition | undefined): DraughtKind | undefined {
+  if (!item?.draught) return undefined;
+  if (!('spirit' in item.draught)) return 'health';
+  return item.draught.both ? 'twin' : 'spirit';
+}
+
+/** Drinks of this item left across every bottle carried: the opened one, and the full ones. */
+export function drinksLeft(world: World, character: GameState['character'], itemId: string): number {
+  const per = world.items[itemId]?.drinks ?? 1;
+  return character.inventory
+    .filter((entry) => entry.itemId === itemId && entry.qty > 0)
+    .reduce((sum, entry) => sum + entry.qty * per - (per - Math.min(per, entry.drinks ?? per)), 0);
+}
+
+/** The draught of a kind to drink next, the lowest tier carried, and the drinks of that kind carried in all. */
+export function nextDraught(world: World, state: GameState, kind: DraughtKind): { item?: ItemDefinition; drinks: number } {
+  const ids = [...new Set(state.character.inventory.map((entry) => entry.itemId))].filter(
+    (id) => draughtKind(world.items[id]) === kind && drinksLeft(world, state.character, id) > 0,
+  );
+  const items = ids.map((id) => world.items[id]!).sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || (a.drinks ?? 1) - (b.drinks ?? 1));
+  return { item: items[0], drinks: ids.reduce((sum, id) => sum + drinksLeft(world, state.character, id), 0) };
+}
+
+/** The healing draught to drink automatically: the lowest tier carried, since every tier mends as much. */
 export function bestHealingDraught(world: World, state: GameState): ItemDefinition | undefined {
   if (draughtWait(state) > 0) return undefined;
-  const { hp, inventory } = state.character;
-  const heal = (item: ItemDefinition) => Math.max(1, Math.round((hp.max * draughtPercent(state, item.level)) / 100));
-  const carried = inventory
-    .flatMap((entry) => world.items[entry.itemId] ?? [])
-    .filter((item) => item.draught && !('spirit' in item.draught))
-    .sort((a, b) => heal(a) - heal(b));
-  return carried.find((item) => heal(item) >= hp.max - hp.current) ?? carried.at(-1);
+  return nextDraught(world, state, 'health').item;
+}
+
+/** One drink from the opened bottle; a bottle drunk dry goes. */
+function sip(state: GameState, item: ItemDefinition): { effects: Effect[]; left: number } {
+  const per = item.drinks ?? 1;
+  const mine = state.character.inventory.filter((entry) => entry.itemId === item.id && entry.qty > 0);
+  const entry = mine.find((each) => !each.outcasteBound) ?? mine[0];
+  if (!entry) return { effects: [], left: 0 };
+  const left = Math.min(per, entry.drinks ?? per) - 1;
+  if (left > 0) {
+    entry.drinks = left;
+    return { effects: [], left };
+  }
+  delete entry.drinks;
+  return { effects: [{ type: 'removeItem', itemId: item.id }], left: 0 };
 }
 
 /** What the player has set to happen by itself at this much health, drinking a healing draught first. */
@@ -257,9 +293,9 @@ export function autoChoice(world: World, state: GameState): AutoId | undefined {
 /** Beats before another draught will stay down. */
 export const DRAUGHT_REST = 10;
 
-/** Percent of health a draught gives back: 40 at the level it is made for, and never more than half. */
-export function draughtPercent(state: GameState, level = 1): number {
-  return Math.min(50, Math.round((80 * level) / (level + state.character.level)));
+/** Percent of health a healing draught gives back, whatever its tier. */
+export function draughtPercent(): number {
+  return Math.round(draughtShare('health').health * 100);
 }
 
 export function draughtWait(state: GameState): number {
@@ -290,26 +326,27 @@ export function drinkDraught(state: GameState, item: ItemDefinition): ActionOutc
   if (trouble || !item.draught) return { tier: 'neutral', text: trouble ?? 'That is not for drinking.' };
   if (state.fight) state.fight.ready.draught = state.fight.beat + DRAUGHT_REST;
   const { character } = state;
-  const gone = { type: 'removeItem' as const, itemId: item.id };
+  const { effects: gone, left } = sip(state, item);
+  const still = left > 0 ? ` ${left} ${left === 1 ? 'drink is' : 'drinks are'} left in the bottle.` : '';
   if ('spirit' in item.draught) {
-    const share = draughtShare(item.draught.both ? 'combined' : 'spirit', character.level);
+    const share = draughtShare(item.draught.both ? 'combined' : 'spirit');
     const most = maxSpirit(character);
     character.spirit = Math.min(most, playerSpirit(state) + Math.round(most * share.spirit));
     const mended = Math.min(character.hp.max - character.hp.current, Math.round(character.hp.max * share.health));
     return {
       tier: 'success',
       tone: 'aid',
-      text: `You drink the ${item.shortName}, and your head clears. You have ${Math.floor(character.spirit)} spirit.${mended > 0 ? ` You recover ${mended}.` : ''}`,
-      effects: mended > 0 ? [gone, { type: 'heal', amount: mended }] : [gone],
+      text: `You drink the ${item.shortName}, and your head clears. You have ${Math.floor(character.spirit)} spirit.${mended > 0 ? ` You recover ${mended}.` : ''}${still}`,
+      effects: mended > 0 ? [...gone, { type: 'heal', amount: mended }] : gone,
     };
   }
   const { hp } = character;
-  const healed = Math.min(hp.max - hp.current, Math.max(1, Math.round((hp.max * draughtPercent(state, item.level)) / 100)));
+  const healed = Math.min(hp.max - hp.current, Math.max(1, Math.round((hp.max * draughtPercent()) / 100)));
   return {
     tier: 'success',
     tone: 'aid',
-    text: `You drink the ${item.shortName}. It is warm all the way down. You recover ${healed} and have ${hp.current + healed} of ${hp.max}.`,
-    effects: [gone, { type: 'heal', amount: healed }],
+    text: `You drink the ${item.shortName}. It is warm all the way down. You recover ${healed} and have ${hp.current + healed} of ${hp.max}.${still}`,
+    effects: [...gone, { type: 'heal', amount: healed }],
   };
 }
 

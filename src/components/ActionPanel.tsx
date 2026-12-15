@@ -4,12 +4,12 @@ import { tierOf, usable } from '../engine/artFight';
 import { useEffect, useState } from 'react';
 import { heldShield, tooHeavy } from '../models/gear';
 import {
-  bestHealingDraught,
-  draughtPercent,
+  nextDraught,
   draughtWait,
   fleeChance,
   mobsHere,
   playerSpirit,
+  type DraughtKind,
 } from '../engine/combat';
 import type { MenuWho } from '../engine/menu';
 import { COMBAT_BEAT_CHOICES, DEFAULT_COMBAT_BEAT_MS, type CombatBeatMs } from '../net/protocol';
@@ -30,14 +30,13 @@ import { ROYAL_KITS } from '../data/skills';
 import { lockedCards } from '../models/royals';
 import { draughtShare, maxSpirit } from '../models/rework';
 import type { NextStep } from '../engine/suggest';
-import type { GameObject, GameState, ItemId, World } from '../models/types';
+import type { GameObject, GameState, World } from '../models/types';
 import { miniatureXp } from '../models/character';
 import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { skillIconSrc } from '../data/skillIcons';
-import { itemIconUrl } from '../data/itemIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 
@@ -114,12 +113,11 @@ function BeatTimer({ beatMs, nextAt }: { beatMs: number; nextAt?: number }) {
 }
 
 /** Persistent action section below the room art: player skills, combat controls, aspects, and room actions. */
-/** A draught's bottle, with how many you carry in its corner. */
-function DraughtIcon({ itemId, count }: { itemId: ItemId; count: number }) {
-  const src = itemIconUrl(itemId);
+/** A draught kind's bottle, with how many drinks of it you carry in its corner. */
+function DraughtIcon({ kind, count }: { kind: DraughtKind; count: number }) {
   return (
     <span className={`draught-icon${count === 0 ? ' draught-icon--empty' : ''}`} aria-hidden="true">
-      {src && <img src={src} alt="" />}
+      <img src={`/images/ui/draught-${kind}.webp`} alt="" />
       <span className="draught-icon__count">{count}</span>
     </span>
   );
@@ -180,18 +178,56 @@ export function ActionPanel({
     return false;
   });
 
-  const bestHeal = bestHealingDraught(world, state);
-  const bestHealQty = bestHeal
-    ? character.inventory
-        .filter(({ itemId }) => itemId === bestHeal.id)
-        .reduce((sum, entry) => sum + entry.qty, 0)
-    : 0;
-  const spiritEntry = character.inventory.find(({ itemId }) => {
-    const item = world.items[itemId];
-    return Boolean(item?.draught && 'spirit' in item.draught);
+  // The three draughts on both boards: what you would drink next of each, and how many drinks you carry.
+  const mostSpirit = maxSpirit(character);
+  const draughtSlots = (['health', 'spirit', 'twin'] as const).map((kind) => {
+    const { item, drinks } = nextDraught(world, state, kind);
+    const share = draughtShare(kind === 'twin' ? 'combined' : kind);
+    return {
+      kind,
+      item,
+      drinks,
+      needed: kind === 'health' ? hurt : kind === 'spirit' ? spirit < mostSpirit : hurt || spirit < mostSpirit,
+      gain:
+        kind === 'health'
+          ? `+${Math.round(share.health * 100)}% HP`
+          : kind === 'spirit'
+            ? `+${Math.round(share.spirit * 100)}% SP`
+            : `+${Math.round(share.health * 100)}% HP & SP`,
+      label: kind === 'health' ? 'HP Draught' : kind === 'spirit' ? 'SP Draught' : 'Twin Draught',
+      key: kind === 'health' ? 'H' : kind === 'spirit' ? 'S' : 'T',
+    };
   });
-  const spiritItem = spiritEntry ? world.items[spiritEntry.itemId] : undefined;
-  const spiritAmt = spiritItem ? Math.round(maxSpirit(state.character) * draughtShare('spirit', state.character.level).spirit) : 0;
+  const renderDraught = (slot: (typeof draughtSlots)[number], inFight: boolean) => {
+    const queued = inFight && Boolean(slot.item && state.healing === slot.item.id);
+    const ready = Boolean(slot.item && !disabled && slot.needed && wait === 0);
+    const status = queued ? 'queued' : !slot.item ? 'none' : wait > 0 ? `wait ${wait}b` : !slot.needed ? 'full' : slot.gain;
+    return (
+      <button
+        key={slot.kind}
+        type="button"
+        className={`micro-card utility-strip__draught${queued ? ' is-active' : ''}`}
+        aria-pressed={inFight ? queued : undefined}
+        disabled={!slot.item || (!ready && !queued)}
+        title={
+          slot.item
+            ? `${slot.item.name}: ${slot.gain} a drink, ${slot.drinks} ${slot.drinks === 1 ? 'drink' : 'drinks'} carried`
+            : `No ${slot.label.toLowerCase()}`
+        }
+        onClick={() => {
+          if (queued) onCommand('cancel');
+          else if (ready && slot.item) onCommand(`drink ${slot.item.name.toLowerCase()}`);
+        }}
+      >
+        <DraughtIcon kind={slot.kind} count={slot.drinks} />
+        <span className="micro-card__label">
+          {slot.label}
+          <small>{status}</small>
+        </span>
+        <span className={`micro-card__key${slot.kind === 'health' ? ' micro-card__key--hp' : ''}`}>{slot.key}</span>
+      </button>
+    );
+  };
 
   // Human-readable name of whatever is queued for the next combat beat.
   const queuedLabel = state.healing
@@ -300,10 +336,6 @@ export function ActionPanel({
   ) : null;
 
   if (fighting) {
-    const hpQueued = Boolean(bestHeal && state.healing === bestHeal.id);
-    const hpReady = Boolean(bestHeal && !disabled && hurt && wait === 0);
-    const spQueued = Boolean(spiritItem && state.healing === spiritItem.id);
-    const spReady = Boolean(spiritItem && !disabled && spirit < maxSpirit(state.character) && wait === 0);
 
     const arts = ART_IDS.filter((id) => state.character.arts?.[id] && usable(id) && !('passive' in ARTS[id]));
     const canAmbush = Boolean(target && state.unseen === state.locationId && !state.combat);
@@ -464,62 +496,7 @@ export function ActionPanel({
         {/* The same strip as out of a fight: draughts left, the fight's own commands lit in the middle, stance right. */}
         <div className="utility-strip utility-strip--combat" aria-label="Combat commands">
           <div className="utility-strip__side">
-            <button
-              type="button"
-              className={`micro-card utility-strip__draught${hpQueued ? ' is-active' : ''}`}
-              aria-pressed={hpQueued}
-              disabled={!bestHeal || (!hpReady && !hpQueued)}
-              title={bestHeal ? `${bestHeal.name}: +${draughtPercent(state, bestHeal.level)}% health` : 'No healing draught'}
-              onClick={() => {
-                if (hpQueued) onCommand('cancel');
-                else if (hpReady && bestHeal) onCommand(`drink ${bestHeal.name.toLowerCase()}`);
-              }}
-            >
-              <DraughtIcon itemId={bestHeal?.id ?? 'thin-draught'} count={bestHealQty} />
-              <span className="micro-card__label">
-                HP Draught
-                <small>
-                  {hpQueued
-                    ? 'queued'
-                    : !bestHeal
-                      ? 'none'
-                      : wait > 0
-                        ? `wait ${wait}b`
-                        : !hurt
-                          ? 'full'
-                          : `+${draughtPercent(state, bestHeal.level)}%`}
-                </small>
-              </span>
-              <span className="micro-card__key micro-card__key--hp">H</span>
-            </button>
-            <button
-              type="button"
-              className={`micro-card utility-strip__draught${spQueued ? ' is-active' : ''}`}
-              aria-pressed={spQueued}
-              disabled={!spiritItem || (!spReady && !spQueued)}
-              title={spiritItem ? `${spiritItem.name}: +${spiritAmt} spirit` : 'No spirit draught'}
-              onClick={() => {
-                if (spQueued) onCommand('cancel');
-                else if (spReady && spiritItem) onCommand(`drink ${spiritItem.name.toLowerCase()}`);
-              }}
-            >
-              <DraughtIcon itemId={spiritItem?.id ?? 'clear-draught'} count={spiritEntry?.qty ?? 0} />
-              <span className="micro-card__label">
-                SP Draught
-                <small>
-                  {spQueued
-                    ? 'queued'
-                    : !spiritItem
-                      ? 'none'
-                      : wait > 0
-                        ? `wait ${wait}b`
-                        : spirit >= maxSpirit(state.character)
-                          ? 'full'
-                          : `+${spiritAmt} SP`}
-                </small>
-              </span>
-              <span className="micro-card__key">S</span>
-            </button>
+            {draughtSlots.map((slot) => renderDraught(slot, true))}
           </div>
           <div className="utility-strip__side utility-strip__side--middle">
             <button
@@ -624,8 +601,6 @@ export function ActionPanel({
     else onCommand(action.command);
   };
 
-  const hpReadyOut = Boolean(bestHeal) && hurt && wait === 0;
-  const spReadyOut = Boolean(spiritItem) && spirit < maxSpirit(character) && wait === 0;
 
   return (
     <section className="action-panel action-panel--explore" aria-label="Exploration command panel">
@@ -711,28 +686,7 @@ export function ActionPanel({
 
       <div className="utility-strip" aria-label="Draughts and stance">
         <div className="utility-strip__side">
-          <button
-            type="button"
-            className="micro-card utility-strip__draught"
-            disabled={disabled || !hpReadyOut}
-            title={bestHeal ? `${bestHeal.name}: +${draughtPercent(state, bestHeal.level)}% health` : 'No healing draught'}
-            onClick={() => bestHeal && onCommand(`drink ${bestHeal.name.toLowerCase()}`)}
-          >
-            <DraughtIcon itemId={bestHeal?.id ?? 'thin-draught'} count={bestHealQty} />
-            <span className="micro-card__label">HP Draught</span>
-            <span className="micro-card__key micro-card__key--hp">H</span>
-          </button>
-          <button
-            type="button"
-            className="micro-card utility-strip__draught"
-            disabled={disabled || !spReadyOut}
-            title={spiritItem ? `${spiritItem.name}: +${spiritAmt} spirit` : 'No spirit draught'}
-            onClick={() => spiritItem && onCommand(`drink ${spiritItem.name.toLowerCase()}`)}
-          >
-            <DraughtIcon itemId={spiritItem?.id ?? 'clear-draught'} count={spiritEntry?.qty ?? 0} />
-            <span className="micro-card__label">SP Draught</span>
-            <span className="micro-card__key">S</span>
-          </button>
+          {draughtSlots.map((slot) => renderDraught(slot, false))}
         </div>
         <div className="utility-strip__side utility-strip__side--end">
           <button

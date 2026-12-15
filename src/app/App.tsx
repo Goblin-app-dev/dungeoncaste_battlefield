@@ -65,6 +65,7 @@ import { exitGate, previewCheck, type CheckPreview } from '../engine/rules';
 import { evaluateAutoRules, loadAutoRules, type AutoRule } from '../engine/autoRules';
 import {
   bestHealingDraught,
+  nextDraught,
   draughtWait,
   inCombat,
   mobsHere,
@@ -1068,14 +1069,16 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           handleCommand(`drink ${bestHeal.name.toLowerCase()}`);
         }
       } else if (!characterOpen && key === 's') {
-        const spEntry = character.inventory.find(({ itemId }) => {
-          const item = world.items[itemId];
-          return Boolean(item?.draught && 'spirit' in item.draught);
-        });
-        const spItem = spEntry ? world.items[spEntry.itemId] : undefined;
+        const spItem = nextDraught(world, state, 'spirit').item;
         if (spItem && spirit < maxSpirit(character) && draughtWait(state) === 0) {
           event.preventDefault();
           handleCommand(`drink ${spItem.name.toLowerCase()}`);
+        }
+      } else if (!characterOpen && key === 't') {
+        const twin = nextDraught(world, state, 'twin').item;
+        if (twin && (spirit < maxSpirit(character) || character.hp.current < character.hp.max) && draughtWait(state) === 0) {
+          event.preventDefault();
+          handleCommand(`drink ${twin.name.toLowerCase()}`);
         }
       } else if (!fighting && !characterOpen && key === 'r') {
         if (state.resting) {

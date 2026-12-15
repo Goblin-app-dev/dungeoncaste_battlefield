@@ -9,7 +9,7 @@ const asks = (state: GameState, item: ItemDefinition) => Math.round(buyPrice(ite
 const offers = (state: GameState, item: ItemDefinition) => Math.round(sellPrice(item) * (1 + haggled(state) / 100));
 import type { GameObject, GameState, ItemDefinition, World } from '../models/types';
 import { visibleObjects } from '../models/world';
-import { draughtPercent } from './combat';
+import { draughtKind, draughtPercent } from './combat';
 import { gearText, joinList } from './describe';
 import { resolveTarget } from './keywords';
 import { itemToTarget } from './targets';
@@ -38,10 +38,11 @@ export function shopsHere(world: World, state: GameState): GameObject[] {
 export function shopStock(world: World, state: GameState, keeper: GameObject): ItemDefinition[] {
   const { level } = state.character;
   const goods = (keeper.shop?.goods ?? []).flatMap((id) => world.items[id] ?? []);
-  const strengths = goods
-    .filter((item) => item.level !== undefined && item.level <= level + ABOVE)
-    .sort((a, b) => a.level! - b.level!)
-    .slice(-2);
+  // The two best tiers of each kind of draught (or other tiered goods) the buyer is near.
+  const tiered = goods.filter((item) => item.level !== undefined && item.level <= level + ABOVE).sort((a, b) => a.level! - b.level!);
+  const strengths = [...new Set(tiered.map((item) => draughtKind(item) ?? 'other'))].flatMap((kind) =>
+    tiered.filter((item) => (draughtKind(item) ?? 'other') === kind).slice(-2),
+  );
   const gear = (keeper.shop?.slots ?? []).flatMap((slot) => {
     const sold = Object.values(world.items)
       .filter((item) => item.slot === slot && (item.source === 'shop' || item.source === 'both'))
@@ -64,10 +65,13 @@ export function sellable(world: World, state: GameState): ItemDefinition[] {
 }
 
 /** What something to eat or drink does, in a few words. Nothing for anything else. */
-export function goodsText(state: GameState, { food, draught, level }: ItemDefinition): string | undefined {
+export function goodsText({ food, draught, drinks = 1 }: ItemDefinition): string | undefined {
   if (food) return `heal ${food.times} times as fast for ${food.beats} beats`;
   if (!draught) return undefined;
-  return 'spirit' in draught ? `+${Math.round(draughtShare(draught.both ? 'combined' : 'spirit', state.character.level).spirit * 100)}% spirit${draught.both ? ' and health' : ''}` : `+${draughtPercent(state, level)}% health`;
+  const each = 'spirit' in draught
+    ? `+${Math.round(draughtShare(draught.both ? 'combined' : 'spirit').spirit * 100)}% spirit${draught.both ? ' and health' : ''}`
+    : `+${draughtPercent()}% health`;
+  return drinks > 1 ? `${each}, ${drinks} drinks` : each;
 }
 
 /** "3 loaves" is three of them, and "loaf" is one. */
@@ -78,7 +82,7 @@ function counted(asked: string): [number, string] {
 
 export function listGear(world: World, state: GameState, keeper: GameObject): string {
   const stock = shopStock(world, state, keeper).map(
-    (item) => `${item.name} (${goodsText(state, item) ?? gearText(readBy(world, state.character, item))}), ${money(asks(state, item))}`,
+    (item) => `${item.name} (${goodsText(item) ?? gearText(readBy(world, state.character, item))}), ${money(asks(state, item))}`,
   );
   return `${keeper.name} has: ${stock.join('; ')}.`;
 }
