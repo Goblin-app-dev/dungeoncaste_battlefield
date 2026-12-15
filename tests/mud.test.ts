@@ -152,7 +152,7 @@ describe('the combat pulse', () => {
       game.state.locationId = 'graveyard-road';
       playTurn(game, 'attack zombie');
       playTurn(game, 'flee');
-      expect(['graveyard-road', 'graveyard-north', 'graveyard-end', 'arachnos-edge']).toContain(
+      expect(['graveyard-road', 'graveyard-north', 'graveyard-end', 'cemetery-w', 'cemetery-e']).toContain(
         game.state.locationId,
       );
     }

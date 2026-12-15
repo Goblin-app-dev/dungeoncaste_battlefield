@@ -159,7 +159,7 @@ describe('noise', () => {
 
   it('brings nothing in town or where beginners are', () => {
     const sheltered = Object.values(world.locations).filter((room) => room.sheltered);
-    expect(sheltered.map((room) => room.area)).toEqual(expect.arrayContaining(['Midgaard', 'the training yard', 'Calibration Wing 10023']));
+    expect(sheltered.map((room) => room.area)).toEqual(expect.arrayContaining(['Midgaard', 'Calibration Wing 10023']));
     for (const room of sheltered) {
       const game = createGame({ startAt: room.id });
       for (let blow = 0; blow < 20; blow += 1) din(world, game.state);

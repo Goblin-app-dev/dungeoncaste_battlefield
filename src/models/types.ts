@@ -222,6 +222,8 @@ export interface ItemDefinition {
   /** Drunk at any time. It mends by its `level`, or gives back this much spirit. */
   /** `both` restores health and spirit together, less of each. */
   draught?: { mends: true } | { spirit: number; both?: true };
+  /** For a draught: how many drinks one bottle holds (1 if unset). Higher tiers hold more; every drink is as strong. */
+  drinks?: number;
   /** What a shop asks for something that is not worn. It gives less. */
   price?: number;
   weight?: number;
@@ -313,6 +315,8 @@ export interface MobDefinition {
   roomText: string;
   level: number;
   rank: MobRank;
+  /** Paid out as this rank, for one that must fight more gently than it pays. */
+  prize?: MobRank;
   /** Which of the seven archetypes gives it its armour and type skills; training dummies have none. */
   type?: ArchetypeId;
   /** Percent of weapon damage its hide or armour turns aside. */
@@ -575,6 +579,8 @@ export interface ActionDefinition {
 export interface InventoryEntry {
   itemId: ItemId;
   qty: number;
+  /** For a draught: drinks left in the one opened bottle of this stack. The others are full. */
+  drinks?: number;
   /** Per-copy state, e.g. { open: true } once a letter has been unfolded. */
   state?: Record<string, StateValue>;
   /** Permanently bound to a single owner via jokerbind (personal vault or destroy only). */
@@ -601,6 +607,8 @@ export interface Character {
   spiritMax?: number;
   /** Gear somebody was paid to identify. Known in full for good, whatever the Lore. */
   identified?: ItemId[];
+  /** Quests already paid for. */
+  questsDone?: string[];
   /** When First Aid was last used. */
   aidedAt?: number;
   arts?: Partial<Record<string, number>>;

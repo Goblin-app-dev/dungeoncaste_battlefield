@@ -1,0 +1,436 @@
+/** The zone quests of the area design documents. `kill` names monster kinds, `seen` names things to examine. */
+export interface QuestStage {
+  text: string;
+  kill?: string[];
+  seen?: string[];
+  /** So much worth of kills, each kind worth what is named. */
+  points?: { need: number; worth: Record<string, number> };
+}
+
+export interface Quest {
+  id: string;
+  name: string;
+  /** The area's title, and the level it is meant for. */
+  area: string;
+  level: number;
+  /** Who asks, in one sentence. */
+  giver: string;
+  stages: QuestStage[];
+  /** Kinds that must still be alive when it is paid, quests that taking this one closes, and one to finish first. */
+  spare?: string[];
+  excludes?: string[];
+  after?: string;
+  /** `gear` is the level of a rare piece given with it. */
+  reward: { xp: number; coins: number; gear?: number };
+}
+
+export const quests: Quest[] = [
+  {
+    id: 'calibration-run', name: 'Calibration Run', area: 'Calibration Wing 10023', level: 1, giver: 'The wing itself: whatever leaked into it has to be caught again.',
+    stages: [
+      { text: 'Recapture the leaked vermin: pillbug, roach, centipede, mite and beetle.', kill: ['pillbug', 'cave-roach', 'cave-centipede', 'velvet-mite', 'stag-beetle'] },
+      { text: 'Put down the vinegaroon in the vault.', kill: ['vinegaroon'] },
+    ],
+    reward: { xp: 100, coins: 0 },
+  },
+  {
+    "area": "Midgaard",
+    "id": "first-form",
+    "name": "First Form",
+    "level": 2,
+    "giver": "Sergeant Brannoc wants to see your stance, in the training yard.",
+    "stages": [
+      {
+        "text": "Beat the straw dummy and a Watch Recruit in the yard.",
+        "kill": [
+          "straw-dummy",
+          "watch-recruit"
+        ]
+      },
+      {
+        "text": "Beat the Shieldbearer and the Pikeman in the barracks.",
+        "kill": [
+          "watch-shieldbearer",
+          "watch-pikeman"
+        ]
+      },
+      {
+        "text": "Clear the animal pen and the grain store.",
+        "kill": [
+          "angry-goose",
+          "stray-dog",
+          "grain-rat",
+          "barley-beetle"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 45,
+      "coins": 30,
+      "gear": 2
+    }
+  },
+  {
+    "area": "Haon-Dor",
+    "id": "duplicate-woodcutter",
+    "name": "The Duplicate Woodcutter",
+    "level": 5,
+    "giver": "Guard Osric, at the West Gate, has counted four woodcutters who are one man.",
+    "stages": [
+      {
+        "text": "Put down the Stranger Woodcutter in the forest clearing.",
+        "kill": [
+          "stranger-woodcutter"
+        ]
+      },
+      {
+        "text": "Kill the brown bear in its cave.",
+        "kill": [
+          "brown-bear"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 160,
+      "coins": 80,
+      "gear": 6
+    }
+  },
+  {
+    "area": "Saltreach",
+    "id": "twelve-scales",
+    "name": "Twelve Scales for the Sea-Wall",
+    "level": 6,
+    "giver": "Maren the Net-Mender, on the village green, wants twelve pale scales from the raiders.",
+    "stages": [
+      {
+        "text": "Cut twelve pale scales from the raiders.",
+        "points": {
+          "need": 12,
+          "worth": {
+            "kelp-stalker": 1,
+            "salt-crawler": 1,
+            "reef-reaver": 2,
+            "foam-hag": 2,
+            "skerry-gulper": 2,
+            "tide-leech": 2
+          }
+        }
+      }
+    ],
+    "reward": {
+      "xp": 120,
+      "coins": 60,
+      "gear": 7
+    }
+  },
+  {
+    "area": "Saltreach",
+    "id": "maw-beneath-the-arch",
+    "name": "The Maw Beneath the Arch",
+    "level": 8,
+    "giver": "Maren asks this once the scales are in.",
+    "after": "twelve-scales",
+    "stages": [
+      {
+        "text": "Kill the Brine-Maw under the sunken sea-arch.",
+        "kill": [
+          "brine-maw"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 200,
+      "coins": 100,
+      "gear": 8
+    }
+  },
+  {
+    "area": "the sewers",
+    "id": "blank-valve",
+    "name": "The Blank Valve",
+    "level": 9,
+    "giver": "Moss the Gleaner at the dump, or Edda at the Grubby Inn, wants to know what the blank wheel shuts off.",
+    "stages": [
+      {
+        "text": "Defeat the Valve-Keeper and examine the Wall of Valves.",
+        "kill": [
+          "valve-keeper"
+        ],
+        "seen": [
+          "brass-valves"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 220,
+      "coins": 110,
+      "gear": 10
+    }
+  },
+  {
+    "area": "The Western Marches",
+    "id": "nine-pegs",
+    "name": "The Nine Pegs and the Brood",
+    "level": 4,
+    "giver": "Edda in the Grubby Inn, or the ledger in the Vigil Alcove.",
+    "stages": [
+      {
+        "text": "Read the Wardens' Vigil Ledger and defeat the Hollow Bell-Warden in the belfry.",
+        "seen": [
+          "vigil-ledger"
+        ],
+        "kill": [
+          "hollow-bell-warden"
+        ]
+      },
+      {
+        "text": "Clear the ghoul from the chapel.",
+        "kill": [
+          "ghoul"
+        ]
+      },
+      {
+        "text": "Slay the Queen Spider in the web-lair.",
+        "kill": [
+          "queen-spider"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 150,
+      "coins": 75,
+      "gear": 5
+    }
+  },
+  {
+    "area": "The Plains and Miden'Nir",
+    "id": "who-taught-them",
+    "name": "Who Taught Them to March?",
+    "level": 7,
+    "giver": "Guard Maerwyn, at the East Gate, says the goblins have started keeping step.",
+    "stages": [
+      {
+        "text": "Silence the drummer in the Beating Clear.",
+        "kill": [
+          "goblin-drummer"
+        ]
+      },
+      {
+        "text": "Hunt the Dark Horseman.",
+        "kill": [
+          "dark-horseman"
+        ]
+      },
+      {
+        "text": "Kill the Goblin Warlord and read the map in the headquarters.",
+        "kill": [
+          "goblin-warlord"
+        ],
+        "seen": [
+          "goblin-map"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 200,
+      "coins": 100,
+      "gear": 8
+    }
+  },
+  {
+    "area": "Gnome Village",
+    "id": "seal-the-shaft",
+    "name": "Seal the Shaft",
+    "level": 7,
+    "giver": "Chief Tinker Pipwick wants the shaft bricked up.",
+    "spare": [
+      "chief-tinker-pipwick"
+    ],
+    "excludes": [
+      "harvest-the-shaft"
+    ],
+    "stages": [
+      {
+        "text": "Clear the meadow of the Mouse-King.",
+        "kill": [
+          "mouse-king"
+        ]
+      },
+      {
+        "text": "Break the Bore-Golem, leaving Pipwick alive.",
+        "kill": [
+          "corrupted-bore-golem"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 200,
+      "coins": 100,
+      "gear": 8
+    }
+  },
+  {
+    "area": "Gnome Village",
+    "id": "harvest-the-shaft",
+    "name": "Harvest the Core",
+    "level": 7,
+    "giver": "Master Scientist Grimbottle wants what is inside the Bore-Golem.",
+    "excludes": [
+      "seal-the-shaft"
+    ],
+    "stages": [
+      {
+        "text": "Put Pipwick down in the chief's hall.",
+        "kill": [
+          "chief-tinker-pipwick"
+        ]
+      },
+      {
+        "text": "Break the Bore-Golem and take its core.",
+        "kill": [
+          "corrupted-bore-golem"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 200,
+      "coins": 110,
+      "gear": 8
+    }
+  },
+  {
+    "area": "Ylsrim",
+    "id": "sand-pit-trials",
+    "name": "The Sand-Pit Trials",
+    "level": 9,
+    "giver": "Roshd Burlyneck signs fighters in at the Hall of Fighters.",
+    "stages": [
+      {
+        "text": "Round one: Kael and the cutthroats, in the sand-pit.",
+        "kill": [
+          "kael",
+          "desert-cutthroat"
+        ]
+      },
+      {
+        "text": "Round two: Bramm the Brass-Ox and the pikemen.",
+        "kill": [
+          "bramm",
+          "pit-pikeman"
+        ]
+      },
+      {
+        "text": "Round three: Zahara and the kiln-guard.",
+        "kill": [
+          "zahara",
+          "kiln-guard"
+        ]
+      },
+      {
+        "text": "The championship: Segata Sanshiro and the disciples.",
+        "kill": [
+          "ylsrim-segata",
+          "dojo-disciple"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 220,
+      "coins": 160,
+      "gear": 9
+    }
+  },
+  {
+    "area": "Blizzard Pass",
+    "id": "sudden-thaw",
+    "name": "The Sudden Thaw",
+    "level": 11,
+    "giver": "Surveyor Halv, at the Snow Temple, wants the breach sealed.",
+    "stages": [
+      {
+        "text": "Look over Halv's ice pick and the silver talisman in the temple under the ice.",
+        "seen": [
+          "blizzard-pass-snow-temple-pick",
+          "blizzard-pass-elemental-talisman"
+        ]
+      },
+      {
+        "text": "Break the anchors: the wraith at the gate and Seamas at the stream.",
+        "kill": [
+          "frost-wraith",
+          "blizzard-pass-seamas"
+        ]
+      },
+      {
+        "text": "Defeat the Rime-Bound Archon.",
+        "kill": [
+          "rime-archon"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 260,
+      "coins": 130,
+      "gear": 12
+    }
+  },
+  {
+    "area": "The Orc Enclave",
+    "id": "broken-packets",
+    "name": "Broken Packets in the Enclave",
+    "level": 11,
+    "giver": "Crossing the orc barrier begins it.",
+    "stages": [
+      {
+        "text": "Defeat the Orc Chief in the western cave.",
+        "kill": [
+          "orc-chief"
+        ]
+      },
+      {
+        "text": "Defeat Elstar the Unmaker and examine Elstar's desk.",
+        "kill": [
+          "elstar"
+        ],
+        "seen": [
+          "study-desk"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 280,
+      "coins": 140,
+      "gear": 12
+    }
+  },
+  {
+    "area": "Elemental Canyon",
+    "id": "four-leylines",
+    "name": "Shatter the Four Leylines",
+    "level": 13,
+    "giver": "The elixir vendor at the tombs says to cut the lines before facing what they feed.",
+    "stages": [
+      {
+        "text": "Defeat the Blue Flame, the Alchemist, the Magneto and the Tempest Guardian.",
+        "kill": [
+          "elemental-canyon-9226",
+          "elemental-canyon-9234",
+          "elemental-canyon-9227",
+          "elemental-canyon-9204"
+        ]
+      },
+      {
+        "text": "Defeat the Elemental Dragon in its caldera.",
+        "kill": [
+          "elemental-dragon"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 320,
+      "coins": 160,
+      "gear": 14
+    }
+  },
+];

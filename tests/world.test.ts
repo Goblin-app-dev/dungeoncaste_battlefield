@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { world } from '@/data/world';
 import { validateWorld, visibleExits } from '@/models/world';
-import { playTurn, searchRound, type Game } from '@/engine/game';
+import { playTurn, searchRound, type Game  } from '@/engine/game';
 import { towerGame } from './fixtures/tower';
 import { buildContext } from '@/engine/rules';
 import { drawAt } from '@/engine/chance';
@@ -122,7 +122,7 @@ describe('playthrough', () => {
   });
 
   it('leaves nothing in a room beyond the reach of a sweep', () => {
-    for (const location of Object.values(world.locations)) {
+    for (const location of Object.values(towerGame().world.locations)) {
       const game = towerGame();
       game.state.locationId = location.id;
       for (const id of location.mobs ?? []) game.state.mobs[id]!.alive = false;
@@ -483,14 +483,15 @@ describe('playthrough', () => {
     const success = { chance: 95, tier: 'success' as const };
 
     const upstairs = towerGame();
+    const tower = upstairs.world;
     upstairs.state.locationId = 'hall';
     expect(
-      climb.resolve!(buildContext(world, upstairs.state, { action: climb }, success)).text,
+      climb.resolve!(buildContext(tower, upstairs.state, { action: climb }, success)).text,
     ).toBe('You make your way up the staircase.');
 
     const downstairs = towerGame();
     downstairs.state.locationId = 'upper';
-    const down = climb.resolve!(buildContext(world, downstairs.state, { action: climb }, success));
+    const down = climb.resolve!(buildContext(tower, downstairs.state, { action: climb }, success));
     expect(down.text).toBe('You make your way down the staircase.');
     expect(down.effects).toContainEqual({ type: 'move', to: 'hall' });
   });

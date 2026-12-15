@@ -4,12 +4,12 @@ import { tierOf, usable } from '../engine/artFight';
 import { useEffect, useState } from 'react';
 import { heldShield, tooHeavy } from '../models/gear';
 import {
-  bestHealingDraught,
-  draughtPercent,
+  nextDraught,
   draughtWait,
   fleeChance,
   mobsHere,
   playerSpirit,
+  type DraughtKind,
 } from '../engine/combat';
 import type { MenuWho } from '../engine/menu';
 import { COMBAT_BEAT_CHOICES, DEFAULT_COMBAT_BEAT_MS, type CombatBeatMs } from '../net/protocol';
@@ -30,7 +30,9 @@ import { ROYAL_KITS } from '../data/skills';
 import { lockedCards } from '../models/royals';
 import { draughtShare, maxSpirit } from '../models/rework';
 import type { NextStep } from '../engine/suggest';
-import type { GameState, World } from '../models/types';
+import type { GameObject, GameState, World } from '../models/types';
+import { miniatureXp } from '../models/character';
+import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
@@ -111,6 +113,16 @@ function BeatTimer({ beatMs, nextAt }: { beatMs: number; nextAt?: number }) {
 }
 
 /** Persistent action section below the room art: player skills, combat controls, aspects, and room actions. */
+/** A draught kind's bottle, with how many drinks of it you carry in its corner. */
+function DraughtIcon({ kind, count }: { kind: DraughtKind; count: number }) {
+  return (
+    <span className={`draught-icon${count === 0 ? ' draught-icon--empty' : ''}`} aria-hidden="true">
+      <img src={`/images/ui/draught-${kind}.webp`} alt="" />
+      <span className="draught-icon__count">{count}</span>
+    </span>
+  );
+}
+
 export function ActionPanel({
   world,
   state,
@@ -155,7 +167,6 @@ export function ActionPanel({
   const target = mobs.find((mob) => mob.id === state.combatTarget);
   const hurt = hp.current < hp.max;
   const wait = draughtWait(state);
-  const hasRestStep = steps.some((step) => step.command === 'rest');
   const heavy = tooHeavy(world, character);
   const locked = lockedCards(character);
 
@@ -167,18 +178,56 @@ export function ActionPanel({
     return false;
   });
 
-  const bestHeal = bestHealingDraught(world, state);
-  const bestHealQty = bestHeal
-    ? character.inventory
-        .filter(({ itemId }) => itemId === bestHeal.id)
-        .reduce((sum, entry) => sum + entry.qty, 0)
-    : 0;
-  const spiritEntry = character.inventory.find(({ itemId }) => {
-    const item = world.items[itemId];
-    return Boolean(item?.draught && 'spirit' in item.draught);
+  // The three draughts on both boards: what you would drink next of each, and how many drinks you carry.
+  const mostSpirit = maxSpirit(character);
+  const draughtSlots = (['health', 'spirit', 'twin'] as const).map((kind) => {
+    const { item, drinks } = nextDraught(world, state, kind);
+    const share = draughtShare(kind === 'twin' ? 'combined' : kind);
+    return {
+      kind,
+      item,
+      drinks,
+      needed: kind === 'health' ? hurt : kind === 'spirit' ? spirit < mostSpirit : hurt || spirit < mostSpirit,
+      gain:
+        kind === 'health'
+          ? `+${Math.round(share.health * 100)}% HP`
+          : kind === 'spirit'
+            ? `+${Math.round(share.spirit * 100)}% SP`
+            : `+${Math.round(share.health * 100)}% HP & SP`,
+      label: kind === 'health' ? 'HP Draught' : kind === 'spirit' ? 'SP Draught' : 'Twin Draught',
+      key: kind === 'health' ? 'H' : kind === 'spirit' ? 'S' : 'T',
+    };
   });
-  const spiritItem = spiritEntry ? world.items[spiritEntry.itemId] : undefined;
-  const spiritAmt = spiritItem ? Math.round(maxSpirit(state.character) * draughtShare('spirit', state.character.level).spirit) : 0;
+  const renderDraught = (slot: (typeof draughtSlots)[number], inFight: boolean) => {
+    const queued = inFight && Boolean(slot.item && state.healing === slot.item.id);
+    const ready = Boolean(slot.item && !disabled && slot.needed && wait === 0);
+    const status = queued ? 'queued' : !slot.item ? 'none' : wait > 0 ? `wait ${wait}b` : !slot.needed ? 'full' : slot.gain;
+    return (
+      <button
+        key={slot.kind}
+        type="button"
+        className={`micro-card utility-strip__draught${queued ? ' is-active' : ''}`}
+        aria-pressed={inFight ? queued : undefined}
+        disabled={!slot.item || (!ready && !queued)}
+        title={
+          slot.item
+            ? `${slot.item.name}: ${slot.gain} a drink, ${slot.drinks} ${slot.drinks === 1 ? 'drink' : 'drinks'} carried`
+            : `No ${slot.label.toLowerCase()}`
+        }
+        onClick={() => {
+          if (queued) onCommand('cancel');
+          else if (ready && slot.item) onCommand(`drink ${slot.item.name.toLowerCase()}`);
+        }}
+      >
+        <DraughtIcon kind={slot.kind} count={slot.drinks} />
+        <span className="micro-card__label">
+          {slot.label}
+          <small>{status}</small>
+        </span>
+        <span className={`micro-card__key${slot.kind === 'health' ? ' micro-card__key--hp' : ''}`}>{slot.key}</span>
+      </button>
+    );
+  };
 
   // Human-readable name of whatever is queued for the next combat beat.
   const queuedLabel = state.healing
@@ -250,7 +299,6 @@ export function ActionPanel({
     );
   };
 
-  const [autoOpen, setAutoOpen] = useState(false);
   // Which of the player's units takes the next order. A Synthetic Anomaly in the group can be led the same way.
   const [selectedUnitId, setSelectedUnitId] = useState(PLAYER_UNIT);
   const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
@@ -288,15 +336,13 @@ export function ActionPanel({
   ) : null;
 
   if (fighting) {
-    const hpQueued = Boolean(bestHeal && state.healing === bestHeal.id);
-    const hpReady = Boolean(bestHeal && !disabled && hurt && wait === 0);
-    const spQueued = Boolean(spiritItem && state.healing === spiritItem.id);
-    const spReady = Boolean(spiritItem && !disabled && spirit < maxSpirit(state.character) && wait === 0);
+
+    const arts = ART_IDS.filter((id) => state.character.arts?.[id] && usable(id) && !('passive' in ARTS[id]));
+    const canAmbush = Boolean(target && state.unseen === state.locationId && !state.combat);
 
     return (
       <section className="action-panel action-panel--combat" aria-label="Combat command panel">
-        {/* Row 1: Next Beat countdown + Shield + Active Aspects + Queued/Aiming status */}
-        <div className="fight-panel__header">
+        <div className="fight-panel__header combat-bar">
           <BeatTimer beatMs={combatBeatMs} nextAt={nextCombatAt} />
           {onPace && (
             <label
@@ -322,18 +368,24 @@ export function ActionPanel({
               Shield {shield.left}/{shield.of}
             </span>
           )}
-          {renderAspects()}
-          {queuedLabel && (
-            <div className="fight-panel__queued" role="status">
-              <span>
-                Next: <strong>{queuedLabel}</strong>
-              </span>
-              <button type="button" disabled={disabled} onClick={() => onCommand('cancel')}>
-                ×
-              </button>
-            </div>
-          )}
+          <span className="combat-bar__badge">Fighting</span>
         </div>
+
+        {(renderAspects() || queuedLabel) && (
+          <div className="fight-panel__header">
+            {renderAspects()}
+            {queuedLabel && (
+              <div className="fight-panel__queued" role="status">
+                <span>
+                  Next: <strong>{queuedLabel}</strong>
+                </span>
+                <button type="button" disabled={disabled} onClick={() => onCommand('cancel')}>
+                  ×
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {aiming && (
           <p className="fight-panel__aiming" role="status">
@@ -355,225 +407,137 @@ export function ActionPanel({
 
         {battlefield}
 
-        {/* Row 1: Abilities 1-6 */}
-        <div className="fight-panel__hotbar" aria-label="Combat abilities">
-          {skills.map((skill, index) => {
-            const skillCooldown = skillWait(state, skill);
-            const cost = skillCost(state, skill);
-            const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
-            const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
-            const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
-            const unready = !ready && !queued;
-            const metaText = queued
-              ? 'queued · click to cancel'
-              : !inRange
-                ? 'out of range'
-                : skillCooldown > 0
-                  ? `wait ${skillCooldown}b`
-                  : spirit < cost
-                    ? `need ${cost} sp`
-                    : `${cost} sp`;
-            const iconSrc = skillIconSrc(skill.name);
-            return (
-              <button
-                key={`hotbar-${skill.name}`}
-                type="button"
-                className={[
-                  'hotbar__btn',
-                  'hotbar__btn--skill',
-                  aiming === skill.name || queued ? 'is-active' : '',
-                  unready ? 'is-unready' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                aria-pressed={aiming === skill.name || queued}
-                aria-disabled={unready}
-                title={skillText(state, skill)}
-                onClick={() => {
-                  if (queued) onCommand('cancel');
-                  else if (ready) onSkill(skill.name);
-                }}
-              >
-                <span className="hotbar__key" aria-hidden="true">
-                  {index + 1}
-                </span>
-                {iconSrc && (
-                  <span className="sk-icon-box" aria-hidden="true">
-                    <img src={iconSrc} alt="" draggable={false} />
+        {/* The six Royal skills, 1 to 6, three to a row so every name is whole. */}
+        {skills.length > 0 ? (
+          <div className="action-cards action-cards--skills" aria-label="Combat abilities">
+            {skills.map((skill, index) => {
+              const skillCooldown = skillWait(state, skill);
+              const cost = skillCost(state, skill);
+              const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
+              const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
+              const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
+              const unready = !ready && !queued;
+              const metaText = queued
+                ? 'queued · click to cancel'
+                : !inRange
+                  ? 'out of range'
+                  : skillCooldown > 0
+                    ? `wait ${skillCooldown}b`
+                    : spirit < cost
+                      ? `need ${cost} SP`
+                      : `${cost} SP`;
+              const iconSrc = skillIconSrc(skill.name);
+              return (
+                <button
+                  key={`hotbar-${skill.name}`}
+                  type="button"
+                  className={[
+                    'action-card',
+                    'action-card--skill',
+                    aiming === skill.name || queued ? 'is-active' : '',
+                    unready ? 'is-unready' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  aria-pressed={aiming === skill.name || queued}
+                  aria-disabled={unready}
+                  title={skillText(state, skill)}
+                  onClick={() => {
+                    if (queued) onCommand('cancel');
+                    else if (ready) onSkill(skill.name);
+                  }}
+                >
+                  <span className="action-card__icon" aria-hidden="true">
+                    {iconSrc && <img src={iconSrc} alt="" draggable={false} />}
                   </span>
-                )}
-                <span className="hotbar__info">
-                  <span className="hotbar__name">{skill.name}</span>
-                  <span className="hotbar__meta">{metaText}</span>
-                </span>
+                  <span className="action-card__text">
+                    <span className="action-card__title">{skill.name}</span>
+                    <span className={`action-card__sub${ready ? ' action-card__sub--sp' : ''}`}>{metaText}</span>
+                  </span>
+                  {index < 6 && <span className="action-card__key">{index + 1}</span>}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="hotbar__empty faint">Auto-attacking each beat · lock a Royal card on the Deck tab for abilities.</p>
+        )}
+
+        {/* Weapon techniques and the opening strike, when there are any. */}
+        {(arts.length > 0 || canAmbush) && (
+          <div className="micro-grid" aria-label="Combat techniques">
+            {canAmbush && target && (
+              <button
+                type="button"
+                className="micro-card"
+                disabled={disabled}
+                title="Strike before you are seen"
+                onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}
+              >
+                <span className="micro-card__label">Ambush</span>
               </button>
-            );
-          })}
-          {skills.length === 0 && (
-            <span className="hotbar__empty faint">
-              Auto-attacking each beat · lock a Royal card on the Cards tab for abilities.
-            </span>
-          )}
-        </div>
-
-        {/* Row 2: Matching Commands Row (HP Draught, SP Draught, Flee, Auto) */}
-        <div className="fight-panel__commands" aria-label="Combat commands">
-          {bestHeal && (
-            <button
-              type="button"
-              className={[
-                'hotbar__btn',
-                'hotbar__btn--hp',
-                hpQueued ? 'is-active' : '',
-                !hpReady && !hpQueued ? 'is-unready' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-pressed={hpQueued}
-              aria-disabled={!hpReady && !hpQueued}
-              onClick={() => {
-                if (hpQueued) onCommand('cancel');
-                else if (hpReady) onCommand(`drink ${bestHeal.name.toLowerCase()}`);
-              }}
-              title={`${bestHeal.name}: +${draughtPercent(state, bestHeal.level)}% health`}
-            >
-              <span className="hotbar__key" aria-hidden="true">
-                H
-              </span>
-              <span className="hotbar__name">HP Draught{bestHealQty > 1 ? ` ×${bestHealQty}` : ''}</span>
-              <span className="hotbar__meta">
-                {hpQueued
-                  ? 'queued'
-                  : wait > 0
-                    ? `wait ${wait}b`
-                    : !hurt
-                      ? 'full HP'
-                      : `+${draughtPercent(state, bestHeal.level)}% HP`}
-              </span>
-            </button>
-          )}
-
-          {spiritItem && (
-            <button
-              type="button"
-              className={[
-                'hotbar__btn',
-                'hotbar__btn--sp',
-                spQueued ? 'is-active' : '',
-                !spReady && !spQueued ? 'is-unready' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-pressed={spQueued}
-              aria-disabled={!spReady && !spQueued}
-              onClick={() => {
-                if (spQueued) onCommand('cancel');
-                else if (spReady) onCommand(`drink ${spiritItem.name.toLowerCase()}`);
-              }}
-              title={`${spiritItem.name}: +${spiritAmt} spirit`}
-            >
-              <span className="hotbar__key" aria-hidden="true">
-                S
-              </span>
-              <span className="hotbar__name">
-                SP Draught{spiritEntry && spiritEntry.qty > 1 ? ` ×${spiritEntry.qty}` : ''}
-              </span>
-              <span className="hotbar__meta">
-                {spQueued ? 'queued' : wait > 0 ? `wait ${wait}b` : spirit >= maxSpirit(state.character) ? 'full SP' : `+${spiritAmt} sp`}
-              </span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            className="hotbar__btn hotbar__btn--attack"
-            disabled={disabled || !target}
-            title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
-            onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
-          >
-            <span className="hotbar__key" aria-hidden="true">
-              A
-            </span>
-            <span className="hotbar__name">Attack</span>
-            <span className="hotbar__meta">{target ? target.def.shortName : 'no target'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="hotbar__btn hotbar__btn--consider"
-            disabled={disabled || !target}
-            title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
-            onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
-          >
-            <span className="hotbar__key" aria-hidden="true">
-              C
-            </span>
-            <span className="hotbar__name">Consider</span>
-            <span className="hotbar__meta">size it up</span>
-          </button>
-
-          <button
-            type="button"
-            className="hotbar__btn"
-            disabled={disabled}
-            aria-pressed={state.character.readied === 'ranged'}
-            title="Switch between your melee set and your ranged weapon"
-            onClick={() => onCommand('swap')}
-          >
-            <span className="hotbar__name">{state.character.readied ? 'Ranged' : 'Melee'}</span>
-            <span className="hotbar__meta">switch weapons</span>
-          </button>
-
-          {target && state.unseen === state.locationId && !state.combat && (
-            <button type="button" className="hotbar__btn" disabled={disabled} title="Strike before you are seen" onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}>
-              <span className="hotbar__name">Ambush</span>
-              <span className="hotbar__meta">12</span>
-            </button>
-          )}
-
-          {ART_IDS.filter((id) => state.character.arts?.[id] && usable(id) && !('passive' in ARTS[id])).map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="hotbar__btn"
-              disabled={disabled || !target}
-              title={tierOf(state, id)?.says}
-              onClick={() => onCommand(ARTS[id].name.toLowerCase())}
-            >
-              <span className="hotbar__name">{ARTS[id].name}</span>
-              <span className="hotbar__meta">{tierOf(state, id)?.spirit || 'free'}</span>
-            </button>
-          ))}
-
-          {ways.length > 0 && (
-            <button
-              type="button"
-              className="hotbar__btn hotbar__btn--flee"
-              disabled={disabled}
-              title={`Flee any way (${chance}% chance)`}
-              onClick={() => onCommand('flee')}
-            >
-              <span className="hotbar__name">Flee</span>
-              <span className="hotbar__meta">{chance}%</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            className={`hotbar__btn hotbar__btn--auto${autoOpen ? ' is-active' : ''}`}
-            aria-expanded={autoOpen}
-            onClick={() => setAutoOpen((open) => !open)}
-          >
-            <span className="hotbar__name">Auto</span>
-            <span className="hotbar__meta">{autoOpen ? 'open' : 'settings'}</span>
-          </button>
-        </div>
-
-        {autoOpen && (
-          <div className="fight-panel__auto">
-            <AutoSettings state={state} onCommand={onCommand} />
+            )}
+            {arts.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="micro-card"
+                disabled={disabled || !target}
+                title={tierOf(state, id)?.says}
+                onClick={() => onCommand(ARTS[id].name.toLowerCase())}
+              >
+                <span className="micro-card__label">{ARTS[id].name}</span>
+                <span className="micro-card__key">{tierOf(state, id)?.spirit ? `${tierOf(state, id)?.spirit} SP` : 'free'}</span>
+              </button>
+            ))}
           </div>
         )}
+
+        {/* The same strip as out of a fight: draughts left, the fight's own commands lit in the middle, stance right. */}
+        <div className="utility-strip utility-strip--combat" aria-label="Combat commands">
+          <div className="utility-strip__side">
+            {draughtSlots.map((slot) => renderDraught(slot, true))}
+          </div>
+          <div className="utility-strip__side utility-strip__side--middle">
+            <button
+              type="button"
+              className="micro-card micro-card--attack"
+              disabled={disabled || !target}
+              title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
+              onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
+            >
+              <span className="micro-card__label">Attack {target ? capital(target.def.shortName) : ''}</span>
+              <span className="micro-card__key">A</span>
+            </button>
+            <button
+              type="button"
+              className="micro-card"
+              disabled={disabled || !target}
+              title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
+              onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
+            >
+              <span className="micro-card__label">Consider</span>
+              <span className="micro-card__key">C</span>
+            </button>
+            <button
+              type="button"
+              className="micro-card micro-card--flee"
+              disabled={disabled || ways.length === 0}
+              title={ways.length > 0 ? `Flee any way (${chance}% chance)` : 'There is no way out'}
+              onClick={() => onCommand('flee')}
+            >
+              <span className="micro-card__label">Flee {chance}%</span>
+              <span className="micro-card__key">F</span>
+            </button>
+          </div>
+          <div className="utility-strip__side utility-strip__side--end">
+            <span className="utility-strip__toggle" aria-disabled="true" title="Stealth cannot change in a fight">
+              Stealth: {state.stealth ? 'On' : 'Off'}
+            </span>
+            <span className="utility-strip__dot" aria-hidden="true" />
+            <AutoSettings state={state} onCommand={onCommand} compact />
+          </div>
+        </div>
       </section>
     );
   }
@@ -581,15 +545,62 @@ export function ActionPanel({
   // Out of combat: only show opening skills when a foe is present in the room.
   const openSkills = mobs.length > 0 ? skills.filter((skill) => !isSupport(skill)) : [];
 
-  // Split room-contextual commands into 2 dedicated lines at the bottom of the Command Panel:
-  // Line 1: Room object/scenery/NPC interactions & next steps.
-  // Line 2: General room & self actions (look, search room, get all, offer, rest/stand, consumables).
-  const isGeneralHint = (cmd: string) => cmd === 'look' || cmd === 'search room' || cmd === 'search';
-  const roomSpecificHints = hints.filter((cmd) => !isGeneralHint(cmd));
-  const roomGeneralHints = hints.filter((cmd) => isGeneralHint(cmd));
+  const room = world.locations[state.locationId];
+  const roomObjects = (room?.objects ?? [])
+    .map((id) => world.objects[id])
+    .filter((obj): obj is GameObject => Boolean(obj));
   const hasGroundLoot = (state.ground[state.locationId]?.length ?? 0) > 0;
-  const atAltar = world.locations[state.locationId]?.objects.some((id) => world.objects[id]?.actions.includes('offer'));
-  const hasMiniatures = character.inventory.some(({ itemId }) => Boolean(world.items[itemId]?.miniature));
+  const atAltar = roomObjects.some((obj) => obj.actions.includes('offer'));
+  const offerXp = atAltar ? miniatureXp(world, character) : 0;
+
+  /** Every room command once, the room's own first: up to three become cards, the rest a grid that wraps. */
+  const actions: RoomAction[] = [];
+  const seen = new Set<string>();
+  const add = (action: RoomAction) => {
+    const key = action.command.toLowerCase().replace(/\s+/g, ' ').trim();
+    if (seen.has(key)) return;
+    seen.add(key);
+    actions.push(action);
+  };
+  if (offerXp > 0) {
+    add({ command: 'offer miniatures', title: 'Offer Miniatures', sub: `+${offerXp} XP`, lead: true, gold: true });
+  }
+  for (const step of [...steps].sort((a, b) => Number(b.ready) - Number(a.ready))) {
+    add({ ...describeCommand(step.command, roomObjects), tap: true, ready: step.ready, lead: true });
+  }
+  for (const command of hints) {
+    add({ ...describeCommand(command, roomObjects), tap: true, lead: !GENERAL.has(command.toLowerCase()) });
+  }
+  if (hasGroundLoot) add({ command: 'get all', title: 'Get All' });
+  for (const command of ['look', 'scan', 'search room']) add({ command, title: capital(command) });
+  if (state.resting) add({ command: 'stand', title: 'Stand Up' });
+  else if (hurt) add({ command: 'rest', title: 'Rest' });
+  for (const { itemId, qty } of consumables) {
+    const item = world.items[itemId];
+    if (item?.food) add({ command: `eat ${item.name.toLowerCase()}`, title: `Eat ${item.shortName}${qty > 1 ? ` ×${qty}` : ''}` });
+  }
+  add({ command: 'affects', title: 'Affects' });
+  add({ command: 'areas', title: 'Areas' });
+  add({ command: 'recall', title: 'Recall' });
+
+  // The altar first, then whoever is here to talk to, then the rest of the room.
+  const rank = (action: RoomAction) => (action.gold ? 0 : TALK.has(action.command.split(' ')[0] ?? '') ? 1 : 2);
+  const leads = actions
+    .filter((action) => action.lead && action.ready !== false)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, 3);
+  const rest = actions.filter((action) => !leads.includes(action));
+  const ordered = [...leads, ...rest];
+  const keyOf = (action: RoomAction) => {
+    const index = ordered.indexOf(action);
+    return index < 9 ? String(index + 1) : index === 9 ? '0' : undefined;
+  };
+  const run = (action: RoomAction) => {
+    if (action.ready === false) return;
+    if (action.tap) onTap(action.command);
+    else onCommand(action.command);
+  };
+
 
   return (
     <section className="action-panel action-panel--explore" aria-label="Exploration command panel">
@@ -603,316 +614,178 @@ export function ActionPanel({
         </p>
       )}
 
-      {/* Top: RPG Panel & Stance Dock (Inventory, Deck, Maps, Stealth, Automated Commands) */}
-      <div className="explore-dock" aria-label="Game panels and stance">
-        <div className="explore-dock__panels" role="group" aria-label="Open panels">
-          <button
-            type="button"
-            className="dock-btn"
-            disabled={disabled}
-            title="Open Equipment & Pack (I)"
-            onClick={() => onCommand('inventory')}
-          >
-            <span className="dock-btn__icon" aria-hidden="true">
-              🎒
-            </span>
-            <span className="dock-btn__label">Inventory</span>
-            <kbd className="dock-btn__key">I</kbd>
-          </button>
-          <button
-            type="button"
-            className="dock-btn"
-            disabled={disabled}
-            title="Open Royal & Pip Card Deck (C)"
-            onClick={() => onCommand('deck')}
-          >
-            <span className="dock-btn__icon" aria-hidden="true">
-              ♠
-            </span>
-            <span className="dock-btn__label">Deck</span>
-            <kbd className="dock-btn__key">C</kbd>
-          </button>
-          <button
-            type="button"
-            className="dock-btn"
-            disabled={disabled}
-            title="Open Area Map"
-            onClick={() => onCommand('map')}
-          >
-            <span className="dock-btn__icon" aria-hidden="true">
-              ✦
-            </span>
-            <span className="dock-btn__label">Area Map</span>
-          </button>
-          <button
-            type="button"
-            className="dock-btn"
-            disabled={disabled}
-            title="Open World Map (M)"
-            onClick={() => onCommand('travel')}
-          >
-            <span className="dock-btn__icon" aria-hidden="true">
-              ◎
-            </span>
-            <span className="dock-btn__label">World Map</span>
-            <kbd className="dock-btn__key">M</kbd>
-          </button>
-        </div>
+      {!disabled && <DigitKeys actions={ordered} onRun={run} />}
+      {room && <p className="stage-prose">{room.description}</p>}
 
-        <div className="explore-dock__stance">
+      {leads.length > 0 && (
+        <div className="action-cards" aria-label="Room actions">
+          {leads.map((action) => (
+            <button
+              key={action.command}
+              type="button"
+              className={`action-card${action.gold ? ' action-card--primary' : ''}`}
+              disabled={disabled || action.ready === false}
+              title={action.ready === false ? 'Something has to come first' : action.command}
+              onClick={() => run(action)}
+            >
+              <span className="action-card__icon" aria-hidden="true">
+                {action.face ? <Portrait of="people" id={action.face.id} name={action.face.name} /> : null}
+              </span>
+              <span className="action-card__text">
+                <span className="action-card__title">{action.title}</span>
+                {action.sub && <span className="action-card__sub">{action.sub}</span>}
+              </span>
+              {keyOf(action) && <span className="action-card__key">{keyOf(action)}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {openSkills.length > 0 && (
+        <div className="micro-grid" aria-label="Open a fight">
+          {openSkills.map((skill) => {
+            const cost = skillCost(state, skill);
+            const canOpen = !disabled && spirit >= cost;
+            const iconSrc = skillIconSrc(skill.name);
+            return (
+              <button
+                key={skill.name}
+                type="button"
+                className={`micro-card micro-card--skill${aiming === skill.name ? ' is-active' : ''}`}
+                aria-pressed={aiming === skill.name}
+                disabled={!canOpen}
+                title={`${skill.name} (${cost} sp): ${skillText(state, skill)}`}
+                onClick={() => {
+                  if (canOpen) onSkill(skill.name);
+                }}
+              >
+                {iconSrc && <img className="micro-card__icon" src={iconSrc} alt="" draggable={false} />}
+                <span className="micro-card__label">{skill.name}</span>
+                <span className="micro-card__key">{cost} sp</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="micro-grid" aria-label="More room actions">
+        {rest.map((action) => (
+          <button
+            key={action.command}
+            type="button"
+            className="micro-card"
+            disabled={disabled || action.ready === false}
+            title={action.ready === false ? 'Something has to come first' : action.command}
+            onClick={() => run(action)}
+          >
+            <span className="micro-card__label">{action.title}</span>
+            {keyOf(action) && <span className="micro-card__key">{keyOf(action)}</span>}
+          </button>
+        ))}
+      </div>
+
+      <div className="utility-strip" aria-label="Draughts and stance">
+        <div className="utility-strip__side">
+          {draughtSlots.map((slot) => renderDraught(slot, false))}
+        </div>
+        <div className="utility-strip__side utility-strip__side--end">
           <button
             type="button"
-            className={`dock-stance${state.stealth ? ' is-active' : ''}`}
+            className={`utility-strip__toggle${state.stealth ? ' is-active' : ''}`}
             aria-pressed={Boolean(state.stealth)}
             disabled={disabled || (!state.stealth && Boolean(heavy))}
             title={heavy ? `Blocked by heavy ${heavy.shortName}` : state.stealth ? 'Turn stealth off' : 'Move quietly into rooms'}
             onClick={() => onCommand('stealth')}
           >
-            <span className="dock-stance__dot" aria-hidden="true" />
-            {state.stealth ? 'Stealth: On' : 'Stealth: Off'}
+            Stealth: {state.stealth ? 'On' : 'Off'}
           </button>
-          <button
-            type="button"
-            className="dock-stance"
-            disabled={disabled}
-            aria-pressed={state.character.readied === 'ranged'}
-            title="Switch between your melee set and your ranged weapon"
-            onClick={() => onCommand('swap')}
-          >
-            Weapon: {state.character.readied ? 'Ranged' : 'Melee'}
-          </button>
-          <AutoSettings state={state} onCommand={onCommand} />
+          <span className="utility-strip__dot" aria-hidden="true" />
+          <AutoSettings state={state} onCommand={onCommand} compact />
         </div>
       </div>
-
-      {openSkills.length > 0 && (
-        <div className="action-panel__group">
-          <div className="action-panel__head">
-            <h3>Open Fight</h3>
-          </div>
-          <div className="action-panel__chips">
-            {openSkills.map((skill) => {
-              const cost = skillCost(state, skill);
-              const canOpen = !disabled && spirit >= cost;
-              const iconSrc = skillIconSrc(skill.name);
-              return (
-                <button
-                  key={skill.name}
-                  type="button"
-                  className={`hotbar__btn hotbar__btn--skill${aiming === skill.name ? ' is-active' : ''}${!canOpen ? ' is-unready' : ''}`}
-                  aria-pressed={aiming === skill.name}
-                  disabled={!canOpen}
-                  title={`${skill.name} (${cost} sp): ${skillText(state, skill)}`}
-                  onClick={() => {
-                    if (canOpen) onSkill(skill.name);
-                  }}
-                >
-                  {iconSrc && (
-                    <span className="sk-icon-box" aria-hidden="true">
-                      <img src={iconSrc} alt="" draggable={false} />
-                    </span>
-                  )}
-                  <span className="hotbar__info">
-                    <span className="hotbar__name">{skill.name}</span>
-                    <span className="hotbar__meta">{cost} sp</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Bottom: Always-present core commands (recall, look, scan, search room) + generous room context commands */}
-      <div className="cmd-context" aria-label="Room context commands">
-        <div className="cmd-context__row" aria-label="Core exploration commands">
-          <button
-            type="button"
-            className="command__hint command__hint--core"
-            disabled={disabled}
-            title="Recall back to safety in Midgaard"
-            onClick={() => onCommand('recall')}
-          >
-            recall
-          </button>
-          <button
-            type="button"
-            className="command__hint command__hint--core"
-            disabled={disabled}
-            title="Look closely at this room"
-            onClick={() => onCommand('look')}
-          >
-            look
-          </button>
-          <button
-            type="button"
-            className="command__hint command__hint--core"
-            disabled={disabled}
-            title="Scan every open exit for creatures and people nearby"
-            onClick={() => onCommand('scan')}
-          >
-            scan
-          </button>
-          <button
-            type="button"
-            className="command__hint command__hint--core"
-            disabled={disabled}
-            title="Search the room thoroughly for hidden things"
-            onClick={() => onCommand('search room')}
-          >
-            search room
-          </button>
-          {hasGroundLoot && (
-            <button
-              type="button"
-              className="command__hint command__hint--step"
-              disabled={disabled}
-              onClick={() => onCommand('get all')}
-            >
-              get all
-            </button>
-          )}
-          {atAltar && hasMiniatures && (
-            <button
-              type="button"
-              className="command__hint command__hint--step"
-              disabled={disabled}
-              onClick={() => onCommand('offer miniatures')}
-            >
-              offer miniatures
-            </button>
-          )}
-          {state.resting ? (
-            <button type="button" className="command__hint command__hint--util" disabled={disabled} onClick={() => onCommand('stand')}>
-              stand up
-            </button>
-          ) : (
-            hurt && !hasRestStep && (
-              <button type="button" className="command__hint command__hint--util" disabled={disabled} onClick={() => onCommand('rest')}>
-                rest
-              </button>
-            )
-          )}
-          <button
-            type="button"
-            className="command__hint command__hint--util"
-            disabled={disabled}
-            title="Show active buffs and effects"
-            onClick={() => onCommand('affects')}
-          >
-            affects
-          </button>
-          <button
-            type="button"
-            className="command__hint command__hint--util"
-            disabled={disabled}
-            title="List known areas and level ranges"
-            onClick={() => onCommand('areas')}
-          >
-            areas
-          </button>
-          {consumables.map(({ itemId, qty }) => {
-            const item = world.items[itemId];
-            if (!item) return null;
-            if (item.draught) {
-              const spirits = 'spirit' in item.draught;
-              if (spirits ? spirit >= maxSpirit(state.character) : !hurt) return null;
-              return (
-                <button
-                  key={itemId}
-                  type="button"
-                  className="command__hint command__hint--util"
-                  disabled={disabled || wait > 0}
-                  onClick={() => onCommand(`drink ${item.name.toLowerCase()}`)}
-                >
-                  drink {item.shortName}
-                  {qty > 1 ? ` ×${qty}` : ''}
-                </button>
-              );
-            }
-            if (item.food) {
-              return (
-                <button
-                  key={itemId}
-                  type="button"
-                  className="command__hint command__hint--util"
-                  disabled={disabled}
-                  onClick={() => onCommand(`eat ${item.name.toLowerCase()}`)}
-                >
-                  eat {item.shortName}
-                  {qty > 1 ? ` ×${qty}` : ''}
-                </button>
-              );
-            }
-            return null;
-          })}
-        </div>
-
-        <div className="cmd-context__row" aria-label="Room context interactions">
-          {steps.map((step) => (
-            <button
-              key={step.command}
-              type="button"
-              className="command__hint command__hint--step"
-              onClick={() => onTap(step.command)}
-              disabled={disabled || !step.ready}
-              title={step.ready ? undefined : 'Something has to come first'}
-            >
-              {step.command}
-            </button>
-          ))}
-          {roomSpecificHints
-            .filter(
-              (cmd) =>
-                !['recall', 'look', 'scan', 'search room', 'affects', 'areas'].includes(cmd.toLowerCase()) &&
-                !steps.some((s) => s.command.toLowerCase() === cmd.toLowerCase()),
-            )
-            .map((command) => (
-              <button
-                key={command}
-                type="button"
-                className="command__hint"
-                onClick={() => onTap(command)}
-                disabled={disabled}
-              >
-                {command}
-              </button>
-            ))}
-          {roomGeneralHints
-            .filter(
-              (cmd) =>
-                !['recall', 'look', 'scan', 'search room', 'affects', 'areas'].includes(cmd.toLowerCase()) &&
-                !steps.some((s) => s.command.toLowerCase() === cmd.toLowerCase()) &&
-                !roomSpecificHints.some((h) => h.toLowerCase() === cmd.toLowerCase()),
-            )
-            .map((command) => (
-              <button
-                key={command}
-                type="button"
-                className="command__hint"
-                onClick={() => onTap(command)}
-                disabled={disabled}
-              >
-                {command}
-              </button>
-            ))}
-        </div>
-      </div>
-
-      {/* Room description under available commands when exploring (hidden in combat) */}
-      {(() => {
-        const room = world.locations[state.locationId];
-        if (!room) return null;
-        return (
-          <div className="explore-room-desc" aria-label="Room description">
-            <div className="explore-room-desc__head">
-              <strong className="explore-room-desc__name">{room.name}</strong>
-              {room.area && <span className="explore-room-desc__area">{room.area}</span>}
-            </div>
-            <p className="explore-room-desc__body">{room.description}</p>
-          </div>
-        );
-      })()}
     </section>
   );
+}
+
+interface RoomAction {
+  command: string;
+  title: string;
+  sub?: string;
+  /** Sent as a tap, which may ask before it rolls. */
+  tap?: boolean;
+  /** False while something has to come first. */
+  ready?: boolean;
+  /** One of the room's own: it may take a card. */
+  lead?: boolean;
+  gold?: boolean;
+  /** Whose face goes on the card. */
+  face?: { id: string; name: string };
+}
+
+const TALK = new Set(['talk', 'ask', 'greet', 'hail']);
+
+/** Commands every room has: they go in the grid, never on a card. */
+const GENERAL = new Set(['look', 'scan', 'search', 'search room', 'recall', 'affects', 'areas', 'get all']);
+const SMALL = new Set(['a', 'an', 'the', 'to', 'of', 'at', 'on', 'in', 'with', 'from', 'about', 'into']);
+
+function capital(text: string): string {
+  return text
+    .split(' ')
+    .map((word, index) => (index > 0 && SMALL.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(' ');
+}
+
+const VERB_NOTE: Record<string, string> = {
+  examine: 'Look closer',
+  look: 'Look closer',
+  read: 'Read it',
+  talk: 'Speak',
+  ask: 'Ask',
+  greet: 'Greet',
+  open: 'Open it',
+  get: 'Take it',
+  take: 'Take it',
+  search: 'Search',
+  climb: 'Climb',
+  pull: 'Pull',
+  push: 'Push',
+  list: 'See wares',
+  buy: 'Buy',
+  sell: 'Sell',
+};
+
+/** "talk to ashlin" → Talk to Ashlin the Scholar, with the face of whoever it names. */
+function describeCommand(command: string, objects: GameObject[]): RoomAction {
+  const words = command.toLowerCase().split(/\s+/);
+  const at = words.findIndex((word, index) => index > 0 && objects.some((obj) => obj.keywords.includes(word)));
+  const obj = at > 0 ? objects.find((each) => each.keywords.includes(words[at]!)) : undefined;
+  const verb = words[0] ?? '';
+  const title = obj ? `${capital(words.slice(0, at).join(' '))} ${capital(obj.shortName)}` : capital(command);
+  const person = obj && (obj.greeting || obj.topics?.length || TALK.has(verb)) ? obj : undefined;
+  return {
+    command,
+    title,
+    sub: obj && obj.name.toLowerCase() !== obj.shortName.toLowerCase() ? obj.name : (VERB_NOTE[verb] ?? undefined),
+    face: person ? { id: person.id, name: person.name } : undefined,
+  };
+}
+
+/** Number keys run the room's actions in the order they are drawn. The keypad walks, so only the top row counts. */
+function DigitKeys({ actions, onRun }: { actions: RoomAction[]; onRun: (action: RoomAction) => void }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || !event.code.startsWith('Digit')) return;
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && (active.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) return;
+      if (document.querySelector('dialog[open]')) return;
+      const digit = event.code.slice('Digit'.length);
+      const action = actions[digit === '0' ? 9 : Number(digit) - 1];
+      if (!action || action.ready === false) return;
+      event.preventDefault();
+      onRun(action);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+  return null;
 }

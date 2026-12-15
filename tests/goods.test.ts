@@ -1,7 +1,7 @@
 import { maxSpirit } from '@/models/rework';
 import { describe, expect, it } from 'vitest';
 import { world } from '@/data/world';
-import { DRAUGHT_REST, downPlayer, draughtPercent, inCombat } from '@/engine/combat';
+import { DRAUGHT_REST, downPlayer, draughtPercent, drinksLeft, inCombat, nextDraught } from '@/engine/combat';
 import { combatRound, createGame, playTurn } from '@/engine/game';
 import { gearChanges } from '@/engine/gearStats';
 import { playerRecovery } from '@/engine/recovery';
@@ -100,17 +100,43 @@ describe('food', () => {
 });
 
 describe('draughts', () => {
-  it('are sold by Pell as healing draughts (scaled to level) alongside the Clear Draught', () => {
+  it('are sold by Pell in the two best tiers of each kind near the buyer', () => {
     const { state, character } = rich('general-store', 60);
     const stock = () => shopStock(world, state, world.objects.outfitter!).filter((item) => item.draught).map((item) => item.id);
-    expect(stock()).toContain('thin-draught');
-    expect(stock()).toContain('clear-draught');
+    expect(stock()).toEqual(expect.arrayContaining(['thin-draught', 'clear-draught', 'twin-draught']));
     character.level = 12;
     expect(stock()).toContain('good-draught');
-    expect(stock()).toContain('clear-draught');
-    expect(draughtPercent(state, 12)).toBe(40);
-    expect(draughtPercent(state, 1)).toBeLessThan(10);
-    expect(draughtPercent(state, 999)).toBe(50);
+    expect(stock()).toContain('good-clear-draught');
+    expect(stock()).toContain('good-twin-draught');
+    expect(stock()).toHaveLength(6);
+    expect(draughtPercent()).toBe(40);
+  });
+
+  it('hold more drinks the higher the tier, every drink as strong', () => {
+    const per = ['thin', 'plain', 'good', 'strong', 'deep', 'last'].map((tier) => world.items[`${tier}-draught`]!.drinks ?? 1);
+    expect(per).toEqual([1, 2, 3, 5, 7, 10]);
+    expect(world.items['last-clear-draught']!.drinks).toBe(10);
+    expect(world.items['strong-twin-draught']!.drinks).toBe(5);
+  });
+
+  it('are drunk a drink at a time, the opened bottle first, and the lowest tier before a higher one', () => {
+    const { state, character, type } = rich('training-pen', 0);
+    addItem(character, 'plain-draught', 2);
+    addItem(character, 'thin-draught', 1);
+    expect(drinksLeft(world, character, 'plain-draught')).toBe(4);
+    expect(nextDraught(world, state, 'health')).toMatchObject({ drinks: 5, item: { id: 'thin-draught' } });
+    character.hp.current = 1;
+    type('drink thin draught');
+    expect(character.hp.current).toBe(1 + Math.round(character.hp.max * 0.4));
+    expect(inventoryQty(character, 'thin-draught')).toBe(0);
+    character.hp.current = 1;
+    expect(type('drink plain draught')).toContain('1 drink is left in the bottle');
+    expect(inventoryQty(character, 'plain-draught')).toBe(2);
+    expect(drinksLeft(world, character, 'plain-draught')).toBe(3);
+    character.hp.current = 1;
+    type('drink plain draught');
+    expect(inventoryQty(character, 'plain-draught')).toBe(1);
+    expect(drinksLeft(world, character, 'plain-draught')).toBe(2);
   });
 
   it('take the beat in a fight, and cannot be drunk one after another', () => {

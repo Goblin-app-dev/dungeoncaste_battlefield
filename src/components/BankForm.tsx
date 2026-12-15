@@ -71,7 +71,7 @@ export function BankForm({ world, state, guild, onCommand }: BankFormProps) {
         </div>
       )}
       <p className="muted" role="status">
-        {ours ? `${guild.name} has` : 'You have'} {money(coins)} in the bank. You have {money(purse(state))} on you.
+        {ours ? `${guild.name} has` : 'You have'} {money(coins)} in the bank.
       </p>
       <label className="bank">
         Amount

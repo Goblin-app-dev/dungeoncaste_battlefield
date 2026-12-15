@@ -238,6 +238,13 @@ Left out until there is something behind them: magic, stealing.
 
 ---
 
+- **Areas and quests (December 2026):** areas 01 to 13 follow the owner's design documents. Midgaard holds the old streets and
+  training yard; The Western Marches holds the watchtower, graveyard and web-forest. Quests are data (`data/quests.ts`,
+  `engine/quests.ts`): read off the tally, paid at the temple or calibration altar, `quests` lists them. Every boss and
+  mini-boss leaves a rare, sometimes a fabled piece, and can leave a royal (`engine/cards.ts`). `tests/areas.test.ts`
+  walks every room and finishes every quest. Missing pictures are listed in `docs/art-needed.md`. Not built: the
+  documents' special boss mechanics, skill checks and locked routes.
+
 ## 3. Repository map
 
 ```

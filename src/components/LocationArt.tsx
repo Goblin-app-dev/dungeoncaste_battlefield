@@ -312,7 +312,7 @@ export function LocationArt({
                   <li key={mob.id}>
                     <button
                       type="button"
-                      className={`being${mob.id === targetId ? ' being--targeted' : ''}${mob.telegraph ? ' being--telegraphing' : ''}${lit(mob.id)}`}
+                      className={`being being--foe${mob.rank === 'boss' || mob.rank === 'mini-boss' ? ' being--elite' : ''}${mob.id === targetId ? ' being--targeted' : ''}${mob.telegraph ? ' being--telegraphing' : ''}${lit(mob.id)}`}
                       aria-disabled={Boolean(aims && !aims.includes(mob.id))}
                       aria-label={`${combat ? '' : 'Attack '}${mob.name}, ${mob.hp} of ${mob.maxHp} health${mob.id === targetId ? ', your target' : ''}${mob.telegraph ? `, preparing ${mob.telegraph}` : ''}`}
                       title={`${combat ? '' : 'Attack '}${mob.name} (${healthState(mob.hp, mob.maxHp)})${mob.telegraph ? ` — Preparing: ${mob.telegraph}` : ''}`}

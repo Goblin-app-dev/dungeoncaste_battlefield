@@ -1,1052 +1,107 @@
 import type { Area } from '../../models/types';
 
-/** Gnome Village. */
+/** The gnome village, its stream and its mine, as the Area 06 design document lays it out. */
 export const gnomeVillage: Area = {
   "title": "Gnome Village",
   "terrain": "forest",
-  "way": "from the crossroads on the plains",
   "levels": [
     5,
     8
   ],
-  "level": 5,
+  "way": "from the crossroads on the plains",
+  "level": 6,
   "rooms": [
     {
-      "id": "gnome-village-1501",
+      "id": "gnome-entrance",
       "name": "Entrance to Gnome Village",
-      "description": "A dusty lane climbs off the open plains toward a hillside hamlet of round-roofed cottages. Behind you, the road drops back out to the crossroads on the plains; to the east, chimney smoke and lively chatter drift from Gnome Village.",
-      "lookText": "A dusty lane climbs off the open plains toward a hillside hamlet of round-roofed cottages.",
-      "ambience": "Grass rustles behind you on the plains while hearth-smoke curls from the village ahead.",
+      "description": "Dusty ascending lane lined with standardized round-roofed cottages leading from plains-cross connects south to plains-cross, north to village-green.",
+      "lookText": "Dusty ascending lane lined with standardized round-roofed cottages leading from plains-cross connects south to plains-cross, north to village-green.",
       "keywords": [
-        "entrance",
-        "gnome",
-        "village"
+        "entrance to gnome village"
       ],
       "objects": [],
       "mobs": [],
       "exits": [
-        {
-          "to": "gnome-village-1502",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a dusty path."
-        },
         {
           "to": "plains-cross",
-          "label": "out",
-          "keywords": [
-            "out",
-            "back"
-          ],
-          "description": "The dusty lane drops back out to the crossroads on the plains."
-        }
-      ],
-      "map": {
-        "x": 52,
-        "y": 10
-      }
-    },
-    {
-      "id": "gnome-village-1502",
-      "name": "A Dusty Path",
-      "description": "This is a path leading into the village. It continues east and west and there is a small house to the north.",
-      "lookText": "This is a path leading into the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "dusty",
-        "path"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1509",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a small house."
-        },
-        {
-          "to": "gnome-village-1503",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1501",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 53,
-        "y": 10
-      }
-    },
-    {
-      "id": "gnome-village-1509",
-      "name": "A Small Gnome House",
-      "description": "This is a small suburban house made from quality wood. You can see the expert workmanship that went into making it, but it lacks creativity. A narrow path leads south.",
-      "lookText": "This is a small suburban house made from quality wood.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "small",
-        "gnome",
-        "house"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1500",
-        "gnome-village-1501"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1502",
           "label": "south",
           "keywords": [
             "south"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 53,
-        "y": 9
-      }
-    },
-    {
-      "id": "gnome-village-1503",
-      "name": "A Road in the Village",
-      "description": "This road runs north and south through the center of the village. There are a few people moving around, but not many. Village lanes continue east and west.",
-      "lookText": "This road runs north and south through the center of the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "road",
-        "the",
-        "village"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1502"
-      ],
-      "exits": [
+          ]
+        },
         {
-          "to": "gnome-village-1505",
+          "to": "village-green",
           "label": "north",
           "keywords": [
-            "north"
+            "north",
+            "village green"
           ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1504",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a path."
-        },
-        {
-          "to": "gnome-village-1507",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1502",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a road."
+          "description": "The way north leads to the Village Green."
         }
       ],
       "map": {
         "x": 54,
-        "y": 10
+        "y": 16
       }
     },
     {
-      "id": "gnome-village-1505",
-      "name": "A Road in the Village",
-      "description": "This road runs north and south through the center of the village. There are a few people moving around, but not many. Village lanes continue east and west.",
-      "lookText": "This road runs north and south through the center of the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
+      "id": "village-green",
+      "name": "The Village Green",
+      "description": "Tarnished brass sundial centerpiece bearing a tiny stamped 10023 on its base ringed by round-roofed cottages Elder Nissa.",
+      "lookText": "Tarnished brass sundial centerpiece bearing a tiny stamped 10023 on its base ringed by round-roofed cottages Elder Nissa.",
       "keywords": [
-        "road",
-        "the",
-        "village"
+        "village green"
       ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1502~2"
+      "objects": [
+        "brass-sundial",
+        "elder-nissa"
       ],
+      "mobs": [],
       "exits": [
         {
-          "to": "gnome-village-1506",
-          "label": "north",
+          "to": "gnome-entrance",
+          "label": "south",
           "keywords": [
-            "north"
+            "south",
+            "entrance to gnome village"
           ],
-          "description": "You see a road."
+          "description": "The way south leads to Entrance to Gnome Village."
         },
         {
-          "to": "gnome-village-1511",
+          "to": "stream-path",
+          "label": "southeast",
+          "keywords": [
+            "southeast",
+            "path by the stream"
+          ],
+          "description": "The way southeast leads to Path by the Stream."
+        },
+        {
+          "to": "gnome-commons",
+          "label": "west",
+          "keywords": [
+            "west",
+            "gnome commons"
+          ],
+          "description": "The way west leads to the Gnome Commons."
+        },
+        {
+          "to": "tinker-workshop",
           "label": "east",
           "keywords": [
-            "east"
+            "east",
+            "tinker's workshop"
           ],
-          "description": "You see a house."
+          "description": "The way east leads to the Tinker's Workshop."
         },
         {
-          "to": "gnome-village-1503",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1510",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a house."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 9
-      }
-    },
-    {
-      "id": "gnome-village-1504",
-      "name": "A Dusty Path",
-      "description": "You are on a dusty path on the far side of the village. Houses are to the north and south, while the path continues east. There is a sign here. A narrow path leads west.",
-      "lookText": "You are on a dusty path on the far side of the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "dusty",
-        "path"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1512",
+          "to": "iron-gateway",
           "label": "north",
           "keywords": [
-            "north"
+            "north",
+            "iron gateway"
           ],
-          "description": "You see a house."
-        },
-        {
-          "to": "gnome-village-1559",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a path."
-        },
-        {
-          "to": "gnome-village-1513",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a house."
-        },
-        {
-          "to": "gnome-village-1503",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a road."
-        }
-      ],
-      "map": {
-        "x": 55,
-        "y": 10
-      }
-    },
-    {
-      "id": "gnome-village-1507",
-      "name": "A Road in the Village",
-      "description": "This road runs north and south through the center of the village. There are a few people moving around, but not many. A narrow path leads west.",
-      "lookText": "This road runs north and south through the center of the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "road",
-        "the",
-        "village"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1503",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1508",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1514",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a shop."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 11
-      }
-    },
-    {
-      "id": "gnome-village-1506",
-      "name": "A Road in the Village",
-      "description": "This road runs north and south through the center of the village. There are a few people moving around, but not many.",
-      "lookText": "This road runs north and south through the center of the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "road",
-        "the",
-        "village"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1502~3"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1526",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1505",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a road."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 8
-      }
-    },
-    {
-      "id": "gnome-village-1511",
-      "name": "A Small Gnome House",
-      "description": "This is a small suburban house made from quality wood. You can see the expert workmanship that went into making it, but it lacks creativity. A narrow path leads west.",
-      "lookText": "This is a small suburban house made from quality wood.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "small",
-        "gnome",
-        "house"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1500~2",
-        "gnome-village-1501~2"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1505",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 55,
-        "y": 9
-      }
-    },
-    {
-      "id": "gnome-village-1510",
-      "name": "A Small Gnome House",
-      "description": "This is a small suburban house made from quality wood. You can see the expert workmanship that went into making it, but it lacks creativity. A narrow path leads east.",
-      "lookText": "This is a small suburban house made from quality wood.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "small",
-        "gnome",
-        "house"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1500~3",
-        "gnome-village-1501~3"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1505",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 56,
-        "y": 9
-      }
-    },
-    {
-      "id": "gnome-village-1512",
-      "name": "A Small Gnome House",
-      "description": "This is a small suburban house made from quality wood. You can see the expert workmanship that went into making it, but it lacks creativity. A narrow path leads south.",
-      "lookText": "This is a small suburban house made from quality wood.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "small",
-        "gnome",
-        "house"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1504",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 57,
-        "y": 9
-      }
-    },
-    {
-      "id": "gnome-village-1559",
-      "name": "The Unused Path",
-      "description": "You are now on a fairly unused path that leads east out of the village. You wonder what could be out this way. A narrow path leads west.",
-      "lookText": "You are now on a fairly unused path that leads east out of the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "the",
-        "unused",
-        "path"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1560",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a path."
-        },
-        {
-          "to": "gnome-village-1504",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 56,
-        "y": 10
-      }
-    },
-    {
-      "id": "gnome-village-1513",
-      "name": "A Small Gnome House",
-      "description": "This is a small suburban house made from quality wood. You can see the expert workmanship that went into making it, but it lacks creativity. A narrow path leads north.",
-      "lookText": "This is a small suburban house made from quality wood.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "small",
-        "gnome",
-        "house"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1503"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1504",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 55,
-        "y": 11
-      }
-    },
-    {
-      "id": "gnome-village-1508",
-      "name": "A Road in the Village",
-      "description": "This road runs north and south through the center of the village. There are a few people moving around, but not many. Village lanes continue east and west.",
-      "lookText": "This road runs north and south through the center of the village.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "road",
-        "the",
-        "village"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1507",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1516",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a shop."
-        },
-        {
-          "to": "gnome-village-1517",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a small path."
-        },
-        {
-          "to": "gnome-village-1515",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a shop."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 12
-      }
-    },
-    {
-      "id": "gnome-village-1514",
-      "name": "A Gnome Shop",
-      "description": "You are in one of the several shops of this fine town. The wares look fine, but unfortunately the gnomes don't do business with outsiders. A narrow path leads east.",
-      "lookText": "You are in one of the several shops of this fine town.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "gnome",
-        "shop"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1503~2"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1507",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a road."
-        }
-      ],
-      "map": {
-        "x": 53,
-        "y": 11
-      }
-    },
-    {
-      "id": "gnome-village-1526",
-      "name": "A Dusty Path",
-      "description": "You are on a well traveled path that leads in many directions. To the north is a large house, and to the west is a fortress. A narrow path leads south.",
-      "lookText": "You are on a well traveled path that leads in many directions.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "dusty",
-        "path"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1558",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a large white house."
-        },
-        {
-          "to": "gnome-village-1506",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1527",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see the gateway to a large fortress."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 7
-      }
-    },
-    {
-      "id": "gnome-village-1560",
-      "name": "The Overgrown Path",
-      "description": "As the path continues on, the grass grows higher. You can't imagine what could possibly be out this way. Village lanes continue east and west.",
-      "lookText": "As the path continues on, the grass grows higher.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "the",
-        "overgrown",
-        "path"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1561",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a clearing."
-        },
-        {
-          "to": "gnome-village-1559",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 57,
-        "y": 10
-      }
-    },
-    {
-      "id": "gnome-village-1516",
-      "name": "A Gnome Shop",
-      "description": "You are in one of the several shops of this fine town. The wares look fine, but unfortunately the gnomes don't do business with outsiders. A narrow path leads west.",
-      "lookText": "You are in one of the several shops of this fine town.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "gnome",
-        "shop"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1508",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a road."
-        }
-      ],
-      "map": {
-        "x": 55,
-        "y": 12
-      }
-    },
-    {
-      "id": "gnome-village-1517",
-      "name": "Path by a Stream",
-      "description": "You are on a small path leading north and west, that is surrounded on the other two sides by a small stream. The water looks mighty cold. A narrow path leads south.",
-      "lookText": "You are on a small path leading north and west, that is surrounded on the other two sides by a small stream.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "path",
-        "stream"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1508",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a road."
-        },
-        {
-          "to": "gnome-village-1520",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see the stream."
-        },
-        {
-          "to": "gnome-village-1518",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a small path."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 13
-      }
-    },
-    {
-      "id": "gnome-village-1515",
-      "name": "A Gnome Shop",
-      "description": "You are in one of the several shops of this fine town. The wares look fine, but unfortunately the gnomes don't do business with outsiders. A narrow path leads east.",
-      "lookText": "You are in one of the several shops of this fine town.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "gnome",
-        "shop"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1503~3"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1508",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a road."
-        }
-      ],
-      "map": {
-        "x": 53,
-        "y": 12
-      }
-    },
-    {
-      "id": "gnome-village-1558",
-      "name": "The Chief's House",
-      "description": "You enter into a large and luxurious house. The floor is coated with carpets and the walls are covered in paintings. You feel privileged just for stepping inside. A narrow path leads south.",
-      "lookText": "You enter into a large and luxurious house.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "the",
-        "chief",
-        "house"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1505"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1526",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 6
-      }
-    },
-    {
-      "id": "gnome-village-1527",
-      "name": "The Iron Gateway",
-      "description": "You stand at the entrance to the gnome fortress. The place seems to be well fortified. Village lanes continue east and west.",
-      "lookText": "You stand at the entrance to the gnome fortress.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "the",
-        "iron",
-        "gateway"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1504"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1526",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a small path."
-        },
-        {
-          "to": "gnome-village-1528",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a long hallway."
-        }
-      ],
-      "map": {
-        "x": 53,
-        "y": 7
-      }
-    },
-    {
-      "id": "gnome-village-1561",
-      "name": "The Clearing",
-      "description": "Your progress is suddenly stopped by mountains on all sides. The path leads back to the west, and there appears to be an old mine shaft to the north.",
-      "lookText": "Your progress is suddenly stopped by mountains on all sides.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "the",
-        "clearing"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1562",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a mine shaft."
-        },
-        {
-          "to": "gnome-village-1560",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a path."
-        }
-      ],
-      "map": {
-        "x": 58,
-        "y": 10
-      }
-    },
-    {
-      "id": "gnome-village-1520",
-      "name": "On the Stream",
-      "description": "The stream is cold and frigid, yet it supports plenty of life beneath its surface. The current trickles west and there is a field to the south. A narrow path leads north.",
-      "lookText": "The stream is cold and frigid, yet it supports plenty of life beneath its surface.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "the",
-        "stream"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1517",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a small path."
-        },
-        {
-          "to": "gnome-village-1522",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see a grassy field."
-        },
-        {
-          "to": "gnome-village-1521",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a small stream."
-        }
-      ],
-      "map": {
-        "x": 54,
-        "y": 14
-      }
-    },
-    {
-      "id": "gnome-village-1518",
-      "name": "Path by a Stream",
-      "description": "You are on a small east-west path. The path shows new grass, as if it has stopped being used sometime in the recent past. A river is to the south, and a small hut is to the west.",
-      "lookText": "You are on a small east-west path.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "path",
-        "stream"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1517",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see a small path."
-        },
-        {
-          "to": "gnome-village-1521",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see the stream."
-        },
-        {
-          "to": "gnome-village-1519",
-          "label": "west",
-          "keywords": [
-            "west"
-          ],
-          "description": "You see a small hut that is starting to fall apart."
-        }
-      ],
-      "map": {
-        "x": 53,
-        "y": 13
-      }
-    },
-    {
-      "id": "gnome-village-1528",
-      "name": "A Long Hallway",
-      "description": "You stand inside the fortress corridor, its stone walls and flagstones scrubbed clean. Heavy barred doors seal the side chambers, leaving only the passage back east.",
-      "lookText": "You stand inside the fortress corridor, its stone walls and flagstones scrubbed clean.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "long",
-        "hallway"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1527",
-          "label": "east",
-          "keywords": [
-            "east"
-          ],
-          "description": "You see the gateway."
-        }
-      ],
-      "map": {
-        "x": 52,
-        "y": 7
-      }
-    },
-    {
-      "id": "gnome-village-1562",
-      "name": "Entrance to the Mine Shaft",
-      "description": "As you enter the mine shaft, you get a sudden fear of the walls closing in on you. You are surprised to notice that you don't need a light. A narrow path leads south.",
-      "lookText": "As you enter the mine shaft, you get a sudden fear of the walls closing in on you.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "entrance",
-        "the",
-        "mine",
-        "shaft"
-      ],
-      "objects": [],
-      "mobs": [],
-      "exits": [
-        {
-          "to": "gnome-village-1561",
-          "label": "south",
-          "keywords": [
-            "south"
-          ],
-          "description": "You see the clearing."
-        }
-      ],
-      "map": {
-        "x": 58,
-        "y": 9
-      }
-    },
-    {
-      "id": "gnome-village-1522",
-      "name": "The Field of Mice's Dreams",
-      "description": "This is a large green field of waist high grass. You feel something scurry over your feet. A collapsed burrow lies along the far edge, and the trail leads back north.",
-      "lookText": "This is a large green field of waist high grass.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
-      "keywords": [
-        "the",
-        "field",
-        "mice",
-        "dreams"
-      ],
-      "objects": [],
-      "mobs": [
-        "gnome-village-1508"
-      ],
-      "exits": [
-        {
-          "to": "gnome-village-1520",
-          "label": "north",
-          "keywords": [
-            "north"
-          ],
-          "description": "You see a small stream."
+          "description": "The way north leads to the Iron Gateway."
         }
       ],
       "map": {
@@ -1055,33 +110,283 @@ export const gnomeVillage: Area = {
       }
     },
     {
-      "id": "gnome-village-1521",
-      "name": "On the Stream",
-      "description": "The current here flows from the east, but a logjam blocks you from continuing onward. A narrow path leads north.",
-      "lookText": "The current here flows from the east, but a logjam blocks you from continuing onward.",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
+      "id": "gnome-commons",
+      "name": "The Gnome Commons",
+      "description": "The commons of the village, where round-roofed cottages lean in over a plank floor laid for dancing. One board sits higher than the rest.",
+      "lookText": "The commons of the village, where round-roofed cottages lean in over a plank floor laid for dancing.",
       "keywords": [
-        "the",
-        "stream"
+        "gnome commons"
+      ],
+      "objects": [
+        "loose-plank"
+      ],
+      "mobs": [
+        "gnome-skirmisher",
+        "clockwork-sentry"
+      ],
+      "exits": [
+        {
+          "to": "village-green",
+          "label": "east",
+          "keywords": [
+            "east",
+            "village green"
+          ],
+          "description": "The way east leads to the Village Green."
+        },
+        {
+          "to": "overgrown-path",
+          "label": "north",
+          "keywords": [
+            "north",
+            "overgrown path"
+          ],
+          "description": "The way north leads to the Overgrown Path."
+        }
+      ],
+      "map": {
+        "x": 53,
+        "y": 15
+      }
+    },
+    {
+      "id": "tinker-workshop",
+      "name": "The Tinker's Workshop",
+      "description": "A workshop crowded with bellows, copper coil and a bench humming with something overcharged. A surveyor's ledger sits level on a folded newspaper.",
+      "lookText": "A workshop crowded with bellows, copper coil and a bench humming with something overcharged.",
+      "keywords": [
+        "tinker's workshop"
+      ],
+      "objects": [
+        "grimbottle",
+        "surveyor-ledger"
+      ],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "village-green",
+          "label": "west",
+          "keywords": [
+            "west",
+            "village green"
+          ],
+          "description": "The way west leads to the Village Green."
+        }
+      ],
+      "map": {
+        "x": 55,
+        "y": 15
+      }
+    },
+    {
+      "id": "stream-path",
+      "name": "Path by the Stream",
+      "description": "A path follows the stream below the village. The air smells of struck flint.",
+      "lookText": "A path follows the stream below the village.",
+      "keywords": [
+        "path by the stream"
+      ],
+      "objects": [],
+      "mobs": [
+        "gnome-tinker-hexer"
+      ],
+      "exits": [
+        {
+          "to": "village-green",
+          "label": "northwest",
+          "keywords": [
+            "northwest",
+            "village green"
+          ],
+          "description": "The way northwest leads to the Village Green."
+        },
+        {
+          "to": "stream-crossing",
+          "label": "south",
+          "keywords": [
+            "south",
+            "on the stream"
+          ],
+          "description": "The way south leads to On the Stream."
+        }
+      ],
+      "map": {
+        "x": 55,
+        "y": 16
+      }
+    },
+    {
+      "id": "stream-crossing",
+      "name": "On the Stream",
+      "description": "Slick weir masonry crosses the stream in a broken line, and a small roof shows on the far side.",
+      "lookText": "Slick weir masonry crosses the stream in a broken line, and a small roof shows on the far side.",
+      "keywords": [
+        "on the stream"
+      ],
+      "objects": [],
+      "mobs": [
+        "clockwork-sentry~2"
+      ],
+      "exits": [
+        {
+          "to": "stream-path",
+          "label": "north",
+          "keywords": [
+            "north",
+            "path by the stream"
+          ],
+          "description": "The way north leads to Path by the Stream."
+        },
+        {
+          "to": "hermit-hut",
+          "label": "west",
+          "keywords": [
+            "west",
+            "small hermit hut"
+          ],
+          "description": "The way west leads to a Small Hermit Hut."
+        },
+        {
+          "to": "mouse-meadow",
+          "label": "east",
+          "keywords": [
+            "east",
+            "field of mice's dreams"
+          ],
+          "description": "The way east leads to the Field of Mice's Dreams."
+        }
+      ],
+      "map": {
+        "x": 55,
+        "y": 17
+      }
+    },
+    {
+      "id": "hermit-hut",
+      "name": "A Small Hermit Hut",
+      "description": "A secluded workshop outbuilding, with a reinforced strongbox under the bench.",
+      "lookText": "A secluded workshop outbuilding, with a reinforced strongbox under the bench.",
+      "keywords": [
+        "small hermit hut"
+      ],
+      "objects": [
+        "tinker-strongbox"
+      ],
+      "mobs": [],
+      "exits": [
+        {
+          "to": "stream-crossing",
+          "label": "east",
+          "keywords": [
+            "east",
+            "on the stream"
+          ],
+          "description": "The way east leads to On the Stream."
+        }
+      ],
+      "map": {
+        "x": 54,
+        "y": 17
+      }
+    },
+    {
+      "id": "mouse-meadow",
+      "name": "The Field of Mice's Dreams",
+      "description": "The Field of Mice's Dreams. The long grass moves in a hundred places at once, and something in the middle of it wears a crown.",
+      "lookText": "The Field of Mice's Dreams.",
+      "keywords": [
+        "field of mice's dreams"
+      ],
+      "objects": [],
+      "mobs": [
+        "field-mouse",
+        "field-mouse~2",
+        "field-mouse~3",
+        "mouse-king"
+      ],
+      "exits": [
+        {
+          "to": "stream-crossing",
+          "label": "west",
+          "keywords": [
+            "west",
+            "on the stream"
+          ],
+          "description": "The way west leads to On the Stream."
+        }
+      ],
+      "map": {
+        "x": 56,
+        "y": 17
+      }
+    },
+    {
+      "id": "iron-gateway",
+      "name": "The Iron Gateway",
+      "description": "An iron gateway closes the road above the village, with clockwork standing on either side of it.",
+      "lookText": "An iron gateway closes the road above the village, with clockwork standing on either side of it.",
+      "keywords": [
+        "iron gateway"
+      ],
+      "objects": [],
+      "mobs": [
+        "clockwork-sentry~3",
+        "clockwork-sentry~4",
+        "gnome-tinker-hexer~2"
+      ],
+      "exits": [
+        {
+          "to": "village-green",
+          "label": "south",
+          "keywords": [
+            "south",
+            "village green"
+          ],
+          "description": "The way south leads to the Village Green."
+        },
+        {
+          "to": "chief-hall",
+          "label": "north",
+          "keywords": [
+            "north",
+            "chief's hall"
+          ],
+          "description": "The way north leads to the Chief's Hall."
+        }
+      ],
+      "map": {
+        "x": 54,
+        "y": 14
+      }
+    },
+    {
+      "id": "overgrown-path",
+      "name": "The Overgrown Path",
+      "description": "Steep terraces choked with bramble climb round behind the gateway.",
+      "lookText": "Steep terraces choked with bramble climb round behind the gateway.",
+      "keywords": [
+        "overgrown path"
       ],
       "objects": [],
       "mobs": [],
       "exits": [
         {
-          "to": "gnome-village-1518",
-          "label": "north",
+          "to": "gnome-commons",
+          "label": "south",
           "keywords": [
-            "north"
+            "south",
+            "gnome commons"
           ],
-          "description": "You see a small path."
+          "description": "The way south leads to the Gnome Commons."
         },
         {
-          "to": "gnome-village-1520",
-          "label": "east",
+          "to": "flooded-seam",
+          "label": "northwest",
           "keywords": [
-            "east"
+            "northwest",
+            "flooded copper seam"
           ],
-          "description": "You see a small stream."
+          "description": "The way northwest leads to the Flooded Copper Seam."
         }
       ],
       "map": {
@@ -1090,34 +395,704 @@ export const gnomeVillage: Area = {
       }
     },
     {
-      "id": "gnome-village-1519",
-      "name": "A Small Hut",
-      "description": "The hut is a mess! Blood has stained the grass walls into a dark rich crimson color. Torn clothes and trash lie all around, and you think you see a skeleton in the corner. A narrow path leads east.",
-      "lookText": "The hut is a mess!",
-      "ambience": "Woodsmoke and the distant clink of small hammers drift across the hillside.",
+      "id": "chief-hall",
+      "name": "The Chief's Hall",
+      "description": "The chief's hall: a low timbered room with a long table covered in drawings of the shaft, each sealing it a different way.",
+      "lookText": "The chief's hall: a low timbered room with a long table covered in drawings of the shaft, each sealing it a different way.",
       "keywords": [
-        "small",
-        "hut"
+        "chief's hall"
       ],
-      "objects": [],
+      "objects": [
+        "shaft-drawings"
+      ],
       "mobs": [
-        "gnome-village-1504~2"
+        "chief-tinker-pipwick"
       ],
       "exits": [
         {
-          "to": "gnome-village-1518",
+          "to": "iron-gateway",
+          "label": "south",
+          "keywords": [
+            "south",
+            "iron gateway"
+          ],
+          "description": "The way south leads to the Iron Gateway."
+        },
+        {
+          "to": "mine-adit",
+          "label": "north",
+          "keywords": [
+            "north",
+            "timbered adit"
+          ],
+          "description": "The way north leads to the Timbered Adit."
+        }
+      ],
+      "map": {
+        "x": 54,
+        "y": 13
+      }
+    },
+    {
+      "id": "mine-adit",
+      "name": "The Timbered Adit",
+      "description": "Central mine entry damp cedar shoring timbers and iron rail-spikes smell of wet slate and ozone. 6).",
+      "lookText": "Central mine entry damp cedar shoring timbers and iron rail-spikes smell of wet slate and ozone.",
+      "keywords": [
+        "timbered adit"
+      ],
+      "objects": [],
+      "mobs": [
+        "gnome-skirmisher~2",
+        "clockwork-sentry~5"
+      ],
+      "exits": [
+        {
+          "to": "chief-hall",
+          "label": "south",
+          "keywords": [
+            "south",
+            "chief's hall"
+          ],
+          "description": "The way south leads to the Chief's Hall."
+        },
+        {
+          "to": "drainage-sump",
+          "label": "west",
+          "keywords": [
+            "west",
+            "drainage sump"
+          ],
+          "description": "The way west leads to the Drainage Sump."
+        },
+        {
+          "to": "ore-gallery",
+          "label": "north",
+          "keywords": [
+            "north",
+            "copper-seam gallery"
+          ],
+          "description": "The way north leads to the Copper-Seam Gallery."
+        },
+        {
+          "to": "slag-switchback",
           "label": "east",
           "keywords": [
-            "east"
+            "east",
+            "slag-cart switchback"
           ],
-          "description": "You see a small path."
+          "description": "The way east leads to the Slag-Cart Switchback."
+        }
+      ],
+      "map": {
+        "x": 54,
+        "y": 12
+      }
+    },
+    {
+      "id": "drainage-sump",
+      "name": "The Drainage Sump",
+      "description": "Ankle-deep rust-tinted water drains into brass floor grates while copper suction pipes thrum steadily. 6, Vocal).",
+      "lookText": "Ankle-deep rust-tinted water drains into brass floor grates while copper suction pipes thrum steadily.",
+      "keywords": [
+        "drainage sump"
+      ],
+      "objects": [],
+      "mobs": [
+        "gnome-tinker-hexer~3"
+      ],
+      "exits": [
+        {
+          "to": "mine-adit",
+          "label": "east",
+          "keywords": [
+            "east",
+            "timbered adit"
+          ],
+          "description": "The way east leads to the Timbered Adit."
+        },
+        {
+          "to": "flooded-seam",
+          "label": "down",
+          "keywords": [
+            "down",
+            "flooded copper seam"
+          ],
+          "easy": true,
+          "description": "The way down leads to the Flooded Copper Seam."
+        },
+        {
+          "to": "ventilation-shaft",
+          "label": "north",
+          "keywords": [
+            "north",
+            "air-bellows drift"
+          ],
+          "description": "The way north leads to the Air-Bellows Drift."
+        }
+      ],
+      "map": {
+        "x": 52,
+        "y": 12
+      }
+    },
+    {
+      "id": "flooded-seam",
+      "name": "The Flooded Copper Seam",
+      "description": "Half-submerged ore carts and slick slate ledges ring a glowing verdigris vein 6).",
+      "lookText": "Half-submerged ore carts and slick slate ledges ring a glowing verdigris vein 6).",
+      "keywords": [
+        "flooded copper seam"
+      ],
+      "objects": [],
+      "mobs": [
+        "field-mouse~4",
+        "field-mouse~5",
+        "clockwork-sentry~6"
+      ],
+      "exits": [
+        {
+          "to": "drainage-sump",
+          "label": "up",
+          "keywords": [
+            "up",
+            "drainage sump"
+          ],
+          "easy": true,
+          "description": "The way up leads to the Drainage Sump."
+        },
+        {
+          "to": "ventilation-shaft",
+          "label": "north",
+          "keywords": [
+            "north",
+            "air-bellows drift"
+          ],
+          "description": "The way north leads to the Air-Bellows Drift."
+        },
+        {
+          "to": "overgrown-path",
+          "label": "southeast",
+          "keywords": [
+            "southeast",
+            "overgrown path"
+          ],
+          "description": "The way southeast leads to the Overgrown Path."
         }
       ],
       "map": {
         "x": 52,
         "y": 13
       }
+    },
+    {
+      "id": "ventilation-shaft",
+      "name": "The Air-Bellows Drift",
+      "description": "Leather-and-brass bellows clack in unhurried strokes above a narrow maintenance catwalk. 6, Vocal).",
+      "lookText": "Leather-and-brass bellows clack in unhurried strokes above a narrow maintenance catwalk.",
+      "keywords": [
+        "air-bellows drift"
+      ],
+      "objects": [
+        "bellows-satchel"
+      ],
+      "mobs": [
+        "gnome-tinker-hexer~4"
+      ],
+      "exits": [
+        {
+          "to": "drainage-sump",
+          "label": "south",
+          "keywords": [
+            "south",
+            "drainage sump"
+          ],
+          "description": "The way south leads to the Drainage Sump."
+        },
+        {
+          "to": "flooded-seam",
+          "label": "southwest",
+          "keywords": [
+            "southwest",
+            "flooded copper seam"
+          ],
+          "description": "The way southwest leads to the Flooded Copper Seam."
+        },
+        {
+          "to": "ore-gallery",
+          "label": "east",
+          "keywords": [
+            "east",
+            "copper-seam gallery"
+          ],
+          "description": "The way east leads to the Copper-Seam Gallery."
+        },
+        {
+          "to": "hoist-platform",
+          "label": "north",
+          "keywords": [
+            "north",
+            "winch and hoist platform"
+          ],
+          "description": "The way north leads to the Winch and Hoist Platform."
+        }
+      ],
+      "map": {
+        "x": 53,
+        "y": 12
+      }
+    },
+    {
+      "id": "ore-gallery",
+      "name": "The Copper-Seam Gallery",
+      "description": "Twin ore-cart rails with stamped 10023 cart axles cross a vaulted granite drift, where a distinct low electrical hum resonates from the verdigris veins. 6).",
+      "lookText": "Twin ore-cart rails with stamped 10023 cart axles cross a vaulted granite drift, where a distinct low electrical hum resonates from the verdigris veins.",
+      "keywords": [
+        "copper-seam gallery"
+      ],
+      "objects": [],
+      "mobs": [
+        "gnome-tinker-hexer~5",
+        "clockwork-sentry~7"
+      ],
+      "exits": [
+        {
+          "to": "mine-adit",
+          "label": "south",
+          "keywords": [
+            "south",
+            "timbered adit"
+          ],
+          "description": "The way south leads to the Timbered Adit."
+        },
+        {
+          "to": "ventilation-shaft",
+          "label": "west",
+          "keywords": [
+            "west",
+            "air-bellows drift"
+          ],
+          "description": "The way west leads to the Air-Bellows Drift."
+        },
+        {
+          "to": "blasting-locker",
+          "label": "east",
+          "keywords": [
+            "east",
+            "powder and assay alcove"
+          ],
+          "description": "The way east leads to the Powder and Assay Alcove."
+        },
+        {
+          "to": "hoist-platform",
+          "label": "north",
+          "keywords": [
+            "north",
+            "winch and hoist platform"
+          ],
+          "description": "The way north leads to the Winch and Hoist Platform."
+        }
+      ],
+      "map": {
+        "x": 54,
+        "y": 11
+      }
+    },
+    {
+      "id": "slag-switchback",
+      "name": "The Slag-Cart Switchback",
+      "description": "Crushed granite switchbacks wind past overturned slag barrows and rusted lantern hooks. 6, Vocal).",
+      "lookText": "Crushed granite switchbacks wind past overturned slag barrows and rusted lantern hooks.",
+      "keywords": [
+        "slag-cart switchback"
+      ],
+      "objects": [],
+      "mobs": [
+        "gnome-skirmisher~3",
+        "gnome-tinker-hexer~6"
+      ],
+      "exits": [
+        {
+          "to": "mine-adit",
+          "label": "west",
+          "keywords": [
+            "west",
+            "timbered adit"
+          ],
+          "description": "The way west leads to the Timbered Adit."
+        },
+        {
+          "to": "blasting-locker",
+          "label": "north",
+          "keywords": [
+            "north",
+            "powder and assay alcove"
+          ],
+          "description": "The way north leads to the Powder and Assay Alcove."
+        }
+      ],
+      "map": {
+        "x": 55,
+        "y": 12
+      }
+    },
+    {
+      "id": "blasting-locker",
+      "name": "The Powder and Assay Alcove",
+      "description": "Slate-lined alcove stacked with wax-sealed blasting kegs and brass assay scales. 7 trinket).",
+      "lookText": "Slate-lined alcove stacked with wax-sealed blasting kegs and brass assay scales.",
+      "keywords": [
+        "powder and assay alcove"
+      ],
+      "objects": [
+        "assay-chest"
+      ],
+      "mobs": [
+        "clockwork-sentry~8"
+      ],
+      "exits": [
+        {
+          "to": "slag-switchback",
+          "label": "south",
+          "keywords": [
+            "south",
+            "slag-cart switchback"
+          ],
+          "description": "The way south leads to the Slag-Cart Switchback."
+        },
+        {
+          "to": "ore-gallery",
+          "label": "west",
+          "keywords": [
+            "west",
+            "copper-seam gallery"
+          ],
+          "description": "The way west leads to the Copper-Seam Gallery."
+        },
+        {
+          "to": "hoist-platform",
+          "label": "north",
+          "keywords": [
+            "north",
+            "winch and hoist platform"
+          ],
+          "description": "The way north leads to the Winch and Hoist Platform."
+        }
+      ],
+      "map": {
+        "x": 55,
+        "y": 11
+      }
+    },
+    {
+      "id": "hoist-platform",
+      "name": "The Winch and Hoist Platform",
+      "description": "Iron cable winches and a suspended timber catwalk overlook the Bore-Chamber ordinary alertness grants an Ambush opening against the Bore-Chamber's hexer escort. 7).",
+      "lookText": "Iron cable winches and a suspended timber catwalk overlook the Bore-Chamber ordinary alertness grants an Ambush opening against the Bore-Chamber's hexer escort.",
+      "keywords": [
+        "winch and hoist platform"
+      ],
+      "objects": [],
+      "mobs": [
+        "clockwork-sentry~9"
+      ],
+      "exits": [
+        {
+          "to": "ventilation-shaft",
+          "label": "west",
+          "keywords": [
+            "west",
+            "air-bellows drift"
+          ],
+          "description": "The way west leads to the Air-Bellows Drift."
+        },
+        {
+          "to": "ore-gallery",
+          "label": "south",
+          "keywords": [
+            "south",
+            "copper-seam gallery"
+          ],
+          "description": "The way south leads to the Copper-Seam Gallery."
+        },
+        {
+          "to": "blasting-locker",
+          "label": "east",
+          "keywords": [
+            "east",
+            "powder and assay alcove"
+          ],
+          "description": "The way east leads to the Powder and Assay Alcove."
+        },
+        {
+          "to": "mine-shaft",
+          "label": "north",
+          "keywords": [
+            "north",
+            "bore-chamber"
+          ],
+          "description": "The way north leads to the Bore-Chamber."
+        }
+      ],
+      "map": {
+        "x": 53,
+        "y": 11
+      }
+    },
+    {
+      "id": "mine-shaft",
+      "name": "The Bore-Chamber",
+      "description": "A persistent low electrical hum vibrates through the rock chamber. The Corrupted Bore-Golem (corrupted-bore-golem, Lv.",
+      "lookText": "A persistent low electrical hum vibrates through the rock chamber.",
+      "keywords": [
+        "bore-chamber"
+      ],
+      "objects": [
+        "breathing-seam"
+      ],
+      "mobs": [
+        "corrupted-bore-golem",
+        "gnome-tinker-hexer~7"
+      ],
+      "exits": [
+        {
+          "to": "hoist-platform",
+          "label": "south",
+          "keywords": [
+            "south",
+            "winch and hoist platform"
+          ],
+          "description": "The way south leads to the Winch and Hoist Platform."
+        }
+      ],
+      "map": {
+        "x": 53,
+        "y": 10
+      }
     }
   ],
-  "objects": []
+  "objects": [
+    {
+      "id": "brass-sundial",
+      "name": "Tarnished Sundial",
+      "shortName": "sundial",
+      "description": "A brass sundial with a tiny 10023 stamped on its base. The village rests around it.",
+      "keywords": [
+        "sundial",
+        "tarnished"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "restful": 2
+    },
+    {
+      "id": "elder-nissa",
+      "name": "Elder Nissa",
+      "shortName": "nissa",
+      "description": "An old gnome sits with her back to the sundial. She is watching the floorboards. She has the look of someone who has been waiting for help and has stopped expecting it.",
+      "keywords": [
+        "nissa",
+        "elder"
+      ],
+      "actions": [
+        "examine",
+        "listen"
+      ],
+      "kind": "npc",
+      "fixed": true,
+      "responses": {
+        "listen": "\"Pipwick wants the shaft bricked up; Grimbottle wants to wire it to the sundial. Meanwhile, the mice are chewing through the floorboards and the sundial base has some foreign batch stamp etched into it.\""
+      },
+      "topics": [],
+      "shortLook": "An old gnome sits with her back to the sundial. She is watching the floorboards."
+    },
+    {
+      "id": "loose-plank",
+      "name": "Loose Plank",
+      "shortName": "plank",
+      "description": "One plank sits higher than its neighbours.",
+      "keywords": [
+        "plank",
+        "loose"
+      ],
+      "actions": [
+        "examine",
+        "open",
+        "close"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "state": {
+        "open": false
+      },
+      "contents": [
+        "twin-draught"
+      ]
+    },
+    {
+      "id": "grimbottle",
+      "name": "Master Scientist Grimbottle",
+      "shortName": "grimbottle",
+      "description": "A gnome surveyor hunches over a ledger. His fingers are black with ink and grit. He has been measuring the same crack all morning and likes it less each time.",
+      "keywords": [
+        "grimbottle",
+        "master",
+        "scientist"
+      ],
+      "actions": [
+        "examine",
+        "listen"
+      ],
+      "kind": "npc",
+      "fixed": true,
+      "responses": {
+        "listen": "\"Seal it? That seam's been warming my bellows for a month—pure electrical hum under the rock! Bring me the Bore-Golem's core and I'll forge you something that remembers what real iron weighed. And if Pipwick stands in the way, well.\""
+      },
+      "topics": [],
+      "shortLook": "A gnome surveyor hunches over a ledger. His fingers are black with ink and grit."
+    },
+    {
+      "id": "surveyor-ledger",
+      "name": "Surveyor's Ledger",
+      "shortName": "ledger",
+      "description": "Columns of seam depths, each deeper than the last. A folded March 1961 newspaper clipping is wedged under one corner to keep it level.",
+      "keywords": [
+        "ledger",
+        "clipping",
+        "newspaper",
+        "bench",
+        "workbench"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true
+    },
+    {
+      "id": "tinker-strongbox",
+      "name": "Tinker's Strongbox",
+      "shortName": "strongbox",
+      "description": "A reinforced strongbox with a gnome-made lock.",
+      "keywords": [
+        "strongbox",
+        "box",
+        "chest"
+      ],
+      "actions": [
+        "examine",
+        "open",
+        "close",
+        "pick_lock",
+        "unlock",
+        "attack"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "state": {
+        "locked": true,
+        "open": false,
+        "hp": 14
+      },
+      "hp": 14,
+      "difficulty": "easy",
+      "breakDifficulty": "average",
+      "contents": [
+        "silver-purse"
+      ]
+    },
+    {
+      "id": "shaft-drawings",
+      "name": "Drawings of the Shaft",
+      "shortName": "drawings",
+      "description": "Every sheet bricks the shaft up a different way. Across the top one, in a firm hand: \"Something under the hill has started breathing cold air and metal into our water. Help me break the Bore-Golem and brick it up.\" It is signed Pipwick.",
+      "keywords": [
+        "drawings",
+        "plans",
+        "table"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true
+    },
+    {
+      "id": "bellows-satchel",
+      "name": "Satchel on the Catwalk",
+      "shortName": "satchel",
+      "description": "A healer's satchel hangs from a catwalk post.",
+      "keywords": [
+        "satchel",
+        "on",
+        "the",
+        "catwalk"
+      ],
+      "actions": [
+        "examine",
+        "open",
+        "close"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "state": {
+        "open": false
+      },
+      "contents": [
+        "good-draught"
+      ]
+    },
+    {
+      "id": "assay-chest",
+      "name": "Assay Chest",
+      "shortName": "chest",
+      "description": "A slate-lined chest under the brass scales.",
+      "keywords": [
+        "chest",
+        "assay",
+        "scales"
+      ],
+      "actions": [
+        "examine",
+        "open",
+        "close",
+        "pick_lock",
+        "unlock",
+        "attack"
+      ],
+      "kind": "feature",
+      "fixed": true,
+      "state": {
+        "locked": true,
+        "open": false,
+        "hp": 16
+      },
+      "hp": 16,
+      "difficulty": "easy",
+      "breakDifficulty": "average",
+      "contents": [
+        "fat-purse"
+      ]
+    },
+    {
+      "id": "breathing-seam",
+      "name": "The Breathing Seam",
+      "shortName": "seam",
+      "description": "Cold air comes out of the rock here, and goes back in. It hums.",
+      "keywords": [
+        "seam",
+        "rock",
+        "hum",
+        "breach"
+      ],
+      "actions": [
+        "examine"
+      ],
+      "kind": "feature",
+      "fixed": true
+    }
+  ]
 };

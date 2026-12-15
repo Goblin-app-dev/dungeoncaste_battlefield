@@ -1,4 +1,4 @@
-import { bestHealingDraught, draughtWait, hostileMobs, peekMobSkill, playerSpirit } from './combat';
+import { bestHealingDraught, nextDraught, draughtWait, hostileMobs, peekMobSkill, playerSpirit } from './combat';
 import { scaled } from './foes';
 import { maxSpirit } from '../models/rework';
 import { isSupport, skillAim, skillCost, skillWait, skillsReady } from './royalFight';
@@ -160,11 +160,8 @@ export function evaluateAutoRules(
 
     if (rule.action === 'drink_sp') {
       if (waitDraught > 0 || spirit >= maxSpirit(state.character)) continue;
-      const spEntry = character.inventory.find(({ itemId }) => {
-        const item = world.items[itemId];
-        return Boolean(item?.draught && 'spirit' in item.draught);
-      });
-      const spItem = spEntry ? world.items[spEntry.itemId] : undefined;
+      // A spirit draught first; a twin one if that is all there is.
+      const spItem = nextDraught(world, state, 'spirit').item ?? nextDraught(world, state, 'twin').item;
       if (spItem) return `drink ${spItem.name.toLowerCase()}`;
       continue;
     }

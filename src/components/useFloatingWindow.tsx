@@ -167,3 +167,63 @@ export function ResizeHandles({
     </>
   );
 }
+
+/**
+ * The three window buttons every window shows, docked or floating.
+ * ─ undocks and shrinks to the title bar (or restores), □ pops out to fill the view (or restores),
+ * × puts the window back in its default docked place and size.
+ */
+export function WinControls({
+  title,
+  minimized,
+  maximized,
+  onMinimize,
+  onMaximize,
+  onClose,
+  closeLabel,
+  className = '',
+}: {
+  title: string;
+  minimized: boolean;
+  maximized: boolean;
+  onMinimize: () => void;
+  onMaximize: () => void;
+  onClose: () => void;
+  /** What × does here, when it is more than putting the window back. */
+  closeLabel?: string;
+  className?: string;
+}) {
+  return (
+    <div className={`win-controls ${className}`.trim()} role="group" aria-label={`${title} window controls`}>
+      <button
+        type="button"
+        className="win-btn"
+        aria-label={minimized ? `Restore ${title}` : `Minimize ${title}`}
+        title={minimized ? 'Restore' : 'Minimize (undock and shrink)'}
+        aria-pressed={minimized}
+        onClick={onMinimize}
+      >
+        ─
+      </button>
+      <button
+        type="button"
+        className="win-btn"
+        aria-label={maximized ? `Restore ${title} size` : `Maximize ${title}`}
+        title={maximized ? 'Restore Down' : 'Maximize'}
+        aria-pressed={maximized}
+        onClick={onMaximize}
+      >
+        {maximized ? '❐' : '□'}
+      </button>
+      <button
+        type="button"
+        className="win-btn win-btn--close"
+        aria-label={closeLabel ?? `Reset ${title} to its place`}
+        title={closeLabel ?? 'Close (back to its docked place)'}
+        onClick={onClose}
+      >
+        ×
+      </button>
+    </div>
+  );
+}

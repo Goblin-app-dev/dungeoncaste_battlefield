@@ -21,6 +21,14 @@ export const HELP: HelpTopic[] = [
     ],
   },
   {
+    name: 'quests',
+    keywords: ['quest', 'journal', 'claim'],
+    text: [
+      'quests lists what is being asked of you and how far you have got. There is nothing to accept: what you have already killed or examined counts.',
+      'Rewards are given at the temple altar. Offering a miniature there pays any quest that is finished, and so does claim.',
+    ],
+  },
+  {
     name: 'start',
     keywords: ['guide', 'begin', 'new', 'newbie', 'tutorial', 'first steps'],
     text: [
@@ -100,7 +108,7 @@ export const HELP: HelpTopic[] = [
       'At any shop, identify <item> pays to have it looked over, and everything about it is yours to read from then on.',
       'Lore works by itself. Gear shows its plain self and its colour; each extra bonus, with its prefix or suffix, appears once your Lore rating reaches it.',
       'Spirit does not refill when a fight ends. It comes back slowly, faster when you rest, and fastest when you meditate (Meditation).',
-      'Between fights, bandage (First Aid) closes your own wounds, and tracks (Tracking) names what is next door. Both need a skill point in them.',
+      'Between fights, bandage (First Aid) closes your own wounds, and tracks and a creature’s name (Tracking) finds the way to it. Both need a skill point in them.',
       'flee gets you out, if it works. wimpy 30 makes you run by yourself at 30% health. Begin with foes below your own level, or bring somebody.',
     ],
   },

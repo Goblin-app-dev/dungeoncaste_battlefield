@@ -105,9 +105,6 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
     <div className="exchange">
       <div className="exchange__head">
         <span className="exchange__tip">Drag items between panes to Buy or Sell, or click an item below.</span>
-        <span className="cr-pill" role="status">
-          Purse: <Coins amount={coins} />
-        </span>
       </div>
 
       {/* Scholar cards (when visiting the Scholar) */}
@@ -253,7 +250,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
             <ItemIcon item={selected.item} size={26} />
             <div>
               <strong>{known(selected.item).name}</strong>
-              <span className="faint"> · {goodsText(state, selected.item) ?? gearText(known(selected.item))}</span>
+              <span className="faint"> · {goodsText(selected.item) ?? gearText(known(selected.item))}</span>
             </div>
           </div>
           <div className="exchange__bar-actions">

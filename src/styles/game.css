@@ -10108,6 +10108,38 @@ html.no-anim *::after {
   color: var(--rarity-legendary) !important;
 }
 
+/* The outline round a piece of equipment is the colour of its name. */
+.exchange__icon.gear {
+  border-radius: 6px;
+}
+.item-tile:has(.gear--common),
+.pd-slot:has(.gear--common),
+.art__loot-tile:has(.gear--common),
+.battlefield__loot:has(.gear--common),
+.item-card__icon.gear--common,
+.shop-log__icon.gear--common,
+.exchange__icon.gear--common {
+  border: 1px solid var(--rarity-common);
+}
+.item-tile:has(.gear--rare),
+.pd-slot:has(.gear--rare),
+.art__loot-tile:has(.gear--rare),
+.battlefield__loot:has(.gear--rare),
+.item-card__icon.gear--rare,
+.shop-log__icon.gear--rare,
+.exchange__icon.gear--rare {
+  border: 1px solid var(--rarity-rare);
+}
+.item-tile:has(.gear--legendary),
+.pd-slot:has(.gear--legendary),
+.art__loot-tile:has(.gear--legendary),
+.battlefield__loot:has(.gear--legendary),
+.item-card__icon.gear--legendary,
+.shop-log__icon.gear--legendary,
+.exchange__icon.gear--legendary {
+  border: 1px solid var(--rarity-legendary);
+}
+
 /* ---- Combat skills on the character tab ---- */
 .arts-list {
   margin: 0;
@@ -10164,4 +10196,2100 @@ html.no-anim *::after {
   margin: 0;
   text-align: right;
   font-family: var(--font-machine);
+}
+
+/* ======================================================= the redesign: exploration stage (mockup 03) */
+
+/* One underline bar over every workspace. */
+.workspace-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  font-family: var(--font-ui);
+  flex-shrink: 0;
+}
+
+.workspace-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 0;
+  padding: 0.5rem 0.85rem 0.55rem;
+  border: 0;
+  border-bottom: var(--tab-underline) solid transparent;
+  border-radius: 0;
+  margin-bottom: calc(var(--edge) * -1);
+  background: none;
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+.workspace-tabs__tab:hover {
+  color: var(--chalk);
+  background: none;
+}
+
+.workspace-tabs__tab.is-active {
+  color: var(--accent-gold);
+  border-bottom-color: var(--accent-gold);
+}
+
+.workspace-tabs__count {
+  min-width: 1.25rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-ai);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.workspace-tabs__tab.is-active .workspace-tabs__count {
+  background: var(--accent-gold);
+  color: var(--bg-canvas);
+}
+
+/* The stage: a header bar and the room's picture, in one frame. */
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.85rem;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  background: var(--bg-elevated);
+  min-width: 0;
+}
+
+.stage-head__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--chalk);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-head__area {
+  font-family: var(--font-ai);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.stage-head__area::before {
+  content: '•';
+  margin-right: 0.55rem;
+  color: var(--text-faint);
+}
+
+.stage-head .exits {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.stage-head .exits__label {
+  font-family: var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.stage-head .exits__exit {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chalk);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.stage-head .exits__exit:hover {
+  color: var(--accent-gold);
+  text-decoration: underline;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-canvas);
+}
+
+.segmented button {
+  min-height: 0;
+  padding: 0.22rem 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-faint);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.segmented button.is-active {
+  background: var(--bg-elevated);
+  color: var(--chalk);
+}
+
+.segmented button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* The header names the room, so the picture need not. */
+.dock-part--room .art__caption {
+  display: none;
+}
+
+/* The room in words, straight on the page. */
+.stage-prose {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* Up to three of the room's own actions. */
+.action-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+}
+
+.action-card {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--chalk);
+  text-align: left;
+}
+
+.action-card:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.action-card--primary {
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 12%, var(--bg-elevated));
+}
+
+.action-card--primary:hover:not(:disabled) {
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 18%, var(--bg-elevated));
+}
+
+.action-card__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.action-card__icon .portrait {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+}
+
+.action-card__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.action-card__title {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-card__sub {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.action-card--primary .action-card__sub {
+  color: var(--accent-gold);
+}
+
+/* Hotkeys: the bare character, no keycap. */
+.action-card__key,
+.micro-card__key {
+  font-family: var(--font-ai);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+.action-card--primary .action-card__key {
+  color: var(--accent-gold);
+}
+
+/* Everything else the room offers, wrapping onto as many rows as it needs. */
+.micro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.micro-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 30px;
+  padding: 0 10px;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+.micro-card:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.micro-card.is-active {
+  border-color: var(--signal);
+}
+
+.micro-card__icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.micro-card__label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.micro-card__key--hp {
+  color: var(--accent-crimson);
+}
+
+/* Draughts left, stance right: the same place in a fight. */
+.utility-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: var(--edge) solid var(--border-subtle);
+}
+
+.utility-strip__side {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.utility-strip__draught {
+  min-width: 150px;
+}
+
+.utility-strip__toggle {
+  min-height: 0;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+}
+
+.utility-strip__toggle.is-active {
+  color: var(--accent-green);
+}
+
+.utility-strip__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+/* The machine's lines in the log: no box, a thin tick down the side. */
+.narrative__line--system,
+.narrative__line--discovery {
+  margin: 0.45rem 0;
+  padding: 0.1rem 0 0.1rem 0.7rem;
+  border: 0;
+  border-left: 2px solid var(--accent-green);
+  border-radius: 0;
+  background: none;
+}
+
+.narrative__line--harm {
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--accent-crimson);
+}
+
+/* Pass 2 against mockup 03. */
+.workspace-tabs .workspace-tabs__tab.is-active,
+.workspace-tabs .workspace-tabs__tab.is-active:hover {
+  background: none;
+  box-shadow: none;
+}
+
+.action-card {
+  justify-items: start;
+}
+
+.action-card:not(:has(.portrait)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.action-card:not(:has(.portrait)) .action-card__icon {
+  display: none;
+}
+
+.action-card__text {
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+}
+
+.action-card__key {
+  justify-self: end;
+}
+
+.micro-card {
+  justify-content: flex-start;
+}
+
+/* Bare hotkeys sit in a faint outline, as drawn. */
+.action-card__key,
+.micro-card__key {
+  min-width: 1.15rem;
+  padding: 0 0.25rem;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 4px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.action-card--primary .action-card__key {
+  border-color: var(--accent-gold);
+}
+
+.micro-card__key--hp {
+  border-color: var(--accent-crimson);
+}
+
+.stage-head {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.dock-part--room .art__frame {
+  max-height: 36vh;
+}
+
+.utility-strip {
+  margin-top: 0.2rem;
+  padding-top: 0.45rem;
+}
+
+/* You at the bottom left, as everyone else stands at the bottom right. */
+.crowd__party--idle {
+  top: auto;
+  bottom: 0.5rem;
+  flex-direction: column-reverse;
+}
+
+/* The log: each answer a quiet row with a tick down its side, never a box. */
+.narrative__line--system,
+.narrative__line--discovery,
+.narrative__line--harm {
+  padding: 0.35rem 0.6rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--bg-elevated);
+}
+
+.narrative__command {
+  font-family: var(--font-ai);
+}
+
+/* Pass 3: below the stage there is no box, only the page. */
+.dock-part--command.dockable--docked .game__log.panel {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+.micro-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+/* Pass 4: card height, header type and name plates as drawn. */
+.action-card {
+  min-height: 52px;
+}
+
+.action-card__title {
+  font-size: 1rem;
+}
+
+.action-card__icon,
+.action-card__icon .portrait {
+  width: 34px;
+  height: 34px;
+}
+
+.action-card:has(.portrait) {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+}
+
+.app-header__title {
+  font-size: 1.2rem;
+}
+
+.vitals {
+  font-size: 0.8rem;
+}
+
+.stage-head__title {
+  font-size: 1.1rem;
+}
+
+/* Phones: every tab in one row, and the stage header in rows of its own. */
+@media (max-width: 959px) {
+  .workspace-tabs {
+    gap: 0;
+  }
+
+  .workspace-tabs__tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.45rem 0.2rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .workspace-tabs__count {
+    min-width: 0;
+    padding: 0 0.25rem;
+    font-size: 0.65rem;
+  }
+
+  .stage-head {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .stage-head__title {
+    flex: 1 0 100%;
+    padding-right: 1.6rem;
+  }
+
+  .stage-head .exits {
+    margin-left: 0;
+    flex: 1 1 auto;
+    white-space: normal;
+  }
+
+  .stage-prose {
+    font-size: 0.92rem;
+  }
+
+  .utility-strip {
+    flex-wrap: wrap;
+  }
+
+  .utility-strip__draught {
+    min-width: 0;
+  }
+}
+
+/* ======================================================= the redesign: combat stage (mockup 04) */
+
+.combat-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.45rem 0.75rem;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  font-family: var(--font-ai);
+}
+
+.combat-bar .beat-bar {
+  flex: 1 1 auto;
+}
+
+.combat-bar .beat-bar__label {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.combat-bar__badge {
+  padding: 0.12rem 0.55rem;
+  border: var(--edge) solid var(--accent-crimson);
+  border-radius: 999px;
+  color: var(--accent-crimson);
+  font-family: var(--font-ai);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The board's header sits where the room's does out of a fight, so nothing moves under the hand. */
+.battlefield__head.stage-head {
+  border-radius: 0;
+}
+
+.battlefield__head .battlefield__move {
+  margin-left: auto;
+  font-family: var(--font-ai);
+}
+
+.battlefield__head .battlefield__controls {
+  margin-left: 0.25rem;
+}
+
+/* Six skills, three to a row, each name whole. */
+.action-cards--skills {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.action-card--skill .action-card__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.action-card--skill.is-unready {
+  opacity: 0.62;
+}
+
+.action-card--skill.is-active {
+  border-color: var(--signal);
+}
+
+.action-card__sub--sp {
+  color: var(--signal);
+}
+
+.action-card--skill .action-card__title {
+  white-space: normal;
+}
+
+.utility-strip--combat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.utility-strip__side--middle {
+  justify-content: center;
+}
+
+.utility-strip__side--middle .micro-card {
+  min-width: 120px;
+}
+
+.micro-card__label small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  line-height: 1.1;
+}
+
+.utility-strip--combat .micro-card {
+  min-height: 36px;
+}
+
+.micro-card--attack:not(:disabled) {
+  border-color: var(--accent-crimson);
+}
+
+@media (max-width: 959px) {
+  .action-cards--skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .utility-strip--combat {
+    grid-template-columns: 1fr;
+  }
+
+  .utility-strip__side--middle {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* Combat pass 2 against mockup 04. */
+.battlefield__head.stage-head {
+  flex-wrap: nowrap;
+  padding: 0.3rem 0.4rem 0.3rem 0.85rem;
+  border: 0;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  background: var(--bg-elevated);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+}
+
+.battlefield__head .stage-head__title {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--chalk);
+}
+
+.battlefield__head .battlefield__controls {
+  margin-left: 0;
+}
+
+.battlefield__head .battlefield__move {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* A name never wider than its square, and lifted when a neighbour stands to its left. */
+.battlefield__name {
+  max-width: calc(100% - 6px);
+}
+
+.battlefield__token.is-name-raised .battlefield__name {
+  bottom: calc(100% - 2px + 14px);
+}
+
+.utility-strip__side--middle .micro-card {
+  min-width: 0;
+}
+
+.utility-strip__side--middle .micro-card__label {
+  overflow: visible;
+}
+
+.stage-head .exits {
+  flex-wrap: nowrap;
+}
+
+/* Combat pass 3: the room's name takes the room it needs; names may pass their square now they are staggered. */
+.battlefield__head .stage-head__title {
+  flex: 1 1 auto;
+  min-width: 6rem;
+}
+
+.battlefield__head > :not(.stage-head__title) {
+  flex-shrink: 0;
+}
+
+.battlefield__head .battlefield__move {
+  margin-left: 0;
+}
+
+.battlefield__name {
+  max-width: 220%;
+}
+
+.battlefield__head.stage-head .stage-head__title {
+  flex: 1 0 auto;
+  max-width: none;
+}
+
+/* Stance and view sit flush right, exactly where they are out of a fight. */
+.battlefield__head.stage-head {
+  padding-right: 0.6rem;
+}
+
+.battlefield__head .stage-head__title {
+  order: 0;
+}
+
+.battlefield__head .battlefield__move,
+.battlefield__head .battlefield__reach {
+  order: 1;
+}
+
+.battlefield__head .battlefield__controls {
+  order: 2;
+}
+
+.battlefield__head .segmented {
+  order: 3;
+}
+
+.battlefield__head.stage-head .stage-head__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.battlefield__head.stage-head::after {
+  content: none;
+}
+
+@media (max-width: 959px) {
+  .battlefield__head.stage-head {
+    flex-wrap: wrap;
+  }
+
+  .battlefield__head.stage-head .stage-head__title {
+    flex: 1 0 100%;
+  }
+}
+
+/* ======================================================= the redesign: character sheet and skills (mockups 05, 06) */
+
+/* The workspace bar is the only tab row: a docked panel opens below it, so the bar stays in reach. */
+.game__story {
+  --workspace-tabs-h: 2.6rem;
+  --story-gap: 0.55rem;
+}
+
+.workspace-tabs {
+  box-sizing: border-box;
+  block-size: var(--workspace-tabs-h);
+  align-items: stretch;
+}
+
+/* A generic is-active button rule would turn the hovered tab dark. */
+.workspace-tabs .workspace-tabs__tab.is-active,
+.workspace-tabs .workspace-tabs__tab.is-active:hover:not(:disabled) {
+  color: var(--accent-gold);
+}
+
+.game__story > .character--overlay:not(.character--floating) {
+  top: calc(var(--workspace-tabs-h) + var(--story-gap));
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-canvas);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.game__story > .character--overlay:not(.character--floating) .character__body {
+  padding: 0 0.1rem 0.75rem;
+}
+
+.character__pop {
+  top: 0.4rem;
+  right: 0.4rem;
+}
+
+.character--overlay:hover .character__pop {
+  opacity: 0.92;
+}
+
+.character__float-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Square steppers, one size everywhere. */
+.stepper {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  min-height: 0;
+  padding: 0;
+  border: var(--edge) solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-ai);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.stepper:hover:not(:disabled) {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: var(--bg-elevated);
+}
+
+.stepper--small {
+  inline-size: 26px;
+  block-size: 26px;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  min-height: 2.6rem;
+  border: var(--edge) solid var(--accent-gold);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-gold) 16%, var(--bg-elevated));
+  color: var(--accent-gold);
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-gold) 26%, var(--bg-elevated));
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+/* ---- the character sheet */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sheet__identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem 1.1rem;
+  padding: 0.9rem 2.4rem 0.9rem 0.9rem;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.sheet__portrait {
+  inline-size: 84px;
+  block-size: 84px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+}
+
+.sheet__portrait .portrait,
+.sheet__portrait img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.sheet__who {
+  min-width: 0;
+}
+
+.sheet__name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sheet__caste {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-ui);
+  color: var(--text-dim);
+}
+
+.sheet__level {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-ai);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.sheet__points {
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border: var(--edge) solid color-mix(in srgb, var(--accent-gold) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+  color: var(--accent-gold);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.sheet__points strong {
+  font-weight: 400;
+}
+
+.sheet__label {
+  margin: 0 0 0.45rem 0.2rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Six rows in one strict grid: name and rating can never meet, desktop or phone. */
+.attr-grid {
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.attr-grid__row {
+  display: grid;
+  grid-template-columns: 28px minmax(92px, 1fr) 36px minmax(0, 1.4fr) 34px;
+  column-gap: 10px;
+  align-items: center;
+  min-height: 3.4rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.attr-grid__row + .attr-grid__row {
+  border-top: var(--edge) solid var(--border-subtle);
+}
+
+.attr-grid__icon,
+.skill-row__mono {
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border: var(--edge) solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-dim);
+  font-family: var(--font-ai);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.attr-grid__name {
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.attr-grid__score {
+  justify-self: end;
+  font-family: var(--font-ai);
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.attr-grid__effect {
+  min-width: 0;
+  font-family: var(--font-ai);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.attr-grid__row .stepper {
+  justify-self: end;
+}
+
+/* Offence and defence side by side, never clipped. */
+.sheet__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.sheet__card {
+  min-width: 0;
+  padding: 0.8rem 0.9rem 0.5rem;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.sheet__card .sheet__label {
+  margin-left: 0;
+}
+
+.figures {
+  margin: 0;
+}
+
+.figures > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+  padding: 0.5rem 0;
+  border-top: var(--edge) solid var(--border-subtle);
+}
+
+.figures dt {
+  font-family: var(--font-ui);
+  color: var(--text-dim);
+}
+
+.figures dd {
+  margin: 0;
+  margin-left: auto;
+  text-align: right;
+  font-family: var(--font-ai);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* ---- skills: the list and its inspector, side by side */
+.skills-pane {
+  display: flex;
+  flex-direction: column;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.skills-pane .skills-pane__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0.85rem 2.6rem 0.85rem 1rem;
+  border-bottom: var(--edge) solid var(--border-subtle);
+}
+
+.skills-pane .pane__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.skills-pane .skills-pane__points {
+  font-family: var(--font-ai);
+  font-size: 0.9rem;
+  color: var(--accent-gold);
+}
+
+.skills-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 0.85rem 1rem 1rem;
+}
+
+.skill-list {
+  min-width: 0;
+}
+
+.skill-list__cols,
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.4rem 3.9rem 2.2rem 2.6rem 28px;
+  column-gap: 0.4rem;
+  align-items: center;
+}
+
+.skill-list__cols {
+  padding: 0 0.6rem 0.35rem 0.6rem;
+  font-family: var(--font-ai);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.skill-list__cols > span:not(:first-child) {
+  text-align: center;
+}
+
+.skill-list__rows {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-row {
+  min-height: 2.3rem;
+  padding: 0.15rem 0.6rem;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+
+.skill-row:hover {
+  border-color: var(--border-strong);
+}
+
+.skill-row.is-selected {
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 9%, var(--bg-surface));
+}
+
+.skill-row.is-warn .skill-row__total {
+  color: var(--accent-crimson);
+}
+
+.skill-row__name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.skill-row .skill-row__name:hover:not(:disabled),
+.skill-row .skill-row__name:focus,
+.skill-row .skill-row__name:active:not(:disabled) {
+  background: none;
+  color: var(--text);
+}
+
+.skill-row__icon {
+  flex: none;
+  color: var(--ai);
+}
+
+.skill-row__label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.skill-row__label small {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.skill-row .skill-row__mono {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  font-size: 0.68rem;
+}
+
+.skill-row__num,
+.skill-row__stat {
+  text-align: center;
+  font-family: var(--font-ai);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.skill-row__num small {
+  color: var(--text-dim);
+}
+
+.skill-row__stat {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.skill-row__total {
+  font-weight: 700;
+}
+
+.skill-row .is-worse {
+  color: var(--accent-crimson);
+}
+
+.skill-row .is-better {
+  color: var(--accent-green);
+}
+
+.skill-row .stepper {
+  justify-self: end;
+}
+
+.skill-list__section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin: 0.9rem 0 0.5rem;
+}
+
+.skill-list__section h3 {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.skill-list__unlocks {
+  font-weight: 400;
+}
+
+.skill-list__trade {
+  min-height: 0;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* The inspector stays put while the list scrolls. */
+.skill-inspector {
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  padding: 1rem;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.skill-inspector__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.skill-inspector__icon {
+  flex: none;
+  color: var(--ai);
+}
+
+.skill-row__mono--big {
+  inline-size: 40px;
+  block-size: 40px;
+  font-size: 1.1rem;
+}
+
+.skill-inspector__head h3 {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.skill-inspector__sub {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-ui);
+  color: var(--text-dim);
+}
+
+.skill-inspector__about {
+  margin: 0.85rem 0;
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.skill-inspector .skill-tip__numbers > div {
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-top: var(--edge) solid var(--border-subtle);
+}
+
+.skill-inspector .skill-tip__numbers dt {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.skill-inspector .skill-tip__numbers dd {
+  font-family: var(--font-ai);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.skill-inspector__cta {
+  margin: 1rem 0 0.4rem;
+  text-align: center;
+}
+
+.skill-inspector__cta p {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
+.skill-inspector .skill-detail__actions span {
+  font-family: var(--font-ui);
+  color: var(--text-dim);
+}
+
+.skill-inspector .hint {
+  font-family: var(--font-ui);
+}
+
+.skill-inspector__label {
+  margin: 1rem 0 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Phones: one column, inspector after the list; the sheet's rows keep the same strict grid. */
+@media (max-width: 959px) {
+  .game__story {
+    --workspace-tabs-h: 2.25rem;
+    --story-gap: 0.4rem;
+  }
+
+  .sheet__identity {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-right: 0.9rem;
+  }
+
+  .sheet__portrait {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+
+  .sheet__name {
+    font-size: 1.3rem;
+  }
+
+  .sheet__points {
+    grid-column: 1 / -1;
+    border-radius: 10px;
+  }
+
+  .attr-grid__row {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .attr-grid__name {
+    font-size: 1rem;
+  }
+
+  .sheet__split,
+  .skills-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills-split {
+    padding: 0.6rem;
+  }
+
+  .skill-list__cols,
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr) 1.7rem 2.3rem 1.5rem 1.9rem 26px;
+    column-gap: 0.25rem;
+  }
+
+  .skill-row {
+    padding: 0.15rem 0.4rem;
+  }
+
+  .skill-list__cols {
+    padding: 0 0.4rem 0.3rem;
+    font-size: 0.62rem;
+    letter-spacing: 0;
+  }
+
+  .skill-row__name {
+    font-size: 0.88rem;
+  }
+
+  .skill-row__label small {
+    display: block;
+    font-size: 0.75rem;
+  }
+
+  .skill-row__stat {
+    font-size: 0.68rem;
+  }
+
+  .skill-row__num {
+    font-size: 0.82rem;
+  }
+
+  /* The points held are in the inspector; the row keeps the bonus. */
+  .skill-row__num small {
+    display: none;
+  }
+
+  .skill-row--art .skill-row__stat {
+    font-size: 0.6rem;
+  }
+
+  .skill-inspector {
+    position: static;
+    scroll-margin-top: 0.5rem;
+  }
+}
+
+/* Pass 2 against mockups 05 and 06. */
+.attr-grid__row {
+  grid-template-columns: 36px minmax(92px, 1fr) minmax(0, auto) 38px;
+  column-gap: 14px;
+  min-height: 3.6rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.8rem;
+}
+
+/* Rating and effect travel together, right-aligned against the stepper, as drawn. */
+.attr-grid__value {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.attr-grid__score {
+  min-width: 1.6ch;
+  text-align: right;
+  font-size: 1.4rem;
+}
+
+.attr-grid__effect {
+  font-size: 0.92rem;
+}
+
+.attr-grid__name {
+  font-size: 1.15rem;
+}
+
+.attr-grid__icon {
+  inline-size: 32px;
+  block-size: 32px;
+  font-size: 0.9rem;
+}
+
+.attr-grid__row .stepper {
+  inline-size: 38px;
+  block-size: 38px;
+  font-size: 1.35rem;
+}
+
+.sheet__portrait {
+  inline-size: 96px;
+  block-size: 96px;
+  border: 2px solid var(--border-strong);
+  outline: var(--edge) solid var(--border-subtle);
+  outline-offset: 3px;
+}
+
+.sheet__name {
+  font-size: 1.9rem;
+}
+
+.sheet__caste {
+  font-size: 1.05rem;
+}
+
+.sheet__level {
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.sheet__points {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.98rem;
+}
+
+.figures dt,
+.figures dd {
+  font-size: 0.98rem;
+}
+
+.skill-row__icon {
+  color: var(--signal);
+}
+
+.skill-list__cols {
+  font-size: 0.8rem;
+}
+
+.skill-row {
+  min-height: 2.45rem;
+}
+
+.btn-primary__plus {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--font-ai);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+@media (max-width: 959px) {
+  .attr-grid__row {
+    grid-template-columns: 28px minmax(92px, 1fr) minmax(0, auto) 32px;
+    column-gap: 10px;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .attr-grid__icon {
+    inline-size: 26px;
+    block-size: 26px;
+    font-size: 0.8rem;
+  }
+
+  .attr-grid__value {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+
+  .attr-grid__effect {
+    font-size: 0.78rem;
+  }
+
+  .attr-grid__row .stepper {
+    inline-size: 32px;
+    block-size: 32px;
+    font-size: 1.15rem;
+  }
+
+  .sheet__portrait {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+
+  .sheet__name {
+    font-size: 1.35rem;
+  }
+
+  .sheet__level {
+    white-space: normal;
+  }
+
+  .skill-list__cols {
+    font-size: 0.62rem;
+  }
+}
+
+/* The portrait medallion of mockup 06: a bevelled metal ring, a thin outer ring and four studs. */
+.medallion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 118px;
+  block-size: 118px;
+  margin: 2px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 54%, var(--border-strong) 55%, var(--text-dim) 60%, var(--border-strong) 66%, var(--bg-canvas) 68%, transparent 69%),
+    conic-gradient(from 210deg, var(--border-strong), var(--text-dim), var(--border-strong), var(--bg-canvas), var(--border-strong));
+  box-shadow:
+    0 0 0 2px var(--bg-canvas),
+    0 0 0 3px var(--border-strong),
+    0 6px 16px color-mix(in srgb, var(--bg-canvas) 80%, transparent);
+}
+
+.medallion .sheet__portrait {
+  position: relative;
+  z-index: 1;
+  inline-size: 92px;
+  block-size: 92px;
+  border: 2px solid var(--bg-canvas);
+  outline: none;
+  box-shadow: inset 0 0 12px var(--bg-canvas);
+}
+
+
+
+
+
+
+/* Steppers as drawn: a raised square key with a light rim and a thin plus. */
+.stepper {
+  border: 1.5px solid color-mix(in srgb, var(--text-dim) 55%, var(--border-strong));
+  border-radius: 7px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 7%, var(--bg-elevated)), var(--bg-elevated));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px var(--bg-canvas);
+  color: var(--text);
+  font-weight: 300;
+}
+
+.stepper:disabled {
+  opacity: 0.4;
+}
+
+/* The primary call to action: gold rim, dark gold fill, boxed plus. */
+.btn-primary {
+  min-height: 2.9rem;
+  border-width: 1.5px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-gold) 20%, var(--bg-surface)), color-mix(in srgb, var(--accent-gold) 10%, var(--bg-surface)));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 30%, transparent);
+  letter-spacing: 0.01em;
+}
+
+/* Skill rows: a thin rim and a faint raised fill, gold when chosen. */
+.skill-row {
+  border-radius: 7px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 4%, var(--bg-surface)), var(--bg-surface));
+}
+
+.skill-row.is-selected {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-gold) 40%, transparent), 0 0 14px color-mix(in srgb, var(--accent-gold) 18%, transparent);
+}
+
+.skill-inspector {
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.sheet__identity,
+.attr-grid,
+.sheet__card,
+.skills-pane {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent), 0 2px 10px color-mix(in srgb, var(--bg-canvas) 60%, transparent);
+}
+
+@media (max-width: 959px) {
+  .medallion {
+    inline-size: 80px;
+    block-size: 80px;
+  }
+
+  .medallion .sheet__portrait {
+    inline-size: 62px;
+    block-size: 62px;
+  }
+
+
+
+}
+
+/* Painted icons: small dark tiles with a thin rim, the size each place draws them at. */
+img.relief {
+  display: block;
+  padding: 0;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+img.relief.attr-grid__icon {
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+.skill-row img.relief.skill-row__mono {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 5px;
+}
+
+img.relief.skill-row__mono--big {
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: 8px;
+}
+
+@media (min-width: 960px) {
+  .attr-grid__row {
+    grid-template-columns: 44px minmax(92px, 1fr) minmax(0, auto) 38px;
+  }
+}
+
+@media (max-width: 959px) {
+  img.relief.attr-grid__icon {
+    inline-size: 30px;
+    block-size: 30px;
+  }
+
+  .attr-grid__row {
+    grid-template-columns: 30px minmax(92px, 1fr) minmax(0, auto) 32px;
+  }
+
+  .skill-row img.relief.skill-row__mono {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+}
+
+/* Another workspace is open: the stage's loose windows wait hidden (still mounted) until Stage is picked. */
+.game__story:not([data-workspace='stage']) .dockable--floating {
+  display: none;
+}
+
+/* The inspector fits the view: figures scroll, the call to action stays at the bottom as drawn. */
+@media (min-width: 960px) {
+  .skill-inspector {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 11.75rem);
+  }
+
+  .skill-inspector__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .skill-inspector__cta {
+    flex: none;
+    padding-top: 0.75rem;
+    border-top: var(--edge) solid var(--border-subtle);
+  }
+}
+
+/* Column labels: a short form where the columns are narrow. */
+.cols-narrow {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .cols-wide {
+    display: none;
+  }
+
+  .cols-narrow {
+    display: inline;
+  }
+}
+
+/* Coins on you, where the theme picker was; the picker lives in Options now. */
+.app-header__purse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-ai);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.app-header__purse .coins {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.options-menu__panel .theme-picker {
+  justify-content: space-between;
+  padding: 0.3rem 0 0.4rem;
+  border-bottom: var(--edge) solid var(--border-subtle);
+  margin-bottom: 0.2rem;
+}
+
+/* The header and its drop-downs stay above loose windows (those start at 46 and climb as they are raised). */
+.app-header {
+  position: relative;
+  z-index: 100;
+}
+
+/* Every window carries ─ □ ×. Docked ones show them at their top right; a row that stands as the
+   window's title bar (the stage header, the battle board) draws them inline instead. */
+.dockable__controls,
+.character__controls {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+  z-index: 6;
+  opacity: 0.55;
+  transition: opacity 140ms;
+}
+
+.dockable--docked:hover > .dockable__controls,
+.dockable__controls:focus-within,
+.character--overlay:hover .character__controls,
+.character__controls:focus-within {
+  opacity: 1;
+}
+
+.stage-head__controls {
+  margin-left: 0.25rem;
+}
+
+/* Phones have no loose windows: the layout is fixed there. */
+@media (max-width: 959px) {
+  .dockable__controls,
+  .character__controls,
+  .stage-head__controls {
+    display: none;
+  }
+}
+
+/* Make room for the docked window buttons where a panel's own first row runs under them. */
+.dock-part--command .game__scroll > :first-child {
+  padding-right: 5rem;
+}
+
+/* The log's radar keeps its own two buttons at the far right; the window's sit just left of them. */
+.dock-part--log > .dockable__controls {
+  right: 3.9rem;
+}
+
+@media (min-width: 960px) {
+  .skills-pane .skills-pane__head {
+    padding-right: 6.25rem;
+  }
+}
+
+/* ── Drawn frames (art/frames → public/images/frames) ─────────────────────────────────────
+   Each frame is centred on its hole; the portrait is sized a little past the hole so the
+   ring's inner edge covers it. Allies wear steel, foes crimson-inlaid iron, bosses a crown. */
+.medallion {
+  background: none;
+  box-shadow: none;
+}
+
+.medallion::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url('/images/frames/portrait-player.webp') center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--bg-canvas) 80%, transparent));
+}
+
+.medallion .sheet__portrait {
+  inline-size: 69%;
+  block-size: 69%;
+  border: 0;
+}
+
+.battlefield__token::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+  pointer-events: none;
+  background: url('/images/frames/token-hostile.webp') center / contain no-repeat;
+  animation: bf-breathe 3s ease-in-out infinite;
+  transition: filter 160ms ease-out;
+}
+
+.battlefield__token.is-player::before {
+  background-image: url('/images/frames/token-ally.webp');
+}
+
+.battlefield__token.is-elite::before {
+  background-image: url('/images/frames/token-elite.webp');
+}
+
+.battlefield__token .portrait {
+  inline-size: 79%;
+  block-size: 79%;
+  box-shadow: 4px 8px 14px color-mix(in srgb, var(--board-shade) 80%, transparent);
+}
+
+.battlefield__token.is-player .portrait {
+  inline-size: 82%;
+  block-size: 82%;
+  box-shadow: 4px 8px 14px color-mix(in srgb, var(--board-shade) 80%, transparent);
+}
+
+.battlefield__token.is-elite .portrait {
+  inline-size: 77%;
+  block-size: 77%;
+}
+
+/* States glow around the frame, since it now hides rings drawn on the portrait. */
+.battlefield__token.is-selected::before {
+  filter: drop-shadow(0 0 4px var(--signal));
+}
+
+.battlefield__token.is-reachable::before {
+  filter: drop-shadow(0 0 5px var(--mob));
+}
+
+.battlefield__token.is-marked::before,
+.battlefield__token.is-open::before {
+  filter: drop-shadow(0 0 5px var(--gold));
+}
+
+.battlefield__name,
+.battlefield__bars {
+  z-index: 2;
+}
+
+/* The room scene's figures: round, framed like the board's tokens. */
+.being--person .portrait,
+.being--foe .portrait {
+  position: relative;
+  border-radius: 50%;
+}
+
+.being--person .portrait::after,
+.being--foe .portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url('/images/frames/token-ally.webp') center / contain no-repeat;
+}
+
+.being--foe .portrait::after {
+  background-image: url('/images/frames/token-hostile.webp');
+}
+
+.being--elite .portrait::after {
+  background-image: url('/images/frames/token-elite.webp');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battlefield__token::before {
+    animation: none;
+  }
+}
+
+/* ── Map windows: the same type as every other window ──────────────────────────────────────
+   Titles, sentences, labels and buttons in the UI face; figures, place names on the map,
+   and legend glyphs in the machine face. */
+.world-map__header h2,
+.character__pane--map .pane__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.world-map__header .muted,
+.room-map__hint {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.world-map__header-actions > button,
+.character__pane--map .deck__actions > button,
+.room-map__legend,
+.room-map__route {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.room-map__legend strong,
+.world-map__toolbar,
+.world-map__toolbar button,
+.room-map__controls,
+.room-map__zoom-pct,
+.room-map__stat {
+  font-family: var(--font-ai);
+}
+
+.world-map__toolbar,
+.room-map__zoom-pct {
+  font-size: 0.8rem;
+}
+
+.character__pane--map .deck__actions {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The World Map's list: names, hazards and buttons read as words; level ranges and "Here" as data. */
+.world-map__place-head > :first-child,
+.world-map__place > p,
+.world-map__place-actions button,
+.world-map__confirm {
+  font-family: var(--font-ui);
+}
+
+.world-map__place-head > :first-child {
+  font-size: 0.95rem;
+}
+
+.world-map__place > p {
+  font-size: 0.85rem;
+}
+
+.world-map__place-head > :last-child,
+.world-map__here,
+.world-map__confirm-info {
+  font-family: var(--font-ai);
+  font-size: 0.8rem;
+}
+
+/* Draught buttons: the bottle, with how many you carry in its bottom corner. */
+.draught-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  margin: 3px 0 3px -4px;
+  border: var(--edge) solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-canvas);
+}
+
+.draught-icon img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.draught-icon__count {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  min-inline-size: 1.15rem;
+  padding: 0 0.22rem;
+  border: var(--edge) solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text);
+  font-family: var(--font-ai);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.draught-icon--empty img {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.draught-icon--empty .draught-icon__count {
+  color: var(--text-dim);
 }

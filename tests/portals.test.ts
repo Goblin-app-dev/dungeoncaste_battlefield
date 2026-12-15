@@ -4,9 +4,10 @@ import { createGame, playTurn } from '@/engine/game';
 import { inCompassOrder } from '@/models/world';
 
 const ENTRANCES = [
-  'training-yard', 'graveyard-north', 'arachnos-edge', 'haon-edge', 'plains-cross', 'sewer-junction',
-  'orc-barrier', 'mine-path', 'dwarf-gate', 'desert-road', 'drow-entrance', 'trollmoore-verge', 'waste-threshold',
-  'toymaker-dock', 'pale-descent', 'iron-front-crater', 'frostpeak-ledge',
+  'training-yard', 'gatehouse', 'haon-edge', 'plains-cross', 'sewer-junction',
+  'orc-barrier', 'mine-path', 'dwarf-gate', 'desert-road', 'drow-entrance',
+  'trollmoore-verge', 'waste-threshold', 'toymaker-dock', 'pale-descent',
+  'iron-front-crater', 'frostpeak-ledge',
 ];
 
 describe('the ring of portals', () => {
@@ -22,9 +23,12 @@ describe('the ring of portals', () => {
     const exit = ring.exits.find((each) => each.to === to)!;
     expect(exit.portal).toBe(true);
     const game = createGame({ startAt: 'portal-room' });
-    playTurn(game, `go ${exit.label}`);
-    expect(game.state.locationId).toBe('portal-room');
-    expect(game.state.log.at(-1)!.text).toContain('already found on foot');
+    // The training yard is part of Midgaard, so it is found from the first step.
+    if (to !== 'training-yard') {
+      playTurn(game, `go ${exit.label}`);
+      expect(game.state.locationId).toBe('portal-room');
+      expect(game.state.log.at(-1)!.text).toContain('already found on foot');
+    }
     game.state.visited.push(to);
     playTurn(game, `go ${exit.label}`);
     expect(game.state.locationId).toBe(to);

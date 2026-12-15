@@ -67,6 +67,7 @@ function hydrateEquipment(world: World, character: Character): Character['equipm
 function settled(world: World, saved: Character): Character {
   const base = {
     ...saved,
+    inventory: saved.inventory.filter((entry) => world.items[entry.itemId]),
     attributes: saved.attributes.precision === undefined ? evenStats() : saved.attributes,
   };
   const character = { ...base, equipment: hydrateEquipment(world, base) };
@@ -86,7 +87,8 @@ export function fromSaveFile(world: World, file: unknown): LoadResult | null {
 
   const state = save.state as GameState;
   if (!state.character || !state.locationId) return null;
-  if (!world.locations[state.locationId]) return null;
+  // A room can be redrawn away under somebody's feet. They wake somewhere safe rather than losing the save.
+  if (!world.locations[state.locationId]) state.locationId = world.arrival ?? world.startLocation;
 
   // Older saves could slot two cards of one rank. The extra ones go back into the deck.
   const slots: string[] = [];

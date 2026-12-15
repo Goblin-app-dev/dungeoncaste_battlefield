@@ -49,7 +49,12 @@ interface CombatFxOptions {
   soundEnabled?: boolean;
   /** A fight is running. Once it is not, nothing pending is allowed to land or sound. */
   active?: boolean;
+  /** The player shoots: their hit lands when the arrow does, near the end of its sound. */
+  ranged?: boolean;
 }
+
+/** Into arrow-hit.mp3 (2.75 s long), where the arrow strikes. */
+export const ARROW_LANDS_MS = 2450;
 
 /**
  * Watches health and statuses across a beat and turns each change into a splat, a slash and a
@@ -62,6 +67,7 @@ export function useCombatFx({
   beatMs = 3000,
   soundEnabled = true,
   active = true,
+  ranged = false,
 }: CombatFxOptions): CombatFx {
   const [pops, setPops] = useState<FloatPop[]>([]);
   const [fx, setFx] = useState<HitFx[]>([]);
@@ -260,10 +266,13 @@ export function useCombatFx({
 
     const stepMs = waves.length <= 1 ? 0 : Math.max(420, Math.min(1150, Math.round((beatMs * 0.78) / waves.length)));
 
+    // An arrow that hits waits for its own sound; everyone else keeps their place in the beat.
+    const arrow = ranged && mobWasHurt && hasPhase1;
     waves.forEach((wave, index) => {
-      scheduleWave(wave.pops, wave.fx, index * stepMs);
+      if (arrow && index === 0) scheduleWave(wave.pops, wave.fx, ARROW_LANDS_MS);
+      else scheduleWave(wave.pops, wave.fx, (arrow ? index - 1 : index) * stepMs);
     });
-  }, [party, mobs, lastHeal, beatMs, soundEnabled, active]);
+  }, [party, mobs, lastHeal, beatMs, soundEnabled, active, ranged]);
 
   return { pops, fx };
 }

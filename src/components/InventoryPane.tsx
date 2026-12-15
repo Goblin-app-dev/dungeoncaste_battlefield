@@ -1,6 +1,5 @@
 import { known } from '../engine/lore';
 import { rarityClass } from '../engine/gearGen';
-import { useMemo } from 'react';
 import { combatNumbers, gearPreview, tenth } from '../engine/gearStats';
 import { itemLabels } from '../engine/itemNames';
 import { gearText } from '../engine/describe';
@@ -101,22 +100,21 @@ export function InventoryPane({
   const otherEv = tenth(nums.evasion - attrEv - spadesPct - nums.gearEvasion);
   const otherSoak = tenth(nums.soak - diamondsPct - nums.gearSoak);
 
-  const packEntries = useMemo(() => {
-    return character.inventory
-      .map((entry) => {
-        const item = world.items[entry.itemId];
-        if (!item || item.miniature || item.id === COINS) return null;
-        const spare = spareQty(character, item);
-        if (spare <= 0) return null;
-        return {
-          item,
-          qty: spare,
-          bound: Boolean(entry.outcasteBound),
-          upgrade: isGearUpgrade(world, state, item),
-        };
-      })
-      .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
-  }, [world, state, character]);
+  // Worked out every render: the engine changes state and character in place, so a memo on them would go stale.
+  const packEntries = character.inventory
+    .map((entry) => {
+      const item = world.items[entry.itemId];
+      if (!item || item.miniature || item.id === COINS) return null;
+      const spare = spareQty(character, item);
+      if (spare <= 0) return null;
+      return {
+        item,
+        qty: spare,
+        bound: Boolean(entry.outcasteBound),
+        upgrade: isGearUpgrade(world, state, item),
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
   const labels = itemLabels(world, character);
   const callOf = (item: ItemDefinition) => labels.get(item.id) ?? item.name.toLowerCase();
@@ -449,7 +447,7 @@ export function InventoryPane({
                       className={`item-tile item-tile--${tone}${trouble ? ' is-locked' : ''}`}
                       title={[
                         titleOf(item),
-                        item.slot ? gearText(known(item)) : (goodsText(state, item) ?? 'misc'),
+                        item.slot ? gearText(known(item)) : (goodsText(item) ?? 'misc'),
                         sellPrice(item) > 0 ? `Worth ${money(sellPrice(item))}` : '',
                         trouble ? `Cannot wear: ${trouble}` : 'Click to inspect · Right-click or double-click to equip · Drag to slot or player',
                       ]

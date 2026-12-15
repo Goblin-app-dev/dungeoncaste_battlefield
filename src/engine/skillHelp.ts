@@ -33,7 +33,7 @@ const ABOUT: Record<string, string> = {
   haggling: 'Lower prices when you buy, higher when you sell.',
   meditation: 'Getting spirit back quickly while you sit still. You heal nothing meanwhile.',
   firstaid: 'Binding your own wounds between fights.',
-  tracking: 'Naming the monsters in the rooms next door. It never fails.',
+  tracking: 'Finding the way to a creature you name: type tracks and its name.',
   perception: 'Reading faint signs and following trails.',
   stealth: 'Entering a room unnoticed, then striking first.',
   lore: 'Reading what else a piece of gear does, and knowing your enemy.',
@@ -96,7 +96,7 @@ export function skillHelp(world: World, state: GameState, skill: SkillId): Skill
       ['Formula', '20% + half your First Aid bonus, 50% at most'],
       ['Wait between bandages', `${AID_REST} beats, never in a fight`],
     ],
-    tracking: [locked, ['Shows', 'Name, level and boss rank of each monster next door'], ['Chance', 'Always works; more points add nothing yet']],
+    tracking: [locked, ['Shows', 'The way to the nearest creature of that name in this area'], ['Range', 'Up to 12 rooms'], ['Check', 'Tracking, average difficulty, against the creature\u2019s level']],
     meditation: [
       ['Spirit per beat', `${pct(meditatePercent(world, character))} = ${tenth((maxSpirit(character) * meditatePercent(world, character)) / 100)} of ${Math.round(maxSpirit(character))}`],
       ['Formula', '8% + a quarter of your Meditation bonus'],

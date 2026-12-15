@@ -73,7 +73,7 @@ describe('portraits', () => {
       ...[...people, ...PORTRAITS].map(({ id }) => `people/${id}`),
     ];
     const drawn = (file: string) => existsSync(`public/images/${file}.jpg`);
-    expect(files.filter((file) => !drawn(file) && !drawn(STAND_INS[file.split('/')[1]!] ?? 'none'))).toEqual([]);
+    expect([...new Set(files.filter((file) => !drawn(file) && !drawn(STAND_INS[file.split('/')[1]!] ?? 'none')))].join(' ')).toBe('');
   });
 
   it('have a likeness for every room until it has its own', () => {

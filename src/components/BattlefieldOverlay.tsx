@@ -1,6 +1,7 @@
 import { known } from '../engine/lore';
 import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { DockContext } from './DockablePanel';
+import { WinControls } from './useFloatingWindow';
 import {
   PLAYER_UNIT,
   enemiesOnField,
@@ -129,6 +130,7 @@ export function BattlefieldOverlay({
     beatMs: combatBeatMs,
     soundEnabled,
     active,
+    ranged: state.character.readied === 'ranged',
   });
 
   const alerts = useBoardAlerts(state);
@@ -441,6 +443,16 @@ export function BattlefieldOverlay({
   const stillDrawing = (id: string) =>
     blows.fx.some((item) => item.key === id) || blows.pops.some((pop) => pop.key === id);
 
+  const standing = Object.values(bf.units).filter(
+    (unit) =>
+      unit.side === 'player' ||
+      Boolean(mobs.find((mob) => mob.id === unit.id)?.state.alive) ||
+      stillDrawing(unit.id),
+  );
+  /** A name with a neighbour on its left rides higher, so two names side by side never read as one. */
+  const raised = (unit: { id: string; col: number; row: number }) =>
+    standing.some((other) => other.id !== unit.id && other.row === unit.row && other.col === unit.col - 1);
+
   const tokens = Object.values(bf.units)
     .filter(
       (unit) =>
@@ -469,12 +481,14 @@ export function BattlefieldOverlay({
           className={[
             'battlefield__token',
             isFriend ? 'is-player' : 'is-foe',
+            mob && (mob.def.rank === 'boss' || mob.def.rank === 'mini-boss') ? 'is-elite' : '',
             isActive ? 'is-selected' : '',
             reachableHere ? 'is-reachable' : '',
             note ? 'is-out-of-range' : '',
             unit.dying ? 'is-fallen' : '',
             open ? 'is-open' : '',
             unit.id === state.combatTarget ? 'is-marked' : '',
+            raised(unit) ? 'is-name-raised' : '',
             fxClasses(unit.id),
           ]
             .filter(Boolean)
@@ -563,8 +577,16 @@ export function BattlefieldOverlay({
       role="group"
       aria-label="Tactical battlefield"
     >
-      <div className="battlefield__head">
-        <span className="battlefield__title">Battlefield</span>
+      <div className="battlefield__head stage-head">
+        {(() => {
+          const room = world.locations[state.locationId];
+          return (
+            <h2 className="stage-head__title battlefield__title">
+              {room?.name ?? 'Battlefield'}
+              {room?.area && <span className="stage-head__area">{room.area}</span>}
+            </h2>
+          );
+        })()}
         <span className="battlefield__move" aria-label={`${move} Move left this beat`}>
           <span className="battlefield__move-label">Move</span>
           {Array.from({ length: Math.max(move, 0) }, (_, pip) => (
@@ -575,23 +597,46 @@ export function BattlefieldOverlay({
         {aimingSkill ? (
           <span className="battlefield__reach">Aiming {aimingSkill}</span>
         ) : (
+          <div className="segmented" role="group" aria-label="Weapon stance">
+            {(['melee', 'ranged'] as const).map((stance) => {
+              const on = (state.character.readied === 'ranged') === (stance === 'ranged');
+              return (
+                <button key={stance} type="button" className={on ? 'is-active' : ''} aria-pressed={on} onClick={() => !on && onCommand?.('swap')}>
+                  {stance === 'melee' ? 'Melee' : 'Ranged'}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <div className="segmented" role="group" aria-label="Stage view">
           <button
             type="button"
-            className="battlefield__reach battlefield__swap"
-            title="Switch between your melee set and your ranged weapon"
-            aria-pressed={state.character.readied === 'ranged'}
-            onClick={() => onCommand?.('swap')}
+            disabled={held}
+            title={held ? 'The grid stays while anything here can fight' : 'Back to the room'}
+            onClick={() => onClose?.()}
           >
-            <b className={state.character.readied ? '' : 'is-on'}>Melee</b>
-            <b className={state.character.readied ? 'is-on' : ''}>Ranged</b>
+            Scene
           </button>
-        )}
+          <button type="button" className="is-active" aria-pressed>
+            Grid
+          </button>
+        </div>
+        {dock ? (
+          <WinControls
+            className="battlefield__controls"
+            title={dock.title}
+            minimized={dock.controls.minimized}
+            maximized={dock.controls.maximized}
+            onMinimize={dock.controls.minimize}
+            onMaximize={dock.controls.maximize}
+            onClose={() => {
+              dock.controls.reset();
+              if (!held) onClose?.();
+            }}
+            closeLabel={held ? `Reset ${dock.title} to its place` : 'Back to the scene, in its docked place'}
+          />
+        ) : (
         <div className="win-controls battlefield__controls" role="group" aria-label="Battlefield window controls">
-          {dock && !maximized && (
-            <button type="button" className="win-btn" title={`Undock ${dock.title}`} aria-label={`Undock ${dock.title}`} onClick={dock.undock}>
-              ⧉
-            </button>
-          )}
           <button
             type="button"
             className="win-btn"
@@ -626,6 +671,7 @@ export function BattlefieldOverlay({
             ×
           </button>
         </div>
+        )}
       </div>
       {!minimized && (
       <div className="battlefield__frame">

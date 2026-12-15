@@ -25,7 +25,7 @@ export function ItemTooltip({ world, state, hover }: ItemTooltipProps) {
   const { item, x, y } = hover;
   const trouble = item.slot ? wearTrouble(state.character, item) : undefined;
   const changes = item.slot && !trouble ? gearPreview(world, state, [item]) : [];
-  const does = item.slot ? gearText(known(item)) : goodsText(state, item);
+  const does = item.slot ? gearText(known(item)) : goodsText(item);
   const tone = toneForItem(item);
 
   // Clamp near viewport edges so tooltip never clips off-screen.

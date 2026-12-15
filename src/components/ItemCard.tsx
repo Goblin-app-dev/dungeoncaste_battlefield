@@ -30,7 +30,7 @@ export function ItemCard({ world, state, item, onCommand, onClose }: ItemCardPro
   const carried = character.inventory.some((entry) => entry.itemId === item.id);
   const trouble = item.slot ? wearTrouble(character, item) : undefined;
   const rows = item.slot && !trouble ? gearPreview(world, state, worn ? [item.slot] : [item]) : [];
-  const goods = goodsText(state, item);
+  const goods = goodsText(item);
   const does = item.slot ? gearText(known(item)) : goods;
 
   return (

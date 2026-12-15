@@ -90,8 +90,8 @@ describe('storage adapters', () => {
     const game = playedGame();
     await saveGame(adapter, game.world, game.state);
 
-    const loaded = await loadGame(adapter, world);
-    const resumed = { world, state: loaded!.state };
+    const loaded = await loadGame(adapter, game.world);
+    const resumed = { world: game.world, state: loaded!.state };
     const turn = playTurn(resumed, 'look');
     expect(turn.execution?.ok).toBe(true);
     expect(turn.entries.some((entry) => entry.text.includes('Chest, armor, hearth'))).toBe(true);
@@ -106,15 +106,18 @@ describe('save file validation', () => {
     expect(Number.isNaN(Date.parse(file.savedAt))).toBe(false);
   });
 
-  it('rejects garbage, wrong versions and unknown locations', () => {
+  it('rejects garbage and wrong versions', () => {
     const valid = toSaveFile(towerGame().state);
     expect(fromSaveFile(world, null)).toBeNull();
     expect(fromSaveFile(world, 'nope')).toBeNull();
     expect(fromSaveFile(world, { ...valid, version: 1 })).toBeNull();
     expect(fromSaveFile(world, { ...valid, state: undefined })).toBeNull();
-    expect(
-      fromSaveFile(world, { ...valid, state: { ...valid.state, locationId: 'atlantis' } }),
-    ).toBeNull();
+  });
+
+  it('wakes somebody somewhere safe when their room has been redrawn away', () => {
+    const valid = toSaveFile(towerGame().state);
+    const loaded = fromSaveFile(world, { ...valid, state: { ...valid.state, locationId: 'atlantis' } });
+    expect(world.locations[loaded!.state.locationId]).toBeDefined();
   });
 
   it('fills in fields a minimal save is missing', () => {

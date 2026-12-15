@@ -22,9 +22,10 @@ describe('progression numbers', () => {
     expect(levelFalloff(20, 5)).toBe(0.2);
   });
 
-  it('make a draught stronger for a higher drinker', () => {
-    expect(draughtShare('health', 3).health).toBe(0.25);
-    expect(draughtShare('combined', 30)).toEqual({ health: 0.4, spirit: 0.4 });
+  it('make every tier of draught as strong: 40%, or 30% of both for a twin', () => {
+    expect(draughtShare('health')).toEqual({ health: 0.4, spirit: 0 });
+    expect(draughtShare('spirit')).toEqual({ health: 0, spirit: 0.4 });
+    expect(draughtShare('combined')).toEqual({ health: 0.3, spirit: 0.3 });
   });
 });
 

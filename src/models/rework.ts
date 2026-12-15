@@ -48,13 +48,8 @@ export function worthTo(
   return Math.round(miniature.xp * kept);
 }
 
-/** The three draughts, whose strength follows the drinker. */
-export function draughtShare(kind: 'health' | 'spirit' | 'combined', level: number): { health: number; spirit: number } {
-  const step = level <= 10 ? 0 : level <= 24 ? 1 : 2;
-  if (kind === 'combined') {
-    const share = [0.18, 0.3, 0.4][step]!;
-    return { health: share, spirit: share };
-  }
-  const share = [0.25, 0.4, 0.55][step]!;
-  return kind === 'health' ? { health: share, spirit: 0 } : { health: 0, spirit: share };
+/** The three draughts. Every tier is as strong; a higher tier only holds more drinks. */
+export function draughtShare(kind: 'health' | 'spirit' | 'combined'): { health: number; spirit: number } {
+  if (kind === 'combined') return { health: 0.3, spirit: 0.3 };
+  return kind === 'health' ? { health: 0.4, spirit: 0 } : { health: 0, spirit: 0.4 };
 }

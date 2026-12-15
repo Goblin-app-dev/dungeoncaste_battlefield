@@ -1,5 +1,5 @@
-import { createContext, useCallback, useRef, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { ResizeHandles, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
+import { createContext, useCallback, useContext, useRef, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { ResizeHandles, WinControls, clampWindowRect, useFloatingDrag, type WindowRect } from './useFloatingWindow';
 
 interface DockablePanelProps {
   /** Unique storage id for persisting undocked state and window geometry. */
@@ -68,8 +68,42 @@ export function resetAllDockablePanels(): void {
   window.dispatchEvent(new CustomEvent('watchtower-layout-reset'));
 }
 
-/** What a docked panel offers its contents: popping it out from a window row of their own. */
-export const DockContext = createContext<{ title: string; undock: () => void; claim: () => () => void } | null>(null);
+/** The window buttons' state and actions, for contents that draw them in a row of their own. */
+export interface DockControlsState {
+  minimized: boolean;
+  maximized: boolean;
+  minimize: () => void;
+  maximize: () => void;
+  reset: () => void;
+}
+
+/** What a docked panel offers its contents: its window buttons, drawn in a row of their own. */
+export const DockContext = createContext<{
+  title: string;
+  undock: () => void;
+  claim: () => () => void;
+  controls: DockControlsState;
+} | null>(null);
+
+/** The enclosing window's ─ □ ×, drawn inline by a row that stands as that window's title bar. */
+export function DockControls({ className = '' }: { className?: string }) {
+  const dock = useContext(DockContext);
+  const claim = dock?.claim;
+  useEffect(() => claim?.(), [claim]);
+  if (!dock) return null;
+  const { controls } = dock;
+  return (
+    <WinControls
+      className={className}
+      title={dock.title}
+      minimized={controls.minimized}
+      maximized={controls.maximized}
+      onMinimize={controls.minimize}
+      onMaximize={controls.maximize}
+      onClose={controls.reset}
+    />
+  );
+}
 
 /**
  * Wraps any major screen section (Room Scene, Command Panel, Text Entry, Story Log)
@@ -140,21 +174,57 @@ export function DockablePanel({
     window.dispatchEvent(new CustomEvent('watchtower-dock-changed'));
   };
 
+  /** Out of the layout as a floating window: shrunk to its bar, filling the view, or as last sized. */
+  const popOut = (mode: 'minimized' | 'maximized') => {
+    const here = docked.current?.getBoundingClientRect();
+    const from = here?.width ? { x: here.left, y: here.top, w: here.width, h: here.height } : rect;
+    const clamped = clampWindowRect(from, minWidth, minHeight);
+    win.bringToFront();
+    setUndocked(true);
+    setMinimized(mode === 'minimized');
+    setMaximized(mode === 'maximized');
+    setRect(clamped);
+    writeSaved(id, true, clamped);
+    window.dispatchEvent(new CustomEvent('watchtower-dock-changed'));
+  };
+  /** ─ : undock and shrink, or restore a shrunk window. */
+  const minimize = () => {
+    if (!undocked) return popOut('minimized');
+    setMaximized(false);
+    setMinimized((was) => !was);
+  };
+  /** □ : pop out to fill the view, or restore. */
+  const maximize = () => {
+    if (!undocked) return popOut('maximized');
+    setMinimized(false);
+    setMaximized((was) => !was);
+  };
+  /** × : back to the default docked place and size. */
+  const reset = () => {
+    setUndocked(false);
+    setMinimized(false);
+    setMaximized(false);
+    setRect(defaultRect);
+    writeSaved(id, false, defaultRect);
+    window.dispatchEvent(new CustomEvent('watchtower-dock-changed'));
+  };
+  const controls: DockControlsState = { minimized, maximized, minimize, maximize, reset };
+
   if (!undocked) {
     return (
       <div ref={docked} className={`dockable dockable--docked ${className}`.trim()} style={dockedStyle}>
         {claims === 0 && (
-        <button
-          type="button"
-          className="dockable__pop-btn"
-          title={`Undock ${title} to move and resize freely`}
-          aria-label={`Undock ${title}`}
-          onClick={toggleUndock}
-        >
-          ⧉
-        </button>
+          <WinControls
+            className="dockable__controls"
+            title={title}
+            minimized={false}
+            maximized={false}
+            onMinimize={minimize}
+            onMaximize={maximize}
+            onClose={reset}
+          />
         )}
-        <DockContext.Provider value={{ title, undock: toggleUndock, claim }}>{children}</DockContext.Provider>
+        <DockContext.Provider value={{ title, undock: toggleUndock, claim, controls }}>{children}</DockContext.Provider>
       </div>
     );
   }
@@ -195,38 +265,14 @@ export function DockablePanel({
       >
         <span className="dockable__title">{title}</span>
         <div className="dockable__bar-right">
-          <div className="win-controls" role="group" aria-label={`${title} window controls`}>
-            <button
-              type="button"
-              className="win-btn"
-              aria-label={`Minimize and dock ${title}`}
-              title="Minimize (dock back into layout)"
-              onClick={toggleUndock}
-            >
-              ─
-            </button>
-            <button
-              type="button"
-              className="win-btn"
-              aria-label={maximized ? `Restore ${title} size` : `Maximize ${title}`}
-              title={maximized ? 'Restore Down' : 'Maximize'}
-              onClick={() => {
-                setMinimized(false);
-                setMaximized((prev) => !prev);
-              }}
-            >
-              {maximized ? '❐' : '□'}
-            </button>
-            <button
-              type="button"
-              className="win-btn win-btn--close"
-              aria-label={`Redock ${title}`}
-              title="Redock into main layout"
-              onClick={toggleUndock}
-            >
-              ×
-            </button>
-          </div>
+          <WinControls
+            title={title}
+            minimized={minimized}
+            maximized={maximized}
+            onMinimize={minimize}
+            onMaximize={maximize}
+            onClose={reset}
+          />
         </div>
       </div>
 

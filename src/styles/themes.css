@@ -39,8 +39,9 @@
   --hit: #75cf94;
   --caution: #f2df5c;
   --blood: #ff7b7b;
-  --rarity-rare: #6cb6ff;
-  --rarity-legendary: #ffa54a;
+  --rarity-common: #5f6a7a;
+  --rarity-rare: #86aed6;
+  --rarity-legendary: #d19a62;
   --ally: #f0d26c;
   --skill: #cdb7ff;
   --crit: #ff9ed8;
@@ -77,6 +78,21 @@
   --font-page: 'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', 'Roboto Mono', ui-monospace, monospace;
   --font-ui: Tahoma, Verdana, Geneva, 'DejaVu Sans', system-ui, sans-serif;
   --font-machine: var(--font-page);
+
+  /*
+   * The redesign's names. They only point at the tokens above, so every theme gets them.
+   * --font-ai is the simulation speaking (telemetry, hotkeys, numbers, the log); --font-ui is people and places.
+   */
+  --bg-canvas: var(--ink);
+  --bg-surface: var(--page);
+  --bg-elevated: var(--page-raised);
+  --border-subtle: var(--rule);
+  --border-strong: var(--rule-strong);
+  --accent-gold: var(--xp);
+  --accent-green: var(--hit);
+  --accent-crimson: var(--blood);
+  --font-ai: var(--font-machine);
+  --tab-underline: 2px;
 }
 
 :root[data-theme='daylight'] {
@@ -106,8 +122,9 @@
   --hit: #0f6638;
   --caution: #8a6d00;
   --blood: #ae1f1a;
-  --rarity-rare: #1457b8;
-  --rarity-legendary: #9a4a00;
+  --rarity-common: #7a828e;
+  --rarity-rare: #2f5f92;
+  --rarity-legendary: #865320;
   --ally: #665600;
   --skill: #6a2bc9;
   --crit: #a3156a;
@@ -158,6 +175,7 @@
   --hit: #7dff9d;
   --caution: #ffe868;
   --blood: #ffaaa3;
+  --rarity-common: #ffffff;
   --rarity-rare: #9bd0ff;
   --rarity-legendary: #ffc070;
   --ally: #ffe868;

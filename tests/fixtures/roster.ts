@@ -28,7 +28,7 @@ function dress(game: Game, level: number, pick: (max: number) => number) {
     if (!weapon && !attempt(state, WORN).endsWith('success')) continue;
     const most = level - pick(weapon ? 2 : 4);
     const known = Object.values(world.items)
-      .filter((item) => item.slot === slot && item.rangeType !== 'missile' && (item.level ?? 1) <= most && item.source !== 'starter')
+      .filter((item) => item.slot === slot && item.rangeType !== 'missile' && (item.level ?? 1) <= most && item.source !== 'starter' && !item.id.startsWith('gen'))
       .sort((one, other) => (other.level ?? 1) - (one.level ?? 1));
     const item = known[pick(Math.min(2, known.length) - 1)];
     if (!item) continue;
