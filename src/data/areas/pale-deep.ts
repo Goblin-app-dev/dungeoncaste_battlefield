@@ -46,7 +46,7 @@ export const paleDeep: Area = {
           description: 'A thunder-shaken fissure opens east into the muddy shell craters of The Iron Front.',
         },
       ],
-      map: { x: 33, y: 27 },
+      map: { x: 118, y: 7 },
     },
     {
       id: 'pale-grove-south',
@@ -78,7 +78,7 @@ export const paleDeep: Area = {
           description: 'Thick white mycelial roots form a natural causeway north.',
         },
       ],
-      map: { x: 33, y: 26 },
+      map: { x: 118, y: 6 },
     },
     {
       id: 'pale-thicket',
@@ -104,7 +104,7 @@ export const paleDeep: Area = {
           description: 'A milky subterranean pool glows faintly to the north.',
         },
       ],
-      map: { x: 32, y: 26 },
+      map: { x: 117, y: 6 },
     },
     {
       id: 'pale-mycelium-way',
@@ -142,7 +142,7 @@ export const paleDeep: Area = {
           description: 'Tall pale pillars line the approach north to the Whispering Nave.',
         },
       ],
-      map: { x: 33, y: 25 },
+      map: { x: 118, y: 5 },
     },
     {
       id: 'pale-spore-pool',
@@ -169,7 +169,7 @@ export const paleDeep: Area = {
           description: 'The braided mycelial causeway lies east.',
         },
       ],
-      map: { x: 32, y: 25 },
+      map: { x: 117, y: 5 },
     },
     {
       id: 'pale-gill-vault',
@@ -195,7 +195,7 @@ export const paleDeep: Area = {
           description: 'A fungal archway leads north into the Whispering Nave.',
         },
       ],
-      map: { x: 34, y: 25 },
+      map: { x: 119, y: 5 },
     },
     {
       id: 'pale-nave',
@@ -227,7 +227,7 @@ export const paleDeep: Area = {
           description: 'The Spore-Lit Sanctum opens north, glowing with pale ward-light.',
         },
       ],
-      map: { x: 33, y: 24 },
+      map: { x: 118, y: 4 },
     },
     {
       id: 'pale-sanctum',
@@ -248,7 +248,7 @@ export const paleDeep: Area = {
           description: 'The Whispering Nave lies south.',
         },
       ],
-      map: { x: 33, y: 23 },
+      map: { x: 118, y: 3 },
     },
   ],
   objects: [

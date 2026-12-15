@@ -505,6 +505,40 @@ export const items: ItemDefinition[] = [
     "value": 30
   },
 
+  // Under Blizzard Pass.
+  {
+    "id": "blizzard-halls-silver-key",
+    "name": "A Small Silver Key",
+    "shortName": "silver key",
+    "description": "A small silver key from the robing room. The wards are in the shape of an eye.",
+    "keywords": [
+      "silver key",
+      "key",
+      "silver"
+    ],
+    "weight": 1,
+    "price": 10, "keyFor": [
+      "blizzard-halls-lab-door",
+      "blizzard-halls-cell-door"
+    ]
+  },
+  {
+    "id": "blizzard-halls-red-wand",
+    "name": "A Long Red Wand",
+    "shortName": "red wand",
+    "description": "A long red wand, with a drawbridge of fire etched down one side of it, half open.",
+    "keywords": [
+      "red wand",
+      "wand",
+      "red",
+      "key"
+    ],
+    "weight": 4,
+    "price": 10, "keyFor": [
+      "blizzard-halls-drawbridge"
+    ]
+  },
+
   // Elemental Canyon.
   {
     "id": "elemental-canyon-9224",
@@ -680,6 +714,63 @@ export const items: ItemDefinition[] = [
     keywords: ['pearl', 'sea-pearl', 'grey pearl'],
     weight: 1,
     value: 45,
+  },
+
+  // Keep of Mahn-Tor: the gates, the eight masters, and the royal chambers.
+  {
+    "id": "mahn-tor-2350",
+    "name": "The Keep Key",
+    "shortName": "keep key",
+    "description": "A plain iron key, stiff with frost, from the chain around the Gatekeeper's neck.",
+    "keywords": [
+      "key",
+      "keep key",
+      "iron key"
+    ],
+    "weight": 1,
+    "price": 10, "keyFor": [
+      "mahn-tor-keep-gates"
+    ]
+  },
+  {
+    "id": "mahn-tor-2382",
+    "name": "A Ring of Coloured Keys",
+    "shortName": "key ring",
+    "description": "Eight small keys on an iron ring: red, black, white, brown, yellow, maroon, green and grey.",
+    "keywords": [
+      "key",
+      "keys",
+      "key ring",
+      "ring of keys",
+      "coloured keys"
+    ],
+    "weight": 1,
+    "price": 10, "keyFor": [
+      "mahn-tor-red-door",
+      "mahn-tor-yellow-door",
+      "mahn-tor-black-door",
+      "mahn-tor-maroon-door",
+      "mahn-tor-white-door",
+      "mahn-tor-green-door",
+      "mahn-tor-brown-door",
+      "mahn-tor-grey-door"
+    ]
+  },
+  {
+    "id": "mahn-tor-2359",
+    "name": "A Runed Key",
+    "shortName": "runed key",
+    "description": "A small stone key, cut all over with runes that match nothing you can read.",
+    "keywords": [
+      "key",
+      "runed key",
+      "runes",
+      "stone key"
+    ],
+    "weight": 1,
+    "price": 10, "keyFor": [
+      "mahn-tor-stone-door"
+    ]
   },
 
   // Frostpeak Citadel checkpoint keys (mandatory to unlock the 3 giant fortress gates).

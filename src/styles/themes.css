@@ -62,6 +62,19 @@
   --ai-wash: rgb(117 207 148 / 12%);
   --ai-edge: rgb(117 207 148 / 36%);
 
+  /* Canonical radii, alias & z-index layer scale. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --chalk-dim: var(--text-dim);
+  --z-floating: 46;
+  --z-header: 100;
+  --z-overlay: 102;
+  --z-toast: 105;
+  --z-modal: 110;
+  --z-tooltip: 120;
+  --z-drag: 130;
+
   /* Over a picture. */
   --vignette: rgb(4 8 14 / 70%);
   --scrim: rgb(4 8 14 / 62%);

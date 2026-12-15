@@ -589,12 +589,18 @@ export function BattlefieldOverlay({
             </h2>
           );
         })()}
-        <span className="battlefield__move" aria-label={`${move} Move left this beat`}>
+        <span className="battlefield__move" aria-label={!held && bf.spent ? 'Free movement' : `${move} Move left this beat`}>
           <span className="battlefield__move-label">Move</span>
-          {Array.from({ length: Math.max(move, 0) }, (_, pip) => (
-            <i key={pip} className="battlefield__move-pip" />
-          ))}
-          {move === 0 && <span className="battlefield__move-none">spent</span>}
+          {!held && bf.spent ? (
+            <span className="battlefield__move-none">free</span>
+          ) : (
+            <>
+              {Array.from({ length: Math.max(move, 0) }, (_, pip) => (
+                <i key={pip} className="battlefield__move-pip" />
+              ))}
+              {move === 0 && <span className="battlefield__move-none">spent</span>}
+            </>
+          )}
         </span>
         {aimingSkill ? (
           <span className="battlefield__reach">Aiming {aimingSkill}</span>

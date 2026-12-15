@@ -2993,6 +2993,386 @@ export const equipment: ItemDefinition[] = [
     "source": "drop"
   },
 
+  // Under Blizzard Pass.
+  {
+    "id": "blizzard-halls-scarlet-robe",
+    "name": "A Scarlet Robe",
+    "shortName": "scarlet robe",
+    "description": "A scarlet robe, neatly folded on the bench and left there.",
+    "keywords": [
+      "scarlet robe",
+      "scarlet",
+      "robe"
+    ],
+    "weight": 2,
+    "slot": "body",
+    "level": 12,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "wits": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-black-robe",
+    "name": "A Black Robe with Silver Bolts",
+    "shortName": "black robe",
+    "description": "A black robe with two silver lightning bolts down the back. It is hard to say what the owner thought of himself, but he thought it quite loudly.",
+    "keywords": [
+      "black robe",
+      "black",
+      "robe"
+    ],
+    "weight": 1,
+    "slot": "body",
+    "level": 13,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "resolve": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-shield",
+    "name": "A Heavy Painted Shield",
+    "shortName": "painted shield",
+    "description": "One shield has fallen from its nail. The paint shows a hero holding this shield, on which there is a smaller hero.",
+    "keywords": [
+      "painted shield",
+      "painted",
+      "shield"
+    ],
+    "weight": 8,
+    "slot": "shield",
+    "level": 13,
+    "source": "drop",
+    "size": "medium",
+    "stats": {
+      "endurance": 2
+    }
+  },
+  {
+    "id": "blizzard-halls-statuette",
+    "name": "A Small Gold Statuette",
+    "shortName": "statuette",
+    "description": "A small gold figure of a priest, with both hands over his own eyes.",
+    "keywords": [
+      "statuette",
+      "gold"
+    ],
+    "weight": 3,
+    "slot": "trinket",
+    "level": 13,
+    "source": "drop",
+    "stats": {
+      "resolve": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-pointed-hat",
+    "name": "A Tall Pointed Hat",
+    "shortName": "pointed hat",
+    "description": "A tall pointed hat, lying at the bottom of the pit. It is quite clean inside. It is best not to think about where the wizard went.",
+    "keywords": [
+      "pointed hat",
+      "hat",
+      "pointed"
+    ],
+    "weight": 2,
+    "slot": "head",
+    "level": 14,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "wits": 4
+    }
+  },
+  {
+    "id": "blizzard-halls-knife",
+    "name": "A Surgeon's Knife",
+    "shortName": "surgeon's knife",
+    "description": "A small, curved knife, still very clean. It is the only clean thing in the room.",
+    "keywords": [
+      "surgeon's knife",
+      "knife",
+      "surgeon"
+    ],
+    "weight": 1,
+    "slot": "weapon",
+    "level": 14,
+    "source": "drop",
+    "stats": {
+      "precision": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-guardian-band",
+    "name": "The Guardian's Armband",
+    "shortName": "guardian armband",
+    "description": "A band of cold light that closes round the arm and can be felt but hardly seen.",
+    "keywords": [
+      "guardian armband",
+      "armband",
+      "guardian"
+    ],
+    "weight": 2,
+    "slot": "arms",
+    "level": 14,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "blizzard-halls-necklace",
+    "name": "A Beautiful Necklace",
+    "shortName": "necklace",
+    "description": "A necklace of pale stones, laid out on black cloth as if for somebody who was expected.",
+    "keywords": [
+      "necklace"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "agility": 2,
+      "resolve": 2
+    }
+  },
+  {
+    "id": "blizzard-halls-storm-belt",
+    "name": "The Storm Giant's Belt",
+    "shortName": "giant belt",
+    "description": "It went round his wrist, or so it seems from the size of it. It hums before bad weather.",
+    "keywords": [
+      "giant belt",
+      "belt",
+      "giant"
+    ],
+    "weight": 4,
+    "kind": "heavy", "slot": "waist",
+    "level": 16,
+    "source": "drop",
+    "stats": {
+      "might": 4
+    }
+  },
+  {
+    "id": "blizzard-halls-black-rod",
+    "name": "Riatha's Black Rod",
+    "shortName": "black rod",
+    "description": "A black rod marked with a red pentacle. It is warm at one end.",
+    "keywords": [
+      "black rod",
+      "rod",
+      "black"
+    ],
+    "weight": 3,
+    "slot": "weapon",
+    "level": 16,
+    "source": "drop",
+    "rangeType": "reach",
+    "stats": {
+      "wits": 4,
+      "resolve": 1
+    }
+  },
+
+  // Elemental Canyon: what its rulers wear.
+  {
+    "id": "elemental-canyon-9201",
+    "name": "The Earth Ring",
+    "shortName": "earth ring",
+    "description": "A dark ring that seems to drink up the light around it.",
+    "keywords": [
+      "earth ring",
+      "ring",
+      "earth"
+    ],
+    "weight": 1,
+    "slot": "ring",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9202",
+    "name": "A Stony Breastplate",
+    "shortName": "stony breastplate",
+    "description": "A breastplate cut from stone out of the deep earth. It is as warm as a wall in the evening.",
+    "keywords": [
+      "stony breastplate",
+      "breastplate",
+      "stone",
+      "stony"
+    ],
+    "weight": 14,
+    "slot": "body",
+    "level": 15,
+    "source": "drop",
+    "kind": "heavy",
+    "stats": {
+      "endurance": 3,
+      "might": 1
+    }
+  },
+  {
+    "id": "elemental-canyon-9203",
+    "name": "A Fiery Dagger",
+    "shortName": "fiery dagger",
+    "description": "A dagger made of fire, with a handle that thoughtfully is not.",
+    "keywords": [
+      "fiery dagger",
+      "dagger",
+      "fiery"
+    ],
+    "weight": 1,
+    "slot": "weapon",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "wits": 2,
+      "precision": 2
+    }
+  },
+  {
+    "id": "elemental-canyon-9204",
+    "name": "A Flame-Red Cape",
+    "shortName": "red cape",
+    "description": "A cape of thin red stuff that moves like a flame, even when you do not.",
+    "keywords": [
+      "red cape",
+      "cape",
+      "red",
+      "flame"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "wits": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9205",
+    "name": "The Wind Boots",
+    "shortName": "wind boots",
+    "description": "A pair of boots that look fast standing still.",
+    "keywords": [
+      "wind boots",
+      "boots",
+      "wind"
+    ],
+    "weight": 1,
+    "slot": "feet",
+    "level": 15,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "agility": 4
+    }
+  },
+  {
+    "id": "elemental-canyon-9206",
+    "name": "A Hurricane Helmet",
+    "shortName": "hurricane helmet",
+    "description": "A helmet that has come through a great many storms, and was the cause of some of them.",
+    "keywords": [
+      "hurricane helmet",
+      "helmet",
+      "hurricane"
+    ],
+    "weight": 4,
+    "slot": "head",
+    "level": 15,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "agility": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9207",
+    "name": "A Sparking Lightning Sword",
+    "shortName": "lightning sword",
+    "description": "A bolt of lightning hammered out into a sword. It spits.",
+    "keywords": [
+      "lightning sword",
+      "sword",
+      "lightning"
+    ],
+    "weight": 3,
+    "slot": "weapon",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "agility": 2,
+      "precision": 2
+    }
+  },
+  {
+    "id": "elemental-canyon-9208",
+    "name": "An Electric Shield",
+    "shortName": "electric shield",
+    "description": "A shield made entirely of something that buzzes.",
+    "keywords": [
+      "electric shield",
+      "shield",
+      "electric"
+    ],
+    "weight": 3,
+    "slot": "shield",
+    "level": 15,
+    "source": "drop",
+    "size": "medium",
+    "stats": {
+      "resolve": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9209",
+    "name": "An Icy Girth",
+    "shortName": "icy girth",
+    "description": "A broad belt of ice that bends and never melts.",
+    "keywords": [
+      "icy girth",
+      "girth",
+      "belt",
+      "icy"
+    ],
+    "weight": 3,
+    "slot": "waist",
+    "level": 15,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "elemental-canyon-9210",
+    "name": "A Waterfall Cloak",
+    "shortName": "waterfall cloak",
+    "description": "A small waterfall, made up into a cloak. It falls all the time, and never gets to the floor.",
+    "keywords": [
+      "waterfall cloak",
+      "cloak",
+      "waterfall"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 15,
+    "source": "drop",
+    "stats": {
+      "resolve": 4
+    }
+  },
+
   // Elemental Canyon.
   {
     "id": "elemental-canyon-9231",
@@ -3368,6 +3748,257 @@ export const equipment: ItemDefinition[] = [
     "slot": "trinket",
     "level": 20,
     "source": "drop"
+  },
+  {
+    "id": "mahn-tor-2390",
+    "name": "Gauntlets of Ogre Power",
+    "shortName": "ogre gauntlets",
+    "description": "Heavy gauntlets of black iron, dwarf-made. Your hands feel larger inside them.",
+    "keywords": [
+      "ogre gauntlets",
+      "gauntlets",
+      "ogre",
+      "power"
+    ],
+    "weight": 4,
+    "slot": "hands",
+    "level": 23,
+    "source": "drop",
+    "kind": "heavy",
+    "stats": {
+      "might": 4,
+      "endurance": 2
+    }
+  },
+  {
+    "id": "mahn-tor-2392",
+    "name": "A Thick Fur Cape",
+    "shortName": "fur cape",
+    "description": "A thick cape of grey fur that smells of smoke and somebody else.",
+    "keywords": [
+      "fur cape",
+      "cape",
+      "fur"
+    ],
+    "weight": 3,
+    "slot": "neck",
+    "level": 22,
+    "source": "drop",
+    "stats": {
+      "endurance": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2361",
+    "name": "The White Pelt of a Yeti",
+    "shortName": "yeti pelt",
+    "description": "A heavy white pelt. Snow will not settle on it.",
+    "keywords": [
+      "yeti pelt",
+      "pelt",
+      "yeti",
+      "white"
+    ],
+    "weight": 8,
+    "slot": "body",
+    "level": 23,
+    "source": "drop",
+    "kind": "medium",
+    "stats": {
+      "endurance": 3,
+      "agility": 2
+    }
+  },
+  {
+    "id": "mahn-tor-2362",
+    "name": "A Kopesh Sword",
+    "shortName": "kopesh",
+    "description": "A bronze sword curved like a sickle, made for a bigger hand.",
+    "keywords": [
+      "kopesh",
+      "sword",
+      "curved"
+    ],
+    "weight": 4,
+    "slot": "weapon",
+    "level": 24,
+    "source": "drop"
+  },
+  {
+    "id": "mahn-tor-2300",
+    "name": "Minotaur Combat Gloves",
+    "shortName": "combat gloves",
+    "description": "Metal-plated gloves, cut for four thick fingers and laced down to fit five thin ones.",
+    "keywords": [
+      "combat gloves",
+      "gloves",
+      "minotaur",
+      "combat"
+    ],
+    "weight": 3,
+    "slot": "hands",
+    "level": 29,
+    "source": "drop",
+    "kind": "heavy",
+    "stats": {
+      "might": 5,
+      "endurance": 2
+    }
+  },
+  {
+    "id": "mahn-tor-2309",
+    "name": "Nightbringer",
+    "shortName": "nightbringer",
+    "description": "A short black sword. Lamps burn lower near it.",
+    "keywords": [
+      "nightbringer",
+      "shortsword",
+      "sword",
+      "blade"
+    ],
+    "weight": 3,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "stats": {
+      "wits": 3,
+      "agility": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2314",
+    "name": "Dawnbringer",
+    "shortName": "dawnbringer",
+    "description": "A great white mace. It is always slightly warm, like a stone that has been in the sun.",
+    "keywords": [
+      "dawnbringer",
+      "mace"
+    ],
+    "weight": 8,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "stats": {
+      "resolve": 3,
+      "endurance": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2318",
+    "name": "A Gnarled Magius Staff",
+    "shortName": "magius staff",
+    "description": "A gnarled staff with a claw at the top, closed around nothing.",
+    "keywords": [
+      "magius staff",
+      "staff",
+      "gnarled",
+      "magius"
+    ],
+    "weight": 4,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "rangeType": "reach",
+    "stats": {
+      "wits": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2324",
+    "name": "A Golden Holy Symbol",
+    "shortName": "holy symbol",
+    "description": "A small holy symbol on a gold chain. It stands for all of them, as far as you can tell.",
+    "keywords": [
+      "holy symbol",
+      "symbol",
+      "holy",
+      "golden"
+    ],
+    "weight": 1,
+    "slot": "neck",
+    "level": 29,
+    "source": "drop",
+    "stats": {
+      "resolve": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2329",
+    "name": "An Ice Staff",
+    "shortName": "ice staff",
+    "description": "A staff of clear ice that has never melted. There is a green leaf in the middle of it.",
+    "keywords": [
+      "ice staff",
+      "staff",
+      "ice"
+    ],
+    "weight": 4,
+    "slot": "weapon",
+    "level": 29,
+    "source": "drop",
+    "rangeType": "reach",
+    "stats": {
+      "resolve": 3,
+      "wits": 3
+    }
+  },
+  {
+    "id": "mahn-tor-2334",
+    "name": "Belrak's Huge Crossbow",
+    "shortName": "huge crossbow",
+    "description": "A crossbow as wide as a door. You can just about draw it with both feet.",
+    "keywords": [
+      "huge crossbow",
+      "crossbow",
+      "huge"
+    ],
+    "weight": 10,
+    "slot": "ranged",
+    "level": 29,
+    "source": "drop",
+    "rangeType": "missile",
+    "stats": {
+      "precision": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2336",
+    "name": "A Black Leather Hood",
+    "shortName": "black hood",
+    "description": "A soft black hood, with the holes for the horns neatly sewn shut.",
+    "keywords": [
+      "black hood",
+      "hood",
+      "leather"
+    ],
+    "weight": 1,
+    "slot": "head",
+    "level": 29,
+    "source": "drop",
+    "kind": "light",
+    "stats": {
+      "agility": 5
+    }
+  },
+  {
+    "id": "mahn-tor-2345",
+    "name": "Mahn-Tor's Great Axe",
+    "shortName": "great axe",
+    "description": "The largest axe you have ever seen, and now it is yours. The haft is worn smooth by one pair of hands.",
+    "keywords": [
+      "great axe",
+      "axe",
+      "great",
+      "mahn-tor"
+    ],
+    "weight": 16,
+    "slot": "weapon",
+    "level": 30,
+    "source": "drop",
+    "stats": {
+      "might": 5,
+      "endurance": 5
+    }
   },
 
   // Saltreach.

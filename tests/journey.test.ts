@@ -65,7 +65,7 @@ function live(seed: number, until: number, most: number) {
     if (left >= 6) town();
     if (character.hp.current < character.hp.max * 0.9) type('rest');
     const prey = Object.values(world.mobs)
-      .filter((mob) => !absent.has(mob.id) && !mob.id.startsWith('arena-wave-') && (mob.rank === 'normal' || mob.rank === 'training'))
+      .filter((mob) => !mob.id.startsWith('arena-wave-') && !absent.has(mob.id) && (mob.rank === 'normal' || mob.rank === 'training'))
       .filter((mob) => state.mobs[mob.id]?.diedTurn === undefined && mob.level <= Math.max(1, character.level - care))
       .sort((x, y) => y.level - x.level)[0];
     if (!prey) {
@@ -118,7 +118,6 @@ describe('the road to level 20', () => {
     const placed = Object.values(world.locations).map((room) => `${room.map?.x},${room.map?.y}`);
     expect(placed.filter((at, index) => placed.indexOf(at) !== index)).toEqual([]);
     const homes = Object.values(world.locations).flatMap((room) => room.mobs ?? []);
-    // The arena's are called in by its bell.
     expect([...homes].sort()).toEqual(Object.keys(world.mobs).filter((id) => !id.startsWith('arena-wave-')).sort());
   });
 

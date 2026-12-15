@@ -35,12 +35,6 @@ export const dwarves: Area = {
           description: 'You see the broken end of a tunnel.',
         },
         {
-          to: 'sorcerer-tower-base',
-          label: 'tower of the sorcerer',
-          keywords: ['tower of the sorcerer', 'tower', 'sorcerer'],
-          description: 'A rocky ledge leads to the black obsidian base of the sorcerer’s spire.',
-        },
-        {
           to: 'mahn-tor-2300',
           label: 'keep of mahn-tor',
           keywords: ['keep of mahn-tor', 'keep', 'mahn-tor', 'mahn', 'tor'],

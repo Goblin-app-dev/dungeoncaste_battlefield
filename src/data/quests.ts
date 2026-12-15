@@ -376,6 +376,59 @@ export const quests: Quest[] = [
     }
   },
   {
+    "area": "Under Blizzard Pass",
+    "id": "nobody-told-them",
+    "name": "Nobody Told Them",
+    "level": 14,
+    "giver": "Mortimer, at the training center by the Woodside Store, taught most of the guardsmen who are still standing guard in the mountain.",
+    "stages": [
+      {
+        "text": "Climb in at the cliff window, and relieve a zombie guardsman of his duty.",
+        "kill": [
+          "blizzard-halls-zombie-guard"
+        ]
+      },
+      {
+        "text": "Defeat the Library Guardian, who does not know that the books are gone.",
+        "kill": [
+          "blizzard-halls-figure"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 320,
+      "coins": 160,
+      "gear": 14
+    }
+  },
+  {
+    "area": "Under Blizzard Pass",
+    "id": "the-last-acolyte",
+    "name": "The Last Acolyte",
+    "level": 16,
+    "after": "nobody-told-them",
+    "giver": "Mortimer wants somebody to go and tell Riatha that school is over.",
+    "stages": [
+      {
+        "text": "Find the red wand in the old laboratory.",
+        "seen": [
+          "blizzard-halls-red-wand"
+        ]
+      },
+      {
+        "text": "Cross the drawbridge, and defeat Riatha the Acolyte in her temple.",
+        "kill": [
+          "blizzard-halls-riatha"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 380,
+      "coins": 190,
+      "gear": 16
+    }
+  },
+  {
     "area": "The Orc Enclave",
     "id": "broken-packets",
     "name": "Broken Packets in the Enclave",
@@ -434,6 +487,41 @@ export const quests: Quest[] = [
     }
   },
   {
+    "area": "Elemental Canyon",
+    "id": "the-five-rulers",
+    "name": "The Five Rulers",
+    "level": 15,
+    "after": "four-leylines",
+    "giver": "The elixir vendor says that with the dragon gone, the five rulers have started to argue about who gets the canyon.",
+    "stages": [
+      {
+        "text": "Defeat the Earth Ruler under the caves, and the Water Ruler under the bay.",
+        "kill": [
+          "elemental-canyon-9208",
+          "elemental-canyon-9212"
+        ]
+      },
+      {
+        "text": "Defeat the Fire Ruler beyond the burning gardens.",
+        "kill": [
+          "elemental-canyon-9209"
+        ]
+      },
+      {
+        "text": "Defeat the Lightning Ruler above the playground, and the Air Ruler behind the door in the sky.",
+        "kill": [
+          "elemental-canyon-9211",
+          "elemental-canyon-9210"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 370,
+      "coins": 180,
+      "gear": 15
+    }
+  },
+  {
     "area": "Redferne's Residence",
     "id": "last-guests",
     "name": "The Host's Last Guests",
@@ -487,10 +575,100 @@ export const quests: Quest[] = [
   },
   {
     "area": "Keep of Mahn-Tor",
-    "id": "keep-under-the-sea",
-    "name": "The Keep Under the Sea",
+    "id": "bones-in-the-lodge",
+    "name": "Bones in the Lodge",
+    "level": 23,
+    "after": "the-bloody-crossing",
+    "giver": "The Dark Ethereal Knight saw the dead dragged away from the crossing, east into the swamp. The ogres have them.",
+    "stages": [
+      {
+        "text": "Defeat the Ogre Shaman in the lodge of the ogre village.",
+        "kill": [
+          "mahn-tor-2310"
+        ]
+      },
+      {
+        "text": "Defeat the Ogre Chieftain in his room behind it.",
+        "kill": [
+          "mahn-tor-2311"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 520,
+      "coins": 260,
+      "gear": 23
+    }
+  },
+  {
+    "area": "Keep of Mahn-Tor",
+    "id": "the-horned-keep",
+    "name": "The Horned Keep",
+    "level": 30,
+    "after": "the-bloody-crossing",
+    "giver": "The Dark Ethereal Knight died on the road to the Keep of Mahn-Tor, and asks you to finish the journey.",
+    "stages": [
+      {
+        "text": "Defeat the Minotaur Gatekeeper, and open the keep.",
+        "kill": [
+          "mahn-tor-2318"
+        ]
+      },
+      {
+        "text": "Find the way behind the golden throne, and defeat the elite guard.",
+        "kill": [
+          "mahn-tor-2321"
+        ]
+      },
+      {
+        "text": "Defeat Mahn-Tor in the royal chambers.",
+        "kill": [
+          "mahn-tor-2333"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 700,
+      "coins": 350,
+      "gear": 30
+    }
+  },
+  {
+    "area": "Keep of Mahn-Tor",
+    "id": "eight-painted-doors",
+    "name": "Eight Painted Doors",
+    "level": 29,
+    "giver": "Orla, at the Inn of the Broken Horn, says five of the eight masters have never lost a fight, and that it has not been good for them.",
+    "stages": [
+      {
+        "text": "Defeat the Ring-Keeper at the guard post for his keys.",
+        "kill": [
+          "mahn-tor-2324"
+        ]
+      },
+      {
+        "text": "Defeat Gorak, Darkoth, Amyrok, Belrak and Dorgar behind their painted doors.",
+        "kill": [
+          "mahn-tor-2325",
+          "mahn-tor-2326",
+          "mahn-tor-2328",
+          "mahn-tor-2331",
+          "mahn-tor-2332"
+        ]
+      }
+    ],
+    "reward": {
+      "xp": 660,
+      "coins": 330,
+      "gear": 29
+    }
+  },
+  {
+    "area": "Keep of Mahn-Tor",
+    "id": "the-bloody-crossing",
+    "name": "The Bloody Crossing",
     "level": 19,
-    "giver": "The Dark Ethereal Knight at the bloody crossing cannot rest while the Drowned Lord walks.",
+    "giver": "The Dark Ethereal Knight cannot leave the crossing where his company died. Something in the mist is wearing one of their faces.",
     "stages": [
       {
         "text": "Defeat the Cave Dweller and the Mist Matron.",
@@ -500,9 +678,9 @@ export const quests: Quest[] = [
         ]
       },
       {
-        "text": "Defeat Mahn-Tor, the Drowned Lord, at the altar on the shore.",
+        "text": "Find the far side of the mist, and defeat the Swamp Wraith there.",
         "kill": [
-          "mahn-tor-drowned-lord"
+          "mahn-tor-2306"
         ]
       }
     ],

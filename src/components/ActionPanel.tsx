@@ -37,7 +37,7 @@ import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
-import { skillIconSrc } from '../data/skillIcons';
+import { artIconSrc, skillIconSrc, trainableIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 
@@ -343,6 +343,8 @@ export function ActionPanel({
 
     return (
       <section className="action-panel action-panel--combat" aria-label="Combat command panel">
+        {battlefield}
+
         <div className="fight-panel__header combat-bar">
           <BeatTimer beatMs={combatBeatMs} nextAt={nextCombatAt} />
           {onPace && (
@@ -406,8 +408,6 @@ export function ActionPanel({
           </p>
         )}
 
-        {battlefield}
-
         {/* The six Royal skills, 1 to 6, three to a row so every name is whole. */}
         {skills.length > 0 ? (
           <div className="action-cards action-cards--skills" aria-label="Combat abilities">
@@ -470,11 +470,12 @@ export function ActionPanel({
             {canAmbush && target && (
               <button
                 type="button"
-                className="micro-card"
+                className="micro-card micro-card--skill"
                 disabled={disabled}
                 title="Strike before you are seen"
                 onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}
               >
+                <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
                 <span className="micro-card__label">Ambush</span>
               </button>
             )}
@@ -482,11 +483,12 @@ export function ActionPanel({
               <button
                 key={id}
                 type="button"
-                className="micro-card"
+                className="micro-card micro-card--skill"
                 disabled={disabled || !target}
                 title={tierOf(state, id)?.says}
                 onClick={() => onCommand(ARTS[id].name.toLowerCase())}
               >
+                <img className="micro-card__icon" src={artIconSrc(id)} alt="" draggable={false} />
                 <span className="micro-card__label">{ARTS[id].name}</span>
                 <span className="micro-card__key">{tierOf(state, id)?.spirit ? `${tierOf(state, id)?.spirit} SP` : 'free'}</span>
               </button>

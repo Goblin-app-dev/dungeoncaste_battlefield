@@ -12083,9 +12083,10 @@ img.relief.skill-row__mono--big {
   }
 }
 
-/* Make room for the docked window buttons where a panel's own first row runs under them. */
+/* Make room for the docked window buttons where a panel's own first row runs under them.
+   Desktop only: phones hide those buttons, and the reserve cost a quarter of the screen. */
 @media (min-width: 960px) {
-  .dock-part--command .game__scroll > .action-panel > :first-child {
+  .dock-part--command .game__scroll > :first-child {
     padding-right: 5rem;
   }
 }
@@ -12329,7 +12330,7 @@ img.relief.skill-row__mono--big {
   color: var(--text-dim);
 }
 
-/* ======================================================= QA polish: window controls, shop drag feedback, loot ghost, upgrade arrows */
+/* ======================================================= QA & AAA Cohesion Pass (all theme-tokenised, zero raw colours) */
 .look-card__title-wrap {
   flex: 1 1 auto;
   min-width: 0;
@@ -12358,10 +12359,10 @@ img.relief.skill-row__mono--big {
 .exchange__notice {
   margin: 0.35rem 0 0.5rem;
   padding: 0.4rem 0.65rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid color-mix(in srgb, var(--blood) 55%, transparent);
-  background: color-mix(in srgb, var(--blood) 12%, transparent);
-  color: var(--blood);
+  background: color-mix(in srgb, var(--blood) 14%, var(--page-raised));
+  color: var(--chalk);
   font-size: 0.82rem;
 }
 
@@ -12377,6 +12378,7 @@ img.relief.skill-row__mono--big {
 .item-tile__up {
   color: var(--hit);
   font-size: 0.82rem;
+  font-weight: 800;
   text-shadow: 0 0 6px color-mix(in srgb, var(--hit) 60%, transparent);
   z-index: 2;
 }
@@ -12387,6 +12389,10 @@ img.relief.skill-row__mono--big {
   justify-content: center;
   color: var(--text-dim);
   flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
 }
 
 .battlefield__loot.is-dragging {
@@ -12395,14 +12401,14 @@ img.relief.skill-row__mono--big {
 
 .battlefield__loot-ghost {
   position: fixed;
-  z-index: 9999;
+  z-index: var(--z-drag);
   pointer-events: none;
   transform: translate(-50%, -50%);
   padding: 4px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--glass);
   border: 1px solid var(--gold);
-  box-shadow: var(--shadow);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--board-shade) 65%, transparent);
 }
 
 .command-picture {
@@ -12879,20 +12885,8 @@ img.relief.skill-row__mono--big {
   }
 }
 
-/* Phones: the board is the fight, so it takes the whole width and never gives its height away. */
+/* Phones: no keyboard, so no keys, and the skills stand three to a row. */
 @media (max-width: 599px) {
-  .action-panel--combat .battlefield {
-    flex: none;
-    min-height: 0;
-  }
-
-  .action-panel--combat .battlefield__frame {
-    flex: none;
-    height: 60vw;
-    padding: 0.9rem 0 0;
-  }
-
-  /* No keyboard, so no keys. */
   .action-card__key,
   .micro-card__key {
     display: none;
@@ -12908,92 +12902,18 @@ img.relief.skill-row__mono--big {
     padding: 0.3rem 0.4rem;
   }
 
-  .utility-strip--combat .utility-strip__side--end > :is(.utility-strip__toggle, .utility-strip__dot) {
-    display: none;
-  }
-
-  .combat-bar {
-    flex-wrap: nowrap;
-  }
-
-  .combat-bar__badge {
-    display: none;
+  .action-card--skill .action-card__title {
+    font-size: 0.78rem;
+    line-height: 1.15;
   }
 
   .battlefield__name {
     max-width: none;
   }
 
-  .utility-strip--combat .utility-strip__side {
-    flex-wrap: wrap;
-  }
-
-  .utility-strip--combat .utility-strip__draught {
-    min-width: 0;
-  }
-
-  .utility-strip--combat .utility-strip__draught .micro-card__label {
-    display: none;
-  }
-
-  .action-card--skill .action-card__title {
-    font-size: 0.78rem;
-    line-height: 1.15;
-  }
-}
-
-@media (max-width: 599px) {
   /* The red edge already says it is a fight. */
   .combat-log--live .combat-log__header {
     display: none;
-  }
-
-  .utility-strip--combat {
-    position: sticky;
-    bottom: 0;
-    z-index: 4;
-    flex-wrap: nowrap;
-    gap: 0.3rem;
-    margin-top: 0;
-    padding: 0.4rem 0;
-    background: var(--bg-surface);
-  }
-
-  .utility-strip--combat .utility-strip__side {
-    flex-wrap: nowrap;
-    gap: 0.25rem;
-  }
-
-  .utility-strip--combat .utility-strip__draught {
-    padding: 0 0.3rem 0 0.4rem;
-  }
-
-  /* An empty bottle is no use mid-fight. */
-  .utility-strip--combat .utility-strip__draught:has(.draught-icon--empty),
-  .utility-strip--combat .utility-strip__side--end {
-    display: none;
-  }
-
-  .utility-strip--combat .utility-strip__side--middle {
-    justify-content: flex-end;
-  }
-
-  .utility-strip--combat .utility-strip__side--middle .micro-card {
-    flex: 0 1 auto;
-    min-height: 44px;
-    padding: 0 0.5rem;
-    font-size: 0.78rem;
-  }
-
-  .utility-strip--combat .utility-strip__side--middle .micro-card:not(.micro-card--attack) {
-    flex: none;
-  }
-}
-
-@media (max-width: 599px) {
-  .utility-strip--combat .micro-card--attack .micro-card__label {
-    white-space: normal;
-    line-height: 1.1;
   }
 }
 
@@ -13006,4 +12926,232 @@ img.relief.skill-row__mono--big {
 .crowd:not(.crowd--combat) .being__name {
   font-size: 0.62rem;
   letter-spacing: -0.03em;
+}
+
+/* Room NPC portraits: iron neutral medallion ring, no double-border box, full non-truncated scrim pill */
+.being--local {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.being--local .portrait::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background: url('/images/frames/token-neutral.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.being--local .being__name,
+.being--person .being__name {
+  width: max-content;
+  max-width: 11rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--glass-bar);
+  border: 1px solid color-mix(in srgb, var(--rule-strong) 45%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Unify legacy .etched-frame / .etched-head / .sci-btn onto Mockup 05/06 matte-obsidian surface grammar */
+.etched-frame {
+  background: var(--page-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.etched-head {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.sci-btn {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--page-raised);
+  color: var(--chalk);
+}
+
+.sci-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--chalk);
+}
+
+/* Daylight theme paper-doll visibility fix */
+:root[data-theme='daylight'] .paperdoll-figure {
+  mix-blend-mode: multiply;
+  filter: invert(0.88) contrast(1.05);
+}
+
+/* Paper-doll slot label legibility */
+.pd-slot__label {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+/* Prevent hover highlight on unready (aria-disabled) combat skill cards */
+.action-card[aria-disabled='true']:hover {
+  border-color: var(--rule);
+  background: var(--page-raised);
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Combat utility strip: flex draughts cleanly on medium screens */
+.utility-strip--combat .utility-strip__draught {
+  min-width: 118px;
+}
+
+/* Deck table Royal Skill painted icons */
+.deck-table__skill-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.deck-table__skill-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+
+/* World Map confirm bar floats at bottom of map board without shifting the canvas */
+.world-map__board {
+  position: relative;
+}
+
+.world-map__confirm {
+  position: sticky;
+  bottom: 0.6rem;
+  z-index: 4;
+  background: var(--glass-bar);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  backdrop-filter: blur(6px);
+}
+
+/* ======================================================= portrait phones (v145)
+   Last in the file so it wins over the combat passes above. Landscape phones keep their own block. */
+@media (max-width: 959px) and (orientation: portrait) {
+  /* The wing's name already heads the radar; on a phone it only pushed the room's name off the edge. */
+  .stage-head__title {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .stage-head__area {
+    display: none;
+  }
+
+  /* Board header: the room's name and the close button on one line, Move and the stance on the next. */
+  .battlefield__head.stage-head {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+    column-gap: 0.5rem;
+    padding: 0.3rem 0.4rem 0.35rem 0.6rem;
+  }
+
+  .battlefield__head.stage-head .stage-head__title {
+    order: 0;
+    flex: 1 1 calc(100% - 3rem);
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .battlefield__head .battlefield__controls {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .battlefield__head::after {
+    order: 2;
+  }
+
+  .battlefield__head .battlefield__move,
+  .battlefield__head .battlefield__reach {
+    order: 3;
+  }
+
+  .battlefield__head .segmented {
+    order: 4;
+    margin-left: auto;
+  }
+
+  /* The board takes its height from its width, so a short screen scrolls the panel instead of
+     shrinking the squares to dots. 10 by 6 squares plus the walls drawn round them. */
+  .battlefield {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .battlefield__frame {
+    flex: 0 0 auto;
+    aspect-ratio: 10 / 6.6;
+    height: auto;
+  }
+
+  .action-panel--combat {
+    justify-content: flex-start;
+  }
+
+  /* The Combat box above already says a fight is on; without the badge the beat and pace share a line. */
+  .combat-bar__badge {
+    display: none;
+  }
+
+  /* Attack, Consider and Flee stay pinned to the panel's foot while the board scrolls above them. */
+  .utility-strip--combat {
+    display: contents;
+  }
+
+  .utility-strip--combat .utility-strip__side--middle {
+    order: 99;
+    position: sticky;
+    bottom: -0.55rem;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 -0.75rem -0.55rem;
+    padding: 0.45rem 0.75rem 0.55rem;
+    border-top: var(--edge) solid var(--border-subtle);
+    background: var(--page);
+  }
+
+  .utility-strip--combat .utility-strip__side--middle .micro-card {
+    min-height: 40px;
+    padding: 0 8px;
+  }
+
+  /* Three draughts side by side, each as wide as a third of the screen. */
+  .utility-strip__side:has(> .utility-strip__draught) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .utility-strip__draught {
+    min-width: 0;
+    gap: 0.35rem;
+    padding: 0 6px;
+    font-size: 0.78rem;
+  }
+
+  .utility-strip__draught .micro-card__key,
+  .utility-strip--combat .utility-strip__side--middle .micro-card__key {
+    display: none;
+  }
 }

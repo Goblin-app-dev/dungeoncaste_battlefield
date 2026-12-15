@@ -164,6 +164,10 @@ export function InventoryPane({
                   <line x1="158" y1="344" x2="180" y2="274" />
                   {/* Feet -> ankle */}
                   <line x1="238" y1="344" x2="214" y2="318" />
+                  {/* Ranged -> back/shoulder */}
+                  <line x1="76" y1="110" x2="164" y2="146" />
+                  {/* Trinket -> hip */}
+                  <line x1="318" y1="344" x2="220" y2="246" />
                 </g>
               </svg>
               <img
@@ -194,7 +198,9 @@ export function InventoryPane({
                       .join(' ')}
                     title={
                       item
-                        ? `${SLOT_LABELS[slot]}: ${titleOf(item)} (${gearText(known(item))}) — drag to Pack or double-click to unequip`
+                        ? onHoverItem
+                          ? undefined
+                          : `${SLOT_LABELS[slot]}: ${titleOf(item)} (${gearText(known(item))}) — drag to Pack or double-click to unequip`
                         : `${SLOT_LABELS[slot]}: empty — drag matching gear here`
                     }
                     onPointerDown={
@@ -448,14 +454,18 @@ export function InventoryPane({
                       key={item.id}
                       type="button"
                       className={`item-tile item-tile--${tone}${trouble ? ' is-locked' : ''}`}
-                      title={[
-                        titleOf(item),
-                        item.slot ? gearText(known(item)) : (goodsText(item) ?? 'misc'),
-                        sellPrice(item) > 0 ? `Worth ${money(sellPrice(item))}` : '',
-                        trouble ? `Cannot wear: ${trouble}` : 'Click to inspect · Right-click or double-click to equip · Drag to slot or player',
-                      ]
-                        .filter(Boolean)
-                        .join('\n')}
+                      title={
+                        onHoverItem
+                          ? undefined
+                          : [
+                              titleOf(item),
+                              item.slot ? gearText(known(item)) : (goodsText(item) ?? 'misc'),
+                              sellPrice(item) > 0 ? `Worth ${money(sellPrice(item))}` : '',
+                              trouble ? `Cannot wear: ${trouble}` : 'Click to inspect · Right-click or double-click to equip · Drag to slot or player',
+                            ]
+                              .filter(Boolean)
+                              .join('\n')
+                      }
                       onPointerDown={
                         fighting
                           ? undefined

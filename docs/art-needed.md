@@ -5,12 +5,12 @@ and run it again. Everything here plays with a stand-in picture until its own fi
 
 | What | How many | Size | Folder |
 | --- | --- | --- | --- |
-| Room pictures | 295 | 1024×416 | public/images/rooms/ |
-| Monster portraits | 156 | 640×640 | public/images/mobs/ |
-| People portraits | 9 | 640×640 | public/images/people/ |
-| Zone maps | 13 | 1536×1024 | public/images/maps/ |
+| Room pictures | 457 | 1024×416 | public/images/rooms/ |
+| Monster portraits | 208 | 640×640 | public/images/mobs/ |
+| People portraits | 13 | 640×640 | public/images/people/ |
+| Zone maps | 14 | 1536×1024 | public/images/maps/ |
 | Item icons | 2 | 128×128 | public/images/items/ |
-| Item icons that borrow another item's (optional) | 132 | 128×128 | public/images/items/ |
+| Item icons that borrow another item's (optional) | 170 | 128×128 | public/images/items/ |
 | Skill icons | 0 | 128×128 | public/images/skills/ |
 | Rooms to check, perhaps redraw | 11 | 1024×416 | public/images/rooms/ |
 
@@ -27,14 +27,6 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - **Finish:** Strictly black, white and neutral grey. The picture runs off all four sides, with no border, frame or margin. Hand drawn on rough paper by someone who was really there.
 
 ## Room pictures
-
-### Midgaard
-
-- `inn-reception.jpg` — **The Reception of the Grunting Boar Inn.** You stand on the timber landing above the entrance hall. A scarred oak reception desk sits against the far wall with an open guest register and a brass bell.
-- `grubby-back.jpg` — **The Back Room of the Grubby Inn.** Barrels stand along the walls of a low back room. In the middle of the floor, where no barrel has been put, is a heavy trapdoor.
-- `grubby-cellar.jpg` — **Filthy's Cellar.** You are in a brick cellar under the inn. The south wall was bricked up once, and has since been taken down from the other side, with the bricks in a neat stack.
-- `training-barracks.jpg` — **The Watch Barracks.** Rows of narrow iron cots stand neatly made beneath racks of blunted ashwood pikes and dented kite shields. A ledger sits open on the duty desk, its ink fresh despite the dust on the windowsill. The training yard opens back outside.
-- `midgaard-arena.jpg` — **The Midgaard Fighting Arena.** A sunken oval fighting pit of raked pale sand, ringed by weathered limestone tiers. A heavy iron gate is set in the far wall and a brass bell hangs from a post beside the sand.
 
 ### The Western Marches
 
@@ -141,8 +133,6 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 ### Gothic Temple
 
-- `gothic-scriptorium.jpg` — **The Scriptorium.** A medieval Gothic writing room under low ribbed vaults, with two rows of slanted wooden desks and a weathered stone statue of a hooded monk bent over each, quill in hand. The shelves are empty and burnt, and in front one thick book is chained to a lectern with a knife driven through it.
-- `gothic-choir.jpg` — **The Choir.** A medieval Gothic choir under high pointed arches. Tall carved wooden stalls with spired canopies face each other across a strip of carpet, and in every stall stands a weathered grey stone statue of a hooded monk with its mouth open, chipped and cracked. A music stand is in the middle, and a stair goes down behind.
 - `gothic-winter-cell.jpg` — **The Winter Cell.** A bare stone cell furred all over with frost. A boulder of clear ice as big as a cow stands on an altar with a small light inside it, and a long oak casket rimed with ice lies at its foot.
 - `gothic-crypt.jpg` — **The Crypt.** A low vaulted crypt running back into darkness, a stone bishop lying on each tomb. Squat iron stoves stand glowing between the tombs, joined by pipes, and a bronze arch opens at the far end.
 - `gothic-hatchery.jpg` — **The Hatchery.** A low brick vault full of long rows of copper warming pans, each holding a leathery egg the size of a pumpkin with a small name card. One tray by the door is cold, its eggs split, with a black ribbon laid over them.
@@ -176,14 +166,84 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `mahn-tor-2316.jpg` — **Inside the horrid cave.** The stench is overwhelming. You can hardly breathe as you enter the cave. Looking around, you realize that some bizarre and horrible creature uses this cave as a home. Skeletal remains lie all over. Several half-eaten corpses are rotting away slowly in the gloomy darkness. In the back of the cave, you see a large pile of rotting cloth, fur, and plant matter.
 - `mahn-tor-2319.jpg` — **The hills above the shoreline.** A bare rocky summit worn smooth by wind, looking down on a rough shore with breaking waves.
 - `mahn-tor-2317.jpg` — **The hills overlooking the shore.** A clifftop at the end of the foothills, sea birds nesting in the rocks, with a rocky shore and a wide ocean far below.
-- `mahn-tor-2321.jpg` — **The rocky shoreline.** You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks. Far out along the surf-beaten coast, a weathered altar is barely visible through the spray.
+- `mahn-tor-2321.jpg` — **The rocky shoreline.** You are on a rocky shore that borders a vast sea. A stiff wind blows here and whistles among the rocks.
 - `mahn-tor-2332.jpg` — **Lost in the Mist.** Mountain mist so thick that ground and sky run together, with only a few stones of a path showing.
 - `mahn-tor-2333.jpg` — **Lost in the Mist.** A wall of thick mist with the dim shape of one dead tree in it.
 - `mahn-tor-2337.jpg` — **Lost in the Mist.** Dense mist lying ankle deep over wet moss, small child-size footprints crossing it.
+- `mahn-tor-2320.jpg` — **The Rocky Shore.** You stand on broken shingle at the foot of the hills.
+- `mahn-tor-2322.jpg` — **The Rocky Shore.** The hills come down to meet the sea here in a slope of wet grey boulders.
+- `mahn-tor-2323.jpg` — **The Edge of the Sea.** You walk along the waterline, and the size of the ocean makes you feel about as tall as a pebble.
+- `mahn-tor-2324.jpg` — **The Blood Sea Portal.** A low stone altar stands on the shore with its feet in the sea. Above it hangs a portal of swirling blue light, just wide enough to walk into, and cold air pours out of it from the south. Small letters are cut into the rock at its base.
+- `mahn-tor-2325.jpg` — **The Edge of the Sea.** The tide has come up over the rocks here and left them slick with weed. You slip and slide with every step.
+- `mahn-tor-2326.jpg` — **Floating in Blue Light.** You hang weightless in blue light, tumbling head over heels until you find which way is up. Two windows float in the blue.
+- `mahn-tor-2334.jpg` — **Lost in the Mist.** You peer into the mist and see nothing but more of it. It slides around you and leaves your coat wet, and it swallows every sound you make.
+- `mahn-tor-2336.jpg` — **Lost in the Mist.** You have walked for what feels like an hour when the shapes of trees and hills come up out of the grey to the east. The mist is thin on that side and thick on every other.
+- `mahn-tor-2338.jpg` — **Lost in the Mist.** The mist turns you round until you would not swear to your own name. A line of footprints crosses the mud in front of you. They are yours.
+- `mahn-tor-2339.jpg` — **The Solid Path.** A path of packed earth rises out of the swamp and goes north under the trees. There is light here, and air, and a sky you can see.
+- `mahn-tor-2340.jpg` — **A Forested Path.** The path runs north through thick forest, with high bushes crowding both sides. A thin line of smoke rises over the trees ahead, above what looks like a wooden gate.
+- `mahn-tor-2341.jpg` — **The Gate of the Ogre Village.** Two huge, crude gates of split logs stand open in front of you. Through them you can see huts, and very large people walking about between the huts. They are ogres.
+- `mahn-tor-2342.jpg` — **Among the Crude Huts.** The huts here are whole tree trunks leaned together and roofed with turf. The ogres cut this village out of the heart of the forest and hunt the swamp beside it, and the bones are stacked neatly by size.
+- `mahn-tor-2343.jpg` — **Inside the Gates.** You stand just inside the village, among huts and cooking fires.
+- `mahn-tor-2344.jpg` — **Among the Crude Huts.** Small huts of wood and thatch lean over the path. Grunts and snarls come out of them, and a smell that makes your eyes water.
+- `mahn-tor-2345.jpg` — **The Gathering Place.** The ogres meet in this wide clearing. A mound rises in the middle with a rough throne on top, and the ground in front of it has been worn bare by people kneeling.
+- `mahn-tor-2346.jpg` — **The Firepit before the Lodge.** You stand at the edge of a fire pit big enough to roast a horse, and the embers make you sweat. The spits above it are empty, and they are about your length.
+- `mahn-tor-2347.jpg` — **The Village Dump.** The smell hits you like a plank. Everything the village did not finish has been thrown here: bones, rotten food, and a number of boots with the owners still partly in them.
+- `mahn-tor-2348.jpg` — **The Entry to the Lodge.** Animal pelts and other trophies cover the walls of this entry hall, and a few of the trophies wore armour. A padlocked chest sits on each side of the door.
+- `mahn-tor-2349.jpg` — **The Ogre Throne Room.** A huge throne trimmed with skulls sits against the west wall, facing a bloodstained altar on the east. Torch smoke crawls along the ceiling.
+- `mahn-tor-2350.jpg` — **The Chieftain's Room.** A hill of furs fills the far corner, and padlocked chests fill most of the rest. The walls are hung with the swords and shields of people who came here before you. For an ogre it is almost elegant.
+- `mahn-tor-2353.jpg` — **The Glacier Temple.** You are in a small temple built entirely of ice, its walls frosted as white as milk.
+- `mahn-tor-2351.jpg` — **The Frigid Wastelands.** Snow and wind come at you from every side at once, and your breath freezes on your collar.
+- `mahn-tor-2352.jpg` — **The Frigid Wastelands.** Something has ploughed a trench through the snow here, wider than a cart and perfectly round. The edges have already begun to freeze.
+- `mahn-tor-2354.jpg` — **The Frigid Wastelands.** A ring of hides and ribs marks an old camp, with the snow drifted over everything but the tent poles. Someone still keeps the fire pit clear.
+- `mahn-tor-2355.jpg` — **The Frigid Wastelands.** The snow blows flat across the ground here, and you cannot see your own feet. The waste goes on in every direction.
+- `mahn-tor-2356.jpg` — **The Frigid Wastelands.** Blue ice shows through the snow, smooth as glass, and there is a shadow a long way down inside it. The shadow is not always in the same place.
+- `mahn-tor-2357.jpg` — **The Frigid Wastelands.** Tall drifts have frozen into waves, and tufts of white hair are caught on their edges. The wind has cut the hollows into something like caves.
+- `mahn-tor-2358.jpg` — **The Frigid Wastelands.** The wind eases for a moment, and you see a dark line to the south that might be a cliff. Then the snow closes over it again.
+- `mahn-tor-2359.jpg` — **The Frigid Wastelands.** A line of cairns crosses the snow, each one topped with a horned skull.
+- `mahn-tor-2360.jpg` — **The Edge of the Frigid Wastes.** The snow falls lightly here, in the shelter of a steep black cliff.
+- `mahn-tor-2361.jpg` — **On the Cliffside.** You cling to the side of the cliff and make the mistake of looking down. The pegs climb on above you into cloud.
+- `mahn-tor-2362.jpg` — **Before the Gates of Mahn-Tor.** You stand at the top of the cliff before a pair of enormous gates cut almost entirely out of ice. Through them you can make out the lights of a city, and a keep standing over it.
+- `mahn-tor-2364.jpg` — **Inside the Gates of Mahn-Tor.** You stand just inside a city cut from the rock of the mountain. Sheet ice covers everything but the most trodden paths, and the doorways are all nine feet high.
+- `mahn-tor-2363.jpg` — **The City Streets of Mahn-Tor.** Shops and homes stand shoulder to shoulder under the snow, with their doors shut and their windows lit. A curtain moves as you go by.
+- `mahn-tor-2365.jpg` — **The City Streets of Mahn-Tor.** The cobbles here are glazed with ice, and the locals have scattered ash where they mean to walk. Window light throws long horned shadows over the street.
+- `mahn-tor-2366.jpg` — **The City Streets of Mahn-Tor.** Warm light and the noise of a crowd spill out of a tavern to the south. The sign over its door shows a horn, broken off short.
+- `mahn-tor-2367.jpg` — **The Square of Mahn-Tor.** A great fountain stands in the middle of the main square, frozen in the act, with its water hanging in arcs of clear ice.
+- `mahn-tor-2368.jpg` — **The Streets of Mahn-Tor.** Snow drifts against the house fronts, and the wind comes down the street as if it lived here.
+- `mahn-tor-2369.jpg` — **The Inn of the Broken Horn.** You come into the warm. Fireplaces roar at both ends of a long room full of small tables, and at the tables sit minotaurs of every size. They stop talking, look you over, and start again.
+- `mahn-tor-2370.jpg` — **The Mahn-Tor Equipment Shop.** Racks of arms and harness fill this shop, most of it made for people a good deal wider than you. The smaller racks are at the front and are dusted more often. A big desk stands at the back between two fires.
+- `mahn-tor-2371.jpg` — **The Mahn-Tor General Store.** This was a shop once. Old shelves line the walls with nothing on them, and snow has blown in across the stone floor.
+- `mahn-tor-2375.jpg` — **The Road to the Keep of Mahn-Tor.** The road climbs steeply east, cut into steps for hooves. A huge keep stands at the top of it, half building and half mountain.
+- `mahn-tor-2377.jpg` — **Before the Keep of Mahn-Tor.** You stand before a keep carved into the side of the mountain.
+- `mahn-tor-2376.jpg` — **The North Guard House.** A huge fire keeps this guard house warm, and thick rugs and curtains keep the draught out. A card game has been left on the table halfway through a hand. Somebody was winning.
+- `mahn-tor-2378.jpg` — **The South Guard House.** Deep rugs cover the floor of this warm little guard house, and the beds along the wall look better than yours at home. Outside, the wind roars at the shutters.
+- `mahn-tor-2379.jpg` — **The Entry to the Keep of Mahn-Tor.** Stone pillars rise from the floor to a vaulted ceiling so high that the torchlight gives up on the way. The work looks dwarven, and older than the people who live here.
+- `mahn-tor-2380.jpg` — **The Hall.** Tapestries cover the walls of this long hall, and statues stand in rows between them. No two are by the same hand, and several were clearly taken from somewhere else.
+- `mahn-tor-2381.jpg` — **The Grand Hall.** The main hall of the keep is a lake of polished marble, shining in the light of the torches.
+- `mahn-tor-2382.jpg` — **The Great Hall.** Pillars as thick as houses hold up the roof of the great hall. Your footsteps come back to you from a long way off.
+- `mahn-tor-2383.jpg` — **Before the Throne.** The throne of Mahn-Tor fills the whole east wall, gold from the floor to the rafters. Nobody could sit in it and reach the armrests. It is there to be looked at, which is a good way to stop people looking at anything else.
+- `mahn-tor-2384.jpg` — **The Great Hall.** Torches as long as spears burn along the walls, and the marble throws their light back up at you.
+- `mahn-tor-2385.jpg` — **The Secret Hallway.** A short, torchlit passage runs from the back of a golden panel in the west to a heavy stone door in the east. The floor is worn in two lines, where guards have stood for a very long time.
+- `mahn-tor-2386.jpg` — **The Entry to the Royal Chambers.** Your boots sink into a deep rug. Candles burn overhead, and a huge fire warms the room.
+- `mahn-tor-2393.jpg` — **The Chamber of Furs.** Heaped furs and low couches fill this dim, warm room, where the lord of the keep receives the few people he likes. Music plays quietly from somewhere you cannot find.
+- `mahn-tor-2395.jpg` — **The Living Room.** The furniture here is stone, carved and gilded, with cushions on it. Furs and tapestries soften the walls, and every candle is the same height as the next.
+- `mahn-tor-2396.jpg` — **The Master Bedroom.** A bed the size of a barge fills the middle of this room, under a hill of furs. Candles stand on everything, and a great fire burns in the hearth. An axe rack is bolted to the wall, and it is empty.
+- `mahn-tor-2387.jpg` — **The Guard Post.** The hall narrows here into a guard post with a stone counter and slits for crossbows. It would be easy to hold, so something behind it must be worth holding.
+- `mahn-tor-2388.jpg` — **The Guarded Hall: Red and Yellow.** A quiet, torchlit hall has been cut out of solid stone.
+- `mahn-tor-2389.jpg` — **The Guarded Hall: Black and Maroon.** The hall goes on, quiet and torchlit.
+- `mahn-tor-2392.jpg` — **The Guarded Hall: White and Green.** The walls of the hall are wet here, and the torches spit.
+- `mahn-tor-2397.jpg` — **The Guarded Hall: Brown and Grey.** The hall comes to an end at a blank stone wall.
+- `mahn-tor-2372.jpg` — **Gorak's Training Room.** Weapons of every kind hang on these walls, between the cuts and dents they have made in them. Old targets and the stuffing of practice dummies litter the floor.
+- `mahn-tor-2373.jpg` — **Darkoth's Dark Study.** This room reeks of blood. Signs you would rather not read have been painted on the floor around a small altar, and the altar is wet.
+- `mahn-tor-2374.jpg` — **Tyrgoth's Inner Sanctum.** Everything here is white: the furniture, the hangings, and the rows of small idols to every god who ever did anybody any good. It is very peaceful.
+- `mahn-tor-2399.jpg` — **Belrak's Green Room.** Somebody has brought a forest indoors. The furniture is green, the rugs are moss, and the air smells of pine. Arrow marks score the far wall in a very tight group.
+- `mahn-tor-2390.jpg` — **Sumaron's Sanctum.** A small altar stands here among the relics of a dozen religions, all labelled in a neat hand. This is the room of someone who believes in doing the reading.
+- `mahn-tor-2391.jpg` — **Amyrok's Arcane Study.** Shelves of jars climb the walls, and a pentagram takes up the whole of the floor. The air is thick with smoke and incense. One jar is knocking on its own lid.
+- `mahn-tor-2394.jpg` — **Nasturn's Humble Abode.** Trees and flowers grow here in great stone pots, in a room with no window, on the coldest mountain in the world. They are all in bloom.
+- `mahn-tor-2398.jpg` — **Dorgar's Dismal Domicile.** Odds and ends are heaped to the ceiling: spoons, saddles, one oar, a great many purses. It looks as though nothing that came into this room has ever left it.
 
 ### Tower of the Sorcerer
 
-- `sorcerer-tower-base.jpg` — **Base of the Tower.** Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the faint clink of dwarven ironwork drifts from the mountain gate.
+- `sorcerer-tower-base.jpg` — **Base of the Tower.** Inside the base of the obsidian spire, the black walls slickly catch the light and hum with distant spellcraft from the upper floors. Outside, the pale cloud plateau of Redferne’s manor drifts beside the spire.
 - `sorcerer-tower-black.jpg` — **Black Tower.** A small dark round store room of black stone, its far wall shelved to the roof with jars, bundles of herbs and bones.
 - `sorcerer-tower-candle.jpg` — **Candle Room.** Hundreds of tallow and beeswax candles of every colour and height crowd the ledges and floor, dripping thick rivulets of wax across the dark stone.
 - `sorcerer-tower-scroll.jpg` — **Scroll Room.** Dry cedar racks line this quiet chamber, stacked with bound parchment scrolls and sealed tubes of the sorcerer’s notes.
@@ -199,7 +259,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 ### Redferne's Residence
 
-- `redfernes-residence-7900.jpg` — **Outside Redferne's residence.** A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path.
+- `redfernes-residence-7900.jpg` — **Outside Redferne's residence.** A dense, sunlit cloud forms a firm plateau high above the northern hills. Through breaks in the mist below, you can make out the mine ridge and the distant roofs of Midgaard, while the massive iron chain drops back down and out to the hillside path. Directly north stands the wrought-iron gate of Redferne’s manor, and to the east a narrow stair of black glass climbs from the cloud to a tall obsidian spire.
 - `redfernes-residence-7901.jpg` — **The Southern end of the hall.** One end of a vast dim hall in a grand house, a large framed portrait on the wall and a tall oak door at the end.
 - `redfernes-residence-7918.jpg` — **The Mighty Chain of Naris.** A gigantic iron chain, each link bigger than a person, rising from the hills far below into gathering clouds.
 - `redfernes-residence-7904.jpg` — **The Northern end of the hall.** The far end of a huge hall, in the shadow beneath a grand wooden staircase, with doors to either side.
@@ -242,11 +302,35 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `elemental-canyon-9230.jpg` — **The Elemental Bay.** A subterranean limestone basin holds a swirling emerald pool of concentrated mineral acid and glacial brine. Anchored in the depths, a massive Water Leyline Pylon radiates pulsing azure energy across the churning surface.
 - `elemental-canyon-9220.jpg` — **The Dark Cave.** Damp, pitch-black rock walls press in closely, dripping with cold, iron-saturated water. Magnetic stones pull persistently at weapons and shield bosses with an unsettling unseen drag.
 - `elemental-canyon-9221.jpg` — **The Lodestone Junction.** A yawning split cavern whose mineral veins hum with palpable electrical tension that raises the hair on delvers' necks. Loose iron filings dance in swirling eddies across the slick stone floor.
-- `elemental-canyon-9223.jpg` — **The Dust-Choked Cavern.** A dead-end side pocket choked with dry sandstone powder that billows up at every footfall. Abandoned iron pickaxes and shattered timber support beams lie half-buried in dry grit.
+- `elemental-canyon-9223.jpg` — **The Dust-Choked Cavern.** A low side cavern is choked with sandstone powder that billows up at every step. Abandoned pickaxes and broken props lie half buried in the grit. The way north is the one the miners used, and they seem to have had no time for the darker ones, south and east.
 - `elemental-canyon-9222.jpg` — **The Magneto's Vault.** Monolithic lodestone pillars surround an enormous stone chamber vibrating with a deep, low electrical thrum that rumbles in delvers' teeth. At the center rises a monolithic Earth Leyline Pylon bound in magnetic iron bands.
 - `elemental-canyon-9253.jpg` — **Mesa West.** High, wind-scoured limestone ridge exposed to screaming gales that threaten to sweep delvers over the precipice. Ozone crackles sharply in the air while charred dragon claw gouges score the northern bedrock.
 - `elemental-canyon-9254.jpg` — **Mesa East.** An isolated limestone spire juts high into roaring cloud banks, crackling violently with blue atmospheric static.
 - `elemental-canyon-9255.jpg` — **The Dragon's Caldera.** A colossal crater of glassy black rock on a mountain top. Four glowing troughs run in from its edges and meet in the middle over cracked bedrock, scored with huge claw marks.
+- `elemental-canyon-9224.jpg` — **The Root of the Mountain.** The cave floor drops here, a little at a time, until you notice that your ears have popped. The walls are packed with stones that look like sleeping faces.
+- `elemental-canyon-9225.jpg` — **The Darkest Caves.** Your light does not seem to work properly here.
+- `elemental-canyon-9226.jpg` — **Before the Earth Chamber.** The dark thins out enough to show a tall opening to the east, with no door in it. Nothing has ever been carried in or out of there, to judge by the dust.
+- `elemental-canyon-9227.jpg` — **The Earth Chamber.** The chamber is as round as the inside of an egg, and no tool ever touched it. After a moment you see that the heap is sitting on a throne, and that the throne is also the heap.
+- `elemental-canyon-9231.jpg` — **Walking on the Bay.** You can see the bottom of the bay, thirty feet down, as clearly as the floor of a room. Then it comes to you that you are standing on the water.
+- `elemental-canyon-9232.jpg` — **The Cold Corner of the Bay.** Plates of ice float on the water here, and creak as they rub together. The walking is no harder than it was, only colder, and your reflection is a step behind you.
+- `elemental-canyon-9233.jpg` — **The Green Shallows.** The water is green here, and so clear that you flinch from the rocks under it. Fish hang in the air below your feet and take no interest in you.
+- `elemental-canyon-9234.jpg` — **The Middle of the Bay.** You stand in the middle of the bay, with nothing under you but light. Far below, a ring of white stones has been laid out on the sand.
+- `elemental-canyon-9235.jpg` — **Above the White Stones.** The ring of white stones lies straight below you, and the water over it turns slowly.
+- `elemental-canyon-9236.jpg` — **The Water Chamber.** This hall stands on the floor of the bay, with walls of clear water that nothing holds up. You can breathe, which is a relief, and you are quite dry, which is a surprise. Fish look in at you through the walls, as people do at a window.
+- `elemental-canyon-9242.jpg` — **The Burning Gardens.** Everything in this garden is on fire, and nothing in it is burning down. The hedges burn, the roses burn, and the air burns a little at the edges.
+- `elemental-canyon-9245.jpg` — **The Fire Chamber.** A throne of blue flame stands at the end of this chamber, as high as a house. They all stop when you come in.
+- `elemental-canyon-9246.jpg` — **The Electric Path.** The path glows and hums underfoot, and it is surprisingly kind to tired feet.
+- `elemental-canyon-9247.jpg` — **The West Playground.** Sparks chase each other round this hollow, and it takes you a moment to see that there are rules. One of them is always it.
+- `elemental-canyon-9248.jpg` — **The South Playground.** A low bowl of blue glass has been worn smooth here by things that slide. It all seems carefree enough, and yet you keep looking over your shoulder.
+- `elemental-canyon-9249.jpg` — **The North Playground.** Somebody has piled up glass balls here, and knocked them down, and piled them up again. The tooth marks on them are the size of your hand.
+- `elemental-canyon-9250.jpg` — **The East Playground.** The sparks keep away from this corner, and the glass underfoot is cracked in long forks. The game does not come here.
+- `elemental-canyon-9251.jpg` — **The Lightning Causeway.** Steps have been cut up the side of a hill here, and the hill is flashing. Each flash shows you the steps a little nearer than you thought they were.
+- `elemental-canyon-9252.jpg` — **The Lightning Chamber.** A board of copper levers covers one wall, and a wide window looks out over the whole canyon. Somebody sits here and decides where it is going to strike. One of the levers is worn much more than the others, and the label on it says JUST FOR FUN.
+- `elemental-canyon-9256.jpg` — **Floating over the Mesa.** The ground is a hundred feet below you, and you are not standing on anything. The wind says in your ear that this is perfectly all right. It has a pleasant voice, and you decide not to think about it.
+- `elemental-canyon-9257.jpg` — **Floating over the Caldera.** Straight down below your boots is the dragon's crater, small and round and glowing like the end of a pipe. It is best seen from here.
+- `elemental-canyon-9258.jpg` — **The Door in the Sky.** A tall stone doorway hangs here in the empty air, with the sky on both sides of it. It casts a shadow on a cloud.
+- `elemental-canyon-9259.jpg` — **The Windy Tunnel.** The wind in this tunnel comes at you as if somebody were pushing it. You have to lean on it to get along. Everything loose was blown out of here long ago, and you are the next loosest thing.
+- `elemental-canyon-9260.jpg` — **The Air Chamber.** Little whirlwinds dance across the floor of this high white room, and bow to each other, and part. At the back stands a huge throne made of turning cloud. You can see weather going on inside it.
 
 ### Blizzard Pass
 
@@ -271,6 +355,84 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `blizzard-pass-r-land.jpg` — **Rough Land.** Someone once quarried here and left in a hurry. The scaffolding still stands against the broken mounds of stone, and a coffer lies among the tools. An old marker names a village that is not on any map you have seen.
 - `blizzard-pass-grassy.jpg` — **A Grassy Clearing.** A spring rises quietly in the middle of the clearing and keeps the grass green and tall all round it. The air is mild, and the only sound is water. It takes you a moment to notice how strange that feels.
 - `blizzard-pass-shady.jpg` — **A Shady Clearing.** Ancient holly closes round a small grove under the overhang of the ridge. Somebody has hung a garland here and laid a scimitar beneath it, with care. It is a grave, or a promise.
+- `blizzard-pass-woods2.jpg` — **Deep in the Holly Woods.** The trees creak and whisper in the wind, and there is no path at all. Holly bars the way on three sides, as dense as a wall and a good deal sharper.
+- `blizzard-pass-woods3.jpg` — **In the Tall Woods.** Huge old trunks stand well apart here, with birds flitting between them and quarrelling about it.
+- `blizzard-pass-store.jpg` — **The Woodside Store.** Grain, herbs, dried fruit and a good many things of no known use fill the shelves of this little store. A bell on the door goes on ringing after it should have stopped.
+- `blizzard-pass-training.jpg` — **The Training Center.** The floor in front of the counter has been worn smooth by the boots of learners. Leather books with tired covers line the high shelves.
+- `blizzard-pass-practice.jpg` — **The Practice Hall.** Chalk circles cover the boards of this long, bare hall. A straw man stands in the biggest of them, with a patch on every place that matters.
+
+### Under Blizzard Pass
+
+- `blizzard-halls-window.jpg` — **The Cliff Window.** You cling to a cliff beside a window cut in the living rock. Far below, the pass sways back and forth, or else you do.
+- `blizzard-halls-treravine.jpg` — **The Treacherous Ravine.** You crawl along a ravine barely wider than your shoulders, with ice on both sides of it.
+- `blizzard-halls-pasture.jpg` — **The Hidden Pasture.** A small field lies shut in by cliffs, its thick grass dusted with snow. Nothing has grazed here for years, and yet the grass is short.
+- `blizzard-halls-hut.jpg` — **The Hermit's Hut.** The hut is one damp room, and most of it is rubbish. Some of the rubbish was once part of something living, and some of it you cannot name.
+- `blizzard-halls-chamber.jpg` — **The Stonewalled Chamber.** Grey light falls through a broken window into a small stone room. Snow has blown in and lies in a neat line along the floor.
+- `blizzard-halls-gloomy.jpg` — **The Gloomy Room.** The window next door lights one wall of this room and leaves you to guess at the rest. Somebody camped here, packed in a hurry and did not pack everything.
+- `blizzard-halls-passage.jpg` — **The Dark Passage.** A dark passage meets another here in the shape of a T. The dust on the floor is thick and smooth, and the only footprints in it are yours.
+- `blizzard-halls-stonewalled.jpg` — **The Stonewalled Passage.** The passage runs wide and straight through the mountain, wall after wall of fitted stone.
+- `blizzard-halls-robing.jpg` — **The Robing Room.** Rows of pegs line the walls of this narrow room, and nearly all of them are empty. The benches are dusty, but the floor in front of them is worn to a shine.
+- `blizzard-halls-dark.jpg` — **The Dark Room.** This is a large, dark, empty room, and it makes your footsteps sound like somebody else's.
+- `blizzard-halls-corridor.jpg` — **The Short Corridor.** A few paces of corridor join a dark room in the east to a great hall in the west. Somebody has swept in here, and recently.
+- `blizzard-halls-storage.jpg` — **The Store Room.** This was a store room once, and it is a dirty one now. The shelves hold nothing but rings where the jars stood. A cake of soap sits on the sill, unused, which explains a good deal.
+- `blizzard-halls-pentacle.jpg` — **The Pentacle Hall.** Pillars as thick as oaks hold a mountain off your head. Stone gargoyles lean out from every one of them, and every one of them is looking at the middle of the floor. A great pattern is cut there, and it is the only thing in the hall without dust on it.
+- `blizzard-halls-crypt.jpg` — **The Crypt.** Dark drapes hang between the pillars of a crypt that smells of old meat. The air is cold and does not move.
+- `blizzard-halls-entrance.jpg` — **The Library Entrance.** Two high arches face each other across this small chamber, north and south. The floor between them is worn, except for two patches the size and shape of very large feet.
+- `blizzard-halls-library.jpg` — **The Library.** Hundreds of bookcases stand here in rows, and not one of them holds a book. They are eaten through like old cheese. Dust lies on the shelves in the shape of everything that was there.
+- `blizzard-halls-large-cavern.jpg` — **The Large Cavern.** Stalagmites have grown up almost to the roof of this cavern, and some have met what was growing down. A low stone wall rings a well in the middle of the floor.
+- `blizzard-halls-well.jpg` — **The Dried-Up Well.** You stand at the bottom of a narrow well with dry stones under your feet. The walls are rough enough to climb, so getting out should be only a little harder than falling in.
+- `blizzard-halls-secret-chamber.jpg` — **The Secret Chamber.** A low, musty room is hidden down here behind the wall of the well. Somebody went to great trouble to have a place to put things. They do not seem to have come back for them.
+- `blizzard-halls-pillared.jpg` — **The Pillared Hall.** The shields of forgotten heroes hang on every pillar of this enormous hall. Some have crests, some have names, and most have holes.
+- `blizzard-halls-rune-cave.jpg` — **The Cave of Runes.** Deep, angular runes are cut into every wall of this rough cave, from the floor to higher than you can reach. They are nothing you can read. Whoever cut them pressed harder toward the end.
+- `blizzard-halls-lava-cavern.jpg` — **The Lava Cavern.** The walls of this huge cavern pulse red with light from below. A slow river of lava slides west along the southern side, and now and then it bursts with a noise like a door being kicked in.
+- `blizzard-halls-lava-path.jpg` — **The Lava Path.** The path runs much too close to the lava for comfort. The heat comes at you in blows, and the haze hides where the path goes next.
+- `blizzard-halls-lava-bank.jpg` — **The End of the Lava Path.** The path ends here at a wall of cooled black rock. The lava is further off, but the red glow still reaches you, and so does the heat. Pieces of rock glass lie about, each with a small red light in it.
+- `blizzard-halls-secret.jpg` — **The Low Secret Passage.** You have to stoop in this low passage, and it smells of candles.
+- `blizzard-halls-ruined.jpg` — **The Ruined Temple Hall.** Enormous pillars hold up the roof of a dark temple, and their shadows do not quite keep still. The altar in the middle has been broken across, with great care, by somebody who knew where to hit it. It sits on a flat platform, a little crooked.
+- `blizzard-halls-under-ruined.jpg` — **Under the Ruined Temple.** The air under the temple has not been breathed for several centuries, and you can tell.
+- `blizzard-halls-catacomb-south.jpg` — **The South Catacombs.** Shelves of bones line the walls, packed as tightly as firewood. Dark openings lead off in every direction, and all but two of them end in more bones.
+- `blizzard-halls-catacomb-cross.jpg` — **The Catacombs.** Passages cross here between walls made wholly of skulls. Every one of them faces the crossing, so that you feel you have interrupted a meeting.
+- `blizzard-halls-catacomb-end.jpg` — **A Dead End in the Catacombs.** The catacombs stop here at an empty shelf. It is swept clean, and it is about your length.
+- `blizzard-halls-priests.jpg` — **The Priests' Room.** The walls of this deep room are carved with creatures, and none of them was ever finished. You find you are grateful for that.
+- `blizzard-halls-landing.jpg` — **The Landing.** Steep stairs lead up and down from a narrow landing. In the faint light below you can just make out several men standing in rows, quite still.
+- `blizzard-halls-shattered.jpg` — **The Shattered Hall.** A great deal of magic was used in this hall, and all of it at once. The walls are burned in rings, and pieces as big as carts have been blown out of them.
+- `blizzard-halls-narrow.jpg` — **The Narrow Corridor.** The corridor is so low that its roof is worn smooth by other people's hats.
+- `blizzard-halls-rest-chamber.jpg` — **The Rest Chamber.** Stone couches stand round the walls of what must have been a quiet place to sit. There is a great deal of dried blood on the floor, and the marks of sorcery over the top of it.
+- `blizzard-halls-dark-cave.jpg` — **The Dark Cave.** Earth walls close in under a low roof, with roots hanging out of it like wet hair. There are claw marks in the soft part, and they are old.
+- `blizzard-halls-shadowy.jpg` — **The Shadowy Corridor.** A corridor joins two caves here, running east and west.
+- `blizzard-halls-laboratory.jpg` — **The Old Laboratory.** Long benches stand bare in what was a sorcerer's workroom. Everything that mattered has been carried away, leaving clean shapes in the dust. One long red wand still lies in its own shape, as if nobody liked to touch it.
+- `blizzard-halls-limestone.jpg` — **The Limestone Grotto.** This cave is the most beautiful thing in the mountain. Stone hangs from the roof in curtains of rose, green and gold, and the floor answers it point for point.
+- `blizzard-halls-moldy.jpg` — **The Mouldy Passage.** Mould covers the walls and the floor of this low passage, and it is soft, and it is warm. Walking here takes care.
+- `blizzard-halls-dungeon.jpg` — **The Dungeon Corridor.** A low arched corridor runs through the dungeons, dank and thick with old misery.
+- `blizzard-halls-dark-chamber.jpg` — **The Dark Chamber.** This room smells of old blood.
+- `blizzard-halls-messy.jpg` — **The Messy Chamber.** Several wooden gallows stand across the damp ceiling, all of one careful make. The floor below them was never cleaned.
+- `blizzard-halls-stone-cell.jpg` — **The Stone Cell.** The cell is cold, bare and four paces long. Scratches cover the walls in rows of five, and the rows go on for a very long time.
+- `blizzard-halls-fissure.jpg` — **The Fissure.** You stand on a ledge in a crack in the world, so wide that the far wall is lost in the dark.
+- `blizzard-halls-narrow-ledge.jpg` — **The Narrow Ledge.** The ledge is as wide as your foot, and it is the only thing here that is not a drop. Another traveller came this way, and their pack is still hooked on a spur of rock.
+- `blizzard-halls-fissure-bottom.jpg` — **The Bottom of the Fissure.** The walls of the fissure rise on both sides of you and seem to lean together at the top. A ribbon of grey light lies along the floor.
+- `blizzard-halls-crack.jpg` — **The Narrow Crack.** The walls lean in at mad angles, and you have to take them one shoulder at a time. A boulder has rolled against one side.
+- `blizzard-halls-gallery.jpg` — **The Gallery.** An ornate gallery looks down on a wide guardroom.
+- `blizzard-halls-guard-west.jpg` — **The West Guard Room.** Rank after rank of guardsmen fills this long stone room. They still have their uniforms, and not all of them still have their faces.
+- `blizzard-halls-guard-east.jpg` — **The East Guard Room.** A red glow from the east lights this large guardroom.
+- `blizzard-halls-flickering.jpg` — **The Flickering Passage.** Red light jumps on the walls of this wide passage, and your shadow jumps with it.
+- `blizzard-halls-huge-cavern.jpg` — **The Huge Cavern.** You stand at one end of a cavern that could hold a town.
+- `blizzard-halls-rocky.jpg` — **The Rocky Cavern.** From the raised end of the great cavern you can look back almost the whole length of it. The far wall is only a difference in the dark. Anything coming would be seen long before it arrived, which is perhaps why somebody has been sitting here.
+- `blizzard-halls-canyon.jpg` — **The Canyon.** A narrow canyon has been cut through the rock by a patient little stream.
+- `blizzard-halls-rocky-canyon.jpg` — **The Rocky Canyon.** A deep blue stream runs along the side of this stony canyon. A crack in the eastern wall leads into a dripping, shadowy cave.
+- `blizzard-halls-damp.jpg` — **The Large Damp Cave.** Water drips steadily from a roof thick with moss and weed. A round pit opens in the middle of the floor, and its edges shine.
+- `blizzard-halls-slime-pit.jpg` — **The Slime Pit.** The pit used to be full of slime. The slime has left, the smell has not, and your stomach would like a word with you about both. The sides are sticky enough to climb.
+- `blizzard-halls-fan-hall.jpg` — **The Fan-Vaulted Hall.** Stone ribs spread across the roof of this hall like the fingers of an opened hand. It would do credit to any cathedral, and it is under a mountain, where nobody sees it.
+- `blizzard-halls-grille-room.jpg` — **The Grille Room.** This small stone room is empty, apart from a heavy grille set flat in the floor.
+- `blizzard-halls-treasure.jpg` — **The Treasure Chamber.** A thief could get into this room, and no thief could get out of it without a friend. The walls are as smooth as glass. Somebody has left a knotted rope hanging from the grille, which is the kindest thing in this mountain.
+- `blizzard-halls-throne.jpg` — **The Throne Hall.** Every wall of this magnificent hall is painted with beasts and powers from some other world. The throne itself is gone, and four deep dents in the floor show how heavy it was.
+- `blizzard-halls-rough.jpg` — **The Low Rough Passage.** This low passage winds about like something dug by a person in a great hurry to be elsewhere. A wooden sign is nailed to the rock.
+- `blizzard-halls-glittering.jpg` — **The Glittering Cave.** Millions of tiny crystals throw your light back at you in every colour there is. Nobody but a giant could use them, and there is one here.
+- `blizzard-halls-fire-gate.jpg` — **The Fire Gate.** A thundering roar fills this cave and gets into your teeth. A deep channel of lava runs straight across it, and a huge gateway stands on the other side.
+- `blizzard-halls-hall-of-fire.jpg` — **The Hall of Fire.** The walls of this hall glow as if the rock itself were alight. A red pentacle burns on one of them, beside a carving of a bridge half open.
+- `blizzard-halls-lava-ledge.jpg` — **The North Lava Ledge.** A wide ledge looks down on a pool of bubbling lava. You can see straight through the bridge, and you would prefer not to.
+- `blizzard-halls-south-ledge.jpg` — **The South Lava Ledge.** This ledge faces its twin across a wide pit of fire, with a crystal bridge running north between them. The crystal is quite cool to the touch.
+- `blizzard-halls-temple.jpg` — **The Temple of Riatha.** A great fire burns at the end of this temple, on nothing at all. Shapes reach out of the air toward you and turn back into shadows when you look. It is like standing in front of somebody very important who has not yet decided about you.
+- `blizzard-halls-workroom.jpg` — **The Sorcerer's Workroom.** The workroom is round, so that nothing can stand in a corner of it. Firelight flickers in through the western door and moves about on the benches. Whoever worked here made one thing over and over, and kept only the last.
 
 ### Ylsrim
 
@@ -444,23 +606,49 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `mahn-tor-2301.jpg` — **The Old Treant.** The old tree looks as though the wind has battered and torn at it for years. Very few leaves remain. Its limbs are crooked and gnarled. It moans as the wind pushes it back and forth.
 - `mahn-tor-2302.jpg` — **The Cave Dweller.** The cave dweller looks like a mixture of several disgusting monsters. It has a bird's beak, huge white eyes, a furry body, and long clawed hands and feet. It sees you and snarls.
 - `mahn-tor-2305.jpg` — **The Mistling.** A thin wisp of mist that has grown a childlike face and small grasping hands.
-- `mahn-tor-dusk-stalker.jpg` — **a dusk stalker.** A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. Its breath leaves no cloud in the cold. It has been following you since the trailhead.
+- `mahn-tor-2306.jpg` — **The Swamp Wraith.** The mist pulls itself together into the shape of a great warrior, with nothing inside the helmet. Cold comes off him in waves. He seems to remember how to fight, and nothing else.
+- `mahn-tor-2307.jpg` — **An Ogre Villager.** An overworked ogre in rags shuffles past with its head down and a sack on its back. It sees you and cringes. Even a frightened ogre is nine feet tall, so it would be best not to corner it.
+- `mahn-tor-2308.jpg` — **An Ogre Warrior.** A very large ogre stands here in thick fur armour, growling at nothing in particular. Then it finds you, and growls at that. Its spear was a young tree last week.
+- `mahn-tor-2309.jpg` — **An Ogre Guard.** An ogre stands at its post with a war club over one shoulder and both feet planted. It looks ready to die before it moves. It has been told to stand here, and it is not going to be talked out of it.
+- `mahn-tor-2310.jpg` — **The Ogre Shaman.** The shaman is wrapped in furs and hung with charms, teeth and the holy symbols of gods who did not help. He chants and waves his arms. He sees you, snarls, and starts to chant your part.
+- `mahn-tor-2311.jpg` — **The Ogre Chieftain.** This is the biggest ogre you have ever seen, and he is sitting down. He gets up, and goes on getting up for some time. His gauntlets are better made than anything else in the village, and were plainly made for somebody else.
+- `mahn-tor-2312.jpg` — **A Plains Barbarian.** A barbarian in heavy furs leans into the wind as if it were a wall put there to lean on. Ice has set in the beard. The cold does not seem to have been mentioned to this one.
+- `mahn-tor-2313.jpg` — **A White Yeti.** A huge white ape crouches in the snow, with curved talons on the ends of its long arms. You notice the mouth first, because the rest is the colour of everything else. It has been downwind of you for a while.
+- `mahn-tor-2314.jpg` — **An Ice Worm.** A worm fifty feet long heaves up out of the snow, pale blue and ringed like a tree. Its mouth takes up the whole of one end. Ice and sleet spray out of it as it comes straight at you.
+- `mahn-tor-2315.jpg` — **A Minotaur Citizen.** A ragged, cold minotaur hurries along with its collar up and its ears flat. It is looking for somewhere warm. It would much rather not be bothered, and it has a curved sword in case it is.
+- `mahn-tor-2316.jpg` — **A Minotaur Guard.** A minotaur in heavy furs stands watch with a battle axe, and steel shows where the furs part. Its breath comes out in two long plumes. Strangers are not allowed in the city, and you are a stranger.
+- `mahn-tor-2317.jpg` — **A Minotaur Warrior.** A huge minotaur with black fur and red eyes rests both hands on a halberd. Its armour has been hit a great many times and has not minded. It is looking for intruders, and has now finished looking.
+- `mahn-tor-2318.jpg` — **The Minotaur Gatekeeper.** A minotaur stands to attention in front of the keep with snow piled on both horns. It looks thoroughly miserable. It has not been relieved since yesterday, and a single iron key hangs on a chain around its neck.
+- `mahn-tor-2319.jpg` — **A High Minotaur Guard.** This guard is dressed in blue steel from horn to hoof, and the visor is down. It moves very little and wastes none of it. Both hands are already on the sword.
+- `mahn-tor-2320.jpg` — **A Royal Minotaur Guard.** A huge guard in red steel swings a glaive off its shoulder as you come in. The blade is as long as your arm. Behind the visor something snorts, and it does not sound like a question.
+- `mahn-tor-2321.jpg` — **An Elite Minotaur Guard.** Crimson plate, crimson helm, and a morningstar the size of a bucket. The elite guard stand where nobody is supposed to come. You are the first person this one has seen in a long time, and it has kept in practice.
+- `mahn-tor-2323.jpg` — **The Minotaur Butler.** A minotaur in a pressed black coat stands perfectly straight beside the fire. His horns have been polished. He regards your boots, and then the rug, and then your boots.
+- `mahn-tor-2324.jpg` — **The Minotaur Ring-Keeper.** A huge minotaur fills the guard post, with a ring of coloured keys at his belt and spiked brass on his knuckles. The keys are red, black, white, brown, yellow, maroon, green and grey. He counts them every time he moves, and he is not going to lose one to you.
+- `mahn-tor-2325.jpg` — **Gorak.** Gorak is the master warrior of Mahn-Tor, and his armour creaks when he breathes in. Every weapon on the wall has his grip worn into it. He is delighted to see you, because he has run out of practice dummies.
+- `mahn-tor-2326.jpg` — **Darkoth.** A black cloak, black steel, and a short black blade that makes the candles lean away from it. Darkoth is grinning. He took an oath once, word for word the same as Tyrgoth across the hall, and then crossed out the parts he did not like.
+- `mahn-tor-2327.jpg` — **Tyrgoth.** A white-furred minotaur in gilded plate kneels in front of the idols, with a great mace laid beside him. You feel perfectly safe here. That will last exactly as long as you keep your weapon where it is.
+- `mahn-tor-2328.jpg` — **Amyrok.** Amyrok is small for a minotaur, with loose robes and wire spectacles on the end of a long nose. The air around him hums. He has been waiting all week for something to try this on.
+- `mahn-tor-2329.jpg` — **Sumaron.** A minotaur in glowing white robes looks up from his book and marks the place with one finger. He is goodness itself. He will heal you afterwards if there is enough left, and he says so quite sincerely.
+- `mahn-tor-2330.jpg` — **Nasturn.** Nasturn is dressed in leather and leaves, and wears no metal of any kind. He is watering something with teeth. He looks at you and smiles, and so do several of the plants.
+- `mahn-tor-2331.jpg` — **Belrak.** Belrak is lean for a minotaur, in green and brown, with a crossbow as wide as a door. He wears a slight smirk. He heard you at the guard post, and he has been aiming at the door ever since.
+- `mahn-tor-2332.jpg` — **Dorgar.** Something tall and thin, dressed all in black, is standing very still behind the saddles. Minotaurs are not made for hiding, and this one has practised. One of the purses on the heap behind him looks a lot like yours.
+- `mahn-tor-2333.jpg` — **Mahn-Tor.** Mahn-Tor stands up from the edge of the bed, and his horns brush the ceiling. He holds the largest axe you have ever seen, in one hand. He led his people across a sea, a wasteland and a mountain to be left alone here, and you have walked in on him in his bedroom.
+- `mahn-tor-dusk-stalker.jpg` — **a dusk stalker.** A long grey wolf-thing pads between the pines without a sound, its eyes the only light in the woods. It has been following you since the trailhead. Its ribs show through matted fur that smells of wet pine needles.
 - `mahn-tor-bog-lurker.jpg` — **a bog lurker.** A figure made of swamp sitting up out of black water, weed hanging over a wide hungry face.
-- `mahn-tor-cliff-harpy.jpg` — **a cliff harpy.** A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Her claws are crusted with sea-salt. Its talons are crusted with sea-salt and older things.
+- `mahn-tor-cliff-harpy.jpg` — **a cliff harpy.** A harpy drops off the cliff-face on salt-white wings, screaming the same three words over and over. Its talons are crusted with sea-salt and older things. It circles once above your head before diving.
 - `mahn-tor-hill-ogre.jpg` — **a hill ogre.** A huge heavy-browed ogre in rough hides carrying a boulder under one arm.
 - `mahn-tor-mist-matron.jpg` — **the Mist Matron.** The mist gathers into a tall, veiled woman with a mistling at her skirts. The giggling you heard was her children. Every path in the mist leads back to her.
-- `mahn-tor-drowned-lord.jpg` — **Mahn-Tor, the Drowned Lord.** A warlord in barnacled plate rises from the surf before the altar, sea-water running from the joints. His keep is somewhere under the waves behind him. He fought the battle at the crossing and lost it, and the sea took him rather than let him rest. He has been waiting for someone to finish it.
 
 ### Tower of the Sorcerer
 
 - `sorcerer-tower-wraith.jpg` — **The Wraith.** A wraith pouring out of the dark like smoke, with a hollow hooded face, long thin hands, and a broken chain round its neck.
-- `sorcerer-tower-shazareth.jpg` — **Shazareth.** Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. He has not slept since the storerooms emptied. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.
+- `sorcerer-tower-shazareth.jpg` — **Shazareth.** Shazareth the Sorcerer turns from the fire fountain with ink to the elbows and a working half-spoken. Every storeroom below was stripped to feed what he is building, and the hum in the walls is it. He is annoyed to be interrupted.
 - `sorcerer-tower-cat.jpg` — **The Midnight Familiar.** A sleek black cat staring straight out of deep shadow, with bright eyes and a small silver sigil on its collar.
 - `sorcerer-apprentice.jpg` — **an iron-bound apprentice.** A young apprentice with iron bands riveted round both wrists levels a wand at you. The bands keep the wand pointed; the apprentice looks sorry. A ledger number is stamped on each band.
-- `sorcerer-candle-wisp.jpg` — **a candle-flame wisp.** A tall candle-flame has come loose from its wick and drifts toward you, guttering. The air around it smells of hot wax and old prayers. Wax runs uphill wherever it has been.
-- `sorcerer-phial-imp.jpg` — **a phial imp.** A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It giggles whenever one of them fizzes. It throws them at you one at a time, and catches the ones you dodge.
+- `sorcerer-candle-wisp.jpg` — **a candle-flame wisp.** A tall candle-flame has come loose from its wick and drifts toward you, guttering. Wax runs uphill wherever it has been. The air around it smells of scorched tallow and old paper.
+- `sorcerer-phial-imp.jpg` — **a phial imp.** A small grey imp with a stopper for a hat juggles three bottles that all smell of bitter herbs. It throws them at you one at a time, and catches the ones you dodge. Cork dust and green stains cover its knuckles.
 - `sorcerer-misfire.jpg` — **a misfired spell.** A tangled knot of hard light hanging in the air, broken runes and bolts spitting out of it at all angles.
-- `sorcerer-spark-sentinel.jpg` — **a spark sentinel.** A figure of black iron stands by the sceptre, sparks crawling over it like ants. It turns its blank face slowly to follow you. The hair on your arms rises before it moves.
+- `sorcerer-spark-sentinel.jpg` — **a spark sentinel.** A figure of black iron stands by the sceptre, sparks crawling over it like ants. The hair on your arms rises before it moves. Its joints click softly, measuring the distance between you.
 
 ### Redferne's Residence
 
@@ -468,7 +656,7 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `redferne-larder-rat.jpg` — **a sky-fed rat.** A rat the size of a hound, sleek from the god's own larder. It eats like it was told to finish everything. Crumbs of gilt cake cling to its whiskers.
 - `redferne-hall-armour.jpg` — **a suit of hall armour.** An empty suit of white-and-silver armour steps down off its stand. The visor is open, and there is nobody in it. Its joints are oiled, and it bows before it swings.
 - `redferne-portrait-shade.jpg` — **a stepped-out portrait.** A smiling king has stepped out of his frame and left a blank canvas behind. He is still smiling, and still flat. Paint flakes from him when he turns side-on.
-- `redferne-hoard-keeper.jpg` — **a hoard-keeper.** A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It rattles when it breathes. It counts under its breath, and it does not like your number.
+- `redferne-hoard-keeper.jpg` — **a hoard-keeper.** A heap of coins and cups has stood up in the dark and taken the shape of a doorman. It counts under its breath, and it does not like your number. Silver plates shift over its chest like scales whenever it breathes.
 - `redferne-pen-thing.jpg` — **the Thing in the Pen.** Something large paces behind the bars, and the claw-marks on the walls are fresh. It has too many shoulders. Whatever the god kept here, he stopped feeding it.
 - `redferne-host.jpg` — **Redferne the Host.** A tall, gracious man in dark velvet rises from beside the hearth with a glass in each hand. One of them is for you, and it always was. Behind his smile the room hums like a machine left running. He has never let a guest leave, and he does not mean to start.
 
@@ -497,6 +685,18 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `elemental-canyon-9227.jpg` — **The Magneto.** A floating horseshoe of black lodestone bigger than a person, swords, nails and armour stuck all over it, with a humanoid figure held helpless in its pull.
 - `elemental-canyon-9234.jpg` — **An alchemist.** A stooped alchemist hung with pouches of herbs and glass flasks, goggles pushed up, a smoking flask ready to throw.
 - `elemental-canyon-9214.jpg` — **A puddle.** A puddle that has risen up in the middle into a small watery head and shoulders with a resentful look.
+- `elemental-canyon-9208.jpg` — **The Earth Ruler.** He looks as old as the earth, and the same shape. You cannot tell where he stops and the wall begins. He knows every secret that was ever buried, and he is in no hurry to tell you one.
+- `elemental-canyon-9209.jpg` — **The Fire Ruler.** It is hard to see where the throne leaves off and the Fire Ruler starts. He leans forward when he is interested, and things near him catch fire. He is becoming interested in you.
+- `elemental-canyon-9210.jpg` — **The Air Ruler.** Looking at her is like looking at the sky, and you catch yourself checking for rain. She has no face until she wants one. She is choosing one now, and it looks rather like yours.
+- `elemental-canyon-9211.jpg` — **The Lightning Ruler.** There is a flash and a deafening bang, and when you can see again he is standing right in front of you, grinning. He does this to everybody. He has been waiting all day for somebody to do it to.
+- `elemental-canyon-9212.jpg` — **The Water Ruler.** As you look at her she turns to mist and drifts all round you. Just as you begin to mind, she pulls herself together again, a little nearer. She has the bottom of the sea in her eyes.
+- `elemental-canyon-9215.jpg` — **A Small Flame.** A flame about as high as your knee comes hopping along the path with nothing under it. It stops when it sees you. Then it gets a good deal taller.
+- `elemental-canyon-9218.jpg` — **A Small Spark.** A spark goes zipping from one place to another without troubling the places in between. It is hard work, at that speed, and it is hardly out of breath. It has decided that you are it.
+- `elemental-canyon-9225.jpg` — **An Eddy.** A twist of wind as tall as a man goes round and round here, full of leaves and somebody's hat. It picks at your buckles. It would like your hat too.
+- `elemental-canyon-9235.jpg` — **A Baby Rainbow Dragon.** A dragon no bigger than a cart horse is rolling on its back, and its scales go through every colour as it rolls. It is only a baby. It has just noticed that you are the right size to play with.
+- `elemental-canyon-9228.jpg` — **The Ice Bandit.** A man stands here inside a block of ice, with one arm out and a blade in it. He was robbing somebody when it happened. He is still trying to finish.
+- `elemental-canyon-9229.jpg` — **The Rock Monster.** The shape of a man stands in the rock, up to the wrists in it. He considers you in stony silence. Then he pulls his hands out, and brings a good deal of the rock with him.
+- `elemental-canyon-9230.jpg` — **The Hurricane.** A storm the size of a room roars up and down the tunnel, with a man in the middle of it. His mouth is open. It may be that he is the one making the noise.
 - `elemental-dragon.jpg` — **the Elemental Dragon.** A dragon that breathes cinder, sleet, stone and lightning by turns, fed by the four lines that run under it. Its scales change colour from one line to the next. When it breathes in, every trough in the caldera dims.
 
 ### Blizzard Pass
@@ -509,6 +709,23 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 - `vale-prowler.jpg` — **a vale prowler.** A long grey cat of the warm valley, very fast through the leaves. The tip of its tail never stops moving. Wet leaves close behind it without a sound.
 - `orc-forager.jpg` — **an orc forager.** An orc with a felling axe, out gathering, and pleased to gather you. A sack of roots and bones swings at one hip. The axe edge is bright from constant honing.
 - `rime-archon.jpg` — **the Rime-Bound Archon.** A tall figure sheathed in rime before the four stone reliefs, with the floor humming under it. The four reliefs glow one after another as it moves. Frost climbs your boots while it decides.
+
+### Under Blizzard Pass
+
+- `blizzard-halls-hermit.jpg` — **The Hermit.** A hungry, unwashed hermit sits on the only clean part of the floor, with a small bag held tight in both arms. He looks at you the way you would look at a sandwich. He has not decided yet whether you are company or supper.
+- `blizzard-halls-gargoyle.jpg` — **A Stone Gargoyle.** A squat stone thing with folded wings crouches here, as ugly as somebody could make it. It turns its head to keep you in view. The grating noise that makes is the only warning you get.
+- `blizzard-halls-zombie-guard.jpg` — **A Zombie Guardsman.** A guardsman stands to attention in a uniform that has lasted better than he has. Nobody ever told him he could stop. His eyes come round to you a moment after his sword does.
+- `blizzard-halls-ghoul.jpg` — **The Crypt Ghoul.** An evil-looking ghoul skulks among the drapes, on all fours and then not on all fours. Its mouth is too wide, and it is smiling all the way along. It has been very hungry and very patient.
+- `blizzard-halls-bookworm.jpg` — **A Giant Bookworm.** A pale worm as long as a rowing boat eases out between the shelves with a page in its mouth. It has eaten the whole library, and is none the wiser. You must look to it like something with a hard cover and a soft middle.
+- `blizzard-halls-figure.jpg` — **The Library Guardian.** A huge figure stands with folded arms between the two arches, and you can see the far wall through its chest. It was set here to keep people from stealing the books. Nobody has told it about the books.
+- `blizzard-halls-bone-digger.jpg` — **A Catacomb Digger.** A skeleton in a leather apron is putting bones away on a shelf, longest at the bottom. It holds one up against your leg to see. It seems you would go on the second shelf down.
+- `blizzard-halls-bone-priest.jpg` — **A Priest of the Broken Altar.** A tall dead man in rotted vestments turns round with his hands held out, as if you were late. He is still saying the service. It has been going on for three hundred years, and you have walked in at the part with the knife.
+- `blizzard-halls-prisoner.jpg` — **A Forgotten Prisoner.** A grey shape sits against the wall with its wrists held together, though there is no rope on them now. It has forgotten what it did. It has decided that you are the one who remembers.
+- `blizzard-halls-slime.jpg` — **A Wandering Slime.** A heap of green slime as high as your chest comes sliding over the stones, leaving them very clean. There is a boot inside it, and a spoon, and half a pair of spectacles. It pulls itself up tall when it feels you move.
+- `blizzard-halls-ogre.jpg` — **A Guardroom Ogre.** A large ogre wanders past, looking for heads to break. He has been told not to break the ones in the guardroom, and it has been preying on his mind. Then he sees yours.
+- `blizzard-halls-salamander.jpg` — **A Fire Salamander.** A lizard the length of a horse climbs up out of the lava and shakes itself, like a dog out of a pond. Where the drops land, the stone smokes. It opens its mouth, and it is brighter inside than out.
+- `blizzard-halls-storm-giant.jpg` — **The Storm Giant.** A giant snores in the corner of the cave with his beard spread over him like a blanket. Small lightning goes in and out of his nose. You could walk past him on tiptoe, and that is certainly what the sign would like you to do.
+- `blizzard-halls-riatha.jpg` — **Riatha the Acolyte.** Riatha the Acolyte stands arrogantly in front of the fire, in red to the floor, and does not turn round at once. Every sorcerer in this mountain outranked her. She has waited for all of them to die, one by one, and she is not going to start taking orders again now.
 
 ### Ylsrim
 
@@ -624,12 +841,19 @@ Give the style, then the entry's own text, then the camera for its kind, then th
 
 - `dying-warden.jpg` — **Warden Corvin.** A wounded knight in dented mail sitting against a rock with a shield across the knees, calm and tired. Everything below the waist has turned to cracked grey stone.
 
+### Keep of Mahn-Tor
+
+- `mahn-tor-innkeeper.jpg` — **Orla of the Broken Horn.** A broad, brown-furred minotaur polishes a tankard the size of a bucket. One of her horns is snapped off short. She has named the inn after it, so that people will ask her about it once and then stop. Pay first, then sit by the fire."
+- `mahn-tor-outfitter.jpg` — **Hask the Outfitter.** A grey-muzzled minotaur in a leather apron sits behind the desk, sharpening a hook. He looks at your sword the way a baker looks at shop bread. The small sizes are kept at the front, for dwarves, children and people like you.
+
 ### Elemental Canyon
 
 - `elixir-vendor.jpg` — **The Elixir Vendor.** A weathered vendor leans against a stack of crates among the cairns, a brass counter scale glinting beside him. Every bottle on the crates is stoppered with wax and stamped with the same small number. He watches the canyon, not you. Elixirs for the climb, and for what waits at the top."
 
 ### Blizzard Pass
 
+- `blizzard-pass-storekeeper.jpg` — **Dorrit Pell.** A small woman in three cardigans smiles at you over a counter heaped with grain and string. She has the look of somebody who has priced your boots already. "Feel free to browse, dear. If it ticks, put it back."
+- `blizzard-pass-mortimer.jpg` — **Mortimer the Headmaster.** A very old man in round spectacles glances up as you come in, and marks his place with a finger. He looks as if a breeze would carry him off, and the dents in the counter are the shape of his fists. He has taught everybody who ever went up the cliff. He keeps a list, with two columns.
 - `surveyor-halv.jpg` — **Surveyor Halv.** A frost-bearded surveyor in a thick fur-lined coat leaning on an ice pick, squinting into the distance.
 
 ### Gnome Village
@@ -653,9 +877,10 @@ The numbers come from where the rooms are in the game. A finished map also needs
 - `thalos.jpg` — **Thalos.** 12 landmarks, each at percent across and percent down: The Great Eastern Desert (10, 37); A Small Oasis (23, 37); The Grand Gate of Thalos (37, 37); Main Street of Thalos (50, 37); The City Hall (50, 63); The Private Gardens (50, 90); The Temple of Thalos (63, 37); A Bath House (63, 63); The Market Place (77, 37); The Tavern of the Sun (77, 10); Under a Ruined Watchtower (77, 63); The Thalos Watchtower (90, 37).
 - `city-below.jpg` — **the city below.** 12 landmarks, each at percent across and percent down: The City Entrance (50, 10); A City Street (50, 21); The Slave Chamber (10, 21); The Third House (90, 21); The Main Gate of the First House (50, 33); The Weaponsmaster's Chamber (90, 33); The Entrance to the Temple (50, 44); A Long Hallway (50, 56); The Robing Room (10, 56); The Grand Stairway (50, 67); The Main Chamber (50, 79); The Altar (50, 90).
 - `gothic-temple.jpg` — **Gothic Temple.** 16 landmarks, each at percent across and percent down: The Chasm Ledge (10, 26); The Rope Bridge (23, 26); The Garden of Statues (37, 26); The Churchyard (37, 10); The Temple Porch (50, 26); The Nave (63, 26); The Belfry (63, 10); The Crossing (63, 42); The Baptistery (50, 42); The Scriptorium (77, 42); The Choir (63, 58); The Cloister (77, 58); The Winter Cell (90, 58); The Crypt (63, 74); The Hatchery (50, 74); The Queen's Sanctum (63, 90).
-- `keep-of-mahn-tor.jpg` — **Keep of Mahn-Tor.** 30 landmarks, each at percent across and percent down: The dark woods (20, 10); The dark woods (20, 21); The small intersection in the forest (20, 33); In the dense forest (30, 33); The edge of the forest and hills (20, 44); The dark forest path (30, 44); The rocky path (10, 44); The swampy path (40, 44); A turn in the path (30, 56); The rocky path (10, 56); The swampy path (50, 44); The bloody intersection (20, 56); The swampy path (60, 44); Up the rocky hillside (20, 67); The turn in the swampy path (70, 44); Standing on level ground (30, 67); Before the huge tree (20, 79); The sparse foothills (10, 67); The swampy path (70, 56); Before the dark cave (30, 79); The hills overlooking the shoreline (20, 90); In the foothills (10, 79); Lost in the Mist (80, 56); Inside the horrid cave (40, 79); The hills above the shoreline (30, 90); The hills overlooking the shore (10, 90); The rocky shoreline (40, 90); Lost in the Mist (80, 44); Lost in the Mist (90, 56); Lost in the Mist (80, 67).
+- `keep-of-mahn-tor.jpg` — **Keep of Mahn-Tor.** 100 landmarks, each at percent across and percent down: The dark woods (16, 19); The dark woods (16, 22); The small intersection in the forest (16, 25); In the dense forest (22, 25); The edge of the forest and hills (16, 28); The dark forest path (22, 28); The rocky path (10, 28); The swampy path (28, 28); A turn in the path (22, 32); The rocky path (10, 32); The swampy path (35, 28); The bloody intersection (16, 32); The swampy path (41, 28); Up the rocky hillside (16, 35); The turn in the swampy path (47, 28); Standing on level ground (22, 35); Before the huge tree (16, 38); The sparse foothills (10, 35); The swampy path (47, 32); Before the dark cave (22, 38); The hills overlooking the shoreline (16, 41); In the foothills (10, 38); Lost in the Mist (53, 32); Inside the horrid cave (28, 38); The hills above the shoreline (22, 41); The hills overlooking the shore (10, 41); The rocky shoreline (16, 44); Lost in the Mist (53, 28); Lost in the Mist (59, 32); Lost in the Mist (53, 35); The Rocky Shore (10, 44); The Rocky Shore (22, 44); The Edge of the Sea (10, 47); The Blood Sea Portal (16, 47); The Edge of the Sea (22, 47); Floating in Blue Light (16, 50); Lost in the Mist (65, 28); Lost in the Mist (65, 32); Lost in the Mist (65, 35); The Solid Path (72, 32); A Forested Path (72, 28); The Gate of the Ogre Village (72, 25); Among the Crude Huts (65, 22); Inside the Gates (72, 22); Among the Crude Huts (78, 22); The Gathering Place (65, 19); The Firepit before the Lodge (72, 19); The Village Dump (78, 19); The Entry to the Lodge (72, 16); The Ogre Throne Room (72, 13); The Chieftain's Room (72, 10); The Glacier Temple (16, 53); The Frigid Wastelands (16, 56); The Frigid Wastelands (22, 56); The Frigid Wastelands (10, 56); The Frigid Wastelands (16, 59); The Frigid Wastelands (10, 59); The Frigid Wastelands (22, 59); The Frigid Wastelands (16, 62); The Frigid Wastelands (10, 62); The Edge of the Frigid Wastes (16, 65); On the Cliffside (22, 65); Before the Gates of Mahn-Tor (28, 65); Inside the Gates of Mahn-Tor (28, 68); The City Streets of Mahn-Tor (22, 68); The City Streets of Mahn-Tor (35, 68); The City Streets of Mahn-Tor (22, 72); The Square of Mahn-Tor (28, 72); The Streets of Mahn-Tor (35, 72); The Inn of the Broken Horn (22, 75); The Mahn-Tor Equipment Shop (28, 75); The Mahn-Tor General Store (35, 75); The Road to the Keep of Mahn-Tor (41, 72); Before the Keep of Mahn-Tor (47, 72); The North Guard House (47, 68); The South Guard House (47, 75); The Entry to the Keep of Mahn-Tor (53, 72); The Hall (59, 72); The Grand Hall (65, 72); The Great Hall (65, 75); Before the Throne (72, 72); The Great Hall (72, 75); The Secret Hallway (78, 72); The Entry to the Royal Chambers (84, 72); The Chamber of Furs (84, 75); The Living Room (90, 72); The Master Bedroom (90, 75); The Guard Post (65, 78); The Guarded Hall: Red and Yellow (65, 81); The Guarded Hall: Black and Maroon (65, 84); The Guarded Hall: White and Green (65, 87); The Guarded Hall: Brown and Grey (65, 90); Gorak's Training Room (59, 81); Darkoth's Dark Study (59, 84); Tyrgoth's Inner Sanctum (59, 87); Belrak's Green Room (59, 90); Sumaron's Sanctum (72, 81); Amyrok's Arcane Study (72, 84); Nasturn's Humble Abode (72, 87); Dorgar's Dismal Domicile (72, 90).
 - `tower-of-the-sorcerer.jpg` — **Tower of the Sorcerer.** 13 landmarks, each at percent across and percent down: Base of the Tower (10, 90); Black Tower (21, 90); Candle Room (21, 10); Scroll Room (10, 10); Potion Store Room (33, 10); Spell Room (33, 90); Magical Item Storeroom (44, 90); Wraith Room (56, 90); Levitation Room (56, 10); Sorcerer's Ante-room (67, 10); Sorcerer's Room (79, 10); The Window Ledge (90, 10); Treasure Chamber (79, 90).
 - `redfernes-residence.jpg` — **Redferne's Residence.** 14 landmarks, each at percent across and percent down: Outside Redferne's residence (30, 90); The Southern end of the hall (30, 70); The Mighty Chain of Naris (50, 90); The Northern end of the hall (30, 50); The Treasure room (50, 70); Redferne's Library (10, 70); On the stairs (70, 70); The Kitchen of Naris (30, 30); The Monster Pen (50, 50); The Sitting room of Naris (10, 50); Redferne's Bedroom (90, 70); The Larder (30, 10); The Cold Cellar (50, 30); The Balcony of Redferne's Residence (90, 90).
+- `under-blizzard-pass.jpg` — **Under Blizzard Pass.** 70 landmarks, each at percent across and percent down: The Cliff Window (65, 26); The Treacherous Ravine (65, 18); The Hidden Pasture (70, 18); The Hermit's Hut (70, 10); The Stonewalled Chamber (60, 26); The Gloomy Room (60, 18); The Dark Passage (60, 34); The Stonewalled Passage (55, 34); The Robing Room (55, 26); The Dark Room (50, 34); The Short Corridor (45, 34); The Store Room (45, 26); The Pentacle Hall (40, 34); The Crypt (65, 34); The Library Entrance (65, 42); The Library (65, 50); The Large Cavern (70, 34); The Dried-Up Well (75, 34); The Secret Chamber (80, 34); The Pillared Hall (70, 42); The Cave of Runes (75, 42); The Lava Cavern (70, 50); The Lava Path (70, 58); The End of the Lava Path (75, 58); The Low Secret Passage (25, 34); The Ruined Temple Hall (25, 42); Under the Ruined Temple (30, 42); The South Catacombs (30, 50); The Catacombs (25, 50); A Dead End in the Catacombs (20, 50); The Priests' Room (25, 58); The Landing (10, 66); The Shattered Hall (15, 66); The Narrow Corridor (20, 66); The Rest Chamber (20, 74); The Dark Cave (25, 66); The Shadowy Corridor (30, 66); The Old Laboratory (30, 74); The Limestone Grotto (35, 66); The Mouldy Passage (35, 74); The Dungeon Corridor (35, 82); The Dark Chamber (30, 82); The Messy Chamber (35, 90); The Stone Cell (40, 82); The Fissure (45, 82); The Narrow Ledge (45, 90); The Bottom of the Fissure (50, 82); The Narrow Crack (50, 90); The Gallery (55, 90); The West Guard Room (50, 74); The East Guard Room (55, 74); The Flickering Passage (60, 74); The Huge Cavern (60, 66); The Rocky Cavern (65, 66); The Canyon (70, 66); The Rocky Canyon (75, 66); The Large Damp Cave (80, 66); The Slime Pit (80, 74); The Fan-Vaulted Hall (85, 66); The Grille Room (90, 66); The Treasure Chamber (90, 74); The Throne Hall (85, 58); The Low Rough Passage (85, 50); The Glittering Cave (85, 42); The Fire Gate (65, 74); The Hall of Fire (70, 74); The North Lava Ledge (75, 74); The South Lava Ledge (75, 82); The Temple of Riatha (75, 90); The Sorcerer's Workroom (80, 90).
 - `trollmoore.jpg` — **Trollmoore.** 16 landmarks, each at percent across and percent down: The Cairn-Marked Verge (10, 37); Wind-Scoured Tussock Ridge (26, 37); The Sunk Cart-Track (10, 63); The Barrow-Slope (42, 37); The Reed-Choked Shelf (10, 90); The Sunken Causeway (26, 63); The Peat Mire (42, 63); The Drowned Alders (26, 90); The Bone-Strewn Hollow (42, 90); The Bog-Iron Seep (58, 63); Mouth of the Sunken Lair (58, 90); The Bog-King's Hollow (74, 90); Burial Chamber I — The Barrow Antechamber (42, 10); Burial Chamber II — The Hall of Bog-Kings (58, 10); Burial Chamber III — The Sunken Ossuary (74, 10); The Hidden Treasure Chamber (90, 10).
 - `waste.jpg` — **The Waste.** 10 landmarks, each at percent across and percent down: The Bleached Threshold (10, 90); The Stripped Flats (10, 50); The Null-Wire Trench (37, 90); The Fractured Memory Seam (37, 50); The Half-Drawn Arch (10, 10); The Stripped Courtyard (37, 10); The Dead-Pointer Basin (63, 90); The Fused Bone-Heap (63, 50); The Glitching Ravine (63, 10); The Zero-Sector Core (90, 50).
 - `toymakers-warehouse.jpg` — **The Toymaker's Warehouse.** 10 landmarks, each at percent across and percent down: The Shipping Dock (50, 90); The Barricaded Office (10, 90); Packing Aisle South (50, 74); The Crate Stacks (10, 74); Packing Aisle North (50, 58); The Paint & Lacquer Bay (10, 58); The Assembly Conveyor (50, 42); The Master Workshop (50, 26); The Dynamo Alcove (90, 26); The Prototype Showcase (50, 10).
@@ -761,12 +986,44 @@ These have a picture already, but it is also some other item's. Optional, and be
 - `gnome-village-1504.webp` — **A gnome sword.** A gnome sword catches your eye.
 - `ylsrim-leather-armor.webp` — **A suit of leather armor.** An ordinary suit of leather armor. It is worn on one's arms, torso and legs.
 - `blizzard-pass-talisman.webp` — **Talisman.** A battered silver talisman has been dumped here.
+- `blizzard-halls-scarlet-robe.webp` — **A Scarlet Robe.** A scarlet robe, neatly folded on the bench and left there.
+- `blizzard-halls-black-robe.webp` — **A Black Robe with Silver Bolts.** A black robe with two silver lightning bolts down the back. It is hard to say what the owner thought of himself, but he thought it quite loudly.
+- `blizzard-halls-shield.webp` — **A Heavy Painted Shield.** One shield has fallen from its nail. The paint shows a hero holding this shield, on which there is a smaller hero.
+- `blizzard-halls-statuette.webp` — **A Small Gold Statuette.** A small gold figure of a priest, with both hands over his own eyes.
+- `blizzard-halls-pointed-hat.webp` — **A Tall Pointed Hat.** A tall pointed hat, lying at the bottom of the pit. It is quite clean inside. It is best not to think about where the wizard went.
+- `blizzard-halls-knife.webp` — **A Surgeon's Knife.** A small, curved knife, still very clean. It is the only clean thing in the room.
+- `blizzard-halls-guardian-band.webp` — **The Guardian's Armband.** A band of cold light that closes round the arm and can be felt but hardly seen.
+- `blizzard-halls-necklace.webp` — **A Beautiful Necklace.** A necklace of pale stones, laid out on black cloth as if for somebody who was expected.
+- `blizzard-halls-storm-belt.webp` — **The Storm Giant's Belt.** It went round his wrist, or so it seems from the size of it. It hums before bad weather.
+- `elemental-canyon-9201.webp` — **The Earth Ring.** A dark ring that seems to drink up the light around it.
+- `elemental-canyon-9202.webp` — **A Stony Breastplate.** A breastplate cut from stone out of the deep earth. It is as warm as a wall in the evening.
+- `elemental-canyon-9203.webp` — **A Fiery Dagger.** A dagger made of fire, with a handle that thoughtfully is not.
+- `elemental-canyon-9204.webp` — **A Flame-Red Cape.** A cape of thin red stuff that moves like a flame, even when you do not.
+- `elemental-canyon-9205.webp` — **The Wind Boots.** A pair of boots that look fast standing still.
+- `elemental-canyon-9206.webp` — **A Hurricane Helmet.** A helmet that has come through a great many storms, and was the cause of some of them.
+- `elemental-canyon-9208.webp` — **An Electric Shield.** A shield made entirely of something that buzzes.
+- `elemental-canyon-9209.webp` — **An Icy Girth.** A broad belt of ice that bends and never melts.
+- `elemental-canyon-9210.webp` — **A Waterfall Cloak.** A small waterfall, made up into a cloak. It falls all the time, and never gets to the floor.
 - `elemental-canyon-9213.webp` — **Some platinum arm bands.** A pair of platinum arm bands, once worn by the Cyclops, lie here.
 - `elemental-canyon-9214.webp` — **Some platinum leg bands.** A pair of platinum leg bands, once worn by the Cyclops, lie here.
 - `elemental-canyon-9215.webp` — **Elemental wand of fire.** A fire wand lies forgotten on the ground.
 - `sorcerer-tower-wand.webp` — **Wand.** It seems to be discharged.
+- `sorcerer-tower-sceptre.webp` — **Sceptre.** The sceptre tapers to a narrow end, scarcely two inches in diameter, which seems scratched and worn away. Otherwise, the silver finish is perfect.
 - `mahn-tor-2346.webp` — **A suit of ethereal plate.** A suit of shimmering plate rests here.
 - `mahn-tor-2347.webp` — **An ethereal helm.** A shimmering helm rests here.
+- `mahn-tor-2348.webp` — **An ethereal blade.** A shimmering blade lies here.
+- `mahn-tor-2390.webp` — **Gauntlets of Ogre Power.** Heavy gauntlets of black iron, dwarf-made. Your hands feel larger inside them.
+- `mahn-tor-2392.webp` — **A Thick Fur Cape.** A thick cape of grey fur that smells of smoke and somebody else.
+- `mahn-tor-2361.webp` — **The White Pelt of a Yeti.** A heavy white pelt. Snow will not settle on it.
+- `mahn-tor-2362.webp` — **A Kopesh Sword.** A bronze sword curved like a sickle, made for a bigger hand.
+- `mahn-tor-2300.webp` — **Minotaur Combat Gloves.** Metal-plated gloves, cut for four thick fingers and laced down to fit five thin ones.
+- `mahn-tor-2309.webp` — **Nightbringer.** A short black sword. Lamps burn lower near it.
+- `mahn-tor-2314.webp` — **Dawnbringer.** A great white mace. It is always slightly warm, like a stone that has been in the sun.
+- `mahn-tor-2318.webp` — **A Gnarled Magius Staff.** A gnarled staff with a claw at the top, closed around nothing.
+- `mahn-tor-2324.webp` — **A Golden Holy Symbol.** A small holy symbol on a gold chain. It stands for all of them, as far as you can tell.
+- `mahn-tor-2334.webp` — **Belrak's Huge Crossbow.** A crossbow as wide as a door. You can just about draw it with both feet.
+- `mahn-tor-2336.webp` — **A Black Leather Hood.** A soft black hood, with the holes for the horns neatly sewn shut.
+- `mahn-tor-2345.webp` — **Mahn-Tor's Great Axe.** The largest axe you have ever seen, and now it is yours. The haft is worn smooth by one pair of hands.
 - `tarred-oilskin.webp` — **Tarred Oilskin Coat.** Heavy canvas boiled in linseed and pine tar, stiff enough to turn cold spray and sea-claws alike.
 - `salt-cured-boots.webp` — **Salt-Cured Deck Boots.** Supple seal-leather boots with scored soles that grip wet granite without slipping.
 - `whaler-harpoon.webp` — **Barbed Whaler Harpoon.** A heavy ash-shafted iron harpoon forged by Saltreach smiths to punch through thick sea-hide.
@@ -801,9 +1058,15 @@ These have a picture already, but it is also some other item's. Optional, and be
 - `frostpeak-oath-signet.webp` — **Astrid's Frostpeak Oath-Signet.** A carved silver mountain-signet gifted by Prisoner Astrid for cutting through the giant checkpoints and saving her before the axe fell.
 - `heavy-purse.webp` — **Heavy Purse.** A heavy purse with a lead seal. The coins in it have not been counted lately.
 - `fat-purse.webp` — **Fat Purse.** A purse as fat as a goose, tied with a dead king’s ribbon.
+- `blizzard-halls-silver-key.webp` — **A Small Silver Key.** A small silver key from the robing room. The wards are in the shape of an eye.
+- `blizzard-halls-red-wand.webp` — **A Long Red Wand.** A long red wand, with a drawbridge of fire etched down one side of it, half open.
 - `sorcerer-tower-red-candle.webp` — **Candle.** A red candle burns here, emitting a soft flickering flame.
 - `sorcerer-tower-blue-candle.webp` — **Candle.** A blue candle burns here, emitting a soft flickering flame.
 - `sorcerer-tower-green-candle.webp` — **Candle.** A green candle burns here, emitting a soft flickering flame.
+- `sorcerer-tower-staff.webp` — **Staff.** You attempt to decipher the runes. They seem to be some kind of protective spell, maybe against other magical items.
+- `mahn-tor-2350.webp` — **The Keep Key.** A plain iron key, stiff with frost, from the chain around the Gatekeeper's neck.
+- `mahn-tor-2382.webp` — **A Ring of Coloured Keys.** Eight small keys on an iron ring: red, black, white, brown, yellow, maroon, green and grey.
+- `mahn-tor-2359.webp` — **A Runed Key.** A small stone key, cut all over with runes that match nothing you can read.
 - `frostpeak-gate-key.webp` — **Giant Iron Gatehouse Key.** A forearm-long iron key pried from Gate-Captain Skaldor, forged for the Outer Portcullis of Frostpeak Citadel.
 - `frostpeak-barracks-key.webp` — **Jarl’s Bastion Key.** A frost-rimmed bronze key taken from Barracks-Jarl Hrimnir, fitting the heavy Inner Bastion Gate.
 - `frostpeak-warden-key.webp` — **Warden’s Spire Key.** A jagged black-iron key carried by Jailer-Giant Varg, unlocking the iron doors to the Execution Spire.

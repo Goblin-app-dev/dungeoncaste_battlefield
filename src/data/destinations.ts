@@ -110,7 +110,16 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Snowbound alpine pass prowled by yetis and mountain hazards.',
     keywords: ['blizzard pass', 'blizzard', 'pass', 'snow'],
     map: { x: 90.0, y: 13.5 },
-    connections: ['midennir'],
+    connections: ['midennir', 'blizzard-halls'],
+  },
+  {
+    id: 'blizzard-halls',
+    title: 'Under Blizzard Pass',
+    arrival: 'blizzard-halls-chamber',
+    hazard: 'Sorcerers’ halls inside the mountain: dead guardsmen, ogres and rivers of lava.',
+    keywords: ['under blizzard pass', 'blizzard halls', 'cliff window', 'halls'],
+    map: { x: 93.0, y: 8.0 },
+    connections: ['blizzard-pass'],
   },
   {
     id: 'orcs',
@@ -146,7 +155,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Chained cloud-top manor guarded by ancient wards and knights.',
     keywords: ["redferne's residence", 'redferne', 'residence', 'cloud', 'manor'],
     map: { x: 49.5, y: 70.1 },
-    connections: ['mines'],
+    connections: ['mines', 'sorcerer-tower'],
   },
   {
     id: 'dwarves',
@@ -155,7 +164,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Carved stone halls defended by armoured dwarven sentries.',
     keywords: ['dwarves', 'dwarf', 'kingdom'],
     map: { x: 42.5, y: 73.9 },
-    connections: ['mines', 'sorcerer-tower', 'mahn-tor'],
+    connections: ['mines', 'mahn-tor'],
   },
   {
     id: 'sorcerer-tower',
@@ -164,7 +173,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Black arcane spire guarded by wraiths and the sorcerer Shazareth.',
     keywords: ['tower of the sorcerer', 'sorcerer', 'spire'],
     map: { x: 15.0, y: 66.0 },
-    connections: ['dwarves'],
+    connections: ['redfernes-residence'],
   },
   {
     id: 'thalos',

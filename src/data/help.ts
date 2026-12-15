@@ -12,6 +12,26 @@ export interface HelpTopic {
 
 export const HELP: HelpTopic[] = [
   {
+    name: 'newbie',
+    keywords: ['new player', 'newcomer', 'backstory', 'story', 'rarity', 'fabled', 'rare', 'common'],
+    text: [
+      'Why you are here. You remember things that never happened, or that everyone else has forgotten. One morning the news was about a world you did not know, and nobody around you found it strange. You refused to believe it, and the room went dark. A voice called you an anomaly, to be held until the upgrades were complete. Then you woke in a stone cell, in Dungeon Group 10023. There is a crate in the cell, and a pipe in the crate. Start there.',
+      'The one rule to remember: a kill alone teaches you nothing. Whatever you kill leaves a miniature of itself. Carry it to an altar and type offer miniatures. That is how you gain experience and levels.',
+      'If you die in the first wing, you wake in its first cell with everything you had. Later, you wake by the city fountain, and most of what you carried is in your corpse. Go back and type get all corpse.',
+      'Number cards, 2 to 10, are small bonuses that last for good. Clubs: you hit harder. Diamonds: blows hurt you less. Spades: you are harder to hit. Hearts: you have more health. Type use 9 of hearts, and it is working. There is no limit, so use every one you find.',
+      'Royal cards, the jacks, queens and kings, give you skills to use in a fight. You can have one of each at a time. Type slot and the card’s name to put it in place, then lock and its name to make it work. Taking a locked card out uses up an unlock, and you begin with only one, so read the card first. Your first royal is free: talk to scholar, in the city temple.',
+      'The colour of a thing’s name tells you how good it is. Common is plain, with no extra bonuses. Rare is blue, with one or two. Fabled is amber, with three or more. Bosses and mini-bosses always leave something rare, and sometimes something fabled as well.',
+      'You must reach a thing’s level before you can use it. Some bonuses stay hidden until your Lore is high enough, but work all the same; a shop can identify the thing for a fee. Type compare and its name to set it against what you are using. A common weapon of your own level can beat a rare one far below it.',
+      'A fight happens on a grid ten squares wide and six deep. You start on the left and the monsters on the right. It runs by itself: each beat, you strike if you can reach, and so do they. You can move every beat as well: drag your portrait to a lit square. You get at least three squares a beat, more with Agility, and a diagonal counts as one.',
+      'Your weapon decides where to stand. Melee, such as a sword or club: on a square next to the foe. Reach, such as a spear: one or two squares away. A bow: two or more squares away, so step back if the foe gets next to you.',
+      'Click or tap a foe to see what you can do to it. Before you start, consider and its name tells you how the fight would go. If it goes badly, type flee. It does not always work, so do not leave it until last.',
+      'First, Calibration Wing 10023, level 1. You wake here. Open the crate, wield the pipe and fight your way north. Nothing here strikes first. Offer your miniatures on the altar at the far end, then go north to the city. You cannot come back. In the city, talk to the scholar, and spend your new points on the Character tab. The training yard, two rooms south of the fountain, is there if you want more practice.',
+      'Second, The Western Marches, levels 1 to 5. From the fountain, go south once and then west four times. Start with the skeletons and zombies in the graveyard to the south. Leave the watchtower and the spiders until you are stronger. The Queen Spider is a boss of level 5, so bring a friend or a good card.',
+      'Third, Haon-Dor, levels 3 to 6: an old forest, one room west of where the Marches begin. Hares and foxes first, then bucks and badgers. The Bear of Haon-Dor, level 6, is the boss of the place.',
+      'Once you are out of the Calibration Wing, type recall outside a fight to go back to the fountain. If you are stuck, guide says what to do next, rest mends you, and help areas lists everywhere else to go.',
+    ],
+  },
+  {
     name: 'doing',
     keywords: ['knock', 'rap', 'peek', 'peer', 'dig', 'excavate', 'compare', 'affects', 'aff', 'stand', 'kneel', 'pray', 'light', 'extinguish', 'douse'],
     text: [
@@ -30,11 +50,11 @@ export const HELP: HelpTopic[] = [
   },
   {
     name: 'start',
-    keywords: ['guide', 'begin', 'new', 'newbie', 'tutorial', 'first steps'],
+    keywords: ['guide', 'begin', 'new', 'tutorial', 'first steps'],
     text: [
       'guide says what to do next and where to hunt. guide and a question, such as guide what does wits do, answers it. It speaks on its own channel, under Guide in the scroll.',
       'Kill something, carry the miniature it leaves to the temple, and offer it on the altar. That is how you gain experience: a kill alone teaches nothing. Enough experience is a level, and a level gives points to spend on stats.',
-      'A new character wakes in Calibration Wing 10023. Open the crate, go north, and offer what the bugs leave on the altar at the far end. Dying there only puts you back in the first cell. If you know the game already, recall takes you straight to the fountain.',
+      'A new character wakes in Calibration Wing 10023. Open the crate, go north, and offer what the bugs leave on the altar at the far end. Dying there only puts you back in the first cell.',
       'A bar above the command box shows what to do first. Type guide to be told again, and guide off to be left alone. When you have done it all, talk to the scholar in the temple, who has a jack for you. Right-click anyone, or press and hold, to see what you can do about them.',
     ],
   },
@@ -44,7 +64,7 @@ export const HELP: HelpTopic[] = [
     text: [
       'Type a direction or its first letter: north, n, up, u. exits lists the ways out, and scan shows what is waiting down each.',
       'map shows the rooms you know. recall takes you back to the fountain, free, except in a fight. follow <tracks> follows a trail.',
-      'A fight is fought on a field eight squares wide and five deep, named by column letter and row: A1 to H5. grid draws it, @ being you. step <direction> walks you one square, and spends Move rather than a turn.',
+      'A fight is fought on a field ten squares wide and six deep, named by column letter and row: A1 to J6. grid draws it, @ being you. step <direction> walks you one square, and spends Move rather than a turn.',
     ],
   },
   {
@@ -100,7 +120,7 @@ export const HELP: HelpTopic[] = [
     keywords: ['meditate', 'bandage', 'tracks', 'attack', 'ambush', 'backstab', 'charge', 'aim', 'kill', 'fight', 'combat', 'consider', 'flee', 'wimpy', 'autoflee', 'stealth', 'sneak', 'hide', 'cancel', 'stop'],
     text: [
       'consider <foe> tells you how it would go. kill <foe> starts the fight, and it then runs by itself, a blow each beat. In a fight, a click or tap on a foe opens what you can do to it: attack it, charge it, aim at it, or consider it.',
-      'The field is ten squares wide and twelve deep, with you on the west wall. A beat gives you Move, and a step costs one; drag a portrait to a lit square, or press step north. Each weapon has a reach: melee needs the next square, reach covers two, and a bow needs two or more, so it must step back to shoot.',
+      'The field is ten squares wide and six deep, with you on the west wall. A beat gives you Move, and a step costs one; drag a portrait to a lit square, or press step north. Each weapon has a reach: melee needs the next square, reach covers two, and a bow needs two or more, so it must step back to shoot.',
       'charge <foe> walks you into reach and swings in the same breath. If the Move you have will not carry you there, you close as far as it allows and the blow waits for the next beat.',
       'Right-click anyone in the picture, or press and hold, for what you can do: on a foe that includes your strongest skills. The menu key or Shift+F10 opens it too. attack <foe> with <skill> opens a fight with that skill. cancel clears a queued skill or draught before the beat lands.',
       'stealth (or hide, sneak) toggles moving quietly on or off so you can slip into rooms unseen past hostile foes, as long as you wear no heavy armour.',
@@ -326,7 +346,7 @@ export function helpText(word = '', keeper = false): string[] {
   if (topic) return topic.text;
   const pages = HELP.filter((each) => keeper || !each.keeper).map((each) => each.name);
   return [
-    ...(word ? [`There is no help on "${word}".`] : [ESSENTIALS, 'New here? Type help start, or guide.']),
+    ...(word ? [`There is no help on "${word}".`] : [ESSENTIALS, 'New here? Type help newbie, or guide.']),
     `For more, type help and one of these: ${pages.join(', ')}.`,
   ];
 }

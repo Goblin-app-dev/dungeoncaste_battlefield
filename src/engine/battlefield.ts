@@ -718,11 +718,25 @@ export function resetBattlefield(state: GameState): void {
 }
 
 /**
- * Opens a fight on the grid. A board still up from a fight that is over is squared first, so
- * the new fight starts with the player on their wall and the foe in reach of the weapon in hand.
+ * Opens a fight on the grid. If the grid is already open with a remaining living mob on it,
+ * preserves all current unit positions so initiating a melee or ranged attack does not reset the board.
  */
 export function beginBattlefield(world: World, state: GameState, focus?: MobId): BattlefieldState {
-  if (state.battlefield?.spent) resetBattlefield(state);
+  if (state.battlefield?.spent) {
+    const hasRemainingMob =
+      (focus !== undefined && Boolean(state.battlefield.units[focus])) ||
+      Object.values(state.battlefield.units).some(
+        (unit) => unit.side === 'monster' && !unit.dying && state.mobs[unit.id]?.alive,
+      );
+    if (hasRemainingMob) {
+      delete state.battlefield.spent;
+      for (const unit of Object.values(state.battlefield.units)) {
+        unit.move = unit.side === 'player' ? playerMove(world, state) : mobMove(world.mobs[unit.id]);
+      }
+      return ensureBattlefield(world, state, focus);
+    }
+    resetBattlefield(state);
+  }
   return ensureBattlefield(world, state, focus);
 }
 
@@ -790,18 +804,19 @@ export function clearBattlefield(state: GameState): void {
   delete state.battlefield;
 }
 
-/** Cross the grid, spending Move for the distance. Blocked by walls, the edge and other units. */
+/** Cross the grid, spending Move for the distance during active combat. Free & unlimited when no enemy is hostile/engaged after a fight. */
 export function moveUnit(state: GameState, id: string, col: number, row: number): boolean {
   const battlefield = state.battlefield;
   const unit = battlefield?.units[id];
   if (!battlefield || !unit) return false;
   if (unit.col === col && unit.row === row) return false;
   if (!canStandOn(battlefield, col, row)) return false;
+  const freeMove = unit.side === 'player' && Boolean(battlefield.spent) && !enemiesOnField(state);
   const cost = chebyshev(unit, { col, row });
-  if (cost > unit.move) return false;
+  if (!freeMove && cost > unit.move) return false;
   unit.col = col;
   unit.row = row;
-  unit.move -= cost;
+  if (!freeMove) unit.move -= cost;
   return true;
 }
 

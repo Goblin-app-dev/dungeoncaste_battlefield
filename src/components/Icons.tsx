@@ -317,14 +317,15 @@ export function Icon({ kind, size = 20, className }: IconProps) {
 
 interface ItemIconByIdProps {
   itemId: ItemId;
+  item?: ItemDefinition;
   fallback: IconKind;
   size?: number;
   className?: string;
 }
 
 /** Painted WebP item icon by item ID, falling back to the monochrome SVG category icon. */
-export function ItemIconById({ itemId, fallback, size = 28, className }: ItemIconByIdProps) {
-  const src = itemIconUrl(itemId);
+export function ItemIconById({ itemId, item, fallback, size = 28, className }: ItemIconByIdProps) {
+  const src = itemIconUrl(itemId, item);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -361,5 +362,5 @@ interface ItemIconProps {
 export function ItemIcon({ item, size = 28, className }: ItemIconProps) {
   // Equipment wears its rarity round the icon, in the colour of its name.
   const gear = item.slot ? `gear gear--${rarityOf(item)}` : '';
-  return <ItemIconById itemId={item.id} fallback={iconForItem(item)} size={size} className={[className, gear].filter(Boolean).join(' ') || undefined} />;
+  return <ItemIconById itemId={item.id} item={item} fallback={iconForItem(item)} size={size} className={[className, gear].filter(Boolean).join(' ') || undefined} />;
 }

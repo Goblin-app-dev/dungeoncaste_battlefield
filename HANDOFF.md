@@ -37,7 +37,7 @@ All of these listen on this computer only.
 
 Working, tested, and playable end to end.
 
-- **409 rooms in 26 areas.** Monsters run from level 1 to 50; the level cap is 50. New characters
+- **538 rooms in 26 areas** (the full Mahn-Tor and Blizzard Pass are in). Monsters run from level 1 to 50, the level cap. New characters
   wake in `calib-cell`; everyone else's recall and death lead to `temple-square`. Each area's title, level range and
   way in are at the top of its file in `src/data/areas`.
 
@@ -47,8 +47,8 @@ Working, tested, and playable end to end.
   | 1 to 5 | watchtower, graveyard, web-forest |
   | 3 to 8 | Haon-Dor, Saltreach, plains and Miden'Nir, Gnome Village |
   | 7 to 12 | sewers, Ylsrim, orcs, Blizzard Pass |
-  | 11 to 16 | old mines, Elemental Canyon, dwarves, Redferne's Residence |
-  | 15 to 20 | Thalos, Tower of the Sorcerer, the city below, Keep of Mahn-Tor |
+  | 11 to 16 | old mines, Elemental Canyon, dwarves, Redferne’s Residence, Under Blizzard Pass (`blizzard-halls.ts`) |
+  | 15 to 20 | Thalos, Tower of the Sorcerer, the city below, Keep of Mahn-Tor (its keep climbs to 30; `mahn-tor-keep.ts`) |
 
 - `portal: true` on an exit keeps it off the map's lines and `scan`, and lists it after the walking ways. The owner
   means to rework the real map later.

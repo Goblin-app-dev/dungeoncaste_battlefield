@@ -1,3 +1,4 @@
+import { rarityClass } from '../engine/gearGen';
 import { known } from '../engine/lore';
 import { useState, type DragEvent } from 'react';
 import { describeCard } from '../engine/cards';
@@ -5,7 +6,7 @@ import { TRADE_CARDS, cardPrice, ownsCard, scholarStock, tradeCards, tradeFee } 
 import { gearText } from '../engine/describe';
 import { goodsText, keeperBuys, purse, sellable, shopStock } from '../engine/shop';
 import { NUMBER_CARDS } from '../models/cards';
-import { buyPrice, money, sellPrice, wearTrouble } from '../models/gear';
+import { buyPrice, money, sellPrice } from '../models/gear';
 import { Coins } from './Coins';
 import { ItemIcon, toneForItem } from './Icons';
 import { isGearUpgrade } from './InventoryPane';
@@ -64,6 +65,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
   const cards = keeper.shop?.cards ? scholarStock(state) : [];
   const gear = shopStock(world, state, keeper);
   const own = sellable(world, state);
+  const packLabels = itemLabels(world, state.character);
   const [selected, setSelected] = useState<{ side: 'shop' | 'pack'; item: ItemDefinition } | null>(null);
   const [shown, setShown] = useState<string | null>(null);
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
@@ -212,7 +214,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       ]
                         .filter(Boolean)
                         .join(' ')}
-                      title={`${known(item).name} — ${money(price)}${wearTrouble(state.character, item) ? ' (above level)' : ''}\nDrag to Your Pack to buy, or click for options`}
+                      aria-label={`${known(item).name} — ${money(price)}`}
                       onDragStart={onDragStart('shop', item)}
                       onDragEnd={() => {
                         setDropZone(null);
@@ -232,7 +234,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                         </span>
                       )}
                       <ItemIcon item={item} size={46} className="exchange__icon" />
-                      <span className="exchange__name">{known(item).shortName}</span>
+                      <span className={`exchange__name ${rarityClass(item)}`}>{known(item).shortName}</span>
                       <span className="exchange__price">{money(price)}</span>
                     </button>
                   );
@@ -273,9 +275,9 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       type="button"
                       draggable
                       className={`exchange__tile item-tile--${tone}${isSel ? ' is-selected' : ''}${!accepted ? ' is-unaccepted' : ''}`}
-                      title={
+                      aria-label={
                         accepted
-                          ? `${known(item).name} — sell for ${money(price)}\nDrag to ${keeper.name} to sell, or click for options`
+                          ? `${known(item).name} — sell for ${money(price)}`
                           : `${known(item).name} — ${keeper.name} does not buy this item`
                       }
                       onDragStart={onDragStart('pack', item)}
@@ -293,7 +295,7 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
                       }}
                     >
                       <ItemIcon item={item} size={46} className="exchange__icon" />
-                      <span className="exchange__name">{itemLabels(world, state.character).get(item.id) ?? known(item).shortName}</span>
+                      <span className={`exchange__name ${rarityClass(item)}`}>{packLabels.get(item.id) ?? known(item).shortName}</span>
                       <span className="exchange__price">{accepted ? money(price) : 'Not bought'}</span>
                     </button>
                   );

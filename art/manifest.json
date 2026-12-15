@@ -1138,5 +1138,30 @@
     "style": "v1",
     "seed": 1,
     "prompt": "4c2e2a807d67f2a4"
+  },
+  "inn-reception": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "gemini-generated"
+  },
+  "grubby-back": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "gemini-generated"
+  },
+  "grubby-cellar": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "gemini-generated"
+  },
+  "training-barracks": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "gemini-generated"
+  },
+  "midgaard-arena": {
+    "style": "v1",
+    "seed": 1,
+    "prompt": "gemini-generated"
   }
 }

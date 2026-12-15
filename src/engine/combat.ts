@@ -800,8 +800,13 @@ export function settleSpirit(state: GameState): void {
   delete state.aidTo;
   delete state.joining;
   endFight(state);
-  // The grid stays up for the player to close; the next fight squares it.
-  if (state.battlefield) state.battlefield.spent = true;
+  // The grid stays up for the player to close; restore player Move so they can reposition freely if no enemy is engaged.
+  if (state.battlefield) {
+    state.battlefield.spent = true;
+    for (const unit of Object.values(state.battlefield.units)) {
+      if (unit.side === 'player') unit.move = Math.max(unit.move, 3);
+    }
+  }
 }
 
 /** Damage in whole points. What is left over counts toward the next blow, or a small bonus would be rounded away. */

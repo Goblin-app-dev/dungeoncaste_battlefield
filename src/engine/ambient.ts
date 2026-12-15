@@ -45,6 +45,11 @@ const BY_AREA: Record<string, string[]> = {
     'Fine spindrift hisses against the frozen rock.',
     'Ice groans softly somewhere high on the ridge.',
   ],
+  'under blizzard pass': [
+    'Somewhere below, a great many feet shift at once, and are still.',
+    'Warm air breathes up out of the rock, and then cold.',
+    'A door closes a long way off, and nobody has come through it.',
+  ],
   mines: [
     'Pebbles trickle down a distant shaft with a hollow clatter.',
     'The stale air smells faintly of damp slate and old iron.',

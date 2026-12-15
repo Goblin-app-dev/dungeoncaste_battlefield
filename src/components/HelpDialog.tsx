@@ -55,7 +55,7 @@ export function HelpDialog({ keeper, onCommand, onClose }: HelpDialogProps) {
         {found.length} {found.length === 1 ? 'page' : 'pages'}
       </p>
       {found.map((topic) => (
-        <details key={topic.name} open={words ? topic === best : topic.name === 'start'}>
+        <details key={topic.name} open={words ? topic === best : topic.name === 'newbie'}>
           <summary>{topic.name}</summary>
           {topic.text.map((line) => (
             <p key={line}>{line}</p>

@@ -319,19 +319,32 @@ describe('the beat', () => {
     expect(battlefield.units.skeleton).toBeUndefined();
   });
 
-  it('squares a grid left standing from the last fight', () => {
+  it('preserves positions when attacking a remaining mob on an open grid, and allows unlimited free movement while non-hostile', () => {
     const game = graveyard();
     const battlefield = ensureBattlefield(game.world, game.state, 'skeleton');
     const player = battlefield.units[PLAYER_UNIT]!;
-    player.col = 6;
-    player.row = 4;
+    // Kill the skeleton, leaving zombie non-hostile/unengaged on the open grid
+    game.state.mobs.skeleton!.alive = false;
+    removeBattlefieldUnit(game.state, 'skeleton');
+    game.state.mobs.zombie!.engaged = false;
     battlefield.spent = true;
+    player.move = 3;
 
+    // Unlimited free movement while no remaining mob is hostile/engaged
+    expect(moveUnit(game.state, PLAYER_UNIT, 3, 2)).toBe(true);
+    expect(moveUnit(game.state, PLAYER_UNIT, 6, 4)).toBe(true);
+    expect(moveUnit(game.state, PLAYER_UNIT, 5, 3)).toBe(true);
+    expect(player.col).toBe(5);
+    expect(player.row).toBe(3);
+
+    const zombiePos = { col: battlefield.units.zombie!.col, row: battlefield.units.zombie!.row };
+
+    // Initiating a new attack on the remaining mob does NOT reset positions
     beginBattlefield(game.world, game.state, 'zombie');
-
-    // The player is back on their wall and the foe that opened the new fight is in reach.
-    expect(battlefield.units[PLAYER_UNIT]!.col).toBe(0);
-    expect(checkPlayerTargetReach(game.world, game.state, 'zombie').ok).toBe(true);
+    expect(battlefield.units[PLAYER_UNIT]!.col).toBe(5);
+    expect(battlefield.units[PLAYER_UNIT]!.row).toBe(3);
+    expect(battlefield.units.zombie!.col).toBe(zombiePos.col);
+    expect(battlefield.units.zombie!.row).toBe(zombiePos.row);
     expect(battlefield.spent).toBeUndefined();
   });
 

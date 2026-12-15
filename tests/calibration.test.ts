@@ -124,7 +124,7 @@ describe('Calibration Wing 10023', () => {
     expect(total).toBeLessThan(xpForLevel(3));
   });
 
-  it('leads out to the temple altar from the far end, and not by recall', () => {
+  it('leads out to the temple altar from the far end, and blocks recall until then', () => {
     const game = arrive();
     for (let step = 0; step < 8; step += 1) playTurn(game, 'north');
     expect(game.state.locationId).toBe('temple-altar');
