@@ -895,7 +895,7 @@ const lootDraw = (state: GameState, place: number) => drawAt(state.seed, place +
 
 /** One kill in five leaves a piece of gear made for the monster's level. */
 function gearFrom(state: GameState, def: MobDefinition): string[] {
-  if (lootDraw(state, 9_000_000) >= 0.2) return [];
+  if (lootDraw(state, 9_000_000) >= 20) return [];
   return [genId(def.level, 1 + Math.floor(lootDraw(state, 7_000_000) * 1e6))];
 }
 
@@ -1398,30 +1398,33 @@ function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkil
   if (!skill) return undefined;
 
   const battlefield = state.battlefield;
+  const unit = battlefield?.units[def.id];
+  // Ground covered here comes out of the beat's Move, so a plain blow cannot walk it again.
+  const close = (steps: number): void => {
+    if (!battlefield || !unit) return;
+    unit.move = Math.max(0, unit.move - stepUnitCloser(battlefield, def.id, PLAYER_UNIT, steps));
+  };
   const reach = getMonsterSkillSpec(skill.name);
   // A skill with no reach of its own is a blow like any other: it needs a neighbour, so the
   // monster walks in first rather than striking across the board.
   if (battlefield && !reach && distanceBetween(battlefield, def.id, PLAYER_UNIT) !== 1) {
-    stepUnitCloser(battlefield, def.id, PLAYER_UNIT, battlefield.units[def.id]?.move ?? 0);
+    close(unit?.move ?? 0);
     return undefined;
   }
   if (battlefield && reach) {
     // A bow or a thrown rock wants room: back off a square when the player is on top of it.
     if (reach.range === 'ranged' && distanceBetween(battlefield, def.id, PLAYER_UNIT) === 1) {
-      stepUnitAway(battlefield, def.id, PLAYER_UNIT, 1);
+      if (unit && unit.move > 0) unit.move -= stepUnitAway(battlefield, def.id, PLAYER_UNIT, 1);
     }
-    const steps =
-      reach.step === 'move'
-        ? (battlefield.units[def.id]?.move ?? 0)
-        : (reach.step ?? 0);
-    if (steps > 0) stepUnitCloser(battlefield, def.id, PLAYER_UNIT, steps);
+    const steps = reach.step === 'move' ? (unit?.move ?? 0) : (reach.step ?? 0);
+    if (steps > 0) close(steps);
     const usable =
       reach.range === 'charge'
         ? distanceBetween(battlefield, def.id, PLAYER_UNIT) === 1
         : canUseMonsterSkill(battlefield, def.id, skill.name, PLAYER_UNIT);
     if (!usable) {
       // Out of reach: close what ground the beat allows and swing plainly instead.
-      if (steps === 0) stepUnitCloser(battlefield, def.id, PLAYER_UNIT, battlefield.units[def.id]?.move ?? 0);
+      if (steps === 0) close(unit?.move ?? 0);
       return undefined;
     }
   }

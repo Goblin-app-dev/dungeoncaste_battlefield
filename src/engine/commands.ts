@@ -333,7 +333,7 @@ function jokerbind(world: World, state: GameState, rest: string): string {
 
 /** MEDITATE: sit for spirit, and nothing else. */
 function meditate(world: World, state: GameState): string {
-  if (!state.character.skills.meditation) return 'You have not trained Meditation. Put a skill point into it first.';
+  if (!skillRanks(state.character, 'meditation')) return 'You have not trained Meditation. Put a skill point into it first.';
   if (inCombat(world, state)) return 'Not in the middle of a fight.';
   if (state.character.spirit === undefined) return 'Your mind is already clear.';
   state.resting = true;

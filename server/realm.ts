@@ -267,8 +267,21 @@ export class Realm {
 
     const name = shownName(key);
     const saved = this.away.get(key);
+    let loaded: GameState | undefined;
+    if (saved) {
+      try {
+        loaded = fromSaveFile(this.world, saved.save)?.state;
+      } catch (error) {
+        console.error(error);
+      }
+      // Left as it is, to be mended: beginning again would write over it at the next save.
+      if (!loaded) {
+        console.error(`Could not load the saved character ${name}.`);
+        return `${name}'s save cannot be read. It has been kept. Ask whoever runs the game.`;
+      }
+    }
     const state =
-      (saved && fromSaveFile(this.world, saved.save)?.state) ??
+      loaded ??
       createGameState(this.world, {
         character: { name, portrait, attributes },
         startAt: this.world.arrival,

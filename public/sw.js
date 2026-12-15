@@ -1,13 +1,14 @@
 /* Offline support for the built app: cache the shell, then serve cached
    responses while quietly refreshing them. */
-const VERSION = 'v138';
+const VERSION = 'v139';
 const SHELL_CACHE = `watchtower-shell-${VERSION}`;
 const RUNTIME_CACHE = `watchtower-runtime-${VERSION}`;
 
 /* The build step swaps this for the list of emitted files. */
 const PRECACHE = self.__PRECACHE__ || [];
 
-const SHELL = ['/', '/index.html', ...PRECACHE];
+// The built list names index.html too, and addAll refuses a list with a repeat in it.
+const SHELL = [...new Set(['/', '/index.html', ...PRECACHE])];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
