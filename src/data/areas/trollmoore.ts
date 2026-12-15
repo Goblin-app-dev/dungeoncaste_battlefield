@@ -26,10 +26,10 @@ export const trollmoore: Area = {
       objects: ['moore-cairn'],
       exits: [
         {
-          to: 'dwarf-gate',
+          to: 'mahn-tor-2319',
           label: 'west',
-          keywords: ['west', 'mountain', 'dwarves', 'gate'],
-          description: 'The mountain road climbs west back toward the dwarven gate.',
+          keywords: ['west', 'mountain', 'keep', 'mahn-tor', 'hills'],
+          description: 'The track climbs west into the hills below the Keep of Mahn-Tor.',
         },
         {
           to: 'trollmoore-hills-north',

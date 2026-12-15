@@ -1045,6 +1045,12 @@ export const mahnTor: Area = {
       ],
       "exits": [
         {
+          "to": "trollmoore-verge",
+          "label": "east",
+          "keywords": ["east", "moor", "trollmoore", "heather"],
+          "description": "A cold moorland track runs east toward the rolling heather hills and black bogs of Trollmoore. Levels 21 to 26."
+        },
+        {
           "to": "mahn-tor-2315",
           "label": "north",
           "keywords": [

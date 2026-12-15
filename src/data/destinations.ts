@@ -38,7 +38,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Safe streets, temple fountain, and the Ring of Portals.',
     keywords: ['midgaard', 'temple', 'square', 'city', 'fountain', 'streets', 'market', 'lanes', 'training', 'yard', 'training yard'],
     map: { x: 46.5, y: 40.5 },
-    connections: ['western-marches', 'sewers', 'haondor', 'midennir'],
+    connections: ['western-marches', 'sewers', 'midennir'],
   },
   {
     id: 'western-marches',
@@ -47,7 +47,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Watchtower, graveyard and web-forest: the dead, and worse in the webs.',
     keywords: ['western marches', 'marches', 'watchtower', 'tower', 'gatehouse', 'graveyard', 'graves', 'cemetery', 'arachnos', 'web-forest', 'web forest', 'webs', 'spiders'],
     map: { x: 15.5, y: 21.0 },
-    connections: ['midgaard'],
+    connections: ['midgaard', 'haondor'],
   },
   {
     id: 'haondor',
@@ -56,7 +56,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Dense old forest with beasts, bandits, and tangled paths.',
     keywords: ['haon-dor', 'haondor', 'haon', 'forest'],
     map: { x: 11.5, y: 63.0 },
-    connections: ['midgaard', 'saltreach'],
+    connections: ['western-marches', 'saltreach'],
   },
   {
     id: 'saltreach',
@@ -155,7 +155,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Carved stone halls defended by armoured dwarven sentries.',
     keywords: ['dwarves', 'dwarf', 'kingdom'],
     map: { x: 77.0, y: 24.5 },
-    connections: ['mines', 'sorcerer-tower', 'mahn-tor', 'trollmoore'],
+    connections: ['mines', 'sorcerer-tower', 'mahn-tor'],
   },
   {
     id: 'sorcerer-tower',
@@ -191,7 +191,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'High mountain citadel of mists, old treants and a dark ethereal knight.',
     keywords: ['keep of mahn-tor', 'mahn-tor', 'mahn', 'keep'],
     map: { x: 91.0, y: 11.5 },
-    connections: ['dwarves'],
+    connections: ['dwarves', 'trollmoore'],
   },
   {
     id: 'trollmoore',
@@ -200,7 +200,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Mist-choked swamp and rolling hills stalked by roaming trolls, undead barrow-lords, and Boss Troll Ulgath.',
     keywords: ['trollmoore', 'moore', 'swamp', 'trolls', 'barrow'],
     map: { x: 94.5, y: 24.5 },
-    connections: ['dwarves', 'waste'],
+    connections: ['mahn-tor', 'waste'],
   },
   {
     id: 'waste',
