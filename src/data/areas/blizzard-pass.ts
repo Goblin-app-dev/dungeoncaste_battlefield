@@ -116,11 +116,11 @@ export const blizzardPass: Area = {
       "exits": [
         {
           "to": "blizzard-pass-blizzard",
-          "label": "south",
+          "label": "east",
           "keywords": [
-            "south"
+            "east"
           ],
-          "description": "The way leads south."
+          "description": "The way leads east."
         }
       ],
       "map": {
@@ -512,7 +512,7 @@ export const blizzardPass: Area = {
       "name": "The Valley",
       "description": "Broad meadow enclosed by rustling oak and pine branches, bathed in sheltered thermal valley warmth.",
       "lookText": "Broad meadow enclosed by rustling oak and pine branches, bathed in sheltered thermal valley warmth.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "Warm air rises off the meadow, and the oaks rustle over the grass.",
       "keywords": [
         "the",
         "valley"
@@ -559,7 +559,7 @@ export const blizzardPass: Area = {
       "name": "The Humpbacked Bridge",
       "description": "Arched masonry spanning a brisk mountain stream fed by melting rime. The ice chute from the Snow Temple terminates into the embankment here.",
       "lookText": "Arched masonry spanning a brisk mountain stream fed by melting rime.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "Meltwater chatters under the arch, thick with rime from the temple chute.",
       "keywords": [
         "the",
         "humpbacked",
@@ -595,7 +595,7 @@ export const blizzardPass: Area = {
       "name": "The Stream Bank",
       "description": "Silted gravel shore beside the bridge foundations where thermal energies warp the water surface.",
       "lookText": "Silted gravel shore beside the bridge foundations where thermal energies warp the water surface.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "The water shivers over the gravel, warm in one hand's breadth and cold in the next.",
       "keywords": [
         "stream",
         "bank"
@@ -624,7 +624,7 @@ export const blizzardPass: Area = {
       "name": "In the Woods",
       "description": "Dense amber forest where unseasonal frost patches cling to the northern bark of massive oak trunks.",
       "lookText": "Dense amber forest where unseasonal frost patches cling to the northern bark of massive oak trunks.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "Amber leaves drift down through the oaks, and frost ticks in the north-facing bark.",
       "keywords": [
         "the",
         "woods"
@@ -669,7 +669,7 @@ export const blizzardPass: Area = {
       "name": "The Waterfall",
       "description": "A mist-shrouded cataract plunging into a rocky basin. The spray freezes in mid-air before splashing as warm water into the pool.",
       "lookText": "A mist-shrouded cataract plunging into a rocky basin.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "The cataract roars, and frozen spray patters like hail into the warm pool.",
       "keywords": [
         "the",
         "waterfall"
@@ -715,7 +715,7 @@ export const blizzardPass: Area = {
       "name": "Rough Land",
       "description": "Broken quarry mounds strewn with abandoned wooden scaffolding and an ancient village marker.",
       "lookText": "Broken quarry mounds strewn with abandoned wooden scaffolding and an ancient village marker.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "Loose scaffolding creaks in the valley breeze.",
       "keywords": [
         "rough",
         "land"
@@ -748,7 +748,7 @@ export const blizzardPass: Area = {
       "name": "A Grassy Clearing",
       "description": "A tranquil, spring-fed meadow ringed by tall grasses.",
       "lookText": "A tranquil, spring-fed meadow ringed by tall grasses.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "Tall grass hisses in the warm wind, and the spring gurgles under it.",
       "keywords": [
         "grassy",
         "clearing"
@@ -786,7 +786,7 @@ export const blizzardPass: Area = {
       "name": "A Shady Clearing",
       "description": "Sheltered grove surrounded by ancient holly and late-autumn brush, tucked quietly beneath the ridge overhang.",
       "lookText": "Sheltered grove surrounded by ancient holly and late-autumn brush, tucked quietly beneath the ridge overhang.",
-      "ambience": "Biting alpine wind drives fine snow across the stones.",
+      "ambience": "Holly leaves tick against the overhang, and the brush smells of late autumn.",
       "keywords": [
         "shady",
         "clearing"

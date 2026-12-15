@@ -110,7 +110,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7910.open",
               "op": "==",
               "value": true,
-              "message": "The oak is shut. You would have to open it first."
+              "message": "The oak door is shut. You would have to open it first."
             }
           ]
         },
@@ -144,7 +144,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7902.open",
               "op": "==",
               "value": true,
-              "message": "The ashen is shut. You would have to open it first."
+              "message": "The ashen door is shut. You would have to open it first."
             }
           ]
         },
@@ -232,7 +232,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7913.open",
               "op": "==",
               "value": true,
-              "message": "The steel is shut. You would have to open it first."
+              "message": "The steel door is shut. You would have to open it first."
             }
           ]
         },
@@ -257,7 +257,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7905.open",
               "op": "==",
               "value": true,
-              "message": "The aspen is shut. You would have to open it first."
+              "message": "The aspen door is shut. You would have to open it first."
             }
           ]
         }
@@ -297,7 +297,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7910.open",
               "op": "==",
               "value": true,
-              "message": "The oak is shut. You would have to open it first."
+              "message": "The oak door is shut. You would have to open it first."
             }
           ]
         }
@@ -335,7 +335,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7901-7902.open",
               "op": "==",
               "value": true,
-              "message": "The ashen is shut. You would have to open it first."
+              "message": "The ashen door is shut. You would have to open it first."
             }
           ]
         }
@@ -385,7 +385,7 @@ export const redfernesResidence: Area = {
     {
       "id": "redfernes-residence-7906",
       "name": "The Kitchen of Naris",
-      "description": "This must be the place of food and drink. You can hear the faint noise of rats feasting on meat and bread from somewhere undeterminable. The sound makes you feel the agony of HUNGER. The only visible exit is south to the Northern end of the hall. To the north there is a larder, and to the east stands a fridge.",
+      "description": "This must be the place of food and drink. You can hear the faint noise of rats feasting on meat and bread from somewhere undeterminable. The sound makes you feel the agony of HUNGER. The only visible exit is south to the Northern end of the hall. To the north there is a larder, and to the east is the cold cellar.",
       "lookText": "This must be the place of food and drink.",
       "ambience": "High above the clouds, the hall hums with a strange, warm hush.",
       "keywords": [
@@ -422,14 +422,14 @@ export const redfernesResidence: Area = {
           "keywords": [
             "east"
           ],
-          "description": "You can see the fridge from here. In it are drinks all over.",
+          "description": "A heavy door to the east keeps the cold cellar cold. Drinks are stacked all over in there.",
           "requires": [
             {
               "kind": "objectState",
               "id": "redfernes-residence-door-7906-7908.open",
               "op": "==",
               "value": true,
-              "message": "The fridge is shut. You would have to open it first."
+              "message": "The cellar door is shut. You would have to open it first."
             }
           ]
         },
@@ -476,7 +476,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7913.open",
               "op": "==",
               "value": true,
-              "message": "The steel is shut. You would have to open it first."
+              "message": "The steel door is shut. You would have to open it first."
             }
           ]
         }
@@ -516,7 +516,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7904-7905.open",
               "op": "==",
               "value": true,
-              "message": "The aspen is shut. You would have to open it first."
+              "message": "The aspen door is shut. You would have to open it first."
             }
           ]
         }
@@ -554,7 +554,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7911-7912.open",
               "op": "==",
               "value": true,
-              "message": "The doors is shut. You would have to open it first."
+              "message": "The doors are shut. You would have to open them first."
             }
           ]
         },
@@ -613,13 +613,13 @@ export const redfernesResidence: Area = {
     },
     {
       "id": "redfernes-residence-7908",
-      "name": "The Fridge",
+      "name": "The Cold Cellar",
       "description": "A chill, frost-rimmed cellar stacked floor to ceiling with casks of ale, dark wine bottles, and pitchers of cold spring water. The heavy door leads west back into the kitchen.",
       "lookText": "A chill, frost-rimmed cellar stacked floor to ceiling with casks of ale, dark wine bottles, and pitchers of cold spring water.",
       "ambience": "High above the clouds, the hall hums with a strange, warm hush.",
       "keywords": [
-        "the",
-        "fridge"
+        "cold",
+        "cellar"
       ],
       "objects": [
         "redfernes-residence-door-7906-7908"
@@ -639,7 +639,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7906-7908.open",
               "op": "==",
               "value": true,
-              "message": "The fridge is shut. You would have to open it first."
+              "message": "The cellar door is shut. You would have to open it first."
             }
           ]
         }
@@ -679,7 +679,7 @@ export const redfernesResidence: Area = {
               "id": "redfernes-residence-door-7911-7912.open",
               "op": "==",
               "value": true,
-              "message": "The doors is shut. You would have to open it first."
+              "message": "The doors are shut. You would have to open them first."
             }
           ]
         }
@@ -813,11 +813,11 @@ export const redfernesResidence: Area = {
     },
     {
       "id": "redfernes-residence-door-7906-7908",
-      "name": "Fridge",
-      "shortName": "fridge",
-      "description": "The fridge fills the way from side to side.",
+      "name": "Cold Cellar Door",
+      "shortName": "cellar door",
+      "description": "A thick, iron-banded door, cold to the touch, fills the way from side to side.",
       "keywords": [
-        "fridge",
+        "cellar",
         "door"
       ],
       "actions": [

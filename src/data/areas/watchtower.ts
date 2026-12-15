@@ -1793,7 +1793,7 @@ export const watchtower: Area = {
         "listen": "Something shifts inside when you lift it.",
         "examine": "The lock is new. The box is old. Someone has been here since the tower emptied."
       },
-      "hp": 12,
+      "hp": 10,
       "level": 1
     },
     {

@@ -97,7 +97,9 @@ export const achievementPools: AchievementDefinition[] = [
   one(1, 'first-blood', 'First Blood', 'Kill anything that can be killed.', (state) => counted('kills')(state) > 0),
 
   one(2, 'under-the-dust', 'Under the Dust', 'A child walked across the hall and did not walk back.', been('cellar')),
-  one(2, 'steady-hands', 'Steady Hands', 'Some locks bite. Look before you touch.', object('strongbox', 'trap', 'disarmed')),
+  one(2, 'steady-hands', 'Steady Hands', 'Some locks bite. Look before you touch.', (state) =>
+    Object.values(state.objectStates).some((entry) => entry?.trap === 'disarmed'),
+  ),
   one(2, 'someone-elses-post', "Someone Else's Post", 'A wall that is not quite solid, and a seal nobody broke.', (state) =>
     state.character.inventory.some(
       (entry) => entry.itemId === 'sealed-letter' && entry.state?.open === true,
