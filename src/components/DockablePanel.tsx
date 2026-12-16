@@ -53,6 +53,8 @@ export function resetAllDockablePanels(): void {
           k === 'watchtower-art-height' ||
           k === 'watchtower-side-width' ||
           k === 'watchtower-side-height' ||
+          k === 'watchtower-log-width' ||
+          k === 'watchtower-log-height' ||
           k === 'watchtower-char-undocked' ||
           k === 'watchtower-char-rect' ||
           k === 'watchtower-map-rect' ||

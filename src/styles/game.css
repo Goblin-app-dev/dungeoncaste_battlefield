@@ -13331,3 +13331,180 @@ img.relief.skill-row__mono--big {
   font-size: 1.05rem;
   margin-top: 0.15rem;
 }
+
+/* ======================================================= Layout 2 (Options): the log under the picture, the commands at the side.
+   App.tsx puts each panel in its place and sets data-layout, which is always 1 on a phone. */
+.side-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 160px;
+  max-height: 100%;
+}
+
+/* The battle board keeps the wide place it has in Layout 1. */
+.game__board {
+  display: flex;
+  flex: 5 1 0;
+  min-height: 15rem;
+}
+
+.game__board .battlefield {
+  min-height: 0;
+}
+
+.game__board ~ .dock-part--log.dockable--docked {
+  flex: 3 1 0;
+  min-height: 11rem;
+}
+
+/* The room's description, between the picture and the log. */
+.game__prose {
+  flex: 0 0 auto;
+  max-height: 6.5rem;
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  overflow-y: auto;
+}
+
+[data-layout='2'] .dock-part--log > .dockable__controls {
+  right: 0.4rem;
+}
+
+/* The window buttons take a line of their own above the commands, so the cards have the full width. */
+[data-layout='2'] .dock-part--command.dockable--docked {
+  padding-top: 1.9rem;
+}
+
+[data-layout='2'] .dock-part--command .game__scroll > :first-child {
+  padding-right: 0.75rem;
+}
+
+/* The commands in a tall column: cards one under another, small buttons two abreast, draughts two and then one. */
+[data-layout='2'] .side-stack .micro-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-layout='2'] .side-stack .utility-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+/* The party at the bottom right, and everybody else at the bottom left. */
+[data-layout='2'] .crowd:not(.crowd--combat) {
+  inset: 0.6rem auto 0.6rem 0.6rem;
+  justify-content: flex-start;
+}
+
+[data-layout='2'] .crowd:not(.crowd--combat) ul {
+  justify-content: flex-start;
+}
+
+[data-layout='2'] .crowd__party--idle {
+  left: auto;
+  right: 0.5rem;
+  align-items: flex-end;
+}
+
+[data-layout='2'] .being__statuses--right {
+  left: auto;
+  right: calc(100% + 0.35rem);
+  align-items: flex-end;
+}
+
+[data-layout='2'] .being__statuses--left {
+  right: auto;
+  left: calc(100% + 0.35rem);
+  align-items: flex-start;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party {
+  grid-column: 3;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs {
+  grid-column: 1;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .being {
+  grid-template-columns: minmax(0, 1fr) minmax(2.4rem, 8rem);
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .being {
+  grid-template-columns: minmax(2.4rem, 8rem) minmax(0, 1fr);
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .portrait {
+  grid-column: 2;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .portrait {
+  grid-column: 1;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .being__name {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .being__health {
+  grid-area: 2 / 1;
+  text-align: right;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .being__name {
+  grid-area: 1 / 2;
+  text-align: left;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .being__health {
+  grid-area: 2 / 2;
+  text-align: left;
+}
+
+[data-layout='2'] .crowd__party .being--attacking {
+  animation-name: being-lunge-left;
+}
+
+[data-layout='2'] .crowd__mobs .being--attacking {
+  animation-name: being-lunge-right;
+}
+
+[data-layout='2'] .side-stack .utility-strip__side:has(> .utility-strip__draught) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-layout='2'] .side-stack .utility-strip__draught {
+  min-width: 0;
+}
+
+[data-layout='2'] .side-stack .utility-strip__side > .utility-strip__draught:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+/* In a fight: everything from the top down, the three commands in a full row of their own before the draughts. */
+[data-layout='2'] .side-stack .action-panel--combat {
+  justify-content: flex-start;
+}
+
+[data-layout='2'] .side-stack .utility-strip--combat .utility-strip__side--middle {
+  order: -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-layout='2'] .side-stack .utility-strip--combat .utility-strip__side--middle .micro-card {
+  max-width: none;
+}
+
+[data-layout='2'] .side-stack .utility-strip--combat .utility-strip__draught .micro-card__label {
+  display: block;
+}
+
+/* Clear of the log's own window buttons. */
+[data-layout='2'] .dock-part--log .story-pane__badge {
+  right: 7.5rem;
+}

@@ -5,6 +5,7 @@ import { waveLevelFor } from '../engine/arena';
 import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
+import { useLayout } from './layout';
 import { OptionsMenu } from '../components/OptionsMenu';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
 import { NarrativeLog, type InlineKeyword } from '../components/NarrativeLog';
@@ -155,6 +156,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     null,
   );
   const logSize = useDragSize('watchtower-log-width', 'watchtower-log-height');
+
+  const layout = useLayout();
+  /** Layout 2: the log lies under the picture and the commands stand in the side column. */
+  const swapped = layout === '2';
+  const [boardSlot, setBoardSlot] = useState<HTMLElement | null>(null);
 
   const [makingNew, setMakingNew] = useState(startNew);
   /** The opening story has been read or skipped. */
@@ -1299,6 +1305,170 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
 
   const commandStatus = undefined;
 
+  const sideHeight: CSSProperties | undefined =
+    logSize.height !== null ? { height: logSize.height, flex: '0 0 auto' } : undefined;
+
+  const radar = !radarOverlay && (
+    <DockedRadar
+      world={world}
+      state={state}
+      fighting={fighting}
+      onExpandOverlay={() => setRadarOverlay(true)}
+      onTravel={travelTo}
+    />
+  );
+
+  /** The side column's bottom edge and corner, on whichever panel stands there. */
+  const sideGrips = (
+    <>
+      <div
+        className="story-pane__grip-y"
+        role="separator"
+        aria-orientation="horizontal"
+        aria-label="Resize story and battle scroll height"
+        title="Drag to resize height. Double-click to reset."
+        tabIndex={0}
+        {...logSize.heightGrip}
+      />
+      <div
+        className="story-pane__grip-corner"
+        role="separator"
+        aria-label="Resize story and battle scroll width and height"
+        title="Drag to resize both dimensions. Double-click to reset."
+        tabIndex={0}
+        {...logSize.cornerGrip}
+      />
+    </>
+  );
+
+  const commandPanel = (
+    <DockablePanel
+      key="command"
+      id="command"
+      title={fighting ? 'Command Panel · Combat' : 'Command Panel · Exploration'}
+      className="dock-part--command"
+      defaultRect={{ x: 24, y: 424, w: 760, h: 245 }}
+      minWidth={320}
+      minHeight={130}
+    >
+      <div className="game__log panel">
+        <div className="game__scroll">
+          <ActionPanel
+            boardSlot={swapped ? boardSlot : null}
+            showProse={!swapped}
+            world={world}
+            state={state}
+            fighting={fighting}
+            ways={exits
+              .filter((exit) => exitGate(world, state, exit).ok)
+              .map((exit) => exit.label)}
+            steps={fighting ? [] : steps}
+            hints={hints}
+            onAim={handleMobClick}
+            onCommand={handleCommand}
+            onTap={tapCommand}
+            menu={menuTrigger}
+            aiming={aiming?.name}
+            onSkill={handleSkill}
+            onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
+            onCloseBattlefield={closeBattlefield}
+            onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
+            banner={
+              boardUp && !fighting && combatSummary && !deathNotice ? (
+                <CombatEndBanner summary={combatSummary} soundEnabled={soundOn} onDismiss={() => setCombatSummary(null)} />
+              ) : undefined
+            }
+            onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
+            leading={leadsGroup}
+            pickUp={itemDrag.pickUp}
+            wasDragged={itemDrag.wasDragged}
+            onHoverItem={setHoverItem}
+            combatBeatMs={combatBeatMs}
+            onPace={setPace}
+            nextCombatAt={nextCombatAt}
+            fxMobs={artMobs}
+            party={party}
+            lastHeal={lastHeal}
+            soundEnabled={soundOn}
+            onUseSkillOn={(skill, unitId) => useSkillOn(skill, unitId)}
+            disabled={state.gameOver}
+          />
+        </div>
+        {pendingCheck && (
+          <CheckPrompt
+            preview={pendingCheck.preview}
+            command={pendingCheck.command}
+            onConfirm={() => {
+              const { command } = pendingCheck;
+              setPendingCheck(null);
+              handleCommand(command);
+            }}
+            onCancel={() => setPendingCheck(null)}
+          />
+        )}
+      </div>
+    </DockablePanel>
+  );
+
+  const logPanel = (
+    <DockablePanel
+      key="log"
+      id="log"
+      title="Story & Battle Log"
+      className="dock-part--log"
+      defaultRect={{ x: 800, y: 62, w: 420, h: 740 }}
+      minWidth={260}
+      minHeight={200}
+    >
+      <section
+        ref={swapped ? undefined : logSize.panel}
+        className={`panel story-pane${fighting ? ' story-pane--live' : ''}`}
+        style={swapped ? undefined : sideHeight}
+        aria-label="Story and battle log"
+      >
+        {fighting && <span className="story-pane__badge">fighting</span>}
+        {!swapped && radar}
+        <NarrativeLog
+          entries={log}
+          keywords={logKeywords}
+          onCommand={tapCommand}
+          onInspectItem={setLogInspectedItem}
+          onOpenCards={() => openCharacter('cards')}
+        />
+        <div className="story-pane__input">
+          {online && (
+            <CompanyBar
+              company={online.company}
+              onCommand={handleCommand}
+              menu={menuTrigger}
+            />
+          )}
+          <CommandInput
+            onSubmit={handleCommand}
+            completions={commandCompletions}
+            inputRef={commandInputRef}
+            status={commandStatus}
+            busyBar={busyBar}
+            online={Boolean(online)}
+            draft={commandDraft}
+            disabled={state.gameOver}
+          />
+          <div className="game__footer">
+            {fighting ? (
+              <span className="game__footer-status">In combat</span>
+            ) : (
+              <span />
+            )}
+            <button type="button" className="game__help" onClick={() => setHelping(true)}>
+              Help
+            </button>
+          </div>
+        </div>
+        {!swapped && sideGrips}
+      </section>
+    </DockablePanel>
+  );
+
   return (
     <div className="game">
       <header className="app-header">
@@ -1462,6 +1632,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       <main
         ref={logSize.main}
         className="game__main"
+        data-layout={layout}
         data-tab={mobileTab}
         style={logSize.width !== null ? ({ '--side-width': `${logSize.width}px` } as CSSProperties) : undefined}
       >
@@ -1647,69 +1818,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             </div>
           )}
 
-          <DockablePanel
-            id="command"
-            title={fighting ? 'Command Panel · Combat' : 'Command Panel · Exploration'}
-            className="dock-part--command"
-            defaultRect={{ x: 24, y: 424, w: 760, h: 245 }}
-            minWidth={320}
-            minHeight={130}
-          >
-            <div className="game__log panel">
-              <div className="game__scroll">
-                <ActionPanel
-                  world={world}
-                  state={state}
-                  fighting={fighting}
-                  ways={exits
-                    .filter((exit) => exitGate(world, state, exit).ok)
-                    .map((exit) => exit.label)}
-                  steps={fighting ? [] : steps}
-                  hints={hints}
-                  onAim={handleMobClick}
-                  onCommand={handleCommand}
-                  onTap={tapCommand}
-                  menu={menuTrigger}
-                  aiming={aiming?.name}
-                  onSkill={handleSkill}
-                  onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
-                  onCloseBattlefield={closeBattlefield}
-                  onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
-                  banner={
-                    boardUp && !fighting && combatSummary && !deathNotice ? (
-                      <CombatEndBanner summary={combatSummary} soundEnabled={soundOn} onDismiss={() => setCombatSummary(null)} />
-                    ) : undefined
-                  }
-                  onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
-                  leading={leadsGroup}
-                  pickUp={itemDrag.pickUp}
-                  wasDragged={itemDrag.wasDragged}
-                  onHoverItem={setHoverItem}
-                  combatBeatMs={combatBeatMs}
-                  onPace={setPace}
-                  nextCombatAt={nextCombatAt}
-                  fxMobs={artMobs}
-                  party={party}
-                  lastHeal={lastHeal}
-                  soundEnabled={soundOn}
-                  onUseSkillOn={(skill, unitId) => useSkillOn(skill, unitId)}
-                  disabled={state.gameOver}
-                />
-              </div>
-              {pendingCheck && (
-                <CheckPrompt
-                  preview={pendingCheck.preview}
-                  command={pendingCheck.command}
-                  onConfirm={() => {
-                    const { command } = pendingCheck;
-                    setPendingCheck(null);
-                    handleCommand(command);
-                  }}
-                  onCancel={() => setPendingCheck(null)}
-                />
-              )}
-            </div>
-          </DockablePanel>
+          {/* Layout 2: the battle board keeps the wide place, the log under it. */}
+          {swapped && boardUp && <div ref={setBoardSlot} className="game__board" />}
+          {swapped && !fighting && <p className="stage-prose game__prose">{location.description}</p>}
+
+          {swapped ? logPanel : commandPanel}
 
           {characterOpen && (
             <CharacterPanel
@@ -1744,85 +1857,15 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             tabIndex={0}
             {...logSize.widthGrip}
           />
-          <DockablePanel
-            id="log"
-            title="Story & Battle Log"
-            className="dock-part--log"
-            defaultRect={{ x: 800, y: 62, w: 420, h: 740 }}
-            minWidth={260}
-            minHeight={200}
-          >
-            <section
-              ref={logSize.panel}
-              className={`panel story-pane${fighting ? ' story-pane--live' : ''}`}
-              style={logSize.height !== null ? { height: logSize.height, flex: '0 0 auto' } : undefined}
-              aria-label="Story and battle log"
-            >
-              {fighting && <span className="story-pane__badge">fighting</span>}
-              {!radarOverlay && (
-                <DockedRadar
-                  world={world}
-                  state={state}
-                  fighting={fighting}
-                  onExpandOverlay={() => setRadarOverlay(true)}
-                  onTravel={travelTo}
-                />
-              )}
-              <NarrativeLog
-                entries={log}
-                keywords={logKeywords}
-                onCommand={tapCommand}
-                onInspectItem={setLogInspectedItem}
-                onOpenCards={() => openCharacter('cards')}
-              />
-              <div className="story-pane__input">
-                {online && (
-                  <CompanyBar
-                    company={online.company}
-                    onCommand={handleCommand}
-                    menu={menuTrigger}
-                  />
-                )}
-                <CommandInput
-                  onSubmit={handleCommand}
-                  completions={commandCompletions}
-                  inputRef={commandInputRef}
-                  status={commandStatus}
-                  busyBar={busyBar}
-                  online={Boolean(online)}
-                  draft={commandDraft}
-                  disabled={state.gameOver}
-                />
-                <div className="game__footer">
-                  {fighting ? (
-                    <span className="game__footer-status">In combat</span>
-                  ) : (
-                    <span />
-                  )}
-                  <button type="button" className="game__help" onClick={() => setHelping(true)}>
-                    Help
-                  </button>
-                </div>
-              </div>
-              <div
-                className="story-pane__grip-y"
-                role="separator"
-                aria-orientation="horizontal"
-                aria-label="Resize story and battle scroll height"
-                title="Drag to resize height. Double-click to reset."
-                tabIndex={0}
-                {...logSize.heightGrip}
-              />
-              <div
-                className="story-pane__grip-corner"
-                role="separator"
-                aria-label="Resize story and battle scroll width and height"
-                title="Drag to resize both dimensions. Double-click to reset."
-                tabIndex={0}
-                {...logSize.cornerGrip}
-              />
+          {swapped ? (
+            <section ref={logSize.panel} className="side-stack" style={sideHeight} aria-label="Radar and commands">
+              {radar}
+              {commandPanel}
+              {sideGrips}
             </section>
-          </DockablePanel>
+          ) : (
+            logPanel
+          )}
         </aside>
       </main>
 

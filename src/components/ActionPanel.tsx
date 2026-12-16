@@ -3,6 +3,7 @@ import { known } from '../engine/lore';
 import { ARTS, ART_IDS } from '../data/combatSkills';
 import { tierOf, usable } from '../engine/artFight';
 import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { heldShield, tooHeavy } from '../models/gear';
 import {
   nextDraught,
@@ -36,12 +37,17 @@ import { miniatureXp } from '../models/character';
 import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
+import { DockContext } from './DockablePanel';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { artIconSrc, skillIconSrc, trainableIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 
 interface ActionPanelProps {
+  /** Where the battle board is drawn when this panel is too narrow for it (Layout 2). */
+  boardSlot?: HTMLElement | null;
+  /** False where the room's description is shown elsewhere (Layout 2). */
+  showProse?: boolean;
   world: World;
   state: GameState;
   fighting: boolean;
@@ -127,6 +133,8 @@ function DraughtIcon({ kind, count }: { kind: DraughtKind; count: number }) {
 }
 
 export function ActionPanel({
+  boardSlot,
+  showProse = true,
   world,
   state,
   fighting,
@@ -312,7 +320,7 @@ export function ActionPanel({
    * The grid outlives the fight: it stays while anything stands in the room and
    * after the last of them falls, until the player closes it.
    */
-  const battlefield = state.battlefield ? (
+  const board = state.battlefield ? (
     <BattlefieldOverlay
       world={world}
       state={state}
@@ -338,6 +346,11 @@ export function ActionPanel({
       onCommand={onCommand}
     />
   ) : null;
+  // Away from this panel the board has window buttons of its own, not this panel's.
+  const battlefield =
+    board && boardSlot
+      ? createPortal(<DockContext.Provider value={null}>{board}</DockContext.Provider>, boardSlot)
+      : board;
 
   if (fighting) {
 
@@ -620,7 +633,7 @@ export function ActionPanel({
       )}
 
       {!disabled && <DigitKeys actions={ordered} onRun={run} />}
-      {room && <p className="stage-prose">{room.description}</p>}
+      {showProse && room && <p className="stage-prose">{room.description}</p>}
 
       {leads.length > 0 && (
         <div className="action-cards" aria-label="Room actions">
