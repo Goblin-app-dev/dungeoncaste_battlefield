@@ -86,9 +86,6 @@ interface LocationArtProps {
   soundEnabled?: boolean;
   onDismissCombatSummary?: () => void;
   disabled?: boolean;
-  /** What a look or examine just said: scrolls in over the picture, then fades. */
-  peek?: { key: string; lines: string[] } | null;
-  onPeekDone?: () => void;
 }
 
 const openMenu = (on: HTMLElement) => on.dispatchEvent(new globalThis.MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
@@ -125,8 +122,6 @@ export function LocationArt({
   soundEnabled = true,
   onDismissCombatSummary,
   disabled,
-  peek,
-  onPeekDone,
 }: LocationArtProps) {
   const [photoReady, setPhotoReady] = useState(false);
   /** Its own picture is still to be drawn, so one of a place like it is shown. */
@@ -242,20 +237,6 @@ export function LocationArt({
           }}
         />
         <figcaption className="art__caption">{locationName}</figcaption>
-        {peek && !combat && (
-          <div className="art__peek" aria-hidden="true">
-            <div
-              key={peek.key}
-              className="art__peek-text"
-              style={{ animationDuration: `${Math.min(12, Math.max(6, peek.lines.join(' ').length * 0.05))}s` }}
-              onAnimationEnd={onPeekDone}
-            >
-              {peek.lines.slice(-4).map((line, index) => (
-                <p key={index}>{line}</p>
-              ))}
-            </div>
-          </div>
-        )}
         {combatSummary && !combat && onDismissCombatSummary && (
           <CombatEndBanner
             summary={combatSummary}
