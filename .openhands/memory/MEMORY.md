@@ -25,6 +25,19 @@
 - `deck_of_fate_yaml_bundle.zip` = 29 YAML files: 12 court cards (jack/queen/king × 4 suits), 16 of 22 Arcana (missing 9 Hermit, 10 Wheel, 12 Hanged Man, 17 Star, 18 Moon, 22 Fool), and 1 Joker. Schema per court card: `card_id/title/suit/rank`, `world_perks[]`, `skills[]` (slot 1 aura, 2/3 at unlock_level 1 and 5, 4 at 32) each with `primitive`, `coefficient`, `tags_applied[]`, `aspect_a_mod`/`aspect_b_mod`, `sovereign_evolution_*`.
 - Doc drift already present in `HANDOFF.md` itself: "139 rooms in 15 areas" vs "world.test.ts pins the location count (21)", and "931 tests across 53 files" vs "tests/ 504 tests". Treat counts as stale.
 
+- **Check for staleness before fixing**: other sessions merge into `origin/main` on GitHub while
+  this workspace sits behind it (was 9 commits behind on 2026-12-16 and re-fixed an already-fixed
+  black-screen bug). Always `git fetch` and `git status -sb` first; `git reset --hard origin/main`
+  is safe once `git rev-list --left-right --count origin/main...main` shows nothing unique.
+- **Deploy recipe**: `npm run build` (writes `dist/`, embeds the commit) then
+  `npm run link -- --public 12001 --realm 12002 --origins <public hosts>`; that one process owns the
+  game server *and* the realm server (`node server/start.mjs` twice, ports 12001/12002). Restart by
+  killing those PIDs and relaunching. Verify by md5-comparing `dist/assets/index-*.js` with the file
+  served from the public URL. Realm data: `server-data/realm.json`, accounts `bryan`→`biff_handy`,
+  `preview`→`tester`; each account's `characters` is a **list** of `[name, [chars]]`.
+- `tests/faults.test.ts` ("leaves neither open when the second cannot be had") fails in this
+  container because IPv6 `::1` is unavailable (`bind EADDRNOTAVAIL`) — environmental, not a bug.
+
 ## Cultural resources job search (recurring, every 2 days)
 - Report files: `JOBS_<YYYY-MM-DD>.md` + `.html` in repo root; date is America/New_York.
 - **ACRA**: use the WP REST API for dates and full bodies — `https://acra-crm.org/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_fields=id,date,link,title,content`. It returns the last ~100 posts (≈4 months) newest-first, which is enough to date-filter the whole 3-day window without fetching individual pages. The `/jobs/` listing is a Divi blog module with 6 pages (~259 posts) and no dates.
