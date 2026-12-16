@@ -13162,7 +13162,7 @@ img.relief.skill-row__mono--big {
 .item-card__icon,
 .shop-log__icon,
 .exchange__icon {
-  --edge: var(--rarity-common);
+  --gear-edge: var(--rarity-common);
 }
 .inv-layout--mockup .pack-grid .item-tile:has(.gear--rare),
 .item-tile:has(.gear--rare),
@@ -13172,7 +13172,7 @@ img.relief.skill-row__mono--big {
 .item-card__icon.gear--rare,
 .shop-log__icon.gear--rare,
 .exchange__icon.gear--rare {
-  --edge: var(--rarity-rare);
+  --gear-edge: var(--rarity-rare);
 }
 .inv-layout--mockup .pack-grid .item-tile:has(.gear--legendary),
 .item-tile:has(.gear--legendary),
@@ -13182,7 +13182,7 @@ img.relief.skill-row__mono--big {
 .item-card__icon.gear--legendary,
 .shop-log__icon.gear--legendary,
 .exchange__icon.gear--legendary {
-  --edge: var(--rarity-legendary);
+  --gear-edge: var(--rarity-legendary);
 }
 
 .inv-layout--mockup .pack-grid .item-tile:has(.gear),
@@ -13193,7 +13193,7 @@ img.relief.skill-row__mono--big {
 .item-card__icon.gear,
 .shop-log__icon.gear,
 .exchange__icon.gear {
-  border: 1px solid color-mix(in srgb, var(--edge) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gear-edge) 55%, transparent);
   box-shadow: none;
   transition: border-color 140ms, box-shadow 140ms;
 }
@@ -13206,6 +13206,6 @@ img.relief.skill-row__mono--big {
 .item-card__icon.gear,
 .exchange__icon.gear:is(:hover, :focus-visible),
 .shop-log__icon.gear:is(:hover, :focus-visible) {
-  border-color: var(--edge);
-  box-shadow: 0 0 0 1px var(--edge), 0 0 9px color-mix(in srgb, var(--edge) 55%, transparent);
+  border-color: var(--gear-edge);
+  box-shadow: 0 0 0 1px var(--gear-edge), 0 0 9px color-mix(in srgb, var(--gear-edge) 55%, transparent);
 }
