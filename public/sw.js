@@ -1,6 +1,6 @@
 /* Offline support for the built app: cache the shell, then serve cached
    responses while quietly refreshing them. */
-const VERSION = 'v158';
+const VERSION = 'v159';
 const SHELL_CACHE = `watchtower-shell-${VERSION}`;
 const RUNTIME_CACHE = `watchtower-runtime-${VERSION}`;
 
