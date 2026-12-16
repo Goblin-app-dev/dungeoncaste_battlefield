@@ -1,3 +1,4 @@
+import { AREA_MAPS, type IllustratedAreaMap } from '../data/areaMaps';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { exitGate } from '../engine/rules';
 import { visibleExits } from '../models/world';
@@ -177,6 +178,110 @@ function buildSkeletalGraph(world: World, state: GameState, maxDepth: number) {
   return { nodes, edges, area };
 }
 
+/** The zone's drawn map behind the rooms you know, always whole, so it shrinks and grows with its box. */
+function ZoneRadar({
+  map,
+  nodes,
+  edges,
+  currentId,
+  interactive,
+  onClickRoom,
+}: {
+  map: IllustratedAreaMap;
+  nodes: RadarNode[];
+  edges: RadarEdge[];
+  currentId: LocationId;
+  interactive: boolean;
+  onClickRoom?: (id: string) => void;
+}) {
+  /** Height of the picture for a width of 100, known once it has loaded. */
+  const [tall, setTall] = useState(100);
+  useEffect(() => {
+    const picture = new Image();
+    picture.onload = () => setTall((picture.naturalHeight / picture.naturalWidth) * 100);
+    picture.src = map.image;
+    return () => {
+      picture.onload = null;
+    };
+  }, [map.image]);
+  const at = (id: LocationId) => {
+    const pin = map.pins[id];
+    return pin ? { x: pin.x, y: (pin.y * tall) / 100 } : undefined;
+  };
+  const reveal = nodes.length <= 8 ? 22 : 15;
+  return (
+    <svg className="radar__svg radar__svg--zone" viewBox={`0 0 100 ${tall}`} preserveAspectRatio="xMidYMid meet" aria-hidden={!interactive}>
+      <defs>
+        <radialGradient id="radar-reveal">
+          <stop offset="55%" stopColor="#fff" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id="radar-known">
+          {nodes.map((node) => {
+            const pin = node.visited ? at(node.loc.id) : undefined;
+            return pin && <circle key={node.loc.id} cx={pin.x} cy={pin.y} r={reveal} fill="url(#radar-reveal)" />;
+          })}
+        </mask>
+      </defs>
+      <image href={map.image} width={100} height={tall} className="radar__zone-veiled" />
+      <image href={map.image} width={100} height={tall} mask="url(#radar-known)" />
+      {edges.map((edge) => {
+        const from = at(edge.from.loc.id);
+        const to = at(edge.to.loc.id);
+        return (
+          from &&
+          to && (
+            <line
+              key={edge.key}
+              x1={from.x}
+              y1={from.y}
+              x2={to.x}
+              y2={to.y}
+              className={`radar__zone-path${edge.fog ? ' radar__zone-path--fog' : ''}`}
+            />
+          )
+        );
+      })}
+      {nodes.map((node) => {
+        const pin = at(node.loc.id);
+        if (!pin) return null;
+        const here = node.loc.id === currentId;
+        const canClick = interactive && !here && node.depth === 1 && Boolean(onClickRoom);
+        const glyph = node.corpse ? '☠' : node.visited && node.shop ? '$' : node.visited && node.altar ? '✦' : '';
+        return (
+          <g
+            key={node.loc.id}
+            transform={`translate(${pin.x}, ${pin.y})`}
+            className={[
+              'radar__pin',
+              here ? 'radar__pin--here' : '',
+              !node.visited ? 'radar__pin--fog' : '',
+              node.corpse ? 'radar__pin--corpse' : '',
+              canClick ? 'radar__node--clickable' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            onClick={canClick ? () => onClickRoom?.(node.loc.id) : undefined}
+          >
+            <title>
+              {node.visited ? node.loc.name : 'Uncharted'}
+              {node.corpse ? ' (your body lies here)' : ''}
+            </title>
+            {canClick && <circle r={4} fill="transparent" />}
+            <circle r={here ? 2.4 : glyph ? 2.1 : 1.3} className="radar__pin-dot" />
+            {here && <circle r={3.6} className="radar__pin-ring" />}
+            {glyph && !here && (
+              <text textAnchor="middle" dominantBaseline="central" className="radar__pin-glyph">
+                {glyph}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 function SkeletalSvg({
   nodes,
   edges,
@@ -251,6 +356,7 @@ function SkeletalSvg({
               className={[
                 'radar__node',
                 isHere ? 'radar__node--here' : '',
+                node.corpse ? 'radar__node--corpse' : '',
                 !node.visited ? 'radar__node--fog' : '',
                 canClick ? 'radar__node--clickable' : '',
               ]
@@ -343,8 +449,12 @@ export function DockedRadar({ world, state, fighting, onExpandOverlay, onTravel 
     });
   };
 
+  const drawn = AREA_MAPS[world.locations[state.locationId]?.area ?? ''];
+  /** The zone's own map, where one is drawn and this room is on it. */
+  const zone = drawn?.pins[state.locationId] ? drawn : undefined;
+
   const { nodes, edges, area } = useMemo(
-    () => buildSkeletalGraph(world, state, 2),
+    () => buildSkeletalGraph(world, state, zone ? Infinity : 2),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [world, state.locationId, state.visited.length, state.corpse],
   );
@@ -392,14 +502,25 @@ export function DockedRadar({ world, state, fighting, onExpandOverlay, onTravel 
               onExpandOverlay();
             }}
           >
-            <SkeletalSvg
-              nodes={nodes}
-              edges={edges}
-              currentId={state.locationId}
-              interactive={!fighting}
-              close
-              onClickRoom={!fighting ? onTravel : undefined}
-            />
+            {zone ? (
+              <ZoneRadar
+                map={zone}
+                nodes={nodes}
+                edges={edges}
+                currentId={state.locationId}
+                interactive={!fighting}
+                onClickRoom={!fighting ? onTravel : undefined}
+              />
+            ) : (
+              <SkeletalSvg
+                nodes={nodes}
+                edges={edges}
+                currentId={state.locationId}
+                interactive={!fighting}
+                close
+                onClickRoom={!fighting ? onTravel : undefined}
+              />
+            )}
           </div>
           <div
             className="radar-dock__resize"

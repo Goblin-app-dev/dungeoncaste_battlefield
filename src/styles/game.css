@@ -13372,26 +13372,6 @@ img.relief.skill-row__mono--big {
   right: 0.4rem;
 }
 
-/* The window buttons take a line of their own above the commands, so the cards have the full width. */
-[data-layout='2'] .dock-part--command.dockable--docked {
-  padding-top: 1.9rem;
-}
-
-[data-layout='2'] .dock-part--command .game__scroll > :first-child {
-  padding-right: 0.75rem;
-}
-
-/* The commands in a tall column: cards one under another, small buttons two abreast, draughts two and then one. */
-[data-layout='2'] .side-stack .micro-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-[data-layout='2'] .side-stack .utility-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.6rem;
-}
-
 /* The party at the bottom right, and everybody else at the bottom left. */
 [data-layout='2'] .crowd:not(.crowd--combat) {
   inset: 0.6rem auto 0.6rem 0.6rem;
@@ -13472,19 +13452,6 @@ img.relief.skill-row__mono--big {
   animation-name: being-lunge-right;
 }
 
-[data-layout='2'] .side-stack .utility-strip__side:has(> .utility-strip__draught) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-[data-layout='2'] .side-stack .utility-strip__draught {
-  min-width: 0;
-}
-
-[data-layout='2'] .side-stack .utility-strip__side > .utility-strip__draught:nth-child(3) {
-  grid-column: 1 / -1;
-}
-
 /* In a fight: everything from the top down, the three commands in a full row of their own before the draughts. */
 [data-layout='2'] .side-stack .action-panel--combat {
   justify-content: flex-start;
@@ -13507,4 +13474,421 @@ img.relief.skill-row__mono--big {
 /* Clear of the log's own window buttons. */
 [data-layout='2'] .dock-part--log .story-pane__badge {
   right: 7.5rem;
+}
+
+/* One bar over the picture: where you are, the tabs, then the stance and window buttons, which the
+   picture's own head (or the board's) lifts into the bar's empty end. */
+[data-layout='2'] .game__story {
+  --story-gap: 0rem;
+}
+
+[data-layout='2'] .workspace-tabs {
+  padding-left: 0.85rem;
+  padding-right: 16rem;
+  background: var(--bg-elevated);
+}
+
+[data-layout='2'] .workspace-tabs__place {
+  align-self: center;
+  flex: 0 1 auto;
+  margin-right: 0.75rem;
+}
+
+.workspace-tabs__room {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-layout='2'] .workspace-tabs__tab {
+  flex: none;
+  padding-inline: 0.7rem;
+}
+
+[data-layout='2'] .game__story > .dock-part--room.dockable--docked,
+[data-layout='2'] .game__board {
+  position: relative;
+  margin-top: -0.55rem;
+}
+
+[data-layout='2'] .game__story > .dock-part--room.dockable--docked .stage-head,
+[data-layout='2'] .game__board .battlefield:not(.battlefield--maximized) .battlefield__head.stage-head {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 100%;
+  block-size: var(--workspace-tabs-h);
+  padding-block: 0;
+  border: 0;
+  background: none;
+}
+
+[data-layout='2'] .game__story > .dock-part--room.dockable--docked .stage-head__title,
+[data-layout='2'] .game__board .battlefield:not(.battlefield--maximized) .stage-head__title,
+[data-layout='2'] .game__story:not([data-workspace='stage']) .stage-head:not(.character__head) {
+  display: none;
+}
+
+[data-layout='2'] .game__board .battlefield {
+  position: static;
+  padding: 0;
+}
+
+[data-layout='2'] .game__board .battlefield--maximized {
+  position: fixed;
+  padding: 0.4rem;
+}
+
+@media (max-width: 1500px) {
+  [data-layout='2'] .workspace-tabs .stage-head__area {
+    display: none;
+  }
+
+  [data-layout='2'] .workspace-tabs__tab {
+    padding-inline: 0.45rem;
+    font-size: 0.88rem;
+  }
+}
+
+/* The ways out head the command column, beside its window buttons. */
+.side-exits {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0.15rem 6.75rem 0.15rem 0.75rem;
+}
+
+[data-layout='2'] .dock-part--command .game__scroll > :first-child {
+  padding: 0.35rem 0.75rem 0.5rem;
+}
+
+/* Commands as tall tiles, four to a row: the picture and the word. The keys still work. */
+[data-layout='2'] .side-stack .action-panel--explore {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(5.2rem, 22%), 1fr));
+  align-content: start;
+  gap: 0.5rem;
+}
+
+[data-layout='2'] .side-stack .action-panel--explore > * {
+  grid-column: 1 / -1;
+}
+
+[data-layout='2'] .side-stack .action-panel--explore > :is(.action-cards, .micro-grid) {
+  display: contents;
+}
+
+[data-layout='2'] .side-stack :is(.action-card, .micro-card:not(.utility-strip__draught)) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 5rem;
+  padding: 0.45rem 0.3rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+[data-layout='2'] .side-stack .action-card .action-card__icon,
+[data-layout='2'] .side-stack .micro-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+[data-layout='2'] .side-stack .command-picture {
+  width: 36px;
+  height: 36px;
+}
+
+[data-layout='2'] .side-stack .action-card__text {
+  flex: none;
+  align-items: center;
+  text-align: center;
+}
+
+[data-layout='2'] .side-stack :is(.action-card__title, .micro-card__label) {
+  flex: none;
+  max-width: 100%;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-layout='2'] .side-stack .action-panel--explore .action-card:not(.action-card--primary) .action-card__sub,
+[data-layout='2'] .side-stack .action-card__key,
+[data-layout='2'] .side-stack .micro-card:not(.micro-card--skill) .micro-card__key {
+  display: none;
+}
+
+[data-layout='2'] .side-stack .action-panel--combat .micro-grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(5.2rem, 22%), 1fr));
+}
+
+/* The three draughts stand in one line as bottles, not boxes, with what is left on each. */
+[data-layout='2'] .side-stack .utility-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+[data-layout='2'] .side-stack .utility-strip__side:has(> .utility-strip__draught) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-layout='2'] .side-stack .utility-strip__draught {
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.2rem;
+  border-color: transparent;
+  background: none;
+  text-align: center;
+}
+
+[data-layout='2'] .side-stack .utility-strip__draught.is-active {
+  border-color: var(--signal);
+}
+
+[data-layout='2'] .side-stack .draught-icon {
+  inline-size: 52px;
+  block-size: 52px;
+  margin: 0;
+  border-radius: 50%;
+}
+
+[data-layout='2'] .side-stack .draught-icon img {
+  border-radius: 50%;
+}
+
+[data-layout='2'] .side-stack .draught-icon__count {
+  font-size: 0.82rem;
+  line-height: 1.3rem;
+  min-inline-size: 1.4rem;
+}
+
+/* The generic lit button put green words on blue. */
+[data-layout='2'] .side-stack .utility-strip__toggle.is-active {
+  background: none;
+}
+
+/* Where your body lies, on the map of its zone and of the world. */
+.map-corpse {
+  margin-left: 0.35rem;
+  color: var(--accent-crimson);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.radar__node--corpse .radar__room-glyph {
+  fill: var(--accent-crimson);
+  font-size: 13px;
+}
+
+.radar__node--corpse .radar__room-box {
+  stroke: var(--accent-crimson);
+}
+
+/* The radar over the zone's drawn map. */
+.radar__zone-veiled {
+  opacity: 0.14;
+}
+
+.radar__zone-path {
+  stroke: var(--chalk);
+  stroke-width: 0.5;
+  opacity: 0.65;
+}
+
+.radar__zone-path--fog {
+  stroke-dasharray: 1.2 1;
+  opacity: 0.35;
+}
+
+.radar__pin-dot {
+  fill: var(--page);
+  stroke: var(--chalk);
+  stroke-width: 0.5;
+}
+
+.radar__pin--fog .radar__pin-dot {
+  stroke: var(--text-faint);
+  stroke-dasharray: 0.8 0.6;
+}
+
+.radar__pin--here .radar__pin-dot {
+  fill: var(--accent-gold);
+}
+
+.radar__pin-ring {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 0.6;
+}
+
+.radar__pin-glyph {
+  fill: var(--accent-gold);
+  font-size: 3.2px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.radar__pin--corpse .radar__pin-dot {
+  stroke: var(--accent-crimson);
+}
+
+.radar__pin--corpse .radar__pin-glyph {
+  fill: var(--accent-crimson);
+}
+
+.radar__pin.radar__node--clickable:hover .radar__pin-dot {
+  fill: var(--accent-gold);
+}
+
+[data-layout='2'] .radar-dock:not(.is-collapsed) {
+  height: clamp(180px, 38%, 360px);
+}
+
+/* Spaced, not listed with commas, so no line starts with one. */
+.side-exits .exits {
+  gap: 0.1rem 0.75rem;
+}
+
+.side-exits .exits__sep {
+  display: none;
+}
+
+.side-exits .exits__label {
+  margin-right: 0;
+}
+
+/* No room for the place's name beside the tabs: it stands on the picture's corner instead. */
+@media (min-width: 960px) and (max-width: 1500px) {
+  [data-layout='2'] .workspace-tabs {
+    position: relative;
+    z-index: 4;
+    padding-left: 0.4rem;
+    padding-right: 15rem;
+  }
+
+  [data-layout='2'] .workspace-tabs__place {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0.5rem;
+    max-width: 60%;
+    padding: 0.1rem 0.6rem;
+    border-radius: 6px;
+    background: var(--glass-bar);
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  [data-layout='2'] .game__story:not([data-workspace='stage']) .workspace-tabs__place {
+    display: none;
+  }
+
+  .app-header__actions :is(button, select) {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* Only the tall tiles of Layout 2 have room for these. */
+.micro-card__icon--tile {
+  display: none;
+}
+
+/* Every button keeps one place, for the hand to learn. The five that are always there come first and in
+   one order; what a room adds, and Rest, come after them. The draughts are fixed to the panel's foot, in
+   the same spot in a fight, with the fight's three commands just above. */
+[data-layout='2'] .side-exits {
+  box-sizing: border-box;
+  min-height: 3.6rem;
+  align-items: flex-start;
+}
+
+[data-layout='2'] .side-stack .action-panel--explore {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-layout='2'] .side-stack .action-panel--explore > :is(.action-cards, .micro-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(5.2rem, 22%), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+[data-layout='2'] .side-stack .action-panel--explore > [aria-label='More room actions'] {
+  order: -1;
+}
+
+[data-layout='2'] .side-stack [data-command='look'] { order: -5; }
+[data-layout='2'] .side-stack [data-command='scan'] { order: -4; }
+[data-layout='2'] .side-stack [data-command='search room'] { order: -3; }
+[data-layout='2'] .side-stack [data-command='affects'] { order: -2; }
+[data-layout='2'] .side-stack [data-command='recall'] { order: -1; }
+[data-layout='2'] .side-stack :is([data-command='rest'], [data-command='stand']) { order: 1; }
+
+[data-layout='2'] .side-stack .utility-strip {
+  position: sticky;
+  bottom: -0.5rem;
+  z-index: 2;
+  order: 2;
+  margin-top: auto;
+  padding-block: 0.5rem;
+  background: var(--bg-canvas);
+}
+
+[data-layout='2'] .side-stack .utility-strip__draught {
+  justify-content: center;
+  min-height: 5rem;
+}
+
+[data-layout='2'] .side-stack .draught-icon {
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+[data-layout='2'] .side-stack .utility-strip__side--end {
+  min-height: 2rem;
+}
+
+@media (min-width: 960px) and (max-width: 1500px) {
+  [data-layout='2'] .game__board .battlefield:not(.battlefield--maximized) .battlefield__move-label {
+    display: none;
+  }
+}
+
+/* The same foot in and out of a fight, with or without a scroll bar, to the pixel. */
+[data-layout='2'] .side-stack .dock-part--command .game__scroll {
+  scrollbar-gutter: stable;
+}
+
+[data-layout='2'] .side-stack .dock-part--command .game__scroll > .action-panel {
+  box-sizing: border-box;
+  padding-bottom: 0;
+  border: 0;
+  overflow: visible;
+}
+
+[data-layout='2'] .side-stack .utility-strip {
+  bottom: 0;
+}
+
+[data-layout='2'] .side-stack .utility-strip__draught {
+  block-size: 5.4rem;
+}
+
+[data-layout='2'] .side-stack .utility-strip__side--end {
+  box-sizing: border-box;
+  block-size: 2rem;
+  overflow: hidden;
 }

@@ -32,6 +32,7 @@ export function WorldMap({ world, state, fighting, onCommand, onClose }: WorldMa
   const [view, setView] = useState<'map' | 'list'>('map');
   const [zoom, setZoom] = useState(1);
   const currentArea = world.locations[state.locationId]?.area;
+  const corpseArea = state.corpse ? world.locations[state.corpse]?.area : undefined;
   const viewport = useRef<HTMLDivElement>(null);
   const confirm = useRef<HTMLDivElement>(null);
   /** What the middle of the view is on, as shares of the map: at first, where you are. */
@@ -431,6 +432,7 @@ export function WorldMap({ world, state, fighting, onCommand, onClose }: WorldMa
                       <span className="world-map__node-name">
                         {mapName(dest.title)}
                         {here && <span className="world-map__here">Here</span>}
+                    {corpseArea === dest.title && <span className="map-corpse">☠ Your body</span>}
                       </span>
                       <span className="world-map__node-lvl">{shortLevel(dest.levels)}</span>
                     </span>
@@ -464,6 +466,7 @@ export function WorldMap({ world, state, fighting, onCommand, onClose }: WorldMa
                   <strong>
                     {mapName(dest.title)}
                     {here && <span className="world-map__here">Here</span>}
+                    {corpseArea === dest.title && <span className="map-corpse">☠ Your body</span>}
                   </strong>
                   <span className="muted">{levelSpan(dest.levels)}</span>
                 </div>

@@ -6,11 +6,14 @@ interface CompanyBarProps {
   company: Company;
   onCommand: (command: string) => void;
   menu: MenuTrigger<MenuWho>;
+  /** Their portraits already stand in the room picture (Layout 2). */
+  hideHere?: boolean;
 }
 
 /** Who is about, always in sight above the command box: the room, away groupmates, and offers. */
-export function CompanyBar({ company, onCommand, menu }: CompanyBarProps) {
-  const { here, group, offer } = company;
+export function CompanyBar({ company, onCommand, menu, hideHere = false }: CompanyBarProps) {
+  const { group, offer } = company;
+  const here = hideHere ? [] : company.here;
   const away = group.filter((member) => !member.near);
   if (here.length === 0 && away.length === 0 && !offer) return null;
   return (

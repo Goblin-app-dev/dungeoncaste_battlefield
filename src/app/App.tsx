@@ -1352,6 +1352,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       minHeight={130}
     >
       <div className="game__log panel">
+        {swapped && (
+          <div className="side-exits">
+            {!fighting && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
+          </div>
+        )}
         <div className="game__scroll">
           <ActionPanel
             boardSlot={swapped ? boardSlot : null}
@@ -1438,6 +1443,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         <div className="story-pane__input">
           {online && (
             <CompanyBar
+              hideHere={swapped && !boardUp}
               company={online.company}
               onCommand={handleCommand}
               menu={menuTrigger}
@@ -1453,6 +1459,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             draft={commandDraft}
             disabled={state.gameOver}
           />
+          {!swapped && (
           <div className="game__footer">
             {fighting ? (
               <span className="game__footer-status">In combat</span>
@@ -1463,6 +1470,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               Help
             </button>
           </div>
+          )}
         </div>
         {!swapped && sideGrips}
       </section>
@@ -1532,6 +1540,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           <button type="button" onClick={() => setReporting(true)} aria-label="Report a bug" title="Report a bug">
             Bug
           </button>
+          {swapped && (
+            <button type="button" onClick={() => setHelping(true)}>
+              Help
+            </button>
+          )}
           <button
             type="button"
             className="app-header__wide"
@@ -1643,6 +1656,12 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           style={artHeight !== null ? ({ '--art-height': `${artHeight}px` } as CSSProperties) : undefined}
         >
           <nav className="workspace-tabs" aria-label="Workspace">
+            {swapped && (
+              <h2 className="stage-head__title workspace-tabs__place">
+                <span className="workspace-tabs__room">{location.name}</span>
+                {location.area && <span className="stage-head__area">{location.area}</span>}
+              </h2>
+            )}
             {WORKSPACE_TABS.map(({ tab, label }) => {
               const count = tab === 'character' ? statPts : tab === 'skills' ? skillPts : tab === 'cards' ? waitingCards : 0;
               const active = tab === null ? !characterOpen : characterOpen && panelTab === tab;
@@ -1677,7 +1696,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                 {location.name}
                 {location.area && <span className="stage-head__area">{location.area}</span>}
               </h2>
-              <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />
+              {!swapped && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
               <div className="segmented" role="group" aria-label="Weapon stance">
                 {(['melee', 'ranged'] as const).map((stance) => {
                   const on = (character.readied === 'ranged') === (stance === 'ranged');
@@ -1783,7 +1802,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           )}
 
           {/* Navigation exits bar + Altar Offer All + Corpse compass right between the room picture and command panel */}
-          {((boardUp && !fighting) || (state.corpse && state.corpse !== state.locationId)) && (
+          {!swapped && ((boardUp && !fighting) || (state.corpse && state.corpse !== state.locationId)) && (
             <div className="game__exits-strip">
               {boardUp && !fighting && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
               <div className="game__exits-extras">

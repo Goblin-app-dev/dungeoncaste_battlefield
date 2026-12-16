@@ -525,6 +525,9 @@ export function ActionPanel({
               title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
               onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
             >
+              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+                <CommandPicture command="attack" size={36} />
+              </span>
               <span className="micro-card__label">Attack {target ? capital(target.def.shortName) : ''}</span>
               <span className="micro-card__key">A</span>
             </button>
@@ -535,6 +538,9 @@ export function ActionPanel({
               title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
               onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
             >
+              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+                <CommandPicture command="look" size={36} />
+              </span>
               <span className="micro-card__label">Consider</span>
               <span className="micro-card__key">C</span>
             </button>
@@ -545,6 +551,9 @@ export function ActionPanel({
               title={ways.length > 0 ? `Flee any way (${chance}% chance)` : 'There is no way out'}
               onClick={() => onCommand('flee')}
             >
+              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+                <CommandPicture command="go" size={36} />
+              </span>
               <span className="micro-card__label">Flee {chance}%</span>
               <span className="micro-card__key">F</span>
             </button>
@@ -696,6 +705,7 @@ export function ActionPanel({
             key={action.command}
             type="button"
             className="micro-card"
+            data-command={action.command}
             disabled={disabled || action.ready === false}
             title={action.ready === false ? 'Something has to come first' : action.command}
             onClick={() => run(action)}

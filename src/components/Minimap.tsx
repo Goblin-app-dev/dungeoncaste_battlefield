@@ -471,6 +471,7 @@ function IllustratedAreaView({
                   <span className="area-map__name">
                     {shortRoomName(location.name)}
                     {current && <span className="area-map__here">Here</span>}
+                    {state.corpse === location.id && <span className="map-corpse">☠ Your body</span>}
                   </span>
                   {badges.length > 0 && (
                     <span className="area-map__badges">
