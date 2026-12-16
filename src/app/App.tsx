@@ -375,7 +375,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       return;
     }
     // Out of a fight, what the command says is also shown briefly over the room picture.
-    if (!fighting) peekAsk.current = { from: log[log.length - 1]?.id, room: state.locationId, until: Date.now() + 4000 };
+    if (!fighting) peekAsk.current = { known: new Set(log.map((entry) => entry.id)), room: state.locationId, until: Date.now() + 4000 };
     const result = play(input);
     if (result.meta === 'deck') openCharacter('cards');
     if (result.meta === 'travel') setWorldMapOpen(true);
@@ -682,7 +682,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const commandInputRef = useRef<HTMLInputElement>(null);
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
-  const peekAsk = useRef<{ from: string | undefined; room: string; until: number } | null>(null);
+  const peekAsk = useRef<{ known: Set<string>; room: string; until: number } | null>(null);
   const [peek, setPeek] = useState<{ key: string; lines: string[] } | null>(null);
   const lastLogId = log[log.length - 1]?.id;
   useEffect(() => {
@@ -692,16 +692,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       peekAsk.current = null;
       return;
     }
-    const at = ask.from ? log.findIndex((entry) => entry.id === ask.from) : -1;
-    if (ask.from && at < 0) {
-      peekAsk.current = null;
-      return;
-    }
     // Everything but fighting and the talk channels: your own echo, chat and the guide.
     const skipped = ['player', 'chat'];
+    // What is new is whatever was not in the log when the command was sent, however the log has since been rebuilt.
     const lines = log
-      .slice(at + 1)
-      .filter((entry) => !skipped.includes(entry.kind) && !entry.combat && !entry.guide)
+      .filter((entry) => !ask.known.has(entry.id) && !skipped.includes(entry.kind) && !entry.combat && !entry.guide)
       .map((entry) => entry.text);
     if (lines.length === 0) return;
     peekAsk.current = null;
