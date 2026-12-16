@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { playVictoryChime } from '../app/sound';
 
 export interface CombatSummary {
   id: number;
@@ -12,21 +11,18 @@ export interface CombatSummary {
 
 interface CombatEndBannerProps {
   summary: CombatSummary;
-  soundEnabled: boolean;
   onDismiss: () => void;
 }
 
-/** Crisp, centered, single-fire Victory / Escaped notification when a fight concludes. */
-export function CombatEndBanner({ summary, soundEnabled, onDismiss }: CombatEndBannerProps) {
+/**
+ * Crisp, centered, single-fire Victory / Escaped notification when an encounter concludes.
+ * The chime is played where the summary is made, so mounting this again never replays it.
+ */
+export function CombatEndBanner({ summary, onDismiss }: CombatEndBannerProps) {
   const onDismissRef = useRef(onDismiss);
   onDismissRef.current = onDismiss;
-  const playedIdRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (playedIdRef.current !== summary.id) {
-      playedIdRef.current = summary.id;
-      if (summary.outcome === 'victory') playVictoryChime(soundEnabled, summary.boss);
-    }
     const timer = window.setTimeout(() => onDismissRef.current(), 4200);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
