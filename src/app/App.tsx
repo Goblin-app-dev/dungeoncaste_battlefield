@@ -697,7 +697,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       peekAsk.current = null;
       return;
     }
-    const kinds = ['narrative', 'location', 'discovery', 'success', 'failure'];
+    const kinds = ['narrative', 'location', 'discovery', 'success', 'failure', 'system'];
     const lines = log
       .slice(at + 1)
       .filter((entry) => kinds.includes(entry.kind) && !entry.combat && !entry.guide)
