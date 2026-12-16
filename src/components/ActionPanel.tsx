@@ -47,6 +47,8 @@ import type { DragPayload } from './useItemDrag';
 interface ActionPanelProps {
   /** Where the battle board is drawn when this panel is too narrow for it (Layout 2). */
   boardSlot?: BoardPlace | null;
+  /** The versus screen is up, so the grid waits. */
+  hideBoard?: boolean;
   /** False where the room's description is shown elsewhere (Layout 2). */
   showProse?: boolean;
   world: World;
@@ -135,6 +137,7 @@ function DraughtIcon({ kind, count }: { kind: DraughtKind; count: number }) {
 
 export function ActionPanel({
   boardSlot,
+  hideBoard,
   showProse = true,
   world,
   state,
@@ -321,7 +324,7 @@ export function ActionPanel({
    * The grid outlives the fight: it stays while anything stands in the room and
    * after the last of them falls, until the player closes it.
    */
-  const board = state.battlefield ? (
+  const board = state.battlefield && !hideBoard ? (
     <BattlefieldOverlay
       world={world}
       state={state}

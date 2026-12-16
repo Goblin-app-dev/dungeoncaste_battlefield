@@ -282,6 +282,8 @@ export async function listen(
 
   let closed = false;
   let combatTimer: ReturnType<typeof setTimeout> | undefined;
+  // Real time only: tests with a fast clock want their blows at once.
+  if (beatMs >= TICK_MS) realm.openingBeats = 2;
   const scheduleCombat = () => {
     if (closed) return;
     const delay = beatMs < TICK_MS ? beatMs : realm.combatBeatMs;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BOARD_OPTION_LABELS, toggleBoardOption, useBoardOptions, type BoardOptions } from '../app/boardOptions';
-import { LAYOUTS, chooseLayout, useChosenLayout, type LayoutId } from '../app/layout';
+import { LAYOUTS, PARTY_SIDES, chooseLayout, choosePartySide, useChosenLayout, useChosenPartySide, type LayoutId, type PartySide } from '../app/layout';
 import { ThemePicker } from './ThemePicker';
 
 /** The theme, layout, sounds and what the battlefield shows, behind one button in the header. */
@@ -8,6 +8,7 @@ export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onTo
   const [open, setOpen] = useState(false);
   const show = useBoardOptions();
   const layout = useChosenLayout();
+  const partySide = useChosenPartySide();
   const box = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -38,6 +39,16 @@ export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onTo
             <span>Layout</span>
             <select value={layout} onChange={(event) => chooseLayout(event.target.value as LayoutId)}>
               {LAYOUTS.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="theme-picker options-menu__layout">
+            <span>Party on grid</span>
+            <select value={partySide} onChange={(event) => choosePartySide(event.target.value as PartySide)}>
+              {PARTY_SIDES.map(({ id, label }) => (
                 <option key={id} value={id}>
                   {label}
                 </option>

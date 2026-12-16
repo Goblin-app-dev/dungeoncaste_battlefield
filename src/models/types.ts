@@ -796,6 +796,8 @@ export interface GameState {
   friends?: string[];
   /** A server owns the clock: it heals, moves the monsters and brings them back. */
   shared?: boolean;
+  /** Skills just used, for the others in the room. The server empties it. */
+  announce?: string[];
   /** Somebody else here still has their battlefield open, so its loot is not all yours yet. The server keeps it. */
   boardShared?: boolean;
   /** Sitting down until healed or disturbed. */
@@ -834,6 +836,8 @@ export interface GameState {
     guarded?: { by: string; share: number; until: number };
     /** Last beat on which fleeing is easier. */
     slip?: number;
+    /** The beat on which each side last had a free blow at someone leaving. */
+    chances?: Record<string, number>;
     lingering?: { skill: string; until: number; to?: string };
     /** Parts of a point of damage done and taken, kept until they make a whole one. */
     parts?: { done: number; taken: number };

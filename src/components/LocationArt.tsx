@@ -10,6 +10,7 @@ import { Gauge } from './Gauge';
 import { ItemIcon, iconForItem, toneForItem } from './Icons';
 import type { HoverItem } from './ItemTooltip';
 import { Portrait } from './Portrait';
+import { Versus } from './Versus';
 import type { DragPayload } from './useItemDrag';
 import type { MenuTrigger } from './useMenuTrigger';
 
@@ -65,6 +66,8 @@ interface LocationArtProps {
   onPick: (target: string) => void;
   /** A fight is on: the party stands on the left and the mobs on the right. */
   combat: boolean;
+  /** A fight has just begun: show the two sides large. */
+  versus?: boolean;
   /** The mob the player's blows are aimed at. */
   targetId?: string;
   onMob: (shortName: string) => void;
@@ -106,6 +109,7 @@ export function LocationArt({
   aims,
   onPick,
   combat,
+  versus,
   targetId,
   onMob,
   onLocal,
@@ -237,6 +241,7 @@ export function LocationArt({
           }}
         />
         <figcaption className="art__caption">{locationName}</figcaption>
+        {versus && <Versus party={party} mobs={mobs} />}
         {combatSummary && !combat && onDismissCombatSummary && (
           <CombatEndBanner
             summary={combatSummary}

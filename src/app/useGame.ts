@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { world } from '../data/world';
 import { beat, createGame, playTurn, type CreateGameOptions, type Game, type TurnResult } from '../engine/game';
-import { closeBoard, moveUnit as applyGridMove } from '../engine/battlefield';
+import { closeBoard } from '../engine/battlefield';
+import { stepAway } from '../engine/combat';
 import { log as logLine } from '../engine/state';
 import type { CharacterOptions } from '../models/character';
 import type { LogEntry } from '../models/types';
@@ -120,7 +121,8 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
 
   const moveUnit = useCallback(
     (unitId: string, col: number, row: number) => {
-      if (!applyGridMove(gameRef.current!.state, unitId, col, row)) return;
+      const { world, state } = gameRef.current!;
+      if (!stepAway(world, state, unitId, col, row)) return;
       bump();
       void persist(gameRef.current!);
     },

@@ -9,7 +9,8 @@ import { mendMob, mendPlayer } from '../src/engine/recovery';
 import { mobIdsIn, wanderStep } from '../src/engine/din';
 import { Fields } from './field';
 import { PLAYER_UNIT } from '../src/engine/battlefield';
-import { closeBoard, isUnitPlayerControlled, moveUnit as applyGridMove } from '../src/engine/battlefield';
+import { closeBoard, isUnitPlayerControlled } from '../src/engine/battlefield';
+import { leftBehind, stepAway } from '../src/engine/combat';
 import { SyntheticManager } from './synthetics';
 import { joinList } from '../src/engine/describe';
 import {
@@ -85,6 +86,8 @@ export interface Player {
   lastTell?: string;
   /** Beats since the page was closed. */
   lost: number;
+  /** Combat beats still to sit out at the start of a fight. */
+  waiting?: number;
   party?: Party;
   /** Someone in the group whose steps they take. */
   following?: Player;
@@ -192,6 +195,8 @@ export class Realm {
   clock = 0;
   /** Synced tactical combat round duration (2500ms or 3000ms). */
   combatBeatMs: CombatBeatMs = DEFAULT_COMBAT_BEAT_MS;
+  /** Combat beats a newcomer to a fight waits out: the versus screen, then the grid. */
+  openingBeats = 0;
   /** Epoch ms when the next server combat beat fires. */
   nextCombatAt: number = Date.now() + DEFAULT_COMBAT_BEAT_MS;
   /** Playing now, by lower-case name. */
@@ -398,13 +403,19 @@ export class Realm {
     // Another player walks for themselves; only a recruited helper takes your lead.
     const helper = unitId === PLAYER_UNIT ? undefined : others.find((other) => other.name === unitId && other.bot);
     if (unitId !== PLAYER_UNIT && !helper) return;
-    this.fields.seat(player, others);
-    if (!applyGridMove(state, unitId, col, row)) {
+    const at = state.battlefield.units[unitId];
+    const from = at && { col: at.col, row: at.row };
+    // Through `act`, since a free blow at someone leaving can put them down.
+    if (!this.act(player, (game) => stepAway(game.world, game.state, unitId, col, row))) {
       this.tell(player, 'You cannot move there.', 'system');
       return;
     }
+    // Led out of a monster's reach, a helper takes the same free blow anyone would.
+    const board = state.battlefield!;
+    if (helper && from) this.act(helper, (game) => leftBehind(game.world, game.state, board, from, { col, row }));
     const theirs = helper?.state.battlefield?.units[PLAYER_UNIT];
-    if (theirs) Object.assign(theirs, { col, row });
+    // Their own board keeps what the walk cost, or the next seating would give it back.
+    if (theirs) Object.assign(theirs, { col, row, move: board.units[unitId]!.move });
     this.shareField(player, state.locationId, true);
     player.dirty = true;
   }
@@ -503,6 +514,8 @@ export class Realm {
     this.takeBack(state);
     this.shareField(player, from, hadBoard !== undefined);
     this.touchRoom(from);
+    for (const line of state.announce ?? []) this.tellRoom(from, line, [player], undefined, 'others');
+    delete state.announce;
     this.handOutAid(player, from);
 
     // Announce player level-ups across the MUD-wide gossip channel.
@@ -750,6 +763,10 @@ export class Realm {
     for (const { id } of this.angryWith(player)) {
       const fight = this.fights.get(id) ?? { fighters: new Set<Player>(), dealt: new Map<Player, number>() };
       if (fight.fighters.has(player)) continue;
+      if (![...this.fights.values()].some((each) => each.fighters.has(player))) {
+        player.waiting = this.openingBeats;
+        this.tell(player, 'Combat initiated!', 'harm');
+      }
       fight.fighters.add(player);
       this.fights.set(id, fight);
       // Those who fall or run still count, so nobody makes it easier by leaving.
@@ -874,14 +891,14 @@ export class Realm {
   /** Tactical combat pulse (2.5s or 3.0s): all player/synthetic blows and monster swings in sync. */
   combatBeat(): void {
     this.nextCombatAt = Date.now() + this.combatBeatMs;
-    for (const player of [...this.players.values()]) {
-      if (this.fighting(player)) this.fightOn(player);
+    const helpers = this.synthetics.roster.filter((each) => each.recruitedBy).map((each) => each.body);
+    const fighters = [...this.players.values(), ...helpers];
+    const waiting = new Set(fighters.filter((each) => (each.waiting ?? 0) > 0));
+    for (const each of waiting) each.waiting! -= 1;
+    for (const each of fighters) {
+      if (!waiting.has(each) && this.fighting(each)) this.fightOn(each);
     }
-    for (const each of this.synthetics.roster) {
-      if (!each.recruitedBy) continue;
-      if (this.fighting(each.body)) this.fightOn(each.body);
-    }
-    this.mobsSwing();
+    this.mobsSwing(waiting);
   }
 
   /** One player's blow, and what the others in the room see of it. */
@@ -899,7 +916,7 @@ export class Realm {
   }
 
   /** Every monster in a fight swings once, at one player. */
-  private mobsSwing(): void {
+  private mobsSwing(waiting: Set<Player>): void {
     const aims = new Map<Player, MobId[]>();
     const rooms = new Set([...this.players.values()].map((player) => player.state.locationId));
     for (const room of rooms) {
@@ -914,6 +931,7 @@ export class Realm {
       }
     }
     for (const [player, mobIds] of aims) {
+      if (waiting.has(player)) continue;
       const room = player.state.locationId;
       const { current } = player.state.character.hp;
       const deaths = player.state.tally.deaths ?? 0;

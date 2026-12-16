@@ -1,6 +1,8 @@
 import { known } from '../engine/lore';
 import { useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useStepped } from './useStepped';
+import { useMirrored } from '../app/layout';
 import { DockContext } from './DockablePanel';
 import { WinControls } from './useFloatingWindow';
 import {
@@ -225,7 +227,8 @@ export function BattlefieldOverlay({
     if (!grid || !bf) return null;
     const rect = grid.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return null;
-    const col = Math.floor(((clientX - rect.left) / rect.width) * bf.cols);
+    const across = Math.floor(((clientX - rect.left) / rect.width) * bf.cols);
+    const col = mirrored ? bf.cols - 1 - across : across;
     const row = Math.floor(((clientY - rect.top) / rect.height) * bf.rows);
     if (col < 0 || col >= bf.cols || row < 0 || row >= bf.rows) return null;
     return { col, row };
@@ -290,6 +293,9 @@ export function BattlefieldOverlay({
     onCommand?.(text);
   };
 
+  const stepped = useStepped(bf, show.animations);
+  const mirrored = useMirrored();
+
   if (!bf) return null;
 
   const held = enemiesOnField(state);
@@ -334,7 +340,7 @@ export function BattlefieldOverlay({
         title={`${label}: drag onto your character, an ally, or Inventory`}
         aria-label={`Take ${label}`}
         style={{
-          left: `${(spot.col / bf.cols) * 100}%`,
+          left: `${(across(spot.col) / bf.cols) * 100}%`,
           top: `${(spot.row / bf.rows) * 100}%`,
           width: `${100 / bf.cols}%`,
           height: `${100 / bf.rows}%`,
@@ -365,11 +371,15 @@ export function BattlefieldOverlay({
     );
   });
 
+  /** The column on screen a square of the grid is drawn in. */
+  const across = (col: number) => (mirrored ? bf.cols - 1 - col : col);
+  const toRight = mirrored ? -1 : 1;
+
   const self = bf.units[PLAYER_UNIT];
   // Beside the token on a side that covers nobody, else just under it.
   const taken = (step: number) => {
     if (!self) return true;
-    const near = [self.col + step, self.col + 2 * step];
+    const near = [self.col + step * toRight, self.col + 2 * step * toRight];
     if (near.some((col) => col < 0 || col >= bf.cols)) return true;
     return near.some((col) => Boolean(unitAt(bf, col, self.row)));
   };
@@ -377,7 +387,8 @@ export function BattlefieldOverlay({
 
   const cells = [];
   for (let row = 0; row < bf.rows; row += 1) {
-    for (let col = 0; col < bf.cols; col += 1) {
+    for (let drawn = 0; drawn < bf.cols; drawn += 1) {
+      const col = across(drawn);
       const coord = { col, row };
       const step = path.findIndex((cell) => sameCoord(cell, coord));
       const onPath = step >= 0;
@@ -478,7 +489,7 @@ export function BattlefieldOverlay({
   );
   /** A name with a neighbour on its left rides higher, so two names side by side never read as one. */
   const raised = (unit: { id: string; col: number; row: number }) =>
-    standing.some((other) => other.id !== unit.id && other.row === unit.row && other.col === unit.col - 1);
+    standing.some((other) => other.id !== unit.id && other.row === unit.row && other.col === unit.col - toRight);
 
   const tokens = Object.values(bf.units)
     .filter(
@@ -521,8 +532,8 @@ export function BattlefieldOverlay({
             .filter(Boolean)
             .join(' ')}
           style={{
-            left: `${(unit.col / bf.cols) * 100}%`,
-            top: `${(unit.row / bf.rows) * 100}%`,
+            left: `${(across((stepped[unit.id] ?? unit).col) / bf.cols) * 100}%`,
+            top: `${((stepped[unit.id] ?? unit).row / bf.rows) * 100}%`,
             width: `${100 / bf.cols}%`,
             height: `${100 / bf.rows}%`,
           }}
@@ -739,7 +750,7 @@ export function BattlefieldOverlay({
                 className={`battlefield__alerts is-${side}`}
                 role="status"
                 style={{
-                  left: `${((self.col + (side === 'right' ? 1 : side === 'left' ? 0 : 0.5)) / bf.cols) * 100}%`,
+                  left: `${((across(self.col) + (side === 'right' ? 1 : side === 'left' ? 0 : 0.5)) / bf.cols) * 100}%`,
                   top: `${((self.row + (side === 'under' ? 1 : side === 'over' ? -0.3 : 0.5)) / bf.rows) * 100}%`,
                 }}
               >

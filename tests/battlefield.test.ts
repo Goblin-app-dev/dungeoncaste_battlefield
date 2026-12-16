@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { TERRAIN_PLATES, plateFor } from '@/data/battlefield-terrain';
 import { ACTIVE_SKILLS } from '@/data/skills';
 import { world as defaultWorld } from '@/data/world';
-import { closeAndStrike, inCombat, mobSwings, playerSpirit, strikeMob } from '@/engine/combat';
+import { closeAndStrike, inCombat, mobSwings, playerSpirit, settleSpirit, stepAway, strikeMob } from '@/engine/combat';
 import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
 import { applyEffects } from '@/engine/rules';
-import { skillWait, skillsReady } from '@/engine/royalFight';
+import { fightOf, skillWait, skillsReady } from '@/engine/royalFight';
 import {
   BATTLEFIELD_COLS,
   BATTLEFIELD_ROWS,
@@ -192,6 +192,14 @@ describe('moving on the grid', () => {
     expect(player.move).toBe(playerMove(game.world, game.state) - 1);
     expect(moveUnit(game.state, PLAYER_UNIT, player.col + 1, player.row + 1)).toBe(true);
     expect(player.move).toBe(playerMove(game.world, game.state) - 2);
+  });
+
+  it('gives no extra Move when a fight settles with a foe still on the grid', () => {
+    const game = giveMove(graveyard(), 1);
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+    settleSpirit(game.state);
+    expect(player.move).toBe(1);
   });
 
   it('refuses a step further than the Move left', () => {
@@ -1071,5 +1079,37 @@ describe('the path of a drag', () => {
   it('is empty on the starting square, and with no Move left', () => {
     expect(movePath(open(3), 'player', { col: 0, row: 0 })).toEqual([]);
     expect(movePath(open(0), 'player', { col: 4, row: 0 })).toEqual([]);
+  });
+});
+
+describe('leaving someone’s reach', () => {
+  const beside = () => {
+    const game = giveMove(graveyard(), 3);
+    const battlefield = ensureBattlefield(game.world, game.state);
+    const player = battlefield.units[PLAYER_UNIT]!;
+    const foe = battlefield.units.skeleton!;
+    player.col = foe.col - 1;
+    player.row = foe.row;
+    game.state.mobs.skeleton!.engaged = true;
+    game.state.combat = true;
+    fightOf(game.state);
+    return { game, player };
+  };
+  const swung = (game: Game) => game.state.log.filter((entry) => /turn your back/.test(entry.text)).length;
+
+  it('gives them one free blow a beat', () => {
+    const { game, player } = beside();
+    expect(stepAway(game.world, game.state, PLAYER_UNIT, player.col - 1, player.row)).toBe(true);
+    expect(swung(game)).toBe(1);
+    stepAway(game.world, game.state, PLAYER_UNIT, player.col + 1, player.row);
+    stepAway(game.world, game.state, PLAYER_UNIT, player.col - 1, player.row);
+    expect(swung(game)).toBe(1);
+  });
+
+  it('gives nothing to someone slipping away', () => {
+    const { game, player } = beside();
+    game.state.fight!.slip = game.state.fight!.beat + 1;
+    stepAway(game.world, game.state, PLAYER_UNIT, player.col - 1, player.row);
+    expect(swung(game)).toBe(0);
   });
 });

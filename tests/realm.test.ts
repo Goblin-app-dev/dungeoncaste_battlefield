@@ -396,3 +396,16 @@ describe('the server', () => {
     socket.close();
   });
 });
+
+describe('skills', () => {
+  it('are told to everyone in the room, by player and monster alike', () => {
+    const realm = new Realm();
+    const ann = enter(realm, 'Ann', 'chapel');
+    const bob = enter(realm, 'Bob', 'chapel');
+    tough(ann.player);
+    tough(bob.player);
+    ann.does('attack ghoul');
+    for (let beat = 0; beat < 12; beat += 1) realm.beat();
+    expect(bob.said()).toMatch(/A Ghoul uses .+ on Ann\./);
+  });
+});

@@ -2,7 +2,7 @@ import { loreOf, readAs } from '../engine/lore';
 import { wasteStatus } from '../engine/waste';
 import { frostpeakStatus } from '../engine/frostpeak';
 import { waveLevelFor } from '../engine/arena';
-import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
 import { useDesk, useLayout } from './layout';
@@ -270,7 +270,15 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const location = getLocation(world, state.locationId);
   const fighting = inCombat(world, state);
   // The grid keeps the picture's place from the first blow until it is shut or left.
-  const boardUp = Boolean(state.battlefield);
+  // A new fight shows who faces whom for a beat before the grid comes up.
+  const [versus, setVersus] = useState(false);
+  const wasFighting = useRef(fighting);
+  useLayoutEffect(() => {
+    if (fighting === wasFighting.current) return;
+    wasFighting.current = fighting;
+    setVersus(fighting);
+  }, [fighting]);
+  const boardUp = Boolean(state.battlefield) && !versus;
   // Auto-minimize the translucent overlay map back into the sidebar when combat starts.
   useEffect(() => {
     if (fighting && radarOverlay) setRadarOverlay(false);
@@ -359,6 +367,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const [paceMs, setPaceMs] = useState<CombatBeatMs>(savedPace);
   // A shared realm runs one clock: the server's beat, whatever this browser would prefer.
   const combatBeatMs = online?.company.combatBeatMs ?? paceMs;
+  useEffect(() => {
+    if (!versus) return;
+    const timer = window.setTimeout(() => setVersus(false), combatBeatMs);
+    return () => window.clearTimeout(timer);
+  }, [versus, combatBeatMs]);
   const [soloNextCombatAt, setSoloNextCombatAt] = useState<number>(() => Date.now() + paceMs);
   const nextCombatAt = online?.company.nextCombatAt ?? soloNextCombatAt;
   const searchTotalRef = useRef(0);
@@ -376,7 +389,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     if (isOnline || !busy || !ready || state.gameOver) return;
     const interval = fighting ? combatBeatMs : TICK_MS;
     if (fighting) setSoloNextCombatAt(Date.now() + interval);
+    // The first two beats of a fight are the versus screen and the grid.
+    let opening = fighting ? 1 : 0;
     const timer = window.setInterval(() => {
+      if (opening-- > 0) return;
       tick();
       if (fighting) setSoloNextCombatAt(Date.now() + interval);
     }, interval);
@@ -1416,6 +1432,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             onSkill={handleSkill}
             onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
             onCloseBattlefield={closeBattlefield}
+            hideBoard={versus}
             onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
             banner={
               boardUp && !fighting && combatSummary && !deathNotice ? (
@@ -1761,6 +1778,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               locationName={location.name}
               mobs={artMobs}
               combat={fighting}
+              versus={versus}
               targetId={state.combatTarget}
               onMob={handleMobClick}
               locals={people}

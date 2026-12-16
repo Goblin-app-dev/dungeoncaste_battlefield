@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ACTIVE_SKILLS } from '@/data/skills';
 import { world } from '@/data/world';
 import { bestSkills, inCombat, skillWorth } from '@/engine/combat';
-import { createGame, playTurn, type Game } from '@/engine/game';
+import { combatRound, createGame, playTurn, type Game } from '@/engine/game';
 import { parseCommand } from '@/engine/interpreter';
 import { menuFor, type MenuWho } from '@/engine/menu';
 import { ROYAL_KITS } from '@/data/skills';
@@ -43,7 +43,11 @@ describe('the menu on a monster', () => {
 
     game.state.mobs.ghoul!.hp = 5000;
     game.state.character.hp = { current: 5000, max: 5000 };
-    expect(said(game, commands(game, { kind: 'mob', id: 'ghoul' })[1]!)).toContain(`${best[0]!.name}!`);
+    // The blow waits for the first beat, when the grid is up.
+    expect(said(game, commands(game, { kind: 'mob', id: 'ghoul' })[1]!)).toContain(`You ready ${best[0]!.name}`);
+    const from = game.state.log.length;
+    combatRound(game);
+    expect(game.state.log.slice(from).map((entry) => entry.text).join(' ')).toContain(`${best[0]!.name}!`);
     expect(inCombat(game.world, game.state)).toBe(true);
     // Just used, so it is not offered again yet.
     expect(labels(game, { kind: 'mob', id: 'ghoul' })).not.toContain(best[0]!.name);

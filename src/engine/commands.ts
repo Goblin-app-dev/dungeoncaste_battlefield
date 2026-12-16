@@ -7,7 +7,8 @@ import type { Character, AttributeId, GameObject, GameState, ItemDefinition, Ski
 import { exitGate } from './rules';
 import { findExit } from './way';
 import { getLocation, visibleExits, visibleObjects } from '../models/world';
-import { PLAYER_UNIT, insideGrid, moveUnit } from './battlefield';
+import { PLAYER_UNIT, insideGrid } from './battlefield';
+import { stepAway } from './combat';
 import { draughtWait, hostileMobs, inCombat, mobsHere } from './combat';
 import { gearText, joinList } from './describe';
 import { readBy } from './lore';
@@ -527,7 +528,7 @@ function gridLines(world: World, state: GameState): string[] {
 }
 
 /** STEP: one square across the field, for a fight fought by typing. It costs Move, not a turn. */
-function stepField(state: GameState, rest: string): string {
+function stepField(world: World, state: GameState, rest: string): string {
   const battlefield = state.battlefield;
   if (!battlefield) return 'You are not fighting on a grid.';
   const unit = battlefield.units[PLAYER_UNIT];
@@ -539,7 +540,7 @@ function stepField(state: GameState, rest: string): string {
   const col = unit.col + side.col;
   const row = unit.row + side.row;
   if (!insideGrid(battlefield, col, row)) return 'That is the edge of the field.';
-  if (!moveUnit(state, PLAYER_UNIT, col, row)) return 'Something is standing there.';
+  if (!stepAway(world, state, PLAYER_UNIT, col, row)) return 'Something is standing there.';
   return `You step ${way} to ${cellName(col, row)}. ${unit.move} Move left this beat.`;
 }
 
@@ -589,7 +590,7 @@ export function runWord(world: World, state: GameState, verb: WordVerb, rest: st
       case 'cancel':
         return cancelAction(state);
       case 'step':
-        return stepField(state, rest);
+        return stepField(world, state, rest);
     }
   };
   log(state, verb === 'peek' || verb === 'dig' || verb === 'handle' ? 'narrative' : 'system', said());

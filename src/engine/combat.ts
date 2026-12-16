@@ -19,6 +19,7 @@ import type {
   AutoId,
   Effect,
   GameState,
+  BattlefieldState,
   InventoryEntry,
   ItemDefinition,
   MobDefinition,
@@ -96,6 +97,7 @@ import {
   stepUnitAway,
   stepUnitCloser,
 } from './battlefield';
+import { applyEffects } from './rules';
 import { afflict, afflicted, afflictedStacks, taunter, tickAfflictions } from './afflictions';
 import { alertWords, armourWords, temperWords, whyAttacks } from './temper';
 import { theirBlow, yourBlow } from './wording';
@@ -517,6 +519,11 @@ function mend(world: World, state: GameState, amount: number): number {
   return healed;
 }
 
+/** A skill the others in the room should hear of. The server passes it on; alone there is nobody to tell. */
+function announce(state: GameState, text: string): void {
+  if (state.shared) (state.announce ??= []).push(text);
+}
+
 /** Harm that needs no aim: bleeding, burning, a storm. Returns what its death brings. */
 function wear(
   world: World,
@@ -626,6 +633,7 @@ function useSkill(world: World, state: GameState, skill: ActiveSkill, to?: strin
   const aid = aidFor(state, skill, to);
   const mine = aid === 'self' || aid === 'others';
   fight.ready[skill.name] = fight.beat + skill.wait + 1;
+  announce(state, `${state.character.name} uses ${skill.name}.`);
   fight.rested = fight.beat + SKILL_REST + 1;
   const buffs: string[] = [];
   if (skill.lingers || skill.each) {
@@ -800,13 +808,9 @@ export function settleSpirit(state: GameState): void {
   delete state.aidTo;
   delete state.joining;
   endFight(state);
-  // The grid stays up for the player to close; restore player Move so they can reposition freely if no enemy is engaged.
-  if (state.battlefield) {
-    state.battlefield.spent = true;
-    for (const unit of Object.values(state.battlefield.units)) {
-      if (unit.side === 'player') unit.move = Math.max(unit.move, 3);
-    }
-  }
+  // The grid stays up for the player to close. Moving is free on it once no enemy is engaged (moveUnit),
+  // so Move is left as it was: topping it up here let people cross further than their Agility allows.
+  if (state.battlefield) state.battlefield.spent = true;
 }
 
 /** Damage in whole points. What is left over counts toward the next blow, or a small bonus would be rounded away. */
@@ -943,12 +947,9 @@ export function attackWith(world: World, state: GameState, mobId: MobId, skill: 
   }
   const cost = skillCost(state, held);
   if (playerSpirit(state) < cost) return { tier: 'neutral', text: `${held.name} needs ${cost} spirit.` };
+  // The blow waits for the grid: it is readied, and lands on the first beat.
   engage(world, state, mob, mobId);
-  const blocked = royalSkillBlock(world, state, held, mobId);
-  if (blocked) return { tier: 'failure', text: blocked };
-  fightOf(state).beat += 1;
-  state.character.spirit = playerSpirit(state) - cost;
-  return useSkill(world, state, held);
+  return { tier: 'neutral', text: `You square up to the ${def.shortName}. ${planSkill(world, state, held.name)}` };
 }
 
 /** How much a skill would do to this foe now, in plain blows. */
@@ -1257,6 +1258,7 @@ function useArt(world: World, state: GameState, id: ArtId): ActionOutcome {
   const tier = tierOf(state, id)!;
   const fight = fightOf(state);
   fight.ready[art.name] = fight.beat + art.wait + 1;
+  announce(state, `${state.character.name} uses ${art.name}.`);
   const said: ActionOutcome[] = [];
   if (art.target === 'self') {
     artOps(world, state, '', art.name, tier.does, said);
@@ -1627,7 +1629,7 @@ function chosenSkill(def: MobDefinition, mob: MobState, beats: number, spirit: n
 }
 
 /** The skill to use this beat, if the mob has the spirit and the reach for it. */
-function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkill | undefined {
+function nextSkill(world: World, state: GameState, def: MobDefinition, mob: MobState): MobSkill | undefined {
   mob.beats = (mob.beats ?? 0) + 1;
   mob.spirit = Math.min(def.spirit, (mob.spirit ?? def.spirit) + spiritBack(def.attributes.resolve));
   const { beats, spirit } = mob;
@@ -1652,7 +1654,12 @@ function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkil
   if (battlefield && reach) {
     // A bow or a thrown rock wants room: back off a square when the player is on top of it.
     if (reach.range === 'ranged' && distanceBetween(battlefield, def.id, PLAYER_UNIT) === 1) {
-      if (unit && unit.move > 0) unit.move -= stepUnitAway(battlefield, def.id, PLAYER_UNIT, 1);
+      if (unit && unit.move > 0) {
+        const from = { col: unit.col, row: unit.row };
+        unit.move -= stepUnitAway(battlefield, def.id, PLAYER_UNIT, 1);
+        chaseBlow(world, state, def.id, from);
+        if (!mob.alive) return undefined;
+      }
     }
     const steps = reach.step === 'move' ? (unit?.move ?? 0) : (reach.step ?? 0);
     if (steps > 0) close(steps);
@@ -1670,20 +1677,90 @@ function nextSkill(state: GameState, def: MobDefinition, mob: MobState): MobSkil
   return skill;
 }
 
+/** How far off the player can still catch someone leaving: a bow catches nobody. */
+function playerReach(world: World, state: GameState): number {
+  const range = handWeapon(world, state.character)?.rangeType;
+  if (state.character.readied === 'ranged' || range === 'missile') return 0;
+  return range === 'reach' ? 2 : 1;
+}
+
+/** One free blow a beat for each side, as anyone has only so many chances to strike. */
+function takeChance(state: GameState, who: string): boolean {
+  const fight = fightOf(state);
+  if ((fight.chances ??= {})[who] === fight.beat) return false;
+  fight.chances[who] = fight.beat;
+  return true;
+}
+
+/** The player's free blow at a monster that has just drawn off from `from`. */
+function chaseBlow(world: World, state: GameState, mobId: MobId, from: { col: number; row: number }): void {
+  const units = state.battlefield?.units;
+  const me = units?.[PLAYER_UNIT];
+  const foe = units?.[mobId];
+  const reach = playerReach(world, state);
+  if (!me || !foe || chebyshev(me, from) > reach || chebyshev(me, foe) <= reach) return;
+  if (afflicted(state, 'fear') || afflicted(state, 'stagger') || afflicted(state, 'unconscious')) return;
+  if (!takeChance(state, PLAYER_UNIT)) return;
+  // `caught`: it has left reach, so the reach check is not made, and the aim stays where it was.
+  const outcome = strikeMob(world, state, mobId, undefined, true);
+  log(state, outcome.tier === 'failure' ? 'failure' : 'success', `It draws off, and you take your chance. ${outcome.text}`, outcome.tone);
+  const report = applyEffects(outcome.effects, world, state);
+  for (const message of report.messages) log(state, 'narrative', message);
+  for (const message of report.discoveries) log(state, 'discovery', message);
+}
+
+/**
+ * The player walks on the grid. Whoever was beside them and is left behind gets a free blow,
+ * unless they are slipping away. A shove or a monster's own step is not the player leaving.
+ */
+export function stepAway(world: World, state: GameState, id: string, col: number, row: number): boolean {
+  const unit = state.battlefield?.units[id];
+  const from = unit && { col: unit.col, row: unit.row };
+  if (!moveUnit(state, id, col, row)) return false;
+  if (id === PLAYER_UNIT && from) leftBehind(world, state, state.battlefield!, from, { col, row });
+  return true;
+}
+
+/**
+ * Free blows at whoever `state` belongs to, for walking on `board` from `from` to `to`. The board
+ * may be someone else's, as when a helper is led about.
+ */
+export function leftBehind(
+  world: World,
+  state: GameState,
+  board: BattlefieldState,
+  from: { col: number; row: number },
+  to: { col: number; row: number },
+): void {
+  const fight = state.fight;
+  if (!fight || (fight.slip ?? -1) >= fight.beat) return;
+  const left = hostileMobs(world, state).filter((foe) => {
+    const at = board.units[foe.def.id];
+    return at && chebyshev(at, from) === 1 && chebyshev(at, to) > 1 && takeChance(state, foe.def.id);
+  });
+  if (left.length === 0) return;
+  log(state, 'narrative', 'You turn your back to get clear.', 'miss');
+  mobSwings(world, state, left, true);
+}
+
 /** Every hostile mob takes its swing. A server passes only those aiming at this player. */
 export function mobSwings(
   world: World,
   state: GameState,
   foes: LiveMob[] = hostileMobs(world, state),
+  /** A free blow at someone leaving their reach: plain, from where they stand, and costing no beat. */
+  free = false,
 ): void {
   const { hp } = state.character;
   if (foes.length === 0) return;
   const fight = fightOf(state);
   const reflect = (fight.reflect ?? 0) + (hasRoyal(state, 'queen of clubs') ? 0.1 : 0);
   const { brace } = fight;
-  delete fight.reflect;
-  delete fight.brace;
-  if (brace?.cash && fight.vengeance > 0) {
+  if (!free) {
+    delete fight.reflect;
+    delete fight.brace;
+  }
+  if (!free && brace?.cash && fight.vengeance > 0) {
     gainSpirit(state, fight.vengeance * 8);
     log(state, 'success', `Your Vengeance becomes ${fight.vengeance * 8} spirit.`, 'aid');
     fight.vengeance = 0;
@@ -1712,9 +1789,11 @@ export function mobSwings(
       if (aside?.quick && fight.rested) fight.rested -= 1;
       continue;
     }
-    const skill = nextSkill(state, def, mob);
+    const skill = free ? undefined : nextSkill(world, state, def, mob);
+    // Their back was turned as they drew off, and that may have been the end of them.
+    if (!mob.alive) continue;
     // A plain blow is a swing from where the monster stands: it walks in first, or it does not land.
-    if (!skill && state.battlefield) {
+    if (!free && !skill && state.battlefield) {
       const unit = state.battlefield.units[def.id];
       if (unit && (unit.move ?? 0) > 0) {
         unit.move -= stepUnitCloser(state.battlefield, def.id, PLAYER_UNIT, unit.move);
@@ -1726,6 +1805,7 @@ export function mobSwings(
       }
     }
     const using = skill ? ` uses ${skill.name} and` : '';
+    if (skill) announce(state, `${def.name} uses ${skill.name} on ${state.character.name}.`);
     const evading = tierOf(state, 'dodge')?.does[0];
     const dodging = evading?.op === 'evade' ? evading.percent : 0;
     const chance = Math.max(5, Math.min(95, mobHitChance(world, state, def) + (skill?.aim ?? 0)) - dodging);
@@ -1742,7 +1822,7 @@ export function mobSwings(
     if (parrying?.op === 'parry' && beside) {
       const chance = contestChance(attributeValue(world, state.character, 'agility'), def.attributes.agility) * parrying.share;
       if (happens(state, chance)) {
-        log(state, 'success', `You parry ${def.name}.`, 'aid');
+        log(state, 'success', skill ? `${def.name} uses ${skill.name}. You parry it.` : `You parry ${def.name}.`, 'aid');
         if (parrying.riposte) {
           const done = harm(foe, plainBlow(world, state) * weakness(def, handWeapon(world, state.character)) * (1 - foeArmour(world, state, def, mob) / 100), 1);
           if (done > 0) log(state, 'success', `Your riposte takes ${done} from the ${def.shortName}.`, 'you');

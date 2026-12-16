@@ -59,3 +59,43 @@ export function useDesk(): boolean {
   const desk = () => !phone?.matches;
   return useSyncExternalStore(subscribe, desk, desk);
 }
+
+/** Which side of the grid and the versus screen your party stands on. */
+export const PARTY_SIDES = [
+  { id: 'auto', label: 'Match the layout' },
+  { id: 'left', label: 'Always left' },
+  { id: 'right', label: 'Always right' },
+] as const;
+
+export type PartySide = (typeof PARTY_SIDES)[number]['id'];
+
+const SIDE_KEY = 'dungeoncaste-party-side';
+
+let side: PartySide = (() => {
+  try {
+    return PARTY_SIDES.find(({ id }) => id === localStorage.getItem(SIDE_KEY))?.id ?? 'auto';
+  } catch {
+    return 'auto';
+  }
+})();
+
+export function choosePartySide(id: PartySide): void {
+  side = id;
+  try {
+    localStorage.setItem(SIDE_KEY, id);
+  } catch {
+    // Storage unavailable: the choice lasts until the page is closed.
+  }
+  for (const listener of listeners) listener();
+}
+
+export function useChosenPartySide(): PartySide {
+  return useSyncExternalStore(subscribe, () => side, () => side);
+}
+
+/** True where the fight is drawn the other way round: Layout 2 puts your character on the right. */
+export function useMirrored(): boolean {
+  const layout = useLayout();
+  const chosen = useChosenPartySide();
+  return chosen === 'auto' ? layout === '2' : chosen === 'right';
+}
