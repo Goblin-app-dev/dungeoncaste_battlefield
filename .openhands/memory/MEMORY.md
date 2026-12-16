@@ -66,3 +66,10 @@
   is live.
 - Large `cat > file <<'EOF'` heredocs sometimes silently do not write (exit 0, no file). Use the file editor for long scripts.
 - Today's clock reads 2026; live job data in this environment is dated 2026.
+
+## Combat presentation session (2026-12-16)
+- Vitest runs `environment: 'node'` (no jsdom/testing-library) and `testTimeout: 180_000`; the full suite takes >20 min (one fuzz/balance test spams "Boot-Sized Pillbug" output). Run targeted files; run the whole suite once.
+- `node_modules` is missing in a fresh clone; `npm install` is needed before `npx vitest`/`tsc`, and without it `npx vitest` hangs while fetching.
+- `BattlefieldOverlay` uses `createPortal`, which `react-dom/server` rejects, so no SSR smoke test for it — extract pure helpers (`src/components/battlefieldLoot.ts`) and test those.
+- Dead `.crowd--combat` CSS: `game.css` ~747 and ~871-956 are commented out; inert `@media`/`[data-layout='2']` overrides remain, and `.crowd:not(.crowd--combat)` selectors must stay.
+- One-Victory-per-encounter logic is pure in `src/app/encounter.ts` (`encounterStep`, `encounterSpoils`) with tests in `tests/encounter-victory.test.ts`.
