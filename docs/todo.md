@@ -1,6 +1,6 @@
 # To-do list
 
-Last updated 2026-12-14. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
+Last updated 2026-12-16. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
 
 ## Completed (ready to commit)
 
@@ -95,8 +95,9 @@ Last updated 2026-12-14. The order of the larger work is in `design-plan.md`. Th
 ## Content and pictures
 
 - [ ] Individual art for every room, and the monster pictures not yet drawn (drawing session).
-- [ ] Midgaard's closed ways: reception, main street, common square, countryside.
-- [ ] More to do inside the watchtower (hall, upper room, cellar).
+- [x] Midgaard's closed ways: reception, main street, common square, countryside.
+- [x] More to do inside the watchtower (hall, upper room, cellar).
+- [ ] Pictures for the areas up to level 10: `docs/gemini-pictures-to-level-10.md` (100 places, 51 portraits, 10 to draw again).
 
 ## Optional or later
 

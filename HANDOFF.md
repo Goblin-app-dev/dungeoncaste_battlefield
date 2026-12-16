@@ -415,12 +415,15 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 
 ### 8b. Content gaps
 
-- Midgaard is empty. Its closed ways (reception, main street, common square, countryside) are scenery with
-  `refusals.move`; replace each with an exit when the place is built. `easy: true` on an exit is for steps that need no check.
+- Midgaard is built: reception, both halves of Main Street, the market square and both gates. The only shut doors left,
+  the temple's back door and the swordsmen's door, are scenery with `refusals.move`. `easy: true` on an exit is for steps that need no check.
 - Some portraits are stand-ins (`docs/art-direction.md`), and the newer rooms borrow a likeness until theirs are drawn.
 - Uploading a portrait is shown as coming later. It needs somewhere to keep pictures and a way to check them.
-- The tower interior (`hall`, `upper`, `cellar`) has art but the thinnest content: no mobs, few
-  interactions. That is the obvious place to grow.
+- The tower interior is built: the hall's chest, armour, hearth, letter and trapdoor, the Vigil Alcove, the Mezzanine
+  Landing, the belfry's Hollow Bell Warden and the cellar's strongbox and well.
+- Every area that starts at level 10 or lower was audited on 2026-12-16 (exits, monsters' points and looks, gear
+  numbers, every room walked by `tests/areas.play.ts`) and every quest to level 11 is finished and paid by
+  `node scripts/play.mjs tests/quests.play.ts`. Their missing pictures are in `docs/gemini-pictures-to-level-10.md`.
 
 ## Look and feel pass (2026-12-15)
 
@@ -431,7 +434,7 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 - The files in the AAA art package are named one off from what they show. Look at a picture before using it.
 - Gear can add 5 to one stat and 10 in all, or 8 and 18 from level 40 (`gearStatMost` in `src/models/gear.ts`; the owner’s ruling).
 - Gear written for a monster rolls its tier and extras on each drop and keeps its name and kind (“What monsters leave” in `docs/equipment.md`; the owner’s ruling).
-- Rooms and portraits come from Gemini: `docs/gemini-pictures.md` is the prompts, and `scripts/import-gemini.mjs` puts what is in `art/inbox` into the game. Gear wears the tier icons of `src/data/tierIcons.ts`, so the sheets of `docs/gemini-icons.md` are not needed. Leg wear must not show a foot: orange greaves use the orange leggings for that reason.
+- Rooms and portraits come from Gemini: `docs/gemini-pictures.md` is the prompts (`--to-level 10` writes the low areas alone, in batches named `low-…`), and `scripts/import-gemini.mjs` puts what is in `art/inbox` into the game. Gear wears the tier icons of `src/data/tierIcons.ts`, so the sheets of `docs/gemini-icons.md` are not needed. Leg wear must not show a foot: orange greaves use the orange leggings for that reason.
 - A monster has exactly the stat points of its level (`pointsAt`). `AVERAGE` in `src/engine/foes.ts` was measured again this day; measure it again when starting gear, stats or skills change.
 - Run the group and royal fights alone: they time out beside other work, the art engine above all.
 - A monster's short look is two sentences, and its description is three or more. Run `tests/looks.test.ts` after changing either.

@@ -466,13 +466,13 @@ export const SUBJECTS = {
     'The Crossroads on the Plains, in wide grass plains, with nobody in it. Four roads meet on the open plain, at a signpost taller than any reason for it.',
   ),
   'miden-trail': room(
-    "The Trail to Miden'Nir, in a dark goblin forest, with nobody in it. A view in a light forest. The sprawl of Midgaard can be seen over the plain to the northwest.",
+    "A narrow dirt trail where open grass plain gives way to the first thin trees of a dark forest. Far off on the left, over the plain, the walls and roofs of a city sit low on the horizon.",
   ),
   'miden-inn': room(
-    'The Front of the Inn, in a dark goblin forest, with nobody in it. A view on a well-worn path which opens into a clearing. An old, wooden building is here, burned out, with a little smoke still coming from its chimney. A painted sign is visible on the porch.',
+    'A well-worn path opening into a clearing in a dark forest. An old wooden inn stands burned out in the middle of it, a little smoke still rising from its chimney, and a painted sign hangs crooked over the porch.',
   ),
   'miden-deep': room(
-    "The Miden'Nir, in a dark goblin forest, with nobody in it. The forest is deep here and the wind blows through the trees and through your hair. However, the southern path places you even deeper in the wood.",
+    "A path deep in a dark forest of old crooked trunks, bent all one way by the wind, the undergrowth thick on the far left and the far right. The path runs on ahead into deeper black wood.",
   ),
   'miden-crossroads': room(
     'A Crossroads in the Forest, in a dark goblin forest, with nobody in it. The trees seem to be closing in on you at this point, and you can barely see the sky through the thick branches above your head.',
