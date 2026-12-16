@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 
 const KEY_STEP = 24;
-const MIN_WIDTH = 240;
-const MIN_LEFT = 340;
+const MIN_WIDTH = 300;
+const MIN_LEFT = 420;
 const MIN_HEIGHT = 160;
 
 function readNumber(key: string): number | null {

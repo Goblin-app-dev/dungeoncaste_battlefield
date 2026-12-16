@@ -35,7 +35,6 @@ import type { NextStep } from '../engine/suggest';
 import type { GameObject, GameState, World } from '../models/types';
 import { miniatureXp } from '../models/character';
 import { Portrait } from './Portrait';
-import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import { DockContext } from './DockablePanel';
 import type { BoardPlace } from './BoardSlot';
@@ -103,6 +102,12 @@ interface ActionPanelProps {
   nextCombatAt?: number;
   disabled?: boolean;
 }
+
+/** The two ways to fight, each with the weapon it is fought with. */
+const STANCES = [
+  { id: 'melee', label: 'Melee', icon: '/images/items/cl_c01_02_iron_sword.webp' },
+  { id: 'ranged', label: 'Ranged', icon: '/images/items/cl_c03_13_hunter_s_bow.webp' },
+] as const;
 
 /** Live Next Beat countdown bar synced to the server's combat beat clock. */
 function BeatTimer({ beatMs, nextAt }: { beatMs: number; nextAt?: number }) {
@@ -244,6 +249,49 @@ export function ActionPanel({
       </button>
     );
   };
+
+  /** Stealth and the weapon stance: tiles of their own, just ahead of the draughts. */
+  const renderStance = (inFight: boolean) => (
+    <div className="micro-grid micro-grid--stance" aria-label="Stealth and weapon stance">
+      <button
+        type="button"
+        className={`micro-card micro-card--stance${state.stealth ? ' is-active' : ''}`}
+        aria-pressed={Boolean(state.stealth)}
+        aria-disabled={inFight || undefined}
+        disabled={inFight || disabled || (!state.stealth && Boolean(heavy))}
+        title={
+          inFight
+            ? 'Stealth cannot change in a fight'
+            : heavy
+              ? `Blocked by heavy ${heavy.shortName}`
+              : state.stealth
+                ? 'Turn stealth off'
+                : 'Move quietly into rooms'
+        }
+        onClick={() => !inFight && onCommand('stealth')}
+      >
+        <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
+        <span className="micro-card__label">Stealth: {state.stealth ? 'On' : 'Off'}</span>
+      </button>
+      {STANCES.map((stance) => {
+        const on = (state.character.readied === 'ranged') === (stance.id === 'ranged');
+        return (
+          <button
+            key={stance.id}
+            type="button"
+            className={`micro-card micro-card--stance${on ? ' is-active' : ''}`}
+            aria-pressed={on}
+            disabled={disabled}
+            title={on ? `Already fighting ${stance.label.toLowerCase()}` : `Fight ${stance.label.toLowerCase()} instead (swap)`}
+            onClick={() => !on && onCommand('swap')}
+          >
+            <img className="micro-card__icon" src={stance.icon} alt="" draggable={false} />
+            <span className="micro-card__label">{stance.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
 
   // Human-readable name of whatever is queued for the next combat beat.
   const queuedLabel = state.healing
@@ -516,7 +564,10 @@ export function ActionPanel({
           </div>
         )}
 
-        {/* The same strip as out of a fight: draughts left, the fight's own commands lit in the middle, stance right. */}
+        {/* Stealth and the weapon stance, as tiles just ahead of the draughts. */}
+        {renderStance(true)}
+
+        {/* The draughts on the bottom row, with what is left of each. */}
         <div className="utility-strip utility-strip--combat" aria-label="Combat commands">
           <div className="utility-strip__side">
             {draughtSlots.map((slot) => renderDraught(slot, true))}
@@ -561,13 +612,6 @@ export function ActionPanel({
               <span className="micro-card__label">Flee {chance}%</span>
               <span className="micro-card__key">F</span>
             </button>
-          </div>
-          <div className="utility-strip__side utility-strip__side--end">
-            <span className="utility-strip__toggle" aria-disabled="true" title="Stealth cannot change in a fight">
-              Stealth: {state.stealth ? 'On' : 'Off'}
-            </span>
-            <span className="utility-strip__dot" aria-hidden="true" />
-            <AutoSettings state={state} onCommand={onCommand} compact />
           </div>
         </div>
       </section>
@@ -723,23 +767,12 @@ export function ActionPanel({
         ))}
       </div>
 
-      <div className="utility-strip" aria-label="Draughts and stance">
+      {/* Stealth and the weapon stance, as tiles just ahead of the draughts. */}
+      {renderStance(false)}
+
+      <div className="utility-strip" aria-label="Draughts">
         <div className="utility-strip__side">
           {draughtSlots.map((slot) => renderDraught(slot, false))}
-        </div>
-        <div className="utility-strip__side utility-strip__side--end">
-          <button
-            type="button"
-            className={`utility-strip__toggle${state.stealth ? ' is-active' : ''}`}
-            aria-pressed={Boolean(state.stealth)}
-            disabled={disabled || (!state.stealth && Boolean(heavy))}
-            title={heavy ? `Blocked by heavy ${heavy.shortName}` : state.stealth ? 'Turn stealth off' : 'Move quietly into rooms'}
-            onClick={() => onCommand('stealth')}
-          >
-            Stealth: {state.stealth ? 'On' : 'Off'}
-          </button>
-          <span className="utility-strip__dot" aria-hidden="true" />
-          <AutoSettings state={state} onCommand={onCommand} compact />
         </div>
       </div>
     </section>

@@ -33,11 +33,33 @@ const CONDITIONS: AutoCondition[] = [
 interface AutoSettingsProps {
   state: GameState;
   onCommand: (command: string) => void;
+  /** Shown as a small strip button when the panel owns its own opening. */
+  compact?: boolean;
+  /** Controlled from outside, as when Options opens it; no button of its own is drawn. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+/** What the automation is set to do, in a few words, for the Options button. */
+export function autoSummary(state: GameState): string {
+  const drinkAt = state.auto?.eat ?? 0;
+  const fleeAt = state.auto?.flee ?? 0;
+  const active = loadAutoRules(state.character.name).filter((rule) => rule.enabled).length;
+  const parts: string[] = [];
+  if (drinkAt > 0) parts.push(`drink ${drinkAt}%`);
+  if (fleeAt > 0) parts.push(`flee ${fleeAt}%`);
+  if (active > 0) parts.push(`${active} ${active === 1 ? 'rule' : 'rules'}`);
+  return parts.length > 0 ? parts.join(' · ') : 'off';
 }
 
 /** Automated Commands: built-in HP thresholds + customizable IF / THEN combat rule builder. */
-export function AutoSettings({ state, onCommand, compact = false }: AutoSettingsProps & { compact?: boolean }) {
-  const [open, setOpen] = useState(false);
+export function AutoSettings({ state, onCommand, compact = false, open: openProp, onOpenChange }: AutoSettingsProps) {
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = openProp ?? ownOpen;
+  const setOpen = (next: boolean) => {
+    if (openProp === undefined) setOwnOpen(next);
+    onOpenChange?.(next);
+  };
   const title = useId();
   const charName = state.character.name;
   const [rules, setRules] = useState<AutoRule[]>(() => loadAutoRules(charName));
@@ -113,15 +135,17 @@ export function AutoSettings({ state, onCommand, compact = false }: AutoSettings
 
   return (
     <div className="auto-settings">
-      <button
-        type="button"
-        className={compact ? 'utility-strip__toggle' : 'auto-settings__open'}
-        title={compact ? `Automated Commands: ${summaryText}` : undefined}
-        onClick={() => setOpen(true)}
-      >
-        {compact ? `Auto: ${summaryParts.length > 0 ? 'On' : 'Off'}` : 'Automated Commands'}
-        {!compact && <span className="faint">{summaryText}</span>}
-      </button>
+      {openProp === undefined && (
+        <button
+          type="button"
+          className={compact ? 'utility-strip__toggle' : 'auto-settings__open'}
+          title={compact ? `Automated Commands: ${summaryText}` : undefined}
+          onClick={() => setOpen(true)}
+        >
+          {compact ? `Auto: ${summaryParts.length > 0 ? 'On' : 'Off'}` : 'Automated Commands'}
+          {!compact && <span className="faint">{summaryText}</span>}
+        </button>
+      )}
       {open && (
         <Dialog className="auto-settings auto-settings--wide" labelledBy={title} onClose={() => setOpen(false)}>
           <h2 id={title}>Automated Commands</h2>
