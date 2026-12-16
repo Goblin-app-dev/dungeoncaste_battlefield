@@ -55,6 +55,13 @@
 - **`server/start.mjs` runs the engine**: after editing src/engine, restart the realm process or the browser keeps showing old behaviour. The PWA also caches the bundle — bypass the service worker in any CDP harness.
 - Board sizing uses `container-type: size` + `min(100cqw, 100cqh*cols/rows)` so cells stay square.
 
+## Documentation conventions (DungeonCaste)
+- `HANDOFF.md` is the living record; it drifts, so re-check its counts (rooms, tests, sw version) when
+  touching it. Files with a date in the name (`docs/handoff-2026-12-14.md`) are snapshots: leave them.
+- Under this vitest config `console.log` is swallowed; assert `expect({...}).toBe(null)` to see values.
+- To count game data at an old commit: `git worktree add /tmp/old <sha>`, symlink `node_modules`, run
+  a scratch test there, then `git worktree remove`.
+
 ## Environment quirks
 - **The container clock can lag GitHub by days.** `date` said 2026-12-13 while GitHub said 2026-12-16.
   Fetch and compare `origin/main` before any time-windowed work; a rejected push means the remote moved.
