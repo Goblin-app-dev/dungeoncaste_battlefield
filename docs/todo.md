@@ -4,6 +4,8 @@ Last updated 2026-12-16. The order of the larger work is in `design-plan.md`. Th
 
 ## Next (from the layout work, v172)
 
+- [ ] **One test fails, and did before this work:** `tests/monster-types.test.ts`, "waxen-echo: expected 2 to be greater than or equal to 3".
+      The Weeping Warrens boss (v150) has a number under its least. Until it is fixed, `scripts/publish/deploy.sh` stops at the tests.
 - [ ] **Play both layouts in a real group.** They were checked alone: not with group members, other players in the room, or six
       Royal skills locked in. Watch the skill tiles, and the party portraits in Layout 2.
 - [ ] **Number keys (owner decides).** They still work, but follow the old order and not the order the tiles now stand in. Match them
