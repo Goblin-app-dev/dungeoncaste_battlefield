@@ -1093,7 +1093,7 @@ const sources: MobSource[] = [
     level: 13,
     rank: 'mini-boss',
     type: 'brute',
-    attributes: { might: 20, precision: 11, agility: 5, endurance: 23, wits: 0, resolve: 7 },
+    attributes: { might: 22, precision: 11, agility: 5, endurance: 23, wits: 0, resolve: 5 },
     skills: ['Hurled Rock'],
     hostility: 'hostile',
     alertness: 'watchful',
@@ -1151,8 +1151,8 @@ const sources: MobSource[] = [
     level: 14,
     rank: 'boss',
     type: 'beast',
-    attributes: { might: 20, precision: 15, agility: 5, endurance: 20, wits: 0, resolve: 9 },
-    skills: ['Dead Weight', 'Drink Deep'],
+    attributes: { might: 26, precision: 15, agility: 5, endurance: 23, wits: 0, resolve: 0 },
+    skills: ['Rusted Cleave', 'Dead Weight'],
     hostility: 'hostile',
     alertness: 'watchful',
     deathText: 'It shudders from end to end, and for the first time in two hundred years the tunnel stops getting longer.',
@@ -4189,11 +4189,11 @@ const sources: MobSource[] = [
     "rank": "normal",
     "type": "brute",
     "attributes": {
-      "might": 28,
+      "might": 23,
       "precision": 14,
       "agility": 7,
       "endurance": 26,
-      "wits": 5,
+      "wits": 10,
       "resolve": 13
     },
     "skills": [
