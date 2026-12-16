@@ -13310,19 +13310,19 @@ img.relief.skill-row__mono--big {
   height: 3.1rem;
   border: 1px solid var(--rule);
   border-radius: 5px;
-  background: linear-gradient(160deg, #f4ecda, #d9cdb0);
-  box-shadow: 0 1px 4px color-mix(in srgb, #000 55%, transparent);
+  background: linear-gradient(160deg, var(--chalk), color-mix(in srgb, var(--chalk) 80%, var(--ink)));
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 55%, transparent);
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 700;
   line-height: 1;
 }
 
 .card-token--black {
-  color: #1b1b22;
+  color: var(--ink);
 }
 
 .card-token--red {
-  color: #b3262e;
+  color: var(--accent-crimson);
 }
 
 .card-token__rank {
