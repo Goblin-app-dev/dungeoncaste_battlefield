@@ -53,3 +53,9 @@ export function useLayout(): LayoutId {
   const shown = () => (phone?.matches ? '1' : current);
   return useSyncExternalStore(subscribe, shown, shown);
 }
+
+/** Whether there is room for the desktop arrangement, which both layouts share. */
+export function useDesk(): boolean {
+  const desk = () => !phone?.matches;
+  return useSyncExternalStore(subscribe, desk, desk);
+}

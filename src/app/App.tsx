@@ -5,7 +5,7 @@ import { waveLevelFor } from '../engine/arena';
 import { useCallback, useEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
-import { useLayout } from './layout';
+import { useDesk, useLayout } from './layout';
 import { OptionsMenu } from '../components/OptionsMenu';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
 import { NarrativeLog, type InlineKeyword } from '../components/NarrativeLog';
@@ -19,6 +19,7 @@ import { ContextMenu } from '../components/ContextMenu';
 import { Prologue } from '../components/Prologue';
 import { useMenuTrigger, type MenuPoint } from '../components/useMenuTrigger';
 import { useDragSize } from '../components/useDragSize';
+import { BoardSlot, BoardSplitter, type BoardPlace } from '../components/BoardSlot';
 import { menuFor, type MenuEntry, type MenuWho } from '../engine/menu';
 import { CardPopup } from '../components/CardPopup';
 import { CombatEndBanner, type CombatSummary } from '../components/CombatEndBanner';
@@ -160,7 +161,30 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const layout = useLayout();
   /** Layout 2: the log lies under the picture and the commands stand in the side column. */
   const swapped = layout === '2';
-  const [boardSlot, setBoardSlot] = useState<HTMLElement | null>(null);
+  const desk = useDesk();
+  const [boardSlot, setBoardSlot] = useState<BoardPlace | null>(null);
+  const [boardHeight, setBoardHeight] = useState<number | null>(() => {
+    try {
+      return Number(localStorage.getItem('watchtower-board-height')) || null;
+    } catch {
+      return null;
+    }
+  });
+  const sizeBoard = (next: number | null, done: boolean) => {
+    setBoardHeight(next);
+    if (!done) return;
+    try {
+      if (next === null) localStorage.removeItem('watchtower-board-height');
+      else localStorage.setItem('watchtower-board-height', String(next));
+    } catch {
+      // Storage blocked; height still persists for this session.
+    }
+  };
+  useEffect(() => {
+    const onReset = () => setBoardHeight(null);
+    window.addEventListener('watchtower-layout-reset', onReset);
+    return () => window.removeEventListener('watchtower-layout-reset', onReset);
+  }, []);
 
   const [makingNew, setMakingNew] = useState(startNew);
   /** The opening story has been read or skipped. */
@@ -228,7 +252,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   };
   const clampArtHeight = (wanted: number) => {
     const total = storyRef.current?.clientHeight || window.innerHeight - 80;
-    return Math.round(Math.max(140, Math.min(Math.max(180, total - 170), wanted)));
+    return Math.round(Math.max(140, Math.min(Math.max(180, total - (desk ? 330 : 170)), wanted)));
   };
 
   useEffect(() => {
@@ -1308,8 +1332,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const sideHeight: CSSProperties | undefined =
     logSize.height !== null ? { height: logSize.height, flex: '0 0 auto' } : undefined;
 
-  const radar = !radarOverlay && (
+  const radarView = !radarOverlay && (
     <DockedRadar
+      windowed={swapped}
       world={world}
       state={state}
       fighting={fighting}
@@ -1317,6 +1342,20 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       onTravel={travelTo}
     />
   );
+
+  /** Beside the commands the radar is a window like the others; in the log it is part of the log's. */
+  const radar = radarView && swapped ? (
+    <DockablePanel
+      id="radar"
+      title="Radar"
+      className="dock-part--radar"
+      defaultRect={{ x: 800, y: 62, w: 420, h: 300 }}
+      minWidth={240}
+      minHeight={180}
+    >
+      {radarView}
+    </DockablePanel>
+  ) : radarView;
 
   /** The side column's bottom edge and corner, on whichever panel stands there. */
   const sideGrips = (
@@ -1348,19 +1387,19 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       title={fighting ? 'Command Panel · Combat' : 'Command Panel · Exploration'}
       className="dock-part--command"
       defaultRect={{ x: 24, y: 424, w: 760, h: 245 }}
-      minWidth={320}
-      minHeight={130}
+      minWidth={380}
+      minHeight={380}
     >
       <div className="game__log panel">
-        {swapped && (
+        {desk && (
           <div className="side-exits">
             {!fighting && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
           </div>
         )}
         <div className="game__scroll">
           <ActionPanel
-            boardSlot={swapped ? boardSlot : null}
-            showProse={!swapped}
+            boardSlot={desk ? boardSlot : null}
+            showProse={!desk}
             world={world}
             state={state}
             fighting={fighting}
@@ -1443,7 +1482,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         <div className="story-pane__input">
           {online && (
             <CompanyBar
-              hideHere={swapped && !boardUp}
+              hideHere={desk && !boardUp}
               company={online.company}
               onCommand={handleCommand}
               menu={menuTrigger}
@@ -1459,7 +1498,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             draft={commandDraft}
             disabled={state.gameOver}
           />
-          {!swapped && (
+          {!desk && (
           <div className="game__footer">
             {fighting ? (
               <span className="game__footer-status">In combat</span>
@@ -1540,7 +1579,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           <button type="button" onClick={() => setReporting(true)} aria-label="Report a bug" title="Report a bug">
             Bug
           </button>
-          {swapped && (
+          {desk && (
             <button type="button" onClick={() => setHelping(true)}>
               Help
             </button>
@@ -1646,6 +1685,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         ref={logSize.main}
         className="game__main"
         data-layout={layout}
+        data-desk={desk ? '' : undefined}
         data-tab={mobileTab}
         style={logSize.width !== null ? ({ '--side-width': `${logSize.width}px` } as CSSProperties) : undefined}
       >
@@ -1656,7 +1696,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           style={artHeight !== null ? ({ '--art-height': `${artHeight}px` } as CSSProperties) : undefined}
         >
           <nav className="workspace-tabs" aria-label="Workspace">
-            {swapped && (
+            {desk && (
               <h2 className="stage-head__title workspace-tabs__place">
                 <span className="workspace-tabs__room">{location.name}</span>
                 {location.area && <span className="stage-head__area">{location.area}</span>}
@@ -1696,7 +1736,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                 {location.name}
                 {location.area && <span className="stage-head__area">{location.area}</span>}
               </h2>
-              {!swapped && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
+              {!desk && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
               <div className="segmented" role="group" aria-label="Weapon stance">
                 {(['melee', 'ranged'] as const).map((stance) => {
                   const on = (character.readied === 'ranged') === (stance === 'ranged');
@@ -1802,7 +1842,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           )}
 
           {/* Navigation exits bar + Altar Offer All + Corpse compass right between the room picture and command panel */}
-          {!swapped && ((boardUp && !fighting) || (state.corpse && state.corpse !== state.locationId)) && (
+          {!desk && ((boardUp && !fighting) || (state.corpse && state.corpse !== state.locationId)) && (
             <div className="game__exits-strip">
               {boardUp && !fighting && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
               <div className="game__exits-extras">
@@ -1837,9 +1877,24 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             </div>
           )}
 
-          {/* Layout 2: the battle board keeps the wide place, the log under it. */}
-          {swapped && boardUp && <div ref={setBoardSlot} className="game__board" />}
-          {swapped && !fighting && <p className="stage-prose game__prose">{location.description}</p>}
+          {/* On a desktop the battle board has the wide place, where the picture was. */}
+          {desk && boardUp && (
+            <>
+              <DockablePanel
+                id="board"
+                title="Battle Board"
+                className="dock-part--board"
+                defaultRect={{ x: 24, y: 62, w: 760, h: 420 }}
+                minWidth={380}
+                minHeight={260}
+                dockedStyle={boardHeight !== null ? { flex: `0 1 ${boardHeight}px` } : undefined}
+              >
+                <BoardSlot onPlace={setBoardSlot} />
+              </DockablePanel>
+              <BoardSplitter height={boardHeight} onHeight={sizeBoard} />
+            </>
+          )}
+          {desk && !fighting && <p className="stage-prose game__prose">{location.description}</p>}
 
           {swapped ? logPanel : commandPanel}
 

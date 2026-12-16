@@ -1,5 +1,6 @@
 import { AREA_MAPS, type IllustratedAreaMap } from '../data/areaMaps';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { DockControls } from './DockablePanel';
 import { exitGate } from '../engine/rules';
 import { visibleExits } from '../models/world';
 import type { GameLocation, GameState, LocationId, World } from '../models/types';
@@ -403,13 +404,16 @@ interface DockedRadarProps {
   world: World;
   state: GameState;
   fighting: boolean;
+  /** Stands in a window of its own, whose buttons take the place of the collapse button. */
+  windowed?: boolean;
   onExpandOverlay: () => void;
   onTravel?: (locationId: string) => void;
 }
 
 /** Collapsible, in-place resizable 2-room radius skeletal radar docked above the right-hand Story & Battle Log. */
-export function DockedRadar({ world, state, fighting, onExpandOverlay, onTravel }: DockedRadarProps) {
-  const [collapsed, setCollapsed] = useState(loadCollapsed);
+export function DockedRadar({ world, state, fighting, windowed = false, onExpandOverlay, onTravel }: DockedRadarProps) {
+  const [folded, setCollapsed] = useState(loadCollapsed);
+  const collapsed = folded && !windowed;
   const [height, setHeight] = useState<number | null>(loadRadarHeight);
   const dockRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ startY: number; startH: number } | null>(null);
@@ -480,6 +484,7 @@ export function DockedRadar({ world, state, fighting, onExpandOverlay, onTravel 
           >
             ⤢
           </button>
+          {windowed ? <DockControls /> : (
           <button
             type="button"
             className="radar-dock__btn"
@@ -489,6 +494,7 @@ export function DockedRadar({ world, state, fighting, onExpandOverlay, onTravel 
           >
             {collapsed ? '+' : '─'}
           </button>
+          )}
         </div>
       </div>
 

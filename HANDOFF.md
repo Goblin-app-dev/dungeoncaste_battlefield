@@ -18,6 +18,9 @@ This is **v1, a test**. Keep it lean; bigger redesigns go in `docs/v2-lessons.md
 | `docs/royal-combinations.md` | Every royal card, Aspect, Arcana and set, and what the words mean. Made by a script |
 | `docs/deck-of-fate/` | The notes the royal cards come from. Levels 1 to 24 are built; the rest is not |
 
+**Where things stand (16 December 2026, v172):** the screen work is finished for now. See "Layouts and windows" below for
+how it is built, and "Next" in `docs/todo.md` for what is left.
+
 ---
 
 ## 1. Running it
@@ -65,7 +68,7 @@ Working, tested, and playable end to end.
 - **About 1350 tests across 78 files**, `tsc --noEmit` silent, `npm run build` clean.
 - **Save schema** `SAVE_VERSION = 2` (`src/storage/save.ts`); older versions are refused and
   the player starts fresh.
-- **Service worker** `public/sw.js`, `VERSION = 'v147'`. Bump by one on every build that
+- **Service worker** `public/sw.js`, `VERSION = 'v172'`. Bump by one on every build that
   ships, or returning players keep the old bundle.
 - **Art**: pictures are drawn one at a time, 13 to 18 minutes each (`node scripts/generate-art.mjs <id>`, or `--missing [part of a name]` for everything on `art/missing.json` with no file yet; stop and restart it freely), and most of the new ones are
   still to come. Until then `STAND_INS` and `roomLike` in `src/data/portraits.ts` lend a likeness. A picture's own file always comes first.
@@ -421,6 +424,24 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 - Uploading a portrait is shown as coming later. It needs somewhere to keep pictures and a way to check them.
 - The tower interior (`hall`, `upper`, `cellar`) has art but the thinnest content: no mobs, few
   interactions. That is the obvious place to grow.
+
+## Layouts and windows (2026-12-16, v169 to v172)
+
+- **Two desktop layouts**, picked in Options and kept in the browser (`src/app/layout.ts`). Layout 1 has the commands under the
+  picture and the log at the side; Layout 2 swaps them and the room's sides. `data-layout` on the main element is 1 or 2;
+  `data-desk` is on both and never on a phone. Phones always get Layout 1 in its old form: scope desktop styles to `[data-desk]`.
+- `App.tsx` builds each panel once (`commandPanel`, `logPanel`, `radar`) and puts it in the place its layout gives it.
+- **Every window is a `DockablePanel`**: room, battle board, log, commands, and in Layout 2 the radar. In Layout 1 the radar is part
+  of the log. ─ shrinks, □ fills, × docks to exactly where it was. Reset Layout docks all and forgets every size.
+- A panel is **one element tree docked or floating**. Do not go back to two: rebuilding the contents loses the log's place, and the
+  battle board is drawn by `ActionPanel` through a portal (`BoardSlot.tsx`), so unmounting the command panel ends the board.
+- What stays docked fills the room a floating window left. The edges between docked panels resize them: picture or board against the
+  panel below, radar against commands, and the side column's width and height.
+- **Owner's rules:** buttons keep fixed places, for muscle memory. Look, Scan, Search Room, Affects and Recall come first; the
+  draughts are one row fixed at the panel's foot, in and out of a fight, and go with the command panel when it moves. No wasted
+  strips. No hot-key labels on the tiles.
+- To check a change: pop out, move, size and dock each window, in a fight and out, at 1920x960 and 1280x720, in both layouts. Compare
+  positions before and after; they must match to the pixel.
 
 ## Look and feel pass (2026-12-15)
 

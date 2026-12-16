@@ -1,6 +1,16 @@
 # To-do list
 
-Last updated 2026-12-14. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
+Last updated 2026-12-16. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
+
+## Next (from the layout work, v172)
+
+- [ ] **Play both layouts in a real group.** They were checked alone: not with group members, other players in the room, or six
+      Royal skills locked in. Watch the skill tiles, and the party portraits in Layout 2.
+- [ ] **Number keys (owner decides).** They still work, but follow the old order and not the order the tiles now stand in. Match them
+      to the tiles, or drop them?
+- [ ] **Empty side column (Layout 2).** With both the radar and the commands floating, the column stays blank. It could give its width
+      to the picture.
+- [ ] **Radar as its own window in Layout 1**, if the owner wants it. It is part of the log there.
 
 ## Completed (ready to commit)
 

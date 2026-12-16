@@ -38,6 +38,7 @@ import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import { DockContext } from './DockablePanel';
+import type { BoardPlace } from './BoardSlot';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { artIconSrc, skillIconSrc, trainableIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
@@ -45,7 +46,7 @@ import type { DragPayload } from './useItemDrag';
 
 interface ActionPanelProps {
   /** Where the battle board is drawn when this panel is too narrow for it (Layout 2). */
-  boardSlot?: HTMLElement | null;
+  boardSlot?: BoardPlace | null;
   /** False where the room's description is shown elsewhere (Layout 2). */
   showProse?: boolean;
   world: World;
@@ -346,10 +347,10 @@ export function ActionPanel({
       onCommand={onCommand}
     />
   ) : null;
-  // Away from this panel the board has window buttons of its own, not this panel's.
+  // Away from this panel the board stands in a window of its own, not this panel's.
   const battlefield =
     board && boardSlot
-      ? createPortal(<DockContext.Provider value={null}>{board}</DockContext.Provider>, boardSlot)
+      ? createPortal(<DockContext.Provider value={boardSlot.dock}>{board}</DockContext.Provider>, boardSlot.element)
       : board;
 
   if (fighting) {

@@ -126,7 +126,8 @@ export function BattlefieldOverlay({
 
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
-  const dock = useContext(DockContext);
+  const around = useContext(DockContext);
+  const dock = around?.floating ? null : around;
   const claimDock = dock?.claim;
   useEffect(() => claimDock?.(), [claimDock]);
 
