@@ -221,7 +221,9 @@ export function InventoryPane({
                     onMouseEnter={item && onHoverItem ? (e) => onHoverItem({ item, x: e.clientX, y: e.clientY }) : undefined}
                     onMouseMove={item && onHoverItem ? (e) => onHoverItem({ item, x: e.clientX, y: e.clientY }) : undefined}
                     onMouseLeave={item && onHoverItem ? () => onHoverItem(null) : undefined}
-                    onClick={() => {
+                    onClick={(event) => {
+                      // A mouse or finger lets go, so the frame goes back to normal when the item's card closes.
+                      if (event.detail > 0) event.currentTarget.blur();
                       if (item && !wasDragged()) onInspect(item.id);
                     }}
                     onDoubleClick={() => {

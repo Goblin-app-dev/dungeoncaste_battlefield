@@ -13209,3 +13209,14 @@ img.relief.skill-row__mono--big {
   border-color: var(--gear-edge);
   box-shadow: 0 0 0 1px var(--gear-edge), 0 0 9px color-mix(in srgb, var(--gear-edge) 55%, transparent);
 }
+
+/* A worn piece shows being picked, focused or dragged over by its own rarity edge brightening, and by nothing else:
+   no focus ring and no blue wash, whatever the theme. */
+.pd-slot:has(.gear):is(:focus, :focus-visible, .is-drop-over, .is-compat) {
+  outline: none;
+  background: var(--page-raised);
+}
+.pd-slot:has(.gear).is-drop-over {
+  border-color: var(--gear-edge);
+  box-shadow: 0 0 0 1px var(--gear-edge), 0 0 9px color-mix(in srgb, var(--gear-edge) 55%, transparent);
+}
