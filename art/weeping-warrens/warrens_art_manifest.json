@@ -1,0 +1,897 @@
+{
+  "packageVersion": "1.0.0",
+  "styleVersion": "v1",
+  "finishPreset": "FINISH_V1 (greyscale, quality 88)",
+  "maps": [
+    {
+      "id": "midgaard",
+      "name": "Midgaard City Map (with 20% smaller ATM in Market Square)",
+      "path": "public/images/maps/midgaard.jpg",
+      "width": 1536,
+      "height": 1024,
+      "gamma": 1.65
+    },
+    {
+      "id": "weeping_warrens",
+      "name": "The Weeping Warrens Zone Cutaway Map",
+      "path": "public/images/maps/weeping-warrens.jpg",
+      "width": 1536,
+      "height": 1024,
+      "gamma": 2.08
+    }
+  ],
+  "mobs": [
+    {
+      "id": "unfinished_blank",
+      "filename": "unfinished_blank.jpg",
+      "name": "Unfinished Blank",
+      "level": 3,
+      "subRegion": "chalk_drain",
+      "path": "public/images/mobs/unfinished_blank.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.63
+    },
+    {
+      "id": "tunnel_crawler",
+      "filename": "tunnel_crawler.jpg",
+      "name": "Tunnel Crawler",
+      "level": 4,
+      "subRegion": "chalk_drain",
+      "path": "public/images/mobs/tunnel_crawler.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.45
+    },
+    {
+      "id": "niche_lurker",
+      "filename": "niche_lurker.jpg",
+      "name": "Niche Lurker",
+      "level": 5,
+      "subRegion": "smooth_galleries",
+      "path": "public/images/mobs/niche_lurker.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 2.09
+    },
+    {
+      "id": "husk_striker",
+      "filename": "husk_striker.jpg",
+      "name": "Husk Striker",
+      "level": 5,
+      "subRegion": "smooth_galleries",
+      "path": "public/images/mobs/husk_striker.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.68
+    },
+    {
+      "id": "calcified_warden",
+      "filename": "calcified_warden.jpg",
+      "name": "Calcified Warden",
+      "level": 6,
+      "subRegion": "smooth_galleries",
+      "path": "public/images/mobs/calcified_warden.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.55
+    },
+    {
+      "id": "pincer_born_faceless",
+      "filename": "pincer_born_faceless.jpg",
+      "name": "Pincer-Born Faceless",
+      "level": 7,
+      "subRegion": "brine_sumps",
+      "path": "public/images/mobs/pincer_born_faceless.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.82
+    },
+    {
+      "id": "marrow_spitter",
+      "filename": "marrow_spitter.jpg",
+      "name": "Marrow Spitter",
+      "level": 7,
+      "subRegion": "brine_sumps",
+      "path": "public/images/mobs/marrow_spitter.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.94
+    },
+    {
+      "id": "carapace_hulk",
+      "filename": "carapace_hulk.jpg",
+      "name": "Carapace Hulk",
+      "level": 8,
+      "subRegion": "brine_sumps",
+      "path": "public/images/mobs/carapace_hulk.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.75
+    },
+    {
+      "id": "graft_limb_skirmisher",
+      "filename": "graft_limb_skirmisher.jpg",
+      "name": "Graft-Limb Skirmisher",
+      "level": 8,
+      "subRegion": "ossuary_loom",
+      "path": "public/images/mobs/graft_limb_skirmisher.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.16
+    },
+    {
+      "id": "twin_claw_abomination",
+      "filename": "twin_claw_abomination.jpg",
+      "name": "Twin-Claw Abomination",
+      "level": 9,
+      "subRegion": "ossuary_loom",
+      "path": "public/images/mobs/twin_claw_abomination.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.8
+    },
+    {
+      "id": "brood_matriarch",
+      "filename": "brood_matriarch.jpg",
+      "name": "Brood Matriarch",
+      "level": 9,
+      "subRegion": "ossuary_loom",
+      "path": "public/images/mobs/brood_matriarch.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.44
+    },
+    {
+      "id": "boss_waxen_echo",
+      "filename": "waxen_echo.jpg",
+      "name": "The Waxen Echo",
+      "level": 10,
+      "subRegion": "silver_mirror_vat",
+      "path": "public/images/mobs/waxen_echo.jpg",
+      "width": 640,
+      "height": 640,
+      "gamma": 1.54
+    }
+  ],
+  "rooms": [
+    {
+      "id": "WAR_01",
+      "filename": "war_01.jpg",
+      "name": "Market-Gate Iron Grate",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_01.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.92
+    },
+    {
+      "id": "WAR_02",
+      "filename": "war_02.jpg",
+      "name": "Weeping Masonry",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_02.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.24
+    },
+    {
+      "id": "WAR_03",
+      "filename": "war_03.jpg",
+      "name": "Silt-Choked Sluice",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_03.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.14
+    },
+    {
+      "id": "WAR_04",
+      "filename": "war_04.jpg",
+      "name": "Collapsed Shoring",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_04.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.37
+    },
+    {
+      "id": "WAR_05",
+      "filename": "war_05.jpg",
+      "name": "Surveyor's Mud-Locked Cache",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_05.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.46
+    },
+    {
+      "id": "WAR_06",
+      "filename": "war_06.jpg",
+      "name": "The Scraper's Bend",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_06.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.82
+    },
+    {
+      "id": "WAR_07",
+      "filename": "war_07.jpg",
+      "name": "Dripstone Cistern",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_07.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.06
+    },
+    {
+      "id": "WAR_08",
+      "filename": "war_08.jpg",
+      "name": "Narrow Pipe-Crawl",
+      "subRegion": "chalk_drain",
+      "levelBand": "3-4",
+      "path": "public/images/rooms/war_08.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.08
+    },
+    {
+      "id": "WAR_09",
+      "filename": "war_09.jpg",
+      "name": "Discard Pit",
+      "subRegion": "chalk_drain",
+      "levelBand": "4-4",
+      "path": "public/images/rooms/war_09.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.14
+    },
+    {
+      "id": "WAR_10",
+      "filename": "war_10.jpg",
+      "name": "Calcified Stair",
+      "subRegion": "chalk_drain",
+      "levelBand": "4-4",
+      "path": "public/images/rooms/war_10.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.25
+    },
+    {
+      "id": "WAR_11",
+      "filename": "war_11.jpg",
+      "name": "Echoing Valve Room",
+      "subRegion": "chalk_drain",
+      "levelBand": "4-4",
+      "path": "public/images/rooms/war_11.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.02
+    },
+    {
+      "id": "WAR_12",
+      "filename": "war_12.jpg",
+      "name": "Threshold of Clay",
+      "subRegion": "chalk_drain",
+      "levelBand": "4-5",
+      "path": "public/images/rooms/war_12.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.74
+    },
+    {
+      "id": "WAR_13",
+      "filename": "war_13.jpg",
+      "name": "Gallery of Hollows",
+      "subRegion": "smooth_galleries",
+      "levelBand": "4-5",
+      "path": "public/images/rooms/war_13.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.67
+    },
+    {
+      "id": "WAR_14",
+      "filename": "war_14.jpg",
+      "name": "Whisperless Crossroads",
+      "subRegion": "smooth_galleries",
+      "levelBand": "4-5",
+      "path": "public/images/rooms/war_14.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.57
+    },
+    {
+      "id": "WAR_15",
+      "filename": "war_15.jpg",
+      "name": "The Waxen Chapel",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_15.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.77
+    },
+    {
+      "id": "WAR_16",
+      "filename": "war_16.jpg",
+      "name": "Pressing Room",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_16.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.21
+    },
+    {
+      "id": "WAR_17",
+      "filename": "war_17.jpg",
+      "name": "Clay Pit",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_17.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.54
+    },
+    {
+      "id": "WAR_18",
+      "filename": "war_18.jpg",
+      "name": "Blind Watchpost",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_18.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.42
+    },
+    {
+      "id": "WAR_19",
+      "filename": "war_19.jpg",
+      "name": "The Uncarved Hall",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_19.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.34
+    },
+    {
+      "id": "WAR_20",
+      "filename": "war_20.jpg",
+      "name": "Sunken Anteroom",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_20.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.06
+    },
+    {
+      "id": "WAR_21",
+      "filename": "war_21.jpg",
+      "name": "Surveyor's Last Camp",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_21.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.27
+    },
+    {
+      "id": "WAR_22",
+      "filename": "war_22.jpg",
+      "name": "Spiral Clay Ramp",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_22.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.36
+    },
+    {
+      "id": "WAR_23",
+      "filename": "war_23.jpg",
+      "name": "The Quiet Nursery",
+      "subRegion": "smooth_galleries",
+      "levelBand": "5-6",
+      "path": "public/images/rooms/war_23.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.15
+    },
+    {
+      "id": "WAR_24",
+      "filename": "war_24.jpg",
+      "name": "Choke-Bridge",
+      "subRegion": "smooth_galleries",
+      "levelBand": "6-6",
+      "path": "public/images/rooms/war_24.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.12
+    },
+    {
+      "id": "WAR_25",
+      "filename": "war_25.jpg",
+      "name": "Mineral Seep",
+      "subRegion": "smooth_galleries",
+      "levelBand": "6-6",
+      "path": "public/images/rooms/war_25.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.14
+    },
+    {
+      "id": "WAR_26",
+      "filename": "war_26.jpg",
+      "name": "The Split Seam",
+      "subRegion": "smooth_galleries",
+      "levelBand": "6-7",
+      "path": "public/images/rooms/war_26.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.39
+    },
+    {
+      "id": "WAR_27",
+      "filename": "war_27.jpg",
+      "name": "Upper Brine Landing",
+      "subRegion": "brine_sumps",
+      "levelBand": "6-7",
+      "path": "public/images/rooms/war_27.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.11
+    },
+    {
+      "id": "WAR_28",
+      "filename": "war_28.jpg",
+      "name": "Tidal Runnel",
+      "subRegion": "brine_sumps",
+      "levelBand": "6-7",
+      "path": "public/images/rooms/war_28.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.21
+    },
+    {
+      "id": "WAR_29",
+      "filename": "war_29.jpg",
+      "name": "Shell-Midden Cavern",
+      "subRegion": "brine_sumps",
+      "levelBand": "6-7",
+      "path": "public/images/rooms/war_29.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.14
+    },
+    {
+      "id": "WAR_30",
+      "filename": "war_30.jpg",
+      "name": "The Boil",
+      "subRegion": "brine_sumps",
+      "levelBand": "6-7",
+      "path": "public/images/rooms/war_30.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.5
+    },
+    {
+      "id": "WAR_31",
+      "filename": "war_31.jpg",
+      "name": "Barnacle Vault",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-7",
+      "path": "public/images/rooms/war_31.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.1
+    },
+    {
+      "id": "WAR_32",
+      "filename": "war_32.jpg",
+      "name": "Scuttling Trough",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-7",
+      "path": "public/images/rooms/war_32.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.92
+    },
+    {
+      "id": "WAR_33",
+      "filename": "war_33.jpg",
+      "name": "The Half-Cast Grotto",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-7",
+      "path": "public/images/rooms/war_33.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.26
+    },
+    {
+      "id": "WAR_34",
+      "filename": "war_34.jpg",
+      "name": "Brine Lock",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-8",
+      "path": "public/images/rooms/war_34.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.12
+    },
+    {
+      "id": "WAR_35",
+      "filename": "war_35.jpg",
+      "name": "Sunken Reliquary",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-8",
+      "path": "public/images/rooms/war_35.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.05
+    },
+    {
+      "id": "WAR_36",
+      "filename": "war_36.jpg",
+      "name": "The Chitinous Spine",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-8",
+      "path": "public/images/rooms/war_36.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.05
+    },
+    {
+      "id": "WAR_37",
+      "filename": "war_37.jpg",
+      "name": "Gestation Pool Alpha",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-8",
+      "path": "public/images/rooms/war_37.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.46
+    },
+    {
+      "id": "WAR_38",
+      "filename": "war_38.jpg",
+      "name": "Salt-Crust Alcove",
+      "subRegion": "brine_sumps",
+      "levelBand": "7-8",
+      "path": "public/images/rooms/war_38.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.37
+    },
+    {
+      "id": "WAR_39",
+      "filename": "war_39.jpg",
+      "name": "Pincer Ambush",
+      "subRegion": "brine_sumps",
+      "levelBand": "8-8",
+      "path": "public/images/rooms/war_39.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.97
+    },
+    {
+      "id": "WAR_40",
+      "filename": "war_40.jpg",
+      "name": "The Weeping Weir",
+      "subRegion": "brine_sumps",
+      "levelBand": "8-8",
+      "path": "public/images/rooms/war_40.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.3
+    },
+    {
+      "id": "WAR_41",
+      "filename": "war_41.jpg",
+      "name": "Chitin-Scraped Descent",
+      "subRegion": "brine_sumps",
+      "levelBand": "8-8",
+      "path": "public/images/rooms/war_41.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.09
+    },
+    {
+      "id": "WAR_42",
+      "filename": "war_42.jpg",
+      "name": "Bone-Lattice Entry",
+      "subRegion": "ossuary_loom",
+      "levelBand": "8-9",
+      "path": "public/images/rooms/war_42.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.12
+    },
+    {
+      "id": "WAR_43",
+      "filename": "war_43.jpg",
+      "name": "The Twitching Corridor",
+      "subRegion": "ossuary_loom",
+      "levelBand": "8-9",
+      "path": "public/images/rooms/war_43.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.1
+    },
+    {
+      "id": "WAR_44",
+      "filename": "war_44.jpg",
+      "name": "Calcified Cradle",
+      "subRegion": "ossuary_loom",
+      "levelBand": "8-9",
+      "path": "public/images/rooms/war_44.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.37
+    },
+    {
+      "id": "WAR_45",
+      "filename": "war_45.jpg",
+      "name": "Bridge of Vertebrae",
+      "subRegion": "ossuary_loom",
+      "levelBand": "8-9",
+      "path": "public/images/rooms/war_45.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.12
+    },
+    {
+      "id": "WAR_46",
+      "filename": "war_46.jpg",
+      "name": "The Twin-Claw Pen",
+      "subRegion": "ossuary_loom",
+      "levelBand": "8-9",
+      "path": "public/images/rooms/war_46.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.07
+    },
+    {
+      "id": "WAR_47",
+      "filename": "war_47.jpg",
+      "name": "Sinew Loom",
+      "subRegion": "ossuary_loom",
+      "levelBand": "8-9",
+      "path": "public/images/rooms/war_47.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.67
+    },
+    {
+      "id": "WAR_48",
+      "filename": "war_48.jpg",
+      "name": "Alabaster Sanctum",
+      "subRegion": "ossuary_loom",
+      "levelBand": "9-9",
+      "path": "public/images/rooms/war_48.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.27
+    },
+    {
+      "id": "WAR_49",
+      "filename": "war_49.jpg",
+      "name": "The Brood Sump",
+      "subRegion": "ossuary_loom",
+      "levelBand": "9-9",
+      "path": "public/images/rooms/war_49.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.24
+    },
+    {
+      "id": "WAR_50",
+      "filename": "war_50.jpg",
+      "name": "Marrow-Slick Stair",
+      "subRegion": "ossuary_loom",
+      "levelBand": "9-9",
+      "path": "public/images/rooms/war_50.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.02
+    },
+    {
+      "id": "WAR_51",
+      "filename": "war_51.jpg",
+      "name": "Quicksilver Conduit",
+      "subRegion": "ossuary_loom",
+      "levelBand": "9-9",
+      "path": "public/images/rooms/war_51.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.25
+    },
+    {
+      "id": "WAR_52",
+      "filename": "war_52.jpg",
+      "name": "The Blank Antechamber",
+      "subRegion": "ossuary_loom",
+      "levelBand": "9-10",
+      "path": "public/images/rooms/war_52.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.6
+    },
+    {
+      "id": "WAR_53",
+      "filename": "war_53.jpg",
+      "name": "Calibration Airlock",
+      "subRegion": "silver_mirror_vat",
+      "levelBand": "9-10",
+      "path": "public/images/rooms/war_53.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.09
+    },
+    {
+      "id": "WAR_54",
+      "filename": "war_54.jpg",
+      "name": "The Preparation Nook",
+      "subRegion": "silver_mirror_vat",
+      "levelBand": "9-10",
+      "path": "public/images/rooms/war_54.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.37
+    },
+    {
+      "id": "WAR_55",
+      "filename": "war_55.jpg",
+      "name": "The Reflection Gallery",
+      "subRegion": "silver_mirror_vat",
+      "levelBand": "9-10",
+      "path": "public/images/rooms/war_55.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.16
+    },
+    {
+      "id": "WAR_56",
+      "filename": "war_56.jpg",
+      "name": "The Silver Mirror-Vat",
+      "subRegion": "silver_mirror_vat",
+      "levelBand": "9-10",
+      "path": "public/images/rooms/war_56.jpg",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.06
+    }
+  ],
+  "extras": [
+    {
+      "roomId": "WAR_40",
+      "path": "alternates/war_40_alt.jpg",
+      "description": "The Weeping Weir (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.98
+    },
+    {
+      "roomId": "WAR_41",
+      "path": "alternates/war_41_alt.jpg",
+      "description": "Chitin-Scraped Descent (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.87
+    },
+    {
+      "roomId": "WAR_42",
+      "path": "alternates/war_42_alt.jpg",
+      "description": "Bone-Lattice Entry (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.08
+    },
+    {
+      "roomId": "WAR_43",
+      "path": "alternates/war_43_alt.jpg",
+      "description": "The Twitching Corridor (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.87
+    },
+    {
+      "roomId": "WAR_44",
+      "path": "alternates/war_44_alt.jpg",
+      "description": "Calcified Cradle (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.99
+    },
+    {
+      "roomId": "WAR_45",
+      "path": "alternates/war_45_alt.jpg",
+      "description": "Bridge of Vertebrae (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.0
+    },
+    {
+      "roomId": "WAR_46",
+      "path": "alternates/war_46_alt.jpg",
+      "description": "The Twin-Claw Pen (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.91
+    },
+    {
+      "roomId": "WAR_47",
+      "path": "alternates/war_47_alt.jpg",
+      "description": "Sinew Loom (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.22
+    },
+    {
+      "roomId": "WAR_48",
+      "path": "alternates/war_48_alt.jpg",
+      "description": "Alabaster Sanctum (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.0
+    },
+    {
+      "roomId": "WAR_49",
+      "path": "alternates/war_49_alt.jpg",
+      "description": "The Brood Sump (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.05
+    },
+    {
+      "roomId": "WAR_50",
+      "path": "alternates/war_50_alt.jpg",
+      "description": "Marrow-Slick Stair (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.16
+    },
+    {
+      "roomId": "WAR_51",
+      "path": "alternates/war_51_alt.jpg",
+      "description": "Quicksilver Conduit (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.87
+    },
+    {
+      "roomId": "WAR_52",
+      "path": "alternates/war_52_alt.jpg",
+      "description": "The Blank Antechamber (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.93
+    },
+    {
+      "roomId": "WAR_53",
+      "path": "alternates/war_53_alt.jpg",
+      "description": "Calibration Airlock (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 1.02
+    },
+    {
+      "roomId": "WAR_54",
+      "path": "alternates/war_54_alt.jpg",
+      "description": "The Preparation Nook (21:9 alt)",
+      "width": 1024,
+      "height": 416,
+      "gamma": 0.86
+    }
+  ]
+}
