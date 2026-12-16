@@ -1160,8 +1160,8 @@ export const midgaard: Area = {
     {
       "id": "street-east",
       "name": "Main Street East",
-      "description": "You are on the main street crossing through town toward the East Gate. To the north is the general store, a reeking alley south leads to the city dump, and the market place lies west.",
-      "lookText": "The general store is north, and the city dump is south. Main Street runs west to the market and east toward the gate.",
+      "description": "You are on the main street crossing through town toward the East Gate. To the north is the general store, a reeking alley south leads to the city dump, and the market place lies west. Set into the cobblestones, a heavy iron drain grate opens down into the Weeping Warrens.",
+      "lookText": "The general store is north, the city dump is south, and an iron drain grate leads down. Main Street runs west to the market and east toward the gate.",
       "ambience": "Water runs somewhere under the cobbles, deeper than a drain should go.",
       "keywords": [
         "east street"
@@ -1197,6 +1197,19 @@ export const midgaard: Area = {
             "refuse"
           ],
           "description": "A narrow alley leads south into the city dump."
+        },
+        {
+          "to": "war-01",
+          "label": "down",
+          "keywords": [
+            "down",
+            "grate",
+            "drain",
+            "warrens",
+            "weeping warrens"
+          ],
+          "easy": true,
+          "description": "An iron ladder descends through the street grate into the Weeping Warrens. Levels 3 to 10."
         }
       ],
       "map": {

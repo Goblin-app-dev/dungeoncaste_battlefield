@@ -9,6 +9,7 @@ import { midgaard } from './midgaard';
 import { mines } from './mines';
 import { orcs } from './orcs';
 import { sewers } from './sewers';
+import { weepingWarrens } from './weeping-warrens';
 import { thalos } from './thalos';
 import { watchtower } from './watchtower';
 import { mahnTor } from './mahn-tor';
@@ -36,6 +37,7 @@ export const areas: Area[] = [
   saltreach,
   midennir,
   sewers,
+  weepingWarrens,
   orcs,
   mines,
   dwarves,

@@ -484,6 +484,18 @@ export const STAND_INS: Record<string, string> = {
   'arena-wave-3': 'people/soldier',
   'arena-wave-4': 'people/broken-nose',
   'arena-wave-5': 'people/forked-beard',
+  'unfinished-blank': 'mobs/ghoul',
+  'tunnel-crawler': 'mobs/ghoul',
+  'niche-lurker': 'mobs/ghoul',
+  'husk-striker': 'mobs/skeleton',
+  'calcified-warden': 'mobs/skeleton',
+  'pincer-born-faceless': 'mobs/ghoul',
+  'marrow-spitter': 'mobs/ghoul',
+  'carapace-hulk': 'mobs/zombie',
+  'graft-limb-skirmisher': 'mobs/ghoul',
+  'twin-claw-abomination': 'mobs/ghoul',
+  'brood-matriarch': 'mobs/queen-spider',
+  'waxen-echo': 'people/low-hood',
 };
 
 /** Rooms whose nearest picture is not the one their area would give them. Looked up before `ROOMS_LIKE`. */
@@ -558,7 +570,7 @@ const ROOMS_LIKE: [RegExp, string][] = [
   [/^gothic-(crypt|hatchery)/, 'cellar'],
   [/^gothic-(ledge|bridge|garden|yard|cloister)/, 'graveyard-road'],
   [/^gothic/, 'chapel'],
-  [/^sewer/, 'like-sewer'],
+  [/^sewer|^war-/, 'like-sewer'],
   [/^haon-cave|^saltreach-(cave|arch)|^miden-(dark|tunnel|alcove|hq)|^orc-(hall|sick|throne|smooth|lab|cage|fork|cave-mouth)|^mine-(?!path)/, 'like-tunnel'],
   [/^dwarf-(store|cellar)|^saltreach-smokehouse/, 'cellar'],
   [/^haon-lake|^saltreach-(slipway|jetty|reef)/, 'arachnos-pool'],

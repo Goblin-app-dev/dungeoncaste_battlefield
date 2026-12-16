@@ -38,7 +38,7 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Safe streets, temple fountain, and the Ring of Portals.',
     keywords: ['midgaard', 'temple', 'square', 'city', 'fountain', 'streets', 'market', 'lanes', 'training', 'yard', 'training yard'],
     map: { x: 41.0, y: 42.8 },
-    connections: ['western-marches', 'sewers', 'midennir'],
+    connections: ['western-marches', 'sewers', 'weeping-warrens', 'midennir'],
   },
   {
     id: 'western-marches',
@@ -101,6 +101,15 @@ const ENTRIES: DestinationEntry[] = [
     hazard: 'Flooded brick tunnels with rats, slimes, and ambushes.',
     keywords: ['sewers', 'sewer', 'tunnels'],
     map: { x: 41.8, y: 53.6 },
+    connections: ['midgaard'],
+  },
+  {
+    id: 'weeping-warrens',
+    title: 'The Weeping Warrens',
+    arrival: 'war-01',
+    hazard: 'Subterranean chalk drains, smooth clay galleries, brine sumps, ossuary looms, and The Waxen Echo.',
+    keywords: ['weeping warrens', 'warrens', 'chalk drain', 'faceless'],
+    map: { x: 47.0, y: 53.6 },
     connections: ['midgaard'],
   },
   {

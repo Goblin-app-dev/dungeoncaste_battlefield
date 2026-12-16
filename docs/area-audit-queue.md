@@ -29,6 +29,10 @@ Updated: 2026-12-15. Tracks both **Functional Audit** (exits, locks/keys, hidden
 - [x] **Functional**: 13/13 rooms, objects, exits, and 8 mobs verified end-to-end.
 - [x] **Art**: 13/13 rooms, 8/8 mobs (all in `art/manifest.json`).
 
+### 4b. The Weeping Warrens (L3–10) — `src/data/areas/weeping-warrens.ts`
+- [x] **Functional**: 56/56 rooms (`war-01`–`war-56`, linked `down` from `street-east`), 11 Faceless mob kinds + `waxen-echo` boss, destination, and `tests/weeping-warrens.test.ts` verified.
+- [ ] **Art**: 0/56 rooms, 0/12 mobs/boss, 0/1 map (prompts in `weeping_warrens_art_prompts.md`).
+
 ### 5. Saltreach (L5–8) — `src/data/areas/saltreach.ts`
 - [x] **Functional**: 14/14 rooms, objects, exits, and 7 mobs verified end-to-end.
 - [ ] **Art**: 0/14 rooms, 0/7 mobs, 0/1 NPC (`maren-netmender`).
