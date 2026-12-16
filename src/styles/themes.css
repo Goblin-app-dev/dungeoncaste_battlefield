@@ -41,6 +41,7 @@
   --blood: #ff7b7b;
   --rarity-common: #5f6a7a;
   --rarity-rare: #86aed6;
+  --rarity-rare-edge: #3d9bff;
   --rarity-legendary: #d19a62;
   --ally: #f0d26c;
   --skill: #cdb7ff;
@@ -137,6 +138,7 @@
   --blood: #ae1f1a;
   --rarity-common: #7a828e;
   --rarity-rare: #2f5f92;
+  --rarity-rare-edge: #0b5fc4;
   --rarity-legendary: #865320;
   --ally: #665600;
   --skill: #6a2bc9;
@@ -190,6 +192,7 @@
   --blood: #ffaaa3;
   --rarity-common: #ffffff;
   --rarity-rare: #9bd0ff;
+  --rarity-rare-edge: #4db2ff;
   --rarity-legendary: #ffc070;
   --ally: #ffe868;
   --skill: #e0ccff;

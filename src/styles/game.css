@@ -13172,7 +13172,7 @@ img.relief.skill-row__mono--big {
 .item-card__icon.gear--rare,
 .shop-log__icon.gear--rare,
 .exchange__icon.gear--rare {
-  --gear-edge: var(--rarity-rare);
+  --gear-edge: var(--rarity-rare-edge);
 }
 .inv-layout--mockup .pack-grid .item-tile:has(.gear--legendary),
 .item-tile:has(.gear--legendary),
@@ -13196,6 +13196,18 @@ img.relief.skill-row__mono--big {
   border: 1px solid color-mix(in srgb, var(--gear-edge) 55%, transparent);
   box-shadow: none;
   transition: border-color 140ms, box-shadow 140ms;
+}
+
+/* Blue and orange stand out from the plain grey panel edges at rest too: full colour, and two pixels of it. */
+.inv-layout--mockup .pack-grid .item-tile:has(.gear--rare, .gear--legendary),
+.item-tile:has(.gear--rare, .gear--legendary),
+.pd-slot:has(.gear--rare, .gear--legendary),
+.art__loot-tile:has(.gear--rare, .gear--legendary),
+.battlefield__loot:has(.gear--rare, .gear--legendary),
+.shop-log__icon:is(.gear--rare, .gear--legendary),
+.exchange__icon:is(.gear--rare, .gear--legendary) {
+  border-color: var(--gear-edge);
+  box-shadow: inset 0 0 0 1px var(--gear-edge);
 }
 
 .inv-layout--mockup .pack-grid .item-tile:has(.gear):is(:hover, :focus-visible, :active, .is-dragging, .is-selected, [aria-pressed='true']),
