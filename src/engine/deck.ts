@@ -13,7 +13,7 @@ import { purse, shopsHere } from './shop';
  * What a player does with the cards in their deck. Number cards are used, for good;
  * royal cards are slotted to look at, and locked to work. An unlock frees a locked one. A flagged card cannot be lost.
  */
-export type CardVerb = 'use' | 'unslot' | 'lock' | 'unlock' | 'flag' | 'unflag' | 'buy' | 'sell' | 'trade' | 'drop';
+export type CardVerb = 'use' | 'unslot' | 'lock' | 'unlock' | 'flag' | 'unflag' | 'buy' | 'sell' | 'drop';
 
 const STOCK = 4;
 
@@ -37,31 +37,19 @@ export function scholarStock(state: GameState): string[] {
     .filter((card) => !sold.includes(card) && !ownsCard(state, card));
 }
 
-/** For the very card you want, with five others of its tier or better. Low, middling and high. */
-const FEES = [50, 250, 1000];
-/** Cards given up for one of your choosing. */
-export const TRADE_CARDS = 5;
+/** What the scholar asks for a number card, by tier: low, middling and high. */
+const PRICES = [25, 125, 500];
 
-export function tradeFee(card: string): number {
-  return FEES[cardTier(card) - 1]!;
-}
-
-/** For one the scholar happens to have. */
 export function cardPrice(card: string): number {
-  return tradeFee(card) / 2;
+  return PRICES[cardTier(card) - 1]!;
 }
 
 export function cardOffer(card: string): number {
   return royalOf(card) ? 40 : 5 * cardTier(card);
 }
 
-/** The five that would go: the lowest that will do, and never a flagged one. */
-export function tradeCards(state: GameState, wanted: string): string[] {
-  return (state.heldCards ?? [])
-    .filter((card) => !royalOf(card) && !isFlagged(state, card) && cardTier(card) >= cardTier(wanted))
-    .sort((a, b) => parseInt(a, 10) - parseInt(b, 10))
-    .slice(0, TRADE_CARDS);
-}
+/** The cards in your deck waiting to be used that the scholar would buy: not flagged. */
+export const sellableCards = (state: GameState): string[] => (state.heldCards ?? []).filter((card) => !isFlagged(state, card));
 
 export const ownsCard = (state: GameState, card: string) =>
   state.character.cards.includes(card) || Boolean(state.heldCards?.includes(card));
@@ -71,7 +59,7 @@ export function listCards(state: GameState): string {
   if (stock.length === 0) return `"Nothing left. Come back when you have grown."`;
   return `The scholar fans out some cards: ${stock
     .map((card) => `${card} (${describeCard(card)}), ${money(cardPrice(card))}`)
-    .join('; ')}. For any other, bring ${TRADE_CARDS} you do not need and type trade for and its name.`;
+    .join('; ')}. BUY one, or SELL me yours.`;
 }
 
 /** Gives a slotted card one of its two Aspects. */
@@ -114,21 +102,6 @@ export function cardCommand(world: World, state: GameState, verb: CardVerb, card
     removeItem(character, COINS, price);
     takeCard(state, card);
     return `You buy the ${card} for ${money(price)}. It goes into your deck.`;
-  }
-  if (verb === 'trade') {
-    if (!atScholar(world, state)) return 'Nobody here trades cards.';
-    if (royalOf(card)) return 'The scholar trades number cards only. Royal cards are found.';
-    if (ownsCard(state, card)) return `You already have the ${card}.`;
-    const given = tradeCards(state, card);
-    if (given.length < TRADE_CARDS) {
-      return `For the ${card} the scholar wants ${TRADE_CARDS} unused number cards as high or higher, not flagged. You have ${given.length}.`;
-    }
-    const fee = tradeFee(card);
-    if (purse(state) < fee) return `The fee for the ${card} is ${money(fee)}, and you have ${money(purse(state))}.`;
-    removeItem(character, COINS, fee);
-    state.heldCards = held.filter((each) => !given.includes(each));
-    takeCard(state, card);
-    return `You give up the ${given.join(', the ')} and ${money(fee)}. The scholar turns over the ${card}, and it is yours.`;
   }
   const locked = lockedCards(character).includes(card);
   if (verb === 'lock') {

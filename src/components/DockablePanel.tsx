@@ -51,8 +51,11 @@ export function resetAllDockablePanels(): void {
         k &&
         (k.startsWith(KEY_PREFIX) ||
           k === 'watchtower-art-height' ||
+          k === 'watchtower-board-height' ||
           k === 'watchtower-side-width' ||
           k === 'watchtower-side-height' ||
+          k === 'watchtower-log-width' ||
+          k === 'watchtower-log-height' ||
           k === 'watchtower-char-undocked' ||
           k === 'watchtower-char-rect' ||
           k === 'watchtower-map-rect' ||
@@ -83,6 +86,8 @@ export const DockContext = createContext<{
   undock: () => void;
   claim: () => () => void;
   controls: DockControlsState;
+  /** Out of the layout: the window's own bar has its buttons, so the contents draw none. */
+  floating: boolean;
 } | null>(null);
 
 /** The enclosing window's ─ □ ×, drawn inline by a row that stands as that window's title bar. */
@@ -90,7 +95,7 @@ export function DockControls({ className = '' }: { className?: string }) {
   const dock = useContext(DockContext);
   const claim = dock?.claim;
   useEffect(() => claim?.(), [claim]);
-  if (!dock) return null;
+  if (!dock || dock.floating) return null;
   const { controls } = dock;
   return (
     <WinControls
@@ -122,7 +127,7 @@ export function DockablePanel({
 }: DockablePanelProps) {
   const initial = readSaved(id, defaultRect);
   const [undocked, setUndocked] = useState(initial.undocked);
-  const [rect, setRect] = useState<WindowRect>(initial.rect);
+  const [rect, setRect] = useState<WindowRect>(() => clampWindowRect(initial.rect, minWidth, minHeight));
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
 
@@ -160,9 +165,22 @@ export function DockablePanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // A smaller browser window must not leave a floating one out of reach.
+  useEffect(() => {
+    const onResize = () => setRect((was) => clampWindowRect(was, minWidth, minHeight));
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [minWidth, minHeight]);
+
+  /** Where the docked panel stands; one drawn with no box of its own stands where its contents do. */
+  const dockedBox = () => {
+    const own = docked.current?.getBoundingClientRect();
+    return own?.width ? own : docked.current?.lastElementChild?.getBoundingClientRect();
+  };
+
   const toggleUndock = () => {
     const nextUndocked = !undocked;
-    const here = nextUndocked ? docked.current?.getBoundingClientRect() : undefined;
+    const here = nextUndocked ? dockedBox() : undefined;
     const from = here?.width ? { x: here.left, y: here.top, w: here.width, h: here.height } : rect;
     const clamped = clampWindowRect(from, minWidth, minHeight);
     if (nextUndocked) win.bringToFront();
@@ -176,7 +194,7 @@ export function DockablePanel({
 
   /** Out of the layout as a floating window: shrunk to its bar, filling the view, or as last sized. */
   const popOut = (mode: 'minimized' | 'maximized') => {
-    const here = docked.current?.getBoundingClientRect();
+    const here = dockedBox();
     const from = here?.width ? { x: here.left, y: here.top, w: here.width, h: here.height } : rect;
     const clamped = clampWindowRect(from, minWidth, minHeight);
     win.bringToFront();
@@ -210,11 +228,61 @@ export function DockablePanel({
   };
   const controls: DockControlsState = { minimized, maximized, minimize, maximize, reset };
 
-  if (!undocked) {
-    return (
-      <div ref={docked} className={`dockable dockable--docked ${className}`.trim()} style={dockedStyle}>
-        {claims === 0 && (
+  const floatStyle: CSSProperties = maximized
+    ? { zIndex: win.zIndex }
+    : minimized
+      ? { left: rect.x, top: rect.y, width: rect.w, height: 'auto', zIndex: win.zIndex }
+      : { left: rect.x, top: rect.y, width: rect.w, height: rect.h, zIndex: win.zIndex };
+
+  // One tree, docked or floating, so that moving a window never rebuilds what is in it:
+  // the log keeps its place, and the battle board drawn from the command panel stays up.
+  return (
+    <div
+      ref={docked}
+      className={[
+        'dockable',
+        undocked ? 'panel dockable--floating' : 'dockable--docked',
+        undocked && maximized ? 'win--maximized' : '',
+        undocked && minimized ? 'win--minimized' : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      style={undocked ? floatStyle : dockedStyle}
+      role={undocked ? 'region' : undefined}
+      aria-label={undocked ? title : undefined}
+      onPointerDown={undocked ? () => win.bringToFront() : undefined}
+    >
+      {undocked ? (
+        <div
+          key="bar"
+          className={`dockable__bar${!maximized ? ' is-draggable' : ''}`}
+          onPointerDown={win.startMove}
+          onPointerMove={win.onPointerMove}
+          onPointerUp={win.onPointerUp}
+          onPointerCancel={win.onPointerCancel}
+          onDoubleClick={(event) => {
+            if ((event.target as HTMLElement).closest('button')) return;
+            setMinimized(false);
+            setMaximized((prev) => !prev);
+          }}
+        >
+          <span className="dockable__title">{title}</span>
+          <div className="dockable__bar-right">
+            <WinControls
+              title={title}
+              minimized={minimized}
+              maximized={maximized}
+              onMinimize={minimize}
+              onMaximize={maximize}
+              onClose={reset}
+            />
+          </div>
+        </div>
+      ) : (
+        claims === 0 && (
           <WinControls
+            key="controls"
             className="dockable__controls"
             title={title}
             minimized={false}
@@ -223,69 +291,22 @@ export function DockablePanel({
             onMaximize={maximize}
             onClose={reset}
           />
-        )}
-        <DockContext.Provider value={{ title, undock: toggleUndock, claim, controls }}>{children}</DockContext.Provider>
-      </div>
-    );
-  }
+        )
+      )}
 
-  const floatStyle: CSSProperties = maximized
-    ? { zIndex: win.zIndex }
-    : minimized
-      ? { left: rect.x, top: rect.y, width: rect.w, height: 'auto', zIndex: win.zIndex }
-      : { left: rect.x, top: rect.y, width: rect.w, height: rect.h, zIndex: win.zIndex };
+      <DockContext.Provider key="body" value={{ title, undock: toggleUndock, claim, controls, floating: undocked }}>
+        {children}
+      </DockContext.Provider>
 
-  return (
-    <section
-      className={[
-        'panel',
-        'dockable',
-        'dockable--floating',
-        maximized ? 'win--maximized' : '',
-        minimized ? 'win--minimized' : '',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      style={floatStyle}
-      aria-label={title}
-      onPointerDown={() => win.bringToFront()}
-    >
-      <div
-        className={`dockable__bar${!maximized ? ' is-draggable' : ''}`}
-        onPointerDown={win.startMove}
-        onPointerMove={win.onPointerMove}
-        onPointerUp={win.onPointerUp}
-        onPointerCancel={win.onPointerCancel}
-        onDoubleClick={(event) => {
-          if ((event.target as HTMLElement).closest('button')) return;
-          setMinimized(false);
-          setMaximized((prev) => !prev);
-        }}
-      >
-        <span className="dockable__title">{title}</span>
-        <div className="dockable__bar-right">
-          <WinControls
-            title={title}
-            minimized={minimized}
-            maximized={maximized}
-            onMinimize={minimize}
-            onMaximize={maximize}
-            onClose={reset}
-          />
-        </div>
-      </div>
-
-      {!minimized && <div className="dockable__body">{children}</div>}
-
-      {!maximized && !minimized && (
+      {undocked && !maximized && !minimized && (
         <ResizeHandles
+          key="edges"
           onStart={win.startResize}
           onMove={win.onPointerMove}
           onUp={win.onPointerUp}
           onCancel={win.onPointerCancel}
         />
       )}
-    </section>
+    </div>
   );
 }

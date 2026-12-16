@@ -2,11 +2,10 @@
  * What a character's equipment comes to in a fight, and what changing it would do. Both are read
  * from the same functions the fight uses, on a copy, so the numbers shown are the numbers rolled.
  */
-import { asKnown, loreOf } from './lore';
 import { SKILL_LABELS, TRAINABLE, addItem, skillRating, spareQty } from '../models/character';
 import { gearEvasion, gearSoak, heldShield, gearPower } from '../models/gear';
 import { equipItem, unequipSlot } from '../models/progression';
-import type { Character, EquipSlot, GameState, ItemDefinition, World } from '../models/types';
+import type { EquipSlot, GameState, ItemDefinition, World } from '../models/types';
 import { playerAttackBonus, playerDamage, playerDefence } from './combat';
 import { harmTimes, insight, strength } from './royalFight';
 
@@ -52,21 +51,9 @@ export function combatNumbers(world: World, state: GameState): CombatNumbers {
   };
 }
 
-/** The world as this character can read it: gear gives only what Lore has shown. */
-function asRead(world: World, character: Character): World {
-  const rating = loreOf(world, character);
-  const items = new Proxy({} as World['items'], {
-    get: (_, key: string) => {
-      const item = world.items[key];
-      return item && asKnown(item, rating, character.identified);
-    },
-  });
-  return { ...world, items };
-}
-
 /** What putting something on, or emptying a place, looks to do, going only by what can be read. */
 export const gearPreview = (world: World, state: GameState, change: ItemDefinition[] | EquipSlot[]): GearChange[] =>
-  gearChanges(asRead(world, state.character), state, change);
+  gearChanges(world, state, change);
 
 /** The same game with something put on, or a place emptied. The real one is not touched. */
 function wearing(world: World, state: GameState, change: ItemDefinition[] | EquipSlot[]): GameState {
@@ -76,7 +63,8 @@ function wearing(world: World, state: GameState, change: ItemDefinition[] | Equi
     else {
       // It may still be on a shop's shelf, or a second copy of a worn ring.
       if (spareQty(character, each) < 1) addItem(character, each.id);
-      equipItem(world, character, each);
+      // A level it is still too high for is shown as if worn: the numbers are the reason to want to reach it.
+      equipItem(world, character, { ...each, level: undefined });
     }
   }
   return { ...state, character };

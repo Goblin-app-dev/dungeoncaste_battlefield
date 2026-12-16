@@ -27,7 +27,7 @@ export function ItemTooltip({ world, state, hover }: ItemTooltipProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [size, setSize] = useState({ w: 280, h: 180 });
   const trouble = item.slot ? wearTrouble(state.character, item) : undefined;
-  const changes = item.slot && !trouble ? gearPreview(world, state, [item]) : [];
+  const changes = item.slot ? gearPreview(world, state, [item]) : [];
   const does = item.slot ? gearText(known(item)) : goodsText(item);
   const tone = toneForItem(item);
 
@@ -66,6 +66,9 @@ export function ItemTooltip({ world, state, hover }: ItemTooltipProps) {
       </div>
       {does && <p className="item-tooltip__does">{does}</p>}
       {trouble && <p className="item-tooltip__trouble">{trouble}</p>}
+      {item.slot && !trouble && changes.length === 0 && (
+        <p className="faint item-tooltip__same">Wearing it would not change your numbers.</p>
+      )}
       {changes.length > 0 && (
         <ul className="item-tooltip__deltas">
           {changes.map((row) => (

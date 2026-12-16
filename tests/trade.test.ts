@@ -132,8 +132,6 @@ describe('a trade', () => {
     ann.does('trade bob loaf for danish');
     bob.does('decline');
     expect(ann.last()).toBe('Bob will not trade.');
-    ann.does('trade for 5 of hearts');
-    expect(ann.last()).toContain('Nobody here trades cards');
     expect(has(ann, 'loaf')).toBe(3);
   });
 });

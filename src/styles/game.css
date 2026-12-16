@@ -7930,13 +7930,15 @@
   text-transform: uppercase;
 }
 
-.dockable__body {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0.35rem;
+/* Shrunk to its bar, a window's contents are folded and not removed: the log keeps its place. */
+.dockable.win--minimized > :not(.dockable__bar) {
+  flex: 0 0 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding-block: 0 !important;
+  border-block: 0;
   overflow: hidden;
+  visibility: hidden;
 }
 
 .dockable--floating .art,
@@ -7948,7 +7950,7 @@
 
 .dockable--floating .story-pane,
 .dockable--floating .game__log {
-  flex: 1 1 0;
+  flex: 1 1 0 !important;
   min-height: 0;
   height: 100% !important;
   border: none;
@@ -10660,11 +10662,11 @@ html.no-anim *::after {
   padding-top: 0.45rem;
 }
 
-/* You at the bottom left, as everyone else stands at the bottom right. */
+/* The party sits at the bottom left, you on top and whoever is with you slotted under. */
 .crowd__party--idle {
   top: auto;
   bottom: 0.5rem;
-  flex-direction: column-reverse;
+  flex-direction: column;
 }
 
 /* The log: each answer a quiet row with a tick down its side, never a box. */
@@ -12438,7 +12440,7 @@ img.relief.skill-row__mono--big {
 
 /* A command's name is never cut: it takes a second line first. */
 .micro-grid {
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(128px, 150px));
 }
 
 .micro-grid .micro-card {
@@ -13297,4 +13299,725 @@ img.relief.skill-row__mono--big {
     height: 44px;
     font-size: 1.5rem;
   }
+}
+
+/* Card tokens for the scholar's counter: a small playing card, rank over suit. */
+.card-token {
+  display: inline-grid;
+  place-items: center;
+  align-content: center;
+  width: 2.3rem;
+  height: 3.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: linear-gradient(160deg, var(--chalk), color-mix(in srgb, var(--chalk) 80%, var(--ink)));
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 55%, transparent);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card-token--black {
+  color: var(--ink);
+}
+
+.card-token--red {
+  color: var(--accent-crimson);
+}
+
+.card-token__rank {
+  font-size: 1.15rem;
+}
+
+.card-token__suit {
+  font-size: 1.05rem;
+  margin-top: 0.15rem;
+}
+
+/* ======================================================= Layout 2 (Options): the log under the picture, the commands at the side.
+   App.tsx puts each panel in its place and sets data-layout. data-desk is on both layouts and never on a phone. */
+.side-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 160px;
+  max-height: 100%;
+}
+
+/* The battle board keeps the wide place it has in Layout 1. */
+.dock-part--board.dockable--docked {
+  flex: 5 1 0;
+  min-height: 15rem;
+}
+
+.game__board {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.game__board .battlefield {
+  min-height: 0;
+}
+
+.dock-part--board ~ :is(.dock-part--log, .dock-part--command).dockable--docked {
+  flex: 3 1 0;
+  min-height: 11rem;
+}
+
+/* The room's description, between the picture and the log. */
+.game__prose {
+  flex: 0 0 auto;
+  max-height: 6.5rem;
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  overflow-y: auto;
+}
+
+[data-layout='2'] .dock-part--log > .dockable__controls {
+  right: 0.4rem;
+}
+
+/* The party at the bottom right, and everybody else at the bottom left. */
+[data-layout='2'] .crowd:not(.crowd--combat) {
+  inset: 0.6rem auto 0.6rem 0.6rem;
+  justify-content: flex-start;
+}
+
+[data-layout='2'] .crowd:not(.crowd--combat) ul {
+  justify-content: flex-start;
+}
+
+[data-layout='2'] .crowd__party--idle {
+  left: auto;
+  right: 0.5rem;
+  align-items: flex-end;
+}
+
+[data-layout='2'] .being__statuses--right {
+  left: auto;
+  right: calc(100% + 0.35rem);
+  align-items: flex-end;
+}
+
+[data-layout='2'] .being__statuses--left {
+  right: auto;
+  left: calc(100% + 0.35rem);
+  align-items: flex-start;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party {
+  grid-column: 3;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs {
+  grid-column: 1;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .being {
+  grid-template-columns: minmax(0, 1fr) minmax(2.4rem, 8rem);
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .being {
+  grid-template-columns: minmax(2.4rem, 8rem) minmax(0, 1fr);
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .portrait {
+  grid-column: 2;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .portrait {
+  grid-column: 1;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .being__name {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+[data-layout='2'] .crowd--combat .crowd__party .being__health {
+  grid-area: 2 / 1;
+  text-align: right;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .being__name {
+  grid-area: 1 / 2;
+  text-align: left;
+}
+
+[data-layout='2'] .crowd--combat .crowd__mobs .being__health {
+  grid-area: 2 / 2;
+  text-align: left;
+}
+
+[data-layout='2'] .crowd__party .being--attacking {
+  animation-name: being-lunge-left;
+}
+
+[data-layout='2'] .crowd__mobs .being--attacking {
+  animation-name: being-lunge-right;
+}
+
+/* In a fight: everything from the top down, the three commands in a full row of their own before the draughts. */
+[data-desk] .dock-part--command .action-panel--combat {
+  justify-content: flex-start;
+}
+
+[data-desk] .dock-part--command .utility-strip--combat .utility-strip__side--middle {
+  order: -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-desk] .dock-part--command .utility-strip--combat .utility-strip__side--middle .micro-card {
+  max-width: none;
+}
+
+[data-desk] .dock-part--command .utility-strip--combat .utility-strip__draught .micro-card__label {
+  display: block;
+}
+
+/* Clear of the log's own window buttons. */
+[data-layout='2'] .dock-part--log .story-pane__badge {
+  right: 7.5rem;
+}
+
+/* One bar over the picture: where you are, the tabs, then the stance and window buttons, which the
+   picture's own head (or the board's) lifts into the bar's empty end. */
+[data-desk] .game__story {
+  --story-gap: 0rem;
+}
+
+[data-desk] .workspace-tabs {
+  padding-left: 0.85rem;
+  padding-right: 16rem;
+  background: var(--bg-elevated);
+}
+
+[data-desk] .workspace-tabs__place {
+  align-self: center;
+  flex: 0 1 auto;
+  margin-right: 0.75rem;
+}
+
+.workspace-tabs__room {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-desk] .workspace-tabs__tab {
+  flex: none;
+  padding-inline: 0.7rem;
+}
+
+[data-desk] .game__story > .dock-part--room.dockable--docked,
+[data-desk] .dock-part--board.dockable--docked {
+  position: relative;
+  margin-top: -0.55rem;
+}
+
+[data-desk] .game__story > .dock-part--room.dockable--docked .stage-head,
+[data-desk] .dock-part--board.dockable--docked .battlefield .battlefield__head.stage-head {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 100%;
+  block-size: var(--workspace-tabs-h);
+  padding-block: 0;
+  border: 0;
+  background: none;
+}
+
+[data-desk] .game__story > .dock-part--room.dockable--docked .stage-head__title,
+[data-desk] .dock-part--board.dockable--docked .battlefield .stage-head__title,
+[data-desk] .game__story:not([data-workspace='stage']) .stage-head:not(.character__head) {
+  display: none;
+}
+
+[data-desk] .game__board .battlefield {
+  position: static;
+  padding: 0;
+}
+
+@media (max-width: 1500px) {
+  [data-desk] .workspace-tabs .stage-head__area {
+    display: none;
+  }
+
+  [data-desk] .workspace-tabs__tab {
+    padding-inline: 0.45rem;
+    font-size: 0.88rem;
+  }
+}
+
+/* The ways out head the command column, beside its window buttons. */
+.side-exits {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0.15rem 6.75rem 0.15rem 0.75rem;
+}
+
+[data-desk] .dock-part--command .game__scroll > :first-child {
+  padding: 0.35rem 0.75rem 0.5rem;
+}
+
+/* Commands as tall tiles, four to a row: the picture and the word. The keys still work. */
+[data-desk] .dock-part--command .action-panel--explore {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(5.2rem, 22%), 1fr));
+  align-content: start;
+  gap: 0.5rem;
+}
+
+[data-desk] .dock-part--command .action-panel--explore > * {
+  grid-column: 1 / -1;
+}
+
+[data-desk] .dock-part--command .action-panel--explore > :is(.action-cards, .micro-grid) {
+  display: contents;
+}
+
+[data-desk] .dock-part--command :is(.action-card, .micro-card:not(.utility-strip__draught)) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 5rem;
+  padding: 0.45rem 0.3rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+[data-desk] .dock-part--command .action-card .action-card__icon,
+[data-desk] .dock-part--command .micro-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+[data-desk] .dock-part--command .command-picture {
+  width: 36px;
+  height: 36px;
+}
+
+[data-desk] .dock-part--command .action-card__text {
+  flex: none;
+  align-items: center;
+  text-align: center;
+}
+
+[data-desk] .dock-part--command :is(.action-card__title, .micro-card__label) {
+  flex: none;
+  max-width: 100%;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-desk] .dock-part--command .action-panel--explore .action-card:not(.action-card--primary) .action-card__sub,
+[data-desk] .dock-part--command .action-card__key,
+[data-desk] .dock-part--command .micro-card:not(.micro-card--skill) .micro-card__key {
+  display: none;
+}
+
+[data-desk] .dock-part--command .action-panel--combat .micro-grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(5.2rem, 22%), 1fr));
+}
+
+/* The three draughts stand in one line as bottles, not boxes, with what is left on each. */
+[data-desk] .dock-part--command .utility-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+[data-desk] .dock-part--command .utility-strip__side:has(> .utility-strip__draught) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-desk] .dock-part--command .utility-strip__draught {
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.2rem;
+  border-color: transparent;
+  background: none;
+  text-align: center;
+}
+
+[data-desk] .dock-part--command .utility-strip__draught.is-active {
+  border-color: var(--signal);
+}
+
+[data-desk] .dock-part--command .draught-icon {
+  inline-size: 52px;
+  block-size: 52px;
+  margin: 0;
+  border-radius: 50%;
+}
+
+[data-desk] .dock-part--command .draught-icon img {
+  border-radius: 50%;
+}
+
+[data-desk] .dock-part--command .draught-icon__count {
+  font-size: 0.82rem;
+  line-height: 1.3rem;
+  min-inline-size: 1.4rem;
+}
+
+/* The generic lit button put green words on blue. */
+[data-desk] .dock-part--command .utility-strip__toggle.is-active {
+  background: none;
+}
+
+/* Where your body lies, on the map of its zone and of the world. */
+.map-corpse {
+  margin-left: 0.35rem;
+  color: var(--accent-crimson);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.radar__node--corpse .radar__room-glyph {
+  fill: var(--accent-crimson);
+  font-size: 13px;
+}
+
+.radar__node--corpse .radar__room-box {
+  stroke: var(--accent-crimson);
+}
+
+/* The radar over the zone's drawn map. */
+.radar__zone-veiled {
+  opacity: 0.14;
+}
+
+.radar__zone-path {
+  stroke: var(--chalk);
+  stroke-width: 0.5;
+  opacity: 0.65;
+}
+
+.radar__zone-path--fog {
+  stroke-dasharray: 1.2 1;
+  opacity: 0.35;
+}
+
+.radar__pin-dot {
+  fill: var(--page);
+  stroke: var(--chalk);
+  stroke-width: 0.5;
+}
+
+.radar__pin--fog .radar__pin-dot {
+  stroke: var(--text-faint);
+  stroke-dasharray: 0.8 0.6;
+}
+
+.radar__pin--here .radar__pin-dot {
+  fill: var(--accent-gold);
+}
+
+.radar__pin-ring {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 0.6;
+}
+
+.radar__pin-glyph {
+  fill: var(--accent-gold);
+  font-size: 3.2px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.radar__pin--corpse .radar__pin-dot {
+  stroke: var(--accent-crimson);
+}
+
+.radar__pin--corpse .radar__pin-glyph {
+  fill: var(--accent-crimson);
+}
+
+.radar__pin.radar__node--clickable:hover .radar__pin-dot {
+  fill: var(--accent-gold);
+}
+
+[data-layout='2'] .radar-dock:not(.is-collapsed) {
+  height: clamp(180px, 38%, 360px);
+}
+
+/* Spaced, not listed with commas, so no line starts with one. */
+.side-exits .exits {
+  gap: 0.1rem 0.75rem;
+}
+
+.side-exits .exits__sep {
+  display: none;
+}
+
+.side-exits .exits__label {
+  margin-right: 0;
+}
+
+/* No room for the place's name beside the tabs: it stands on the picture's corner instead. */
+@media (min-width: 960px) and (max-width: 1500px) {
+  [data-desk] .workspace-tabs {
+    position: relative;
+    z-index: 4;
+    padding-left: 0.4rem;
+    padding-right: 15rem;
+  }
+
+  [data-desk] .workspace-tabs__place {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0.5rem;
+    max-width: 60%;
+    padding: 0.1rem 0.6rem;
+    border-radius: 6px;
+    background: var(--glass-bar);
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  [data-desk] .game__story:not([data-workspace='stage']) .workspace-tabs__place {
+    display: none;
+  }
+
+  .app-header__actions :is(button, select) {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* Only the tall tiles of Layout 2 have room for these. */
+.micro-card__icon--tile {
+  display: none;
+}
+
+/* Every button keeps one place, for the hand to learn. The five that are always there come first and in
+   one order; what a room adds, and Rest, come after them. The draughts are fixed to the panel's foot, in
+   the same spot in a fight, with the fight's three commands just above. */
+[data-layout='2'] .side-exits {
+  box-sizing: border-box;
+  min-height: 3.6rem;
+  align-items: flex-start;
+}
+
+[data-desk] .dock-part--command .action-panel--explore {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-desk] .dock-part--command .action-panel--explore > :is(.action-cards, .micro-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(5.2rem, 22%), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+[data-desk] .dock-part--command .action-panel--explore > [aria-label='More room actions'] {
+  order: -1;
+}
+
+[data-desk] .dock-part--command [data-command='look'] { order: -5; }
+[data-desk] .dock-part--command [data-command='scan'] { order: -4; }
+[data-desk] .dock-part--command [data-command='search room'] { order: -3; }
+[data-desk] .dock-part--command [data-command='affects'] { order: -2; }
+[data-desk] .dock-part--command [data-command='recall'] { order: -1; }
+[data-desk] .dock-part--command :is([data-command='rest'], [data-command='stand']) { order: 1; }
+
+[data-desk] .dock-part--command .utility-strip {
+  position: sticky;
+  bottom: -0.5rem;
+  z-index: 2;
+  order: 2;
+  margin-top: auto;
+  padding-block: 0.5rem;
+  background: var(--bg-canvas);
+}
+
+[data-desk] .dock-part--command .utility-strip__draught {
+  justify-content: center;
+  min-height: 5rem;
+}
+
+[data-desk] .dock-part--command .draught-icon {
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+[data-desk] .dock-part--command .utility-strip__side--end {
+  min-height: 2rem;
+}
+
+@media (min-width: 960px) and (max-width: 1500px) {
+  [data-desk] .dock-part--board.dockable--docked :is(.battlefield__move-label, .battlefield__move-none) {
+    display: none;
+  }
+}
+
+/* The same foot in and out of a fight, with or without a scroll bar, to the pixel. */
+[data-desk] .dock-part--command .game__scroll {
+  scrollbar-gutter: stable;
+}
+
+[data-desk] .dock-part--command .game__scroll > .action-panel {
+  box-sizing: border-box;
+  padding-bottom: 0;
+  border: 0;
+  overflow: visible;
+}
+
+[data-desk] .dock-part--command .utility-strip {
+  bottom: 0;
+}
+
+[data-desk] .dock-part--command .utility-strip__draught {
+  block-size: 5.4rem;
+}
+
+[data-desk] .dock-part--command .utility-strip__side--end {
+  box-sizing: border-box;
+  block-size: 2rem;
+  overflow: hidden;
+}
+
+/* ======================================================= Layout 1: the same commands in a wide, low panel.
+   The tiles stand at the left; the draughts have a block of their own at the bottom right, the fight's
+   three commands above them. */
+[data-desk][data-layout='1'] .game__prose {
+  box-sizing: border-box;
+  /* Always three lines, so what is under it never moves from room to room. */
+  block-size: 5.2rem;
+}
+
+[data-desk] .dock-part--command .game__scroll {
+  container: commands / inline-size;
+}
+
+@container commands (min-width: 46rem) {
+  [data-desk] .dock-part--command .game__scroll > .action-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    /* The last row takes the slack, so the draughts' block always reaches the panel's foot. */
+    grid-template-rows: repeat(6, auto) 1fr;
+    align-content: stretch;
+    align-items: start;
+    gap: 0.5rem 1.25rem;
+  }
+
+  [data-desk] .dock-part--command .action-panel > * {
+    grid-column: 1;
+  }
+
+  [data-desk] .dock-part--command .action-panel > .utility-strip {
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: end;
+    margin: 0;
+    border-top: 0;
+  }
+
+  [data-desk] .dock-part--command .action-panel--explore > :is(.action-cards, .micro-grid),
+  [data-desk] .dock-part--command .action-panel--combat .micro-grid {
+    grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+  }
+
+  [data-desk] .dock-part--command .action-cards--skills {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Room for the fight's commands and the draughts together, however short the screen. */
+[data-desk][data-layout='1'] .dock-part--board ~ .dock-part--command.dockable--docked {
+  min-height: 17.5rem;
+}
+
+[data-desk] .dock-part--command .action-panel--combat {
+  background: none;
+}
+
+/* The command panel says so already, and this one covered the window buttons. */
+[data-desk] .dock-part--log .story-pane__badge {
+  display: none;
+}
+
+/* ======================================================= Windows out of the layout.
+   What stays behind takes the room a window left, and gives it back when that window docks. */
+[data-desk] .dock-part--radar.dockable--docked {
+  display: contents;
+}
+
+[data-desk] .dock-part--radar .radar-dock {
+  max-height: 60%;
+}
+
+[data-desk] .dock-part--radar.dockable--floating .radar-dock,
+[data-desk] .side-stack:not(:has(> .dock-part--command.dockable--docked)) > .dock-part--radar.dockable--docked .radar-dock {
+  flex: 1 1 0;
+  height: auto !important;
+  max-height: none;
+}
+
+[data-desk] .dock-part--radar.dockable--floating .radar-dock__resize,
+[data-desk] .side-stack:not(:has(> .dock-part--command.dockable--docked)) .radar-dock__resize,
+.dockable--floating :is(.story-pane__grip-y, .story-pane__grip-corner) {
+  display: none;
+}
+
+[data-desk] .game__story:not(:has(> :is(.dock-part--log, .dock-part--command).dockable--docked)) > .dock-part--room.dockable--docked {
+  flex: 1 1 0;
+}
+
+[data-desk] .game__story:not(:has(> :is(.dock-part--log, .dock-part--command).dockable--docked)) > .dock-part--room.dockable--docked :is(.art, .art__frame) {
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+/* An edge needs a docked panel on both sides of it. */
+[data-desk] .game__story:not(:has(> :is(.dock-part--log, .dock-part--command).dockable--docked)) > .art-splitter,
+[data-desk] .dock-part--room.dockable--floating + .art-splitter,
+[data-desk] .dock-part--board.dockable--floating + .art-splitter {
+  display: none;
+}
+
+[data-desk] .board-splitter {
+  position: relative;
+}
+
+/* A height chosen in a tall browser window still leaves the panel below its room in a short one. */
+[data-desk] .game__story[style*='--art-height'] > .dock-part--room.dockable--docked .art__frame {
+  max-height: max(140px, calc(100dvh - 25rem));
+}
+
+/* The board's head is a row of its own in a floating window, whose bar has the buttons. */
+[data-desk] .dock-part--board.dockable--floating .battlefield__controls {
+  display: none;
+}
+
+/* A floating command panel carries its draughts at its own foot; the window is never too low for them. */
+[data-desk] .dock-part--command.dockable--floating {
+  background: var(--bg-canvas);
+}
+
+[data-desk] .dock-part--command.dockable--floating .side-exits {
+  min-height: 0;
+  padding-right: 0.75rem;
+}
+
+[data-desk] .dock-part--command.dockable--floating .side-exits:empty {
+  display: none;
 }

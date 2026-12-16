@@ -7,9 +7,8 @@ import { ATTRIBUTE_LABELS, statsLeft } from '../models/stats';
 import type { AttributeId, GameState, LocationId, World } from '../models/types';
 import { itemsInside } from '../models/world';
 import { inCombat, mobsHere } from './combat';
-import { findJack } from './cards';
 import { helpOn } from '../data/help';
-import { hasTried, markTried } from './search';
+import { hasTried } from './search';
 import { wayTo } from './way';
 
 /**
@@ -95,10 +94,6 @@ const CALIBRATION: Lesson[] = [
 
 const LESSONS: Lesson[] = [
   {
-    done: (state) => hasTried(state, 'gift', 'scholar'),
-    task: () => ['The scholar in the temple, just south of the altar, has a card for you.', 'temple', 'talk to scholar'],
-  },
-  {
     done: (state) => hasTried(state, 'drink', 'fountain'),
     task: () => ['Drink from the fountain. You wake here if you die, and resting beside it heals you fastest.', 'temple-square', 'drink from fountain'],
   },
@@ -133,16 +128,6 @@ const LESSONS: Lesson[] = [
     task: (_, state) => ['Shops are on Main Street, and camp leaves the game with everything kept. This says where to go next.', state.locationId, 'help areas'],
   },
 ];
-
-/** What the scholar says on giving a random jack, the first time anyone talks to them. */
-export function scholarGift(state: GameState): string | undefined {
-  if (hasTried(state, 'gift', 'scholar')) return undefined;
-  markTried(state, 'gift', 'scholar');
-  const jack = findJack(state);
-  return jack
-    ? `"You lasted. Most do not. I never sell royals, but this one has been asking for you." The scholar gives you the ${jack}. Type slot ${jack}, then lock ${jack}, to use it. "And the altar just north of me takes your miniatures, whenever you have more."`
-    : '"You lasted. I had a jack put by for you, but I see you have them all."';
-}
 
 export function guideStep(world: World, state: GameState): GuideStep | undefined {
   if (state.guide === 'off' || state.character.level >= UNTIL) return undefined;

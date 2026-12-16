@@ -3,6 +3,7 @@ import { known } from '../engine/lore';
 import { ARTS, ART_IDS } from '../data/combatSkills';
 import { tierOf, usable } from '../engine/artFight';
 import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { heldShield, tooHeavy } from '../models/gear';
 import {
   nextDraught,
@@ -36,12 +37,18 @@ import { miniatureXp } from '../models/character';
 import { Portrait } from './Portrait';
 import { AutoSettings } from './AutoSettings';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
+import { DockContext } from './DockablePanel';
+import type { BoardPlace } from './BoardSlot';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { artIconSrc, skillIconSrc, trainableIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
 
 interface ActionPanelProps {
+  /** Where the battle board is drawn when this panel is too narrow for it (Layout 2). */
+  boardSlot?: BoardPlace | null;
+  /** False where the room's description is shown elsewhere (Layout 2). */
+  showProse?: boolean;
   world: World;
   state: GameState;
   fighting: boolean;
@@ -127,6 +134,8 @@ function DraughtIcon({ kind, count }: { kind: DraughtKind; count: number }) {
 }
 
 export function ActionPanel({
+  boardSlot,
+  showProse = true,
   world,
   state,
   fighting,
@@ -312,7 +321,7 @@ export function ActionPanel({
    * The grid outlives the fight: it stays while anything stands in the room and
    * after the last of them falls, until the player closes it.
    */
-  const battlefield = state.battlefield ? (
+  const board = state.battlefield ? (
     <BattlefieldOverlay
       world={world}
       state={state}
@@ -338,6 +347,11 @@ export function ActionPanel({
       onCommand={onCommand}
     />
   ) : null;
+  // Away from this panel the board stands in a window of its own, not this panel's.
+  const battlefield =
+    board && boardSlot
+      ? createPortal(<DockContext.Provider value={boardSlot.dock}>{board}</DockContext.Provider>, boardSlot.element)
+      : board;
 
   if (fighting) {
 
@@ -512,6 +526,9 @@ export function ActionPanel({
               title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
               onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
             >
+              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+                <CommandPicture command="attack" size={36} />
+              </span>
               <span className="micro-card__label">Attack {target ? capital(target.def.shortName) : ''}</span>
               <span className="micro-card__key">A</span>
             </button>
@@ -522,6 +539,9 @@ export function ActionPanel({
               title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
               onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
             >
+              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+                <CommandPicture command="look" size={36} />
+              </span>
               <span className="micro-card__label">Consider</span>
               <span className="micro-card__key">C</span>
             </button>
@@ -532,6 +552,9 @@ export function ActionPanel({
               title={ways.length > 0 ? `Flee any way (${chance}% chance)` : 'There is no way out'}
               onClick={() => onCommand('flee')}
             >
+              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+                <CommandPicture command="go" size={36} />
+              </span>
               <span className="micro-card__label">Flee {chance}%</span>
               <span className="micro-card__key">F</span>
             </button>
@@ -620,7 +643,7 @@ export function ActionPanel({
       )}
 
       {!disabled && <DigitKeys actions={ordered} onRun={run} />}
-      {room && <p className="stage-prose">{room.description}</p>}
+      {showProse && room && <p className="stage-prose">{room.description}</p>}
 
       {leads.length > 0 && (
         <div className="action-cards" aria-label="Room actions">
@@ -683,6 +706,7 @@ export function ActionPanel({
             key={action.command}
             type="button"
             className="micro-card"
+            data-command={action.command}
             disabled={disabled || action.ready === false}
             title={action.ready === false ? 'Something has to come first' : action.command}
             onClick={() => run(action)}

@@ -312,46 +312,12 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
       tone(ac, 620, 540, 0.05, 'sine', 0.05);
       break;
     case 'sfx_orc_bird_glitch_cutoff':
-      playAudioFile('/audio/sfx_orc_bird_glitch_cutoff.mp3', 0.72, () => {
-        tone(ac, 2400, 3150, 0.11, 'sine', 0.07, 0.0);
-        tone(ac, 2950, 2500, 0.09, 'sine', 0.07, 0.13);
-        tone(ac, 880, 440, 0.14, 'square', 0.06, 0.23);
-        tone(ac, 2600, 3250, 0.12, 'sine', 0.07, 0.4);
-      });
-      break;
     case 'sfx_orc_unison_exhale':
-      playAudioFile('/audio/sfx_orc_unison_exhale.mp3', 0.72, () => {
-        tone(ac, 140, 190, 0.35, 'triangle', 0.03, 0.0);
-        tone(ac, 155, 205, 0.32, 'triangle', 0.03, 0.12);
-        tone(ac, 130, 65, 0.65, 'sawtooth', 0.045, 0.52);
-      });
-      break;
     case 'sfx_orc_barrier_hum':
-      playAudioFile('/audio/sfx_orc_barrier_hum.mp3', 0.65, () => {
-        tone(ac, 62, 62, 0.75, 'sawtooth', 0.035, 0.0);
-        tone(ac, 124, 122, 0.75, 'triangle', 0.025, 0.0);
-      });
-      break;
     case 'sfx_orc_rollback_glitch':
-      playAudioFile('/audio/sfx_orc_rollback_glitch.mp3', 0.78, () => {
-        tone(ac, 960, 180, 0.18, 'sawtooth', 0.08, 0.0);
-        tone(ac, 240, 1420, 0.28, 'square', 0.07, 0.18);
-        tone(ac, 1420, 420, 0.14, 'sawtooth', 0.06, 0.46);
-        tone(ac, 1860, 1620, 0.12, 'triangle', 0.09, 0.62);
-      });
-      break;
     case 'sfx_orc_chief_confused_grunt':
-      playAudioFile('/audio/sfx_orc_chief_confused_grunt.mp3', 0.75, () => {
-        tone(ac, 155, 95, 0.16, 'sawtooth', 0.09, 0.0);
-        tone(ac, 110, 135, 0.14, 'triangle', 0.07, 0.18);
-      });
-      break;
     case 'sfx_orc_lab_crackle':
-      playAudioFile('/audio/sfx_orc_lab_crackle.mp3', 0.65, () => {
-        tone(ac, 1180, 760, 0.06, 'square', 0.025, 0.0);
-        tone(ac, 1420, 920, 0.05, 'square', 0.02, 0.16);
-        tone(ac, 2600, 1900, 0.08, 'triangle', 0.025, 0.34);
-      });
+      // Disabled for now until MP3s are added to public/audio/.
       break;
   }
 }

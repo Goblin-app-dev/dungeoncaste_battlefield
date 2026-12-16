@@ -1,6 +1,18 @@
 # To-do list
 
-Last updated 2026-12-14. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
+Last updated 2026-12-16. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
+
+## Next (from the layout work, v172)
+
+- [ ] **One test fails, and did before this work:** `tests/monster-types.test.ts`, "waxen-echo: expected 2 to be greater than or equal to 3".
+      The Weeping Warrens boss (v150) has two skills where a boss of its level should have three. Until it is fixed, `scripts/publish/deploy.sh` stops at the tests.
+- [ ] **Play both layouts in a real group.** They were checked alone: not with group members, other players in the room, or six
+      Royal skills locked in. Watch the skill tiles, and the party portraits in Layout 2.
+- [ ] **Number keys (owner decides).** They still work, but follow the old order and not the order the tiles now stand in. Match them
+      to the tiles, or drop them?
+- [ ] **Empty side column (Layout 2).** With both the radar and the commands floating, the column stays blank. It could give its width
+      to the picture.
+- [ ] **Radar as its own window in Layout 1**, if the owner wants it. It is part of the log there.
 
 ## Completed (ready to commit)
 

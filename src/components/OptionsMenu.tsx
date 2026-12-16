@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { BOARD_OPTION_LABELS, toggleBoardOption, useBoardOptions, type BoardOptions } from '../app/boardOptions';
+import { LAYOUTS, chooseLayout, useChosenLayout, type LayoutId } from '../app/layout';
 import { ThemePicker } from './ThemePicker';
 
-/** The theme, sounds and what the battlefield shows, behind one button in the header. */
+/** The theme, layout, sounds and what the battlefield shows, behind one button in the header. */
 export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onToggleSound: () => void }) {
   const [open, setOpen] = useState(false);
   const show = useBoardOptions();
+  const layout = useChosenLayout();
   const box = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -32,6 +34,16 @@ export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onTo
       {open && (
         <div className="options-menu__panel" role="group" aria-label="Options">
           <ThemePicker />
+          <label className="theme-picker options-menu__layout">
+            <span>Layout</span>
+            <select value={layout} onChange={(event) => chooseLayout(event.target.value as LayoutId)}>
+              {LAYOUTS.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
           <label>
             <input type="checkbox" checked={soundOn} onChange={onToggleSound} />
             SFX

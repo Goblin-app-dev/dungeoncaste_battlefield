@@ -19,7 +19,7 @@ export const HELP: HelpTopic[] = [
       'The one rule to remember: a kill alone teaches you nothing. Whatever you kill leaves a miniature of itself. Carry it to an altar and type offer miniatures. That is how you gain experience and levels.',
       'If you die in the first wing, you wake in its first cell with everything you had. Later, you wake by the city fountain, and most of what you carried is in your corpse. Go back and type get all corpse.',
       'Number cards, 2 to 10, are small bonuses that last for good. Clubs: you hit harder. Diamonds: blows hurt you less. Spades: you are harder to hit. Hearts: you have more health. Type use 9 of hearts, and it is working. There is no limit, so use every one you find.',
-      'Royal cards, the jacks, queens and kings, give you skills to use in a fight. You can have one of each at a time. Type slot and the card’s name to put it in place, then lock and its name to make it work. Taking a locked card out uses up an unlock, and you begin with only one, so read the card first. Your first royal is free: talk to scholar, in the city temple.',
+      'Royal cards, the jacks, queens and kings, give you skills to use in a fight. You can have one of each at a time. Type slot and the card’s name to put it in place, then lock and its name to make it work. Taking a locked card out uses up an unlock, and you begin with only one, so read the card first.',
       'The colour of a thing’s name tells you how good it is. Common is plain, with no extra bonuses. Rare is blue, with one or two. Fabled is amber, with three or more. Bosses and mini-bosses always leave something rare, and sometimes something fabled as well.',
       'You must reach a thing’s level before you can use it. Some bonuses stay hidden until your Lore is high enough, but work all the same; a shop can identify the thing for a fee. Type compare and its name to set it against what you are using. A common weapon of your own level can beat a rare one far below it.',
       'A fight happens on a grid ten squares wide and six deep. You start on the left and the monsters on the right. It runs by itself: each beat, you strike if you can reach, and so do they. You can move every beat as well: drag your portrait to a lit square. You get one square a beat, one more for every 10 Agility, and a diagonal counts as one.',
@@ -55,7 +55,7 @@ export const HELP: HelpTopic[] = [
       'guide says what to do next and where to hunt. guide and a question, such as guide what does wits do, answers it. It speaks on its own channel, under Guide in the scroll.',
       'Kill something, carry the miniature it leaves to the temple, and offer it on the altar. That is how you gain experience: a kill alone teaches nothing. Enough experience is a level, and a level gives points to spend on stats.',
       'A new character wakes in Calibration Wing 10023. Open the crate, go north, and offer what the bugs leave on the altar at the far end. Dying there only puts you back in the first cell.',
-      'A bar above the command box shows what to do first. Type guide to be told again, and guide off to be left alone. When you have done it all, talk to the scholar in the temple, who has a jack for you. Right-click anyone, or press and hold, to see what you can do about them.',
+      'A bar above the command box shows what to do first. Type guide to be told again, and guide off to be left alone. Right-click anyone, or press and hold, to see what you can do about them.',
     ],
   },
   {
@@ -169,14 +169,14 @@ export const HELP: HelpTopic[] = [
     keywords: ['card', 'deck', 'use', 'flag', 'unflag', 'achievement', 'achievements', 'scholar'],
     text: [
       'Achievements, some levels and some finds give cards. An achievement is certain for finding a new place, your first mini-boss and boss, each great boss, killing something two, three or four times your level, your first recovered body, your first rescue and every tenth level; your group counts for the kills if you are there. Any other has one chance in five when you do it, and a miss is for good. A number card helps once you use it, for good. Being the first ever to do something is a record, not an achievement, and earns no card by itself.',
-      'use <card>, flag <card> to keep it safe, trade for <card> with the scholar in the temple. Royal cards are slotted and then locked, and bring skills: type help royal cards.',
+      'use <card>, flag <card> to keep it safe, and buy or sell cards at the scholar in the temple. Royal cards are slotted and then locked, and bring skills: type help royal cards.',
     ],
   },
   {
     name: 'royal cards',
     keywords: ['royals', 'royal', 'king', 'kings', 'queen', 'queens', 'jack', 'jacks', 'suit', 'suits', 'spades', 'hearts', 'diamonds', 'clubs', 'arcana', 'aspect', 'aspects', 'slot', 'unslot', 'unlocks', 'lock card', 'unlock card', 'deck table', 'drag', 'preview'],
     text: [
-      'You begin with no cards, and fight with plain blows. Ordinary kills rarely leave a card, mini-bosses sometimes do, and bosses always drop a card with a strong chance of a royal. Nobody sells them, but the scholar in the temple gives you a random jack the first time you talk.',
+      'You begin with no cards, and fight with plain blows. Ordinary kills rarely leave a card, mini-bosses sometimes do, and bosses always drop a card with a strong chance of a royal. Nobody sells them.',
       'You can slot one king, one queen and one jack, of any suits. On the Deck table, drag a card to its place, or type slot <card>. There it is only a preview: lock <card> makes it work, and costs nothing. A card that is not locked can be dragged back, or unslot <card>. None of this in a fight. One card alone is already worth having.',
       'A locked card stays until you unlock <card>, which uses up an unlock. You begin with one and gain one every 10 levels. The Deck table shows how many you have.',
       'Each card brings something that is always on and one skill at once, and a second skill at level 5. At level 5 it also takes one of two Aspects, which change its skills. You can change your mind outside a fight.',

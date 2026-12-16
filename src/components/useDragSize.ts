@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 
 const KEY_STEP = 24;
 const MIN_WIDTH = 240;
@@ -87,6 +87,16 @@ export function useDragSize(widthKey: string, heightKey: string) {
     setHeight(null);
     saveNumber(heightKey, null);
   };
+
+  useEffect(() => {
+    const onReset = () => {
+      resetWidth();
+      resetHeight();
+    };
+    window.addEventListener('watchtower-layout-reset', onReset);
+    return () => window.removeEventListener('watchtower-layout-reset', onReset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const startDrag = (axis: 'width' | 'height' | 'both') => (event: PointerEvent<HTMLElement>) => {
     if (event.button !== 0 || !side.current || !panel.current) return;

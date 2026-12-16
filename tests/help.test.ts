@@ -49,24 +49,7 @@ describe('the first steps', () => {
       }
       expect(step).toBeUndefined();
       expect(state.character.level).toBeGreaterThan(1);
-      if (state.character.level < 3) expect(state.heldCards?.some((card) => card.startsWith('jack'))).toBe(true);
     }
-  });
-
-  it('bring a jack from the scholar at the first talk, and only then', () => {
-    const jacks = (seed: number) => {
-      const game = createGame({ seed, startAt: 'temple' });
-      const { state } = game;
-      const held = () => (state.heldCards ?? []).filter((card) => card.startsWith('jack'));
-      expect(held()).toEqual([]);
-      playTurn(game, 'talk to scholar');
-      playTurn(game, 'talk to scholar');
-      expect(held()).toHaveLength(1);
-      playTurn(game, `slot ${held()[0]}`);
-      expect(state.character.slots).toHaveLength(1);
-      return state.character.slots![0];
-    };
-    expect(new Set([1, 2, 3, 4, 5, 6, 7, 8].map(jacks)).size).toBeGreaterThan(1);
   });
 
   it('can be sent away and called back', () => {
@@ -74,6 +57,6 @@ describe('the first steps', () => {
     playTurn(game, 'guide off');
     expect(guideStep(world, game.state)).toBeUndefined();
     playTurn(game, 'guide on');
-    expect(guideStep(world, game.state)?.command).toBe('go north');
+    expect(guideStep(world, game.state)?.command).toBe('drink from fountain');
   });
 });

@@ -1,7 +1,6 @@
 import type { GameObject, GameState, Topic, World } from '../models/types';
 import { visibleObjects } from '../models/world';
 import { joinList } from './describe';
-import { scholarGift } from './guide';
 import { resolveTarget } from './keywords';
 import { hasTried, markTried } from './search';
 import { objectToTarget } from './targets';
@@ -39,9 +38,7 @@ export function talk(world: World, state: GameState, who: string, about?: string
   if (state.combat) return 'Not in the middle of a fight.';
   state.lastTarget = { type: 'object', id: person.id };
 
-  // The answer first, then the card.
-  const gift = (person.id === 'scholar' && scholarGift(state)) || '';
-  const says = (text: string) => (gift ? `${text} ${gift}` : text);
+  const says = (text: string) => text;
 
   const topics = person.topics ?? [];
   const asks = topics.length > 0 ? ` You could ask about ${joinList(topics.map((topic) => topic.name))}.` : '';

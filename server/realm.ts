@@ -1,3 +1,4 @@
+import { addItem } from '../src/models/character';
 import { casteTitle } from '../src/models/caste';
 import { world as defaultWorld } from '../src/data/world';
 import { destinationForRoom, isDestinationVisited } from '../src/data/destinations';
@@ -537,7 +538,8 @@ export class Realm {
 
   /** Everyone else who could be drawn into this player's fight: their group here, and whoever here is fighting. */
   private fightersWith(player: Player, room: LocationId): Player[] {
-    return this.inRoom(room).filter(
+    // A recruited Synthetic Anomaly has a body but no connection, so it is not among the players.
+    return this.beingsIn(room).filter(
       (other) => other !== player && (player.party?.has(other) || this.fighting(other)),
     );
   }
@@ -722,6 +724,26 @@ export class Realm {
       this.tell(player, `${killer.name} kills ${lower(name)}.`, undefined, 'kill');
       if (killer.party?.has(player)) this.act(player, (game) => witnessKill(game, mobId));
     }
+    this.helpersTake(killer, room);
+  }
+
+  /** With more than one thing on the floor, each recruited helper takes the second, after the player's first. */
+  private helpersTake(killer: Player, room: LocationId): void {
+    const helpers = [...(killer.party ?? [])].filter((each) => each.bot && each !== killer && each.state.locationId === room);
+    const pile = this.ground[room];
+    if (helpers.length === 0 || !pile) return;
+    for (const helper of helpers) {
+      const lying = pile.flatMap((entry) => Array<string>(entry.qty).fill(entry.itemId));
+      if (lying.length < 2) break;
+      const itemId = lying[1]!;
+      const entry = pile.find((each) => each.itemId === itemId)!;
+      entry.qty -= 1;
+      if (entry.qty === 0) pile.splice(pile.indexOf(entry), 1);
+      addItem(helper.state.character, itemId);
+      const name = this.world.items[itemId]?.name ?? itemId;
+      this.tellRoom(room, `${helper.name} takes ${lower(name)}.`);
+    }
+    if (pile.length === 0) delete this.ground[room];
   }
 
   private joinFights(player: Player): void {

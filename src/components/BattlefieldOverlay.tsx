@@ -126,7 +126,8 @@ export function BattlefieldOverlay({
 
   const [minimized, setMinimized] = useState(false);
   const [maximized, setMaximized] = useState(false);
-  const dock = useContext(DockContext);
+  const around = useContext(DockContext);
+  const dock = around?.floating ? null : around;
   const claimDock = dock?.claim;
   useEffect(() => claimDock?.(), [claimDock]);
 
@@ -293,13 +294,17 @@ export function BattlefieldOverlay({
 
   const held = enemiesOnField(state);
   const pile = state.ground[state.locationId] ?? [];
-  // Loot lies on the empty squares where the monsters stood.
-  const spots: { col: number; row: number }[] = [];
-  for (let col = bf.cols - 2; col >= 0 && spots.length < pile.length; col -= 1) {
-    for (let row = 1; row < bf.rows && spots.length < pile.length; row += 2) {
-      if (!unitAt(bf, col, row)) spots.push({ col, row });
+  // Loot lies on the empty squares nearest the middle of the grid, one item to a square, so none overlap.
+  const free: { col: number; row: number; d: number }[] = [];
+  const midCol = (bf.cols - 1) / 2;
+  const midRow = (bf.rows - 1) / 2;
+  for (let col = 0; col < bf.cols; col += 1) {
+    for (let row = 0; row < bf.rows; row += 1) {
+      if (!unitAt(bf, col, row)) free.push({ col, row, d: (col - midCol) ** 2 + (row - midRow) ** 2 });
     }
   }
+  free.sort((a, b) => a.d - b.d || a.row - b.row || a.col - b.col);
+  const spots = free.slice(0, pile.length);
   const allies = party.slice(1);
   /** Dropped on your own token it goes in your pack; on an ally, it is theirs. */
   const give = (itemId: string, ally?: string) => {
