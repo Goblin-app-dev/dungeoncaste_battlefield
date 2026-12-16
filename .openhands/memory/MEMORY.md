@@ -56,6 +56,8 @@
 - Board sizing uses `container-type: size` + `min(100cqw, 100cqh*cols/rows)` so cells stay square.
 
 ## Environment quirks
+- **The container clock can lag GitHub by days.** `date` said 2026-12-13 while GitHub said 2026-12-16.
+  Fetch and compare `origin/main` before any time-windowed work; a rejected push means the remote moved.
 - The realm is usually already running on 12002 (a restart fails with EADDRINUSE); it serves `dist/`
   live, so `npm run build` is enough to publish a change. Check `curl 127.0.0.1:12001/` for the asset
   hash to confirm the served build matches HEAD.
