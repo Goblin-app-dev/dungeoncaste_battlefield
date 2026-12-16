@@ -14053,7 +14053,25 @@ img.relief.skill-row__mono--big {
 
 /* A height chosen in a tall browser window still leaves the panel below its room in a short one. */
 [data-desk] .game__story[style*='--art-height'] > .dock-part--room.dockable--docked .art__frame {
-  max-height: max(140px, calc(100dvh - 25rem));
+  max-height: max(110px, calc(100dvh - 14rem));
+}
+
+/* A splitter that lives inside a pane rather than between two of them. */
+.art-splitter--pane {
+  height: 8px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/* The description band and the command bar keep whatever height their splitters gave them. */
+.game__prose {
+  max-height: var(--prose-height, 12rem);
+  overflow-y: auto;
+}
+
+.story-pane__input {
+  max-height: var(--input-height, none);
+  overflow-y: auto;
 }
 
 /* The board's head is a row of its own in a floating window, whose bar has the buttons. */

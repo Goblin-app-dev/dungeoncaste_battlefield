@@ -257,14 +257,121 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     return Math.round(Math.max(110, Math.min(Math.max(140, total - (desk ? 220 : 170)), wanted)));
   };
 
+  /** The description band and the command bar, each sized by its own splitter. */
+  const [proseHeight, setProseHeight] = useState<number | null>(() => {
+    try {
+      const saved = Number(localStorage.getItem('watchtower-prose-height'));
+      return Number.isFinite(saved) && saved >= 80 ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+  const [inputHeight, setInputHeight] = useState<number | null>(() => {
+    try {
+      const saved = Number(localStorage.getItem('watchtower-input-height'));
+      return Number.isFinite(saved) && saved >= 44 ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+  const paneDrag = useRef<{ kind: 'prose' | 'input'; startY: number; startH: number } | null>(null);
+  const savePane = (kind: 'prose' | 'input', next: number | null) => {
+    const key = kind === 'prose' ? 'watchtower-prose-height' : 'watchtower-input-height';
+    if (kind === 'prose') setProseHeight(next);
+    else setInputHeight(next);
+    if (storyRef.current) {
+      const name = kind === 'prose' ? '--prose-height' : '--input-height';
+      if (next === null) storyRef.current.style.removeProperty(name);
+      else storyRef.current.style.setProperty(name, `${Math.round(next)}px`);
+    }
+    try {
+      if (next === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, String(Math.round(next)));
+    } catch {
+      // Storage blocked; the size still lasts until the page closes.
+    }
+  };
+  const clampPane = (wanted: number, floor: number, reserve: number) => {
+    const total = storyRef.current?.clientHeight || window.innerHeight - 80;
+    return Math.round(Math.max(floor, Math.min(Math.max(floor, total - reserve), wanted)));
+  };
+  /** The band's own height it is holding now, for a key press that starts from the default. */
+  const paneNow = (kind: 'prose' | 'input', floor: number) => {
+    const selector = kind === 'prose' ? '.game__prose' : '.story-pane__input';
+    return storyRef.current?.querySelector<HTMLElement>(selector)?.offsetHeight ?? floor;
+  };
+  const paneSplitter = (kind: 'prose' | 'input', label: string, floor: number, reserve: number) => {
+    // The description grows as the splitter is dragged down; the command bar shrinks.
+    const sign = kind === 'prose' ? 1 : -1;
+    const heightAt = (startH: number, dy: number) => clampPane(startH + sign * dy, floor, reserve);
+    return (
+      <div
+        className="art-splitter art-splitter--pane"
+        role="separator"
+        aria-orientation="horizontal"
+        aria-label={label}
+        title={`${label}. Drag, or use the arrow keys. Double-click to reset.`}
+        tabIndex={0}
+        onPointerDown={(event) => {
+          if (event.button !== 0) return;
+          event.preventDefault();
+          event.currentTarget.setPointerCapture(event.pointerId);
+          paneDrag.current = { kind, startY: event.clientY, startH: paneNow(kind, floor) };
+        }}
+        onPointerMove={(event) => {
+          const drag = paneDrag.current;
+          if (!drag || drag.kind !== kind || !storyRef.current) return;
+          const next = heightAt(drag.startH, event.clientY - drag.startY);
+          storyRef.current.style.setProperty(kind === 'prose' ? '--prose-height' : '--input-height', `${next}px`);
+        }}
+        onPointerUp={(event) => {
+          const drag = paneDrag.current;
+          if (!drag || drag.kind !== kind) return;
+          paneDrag.current = null;
+          savePane(kind, heightAt(drag.startH, event.clientY - drag.startY));
+        }}
+        onPointerCancel={() => {
+          paneDrag.current = null;
+        }}
+        onDoubleClick={() => savePane(kind, null)}
+        onKeyDown={(event) => {
+          if (event.key === 'Home') {
+            event.preventDefault();
+            savePane(kind, null);
+            return;
+          }
+          const step = event.key === 'ArrowDown' ? 24 : event.key === 'ArrowUp' ? -24 : 0;
+          if (!step) return;
+          event.preventDefault();
+          savePane(kind, clampPane(paneNow(kind, floor) + sign * step, floor, reserve));
+        }}
+      />
+    );
+  };
+
   useEffect(() => {
     const onReset = () => {
       setArtHeight(null);
-      if (storyRef.current) storyRef.current.style.removeProperty('--art-height');
+      setProseHeight(null);
+      setInputHeight(null);
+      if (storyRef.current) {
+        storyRef.current.style.removeProperty('--art-height');
+        storyRef.current.style.removeProperty('--prose-height');
+        storyRef.current.style.removeProperty('--input-height');
+      }
     };
     window.addEventListener('watchtower-layout-reset', onReset);
     return () => window.removeEventListener('watchtower-layout-reset', onReset);
   }, []);
+
+  useEffect(() => {
+    const story = storyRef.current;
+    if (!story) return;
+    if (proseHeight === null) story.style.removeProperty('--prose-height');
+    else story.style.setProperty('--prose-height', `${proseHeight}px`);
+    if (inputHeight === null) story.style.removeProperty('--input-height');
+    else story.style.setProperty('--input-height', `${inputHeight}px`);
+  }, [proseHeight, inputHeight]);
 
   const { character } = state;
   const progress = levelProgress(character);
@@ -1513,6 +1620,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           onInspectItem={setLogInspectedItem}
           onOpenCards={() => openCharacter('cards')}
         />
+        {paneSplitter('input', 'Resize the command bar', 44, 160)}
         <div className="story-pane__input">
           {online && (
             <CompanyBar
@@ -1917,6 +2025,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             </>
           )}
           {desk && !fighting && <p className="stage-prose game__prose">{location.description}</p>}
+          {desk && !fighting && swapped && paneSplitter('prose', 'Resize the room description', 80, 260)}
 
           {swapped ? logPanel : commandPanel}
 
