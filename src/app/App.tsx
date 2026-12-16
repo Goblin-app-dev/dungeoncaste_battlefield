@@ -1553,7 +1553,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               pickUp={itemDrag.pickUp}
               wasDragged={itemDrag.wasDragged}
               onHoverItem={setHoverItem}
-              combatSummary={!fighting && !deathNotice ? combatSummary : null}
+              combatSummary={!fighting && !deathNotice && !boardUp ? combatSummary : null}
               soundEnabled={soundOn}
               onDismissCombatSummary={() => setCombatSummary(null)}
               disabled={state.gameOver}
@@ -1612,16 +1612,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           )}
 
           {/* Navigation exits bar + Altar Offer All + Corpse compass right between the room picture and command panel */}
-          {boardUp && !fighting && combatSummary && !deathNotice && (
-            <div className="game__board-banner">
-              <CombatEndBanner
-                summary={combatSummary}
-                soundEnabled={soundOn}
-                onDismiss={() => setCombatSummary(null)}
-              />
-            </div>
-          )}
-
           {((boardUp && !fighting) || (state.corpse && state.corpse !== state.locationId)) && (
             <div className="game__exits-strip">
               {boardUp && !fighting && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
@@ -1685,6 +1675,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                   onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
                   onCloseBattlefield={closeBattlefield}
                   onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
+                  banner={
+                    boardUp && !fighting && combatSummary && !deathNotice ? (
+                      <CombatEndBanner summary={combatSummary} soundEnabled={soundOn} onDismiss={() => setCombatSummary(null)} />
+                    ) : undefined
+                  }
                   onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
                   leading={leadsGroup}
                   pickUp={itemDrag.pickUp}

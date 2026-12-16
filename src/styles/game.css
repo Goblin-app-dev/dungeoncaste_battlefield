@@ -9809,11 +9809,6 @@
   height: clamp(15rem, 55vh, 36rem);
 }
 
-.game__board-banner {
-  position: relative;
-  min-height: 9rem;
-}
-
 .battlefield__loot {
   position: absolute;
   display: grid;

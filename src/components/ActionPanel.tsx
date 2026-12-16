@@ -2,7 +2,7 @@ import { Icon, type IconKind } from './Icons';
 import { known } from '../engine/lore';
 import { ARTS, ART_IDS } from '../data/combatSkills';
 import { tierOf, usable } from '../engine/artFight';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { heldShield, tooHeavy } from '../models/gear';
 import {
   nextDraught,
@@ -83,6 +83,8 @@ interface ActionPanelProps {
   onCloseBattlefield?: () => void;
   /** Commands for loot dragged off the grid. */
   onLoot?: (commands: string[]) => void;
+  /** The Victory / Escaped notice, which sits over the grid. */
+  banner?: ReactNode;
 
   /** The combat beat length the realm runs (ms). */
   combatBeatMs?: number;
@@ -150,6 +152,7 @@ export function ActionPanel({
   onHoverItem: _onHoverItem,
   onCloseBattlefield,
   onLoot,
+  banner,
 
   combatBeatMs = DEFAULT_COMBAT_BEAT_MS,
   onPace,
@@ -331,7 +334,7 @@ export function ActionPanel({
       soundEnabled={soundEnabled}
       onClose={onCloseBattlefield}
       onLoot={onLoot}
-
+      banner={banner}
       onCommand={onCommand}
     />
   ) : null;
