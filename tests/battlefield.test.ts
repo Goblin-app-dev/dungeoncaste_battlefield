@@ -1,3 +1,4 @@
+import { attributeValue } from '../src/models/character';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -48,6 +49,14 @@ import { randomCharacter } from './fixtures/roster';
 
 const graveyard = (entryWorld: World = defaultWorld): Game =>
   createGame({ world: entryWorld, startAt: 'graveyard-road' });
+
+/** Sets Agility, whatever the gear adds, so the player has this many squares a beat. */
+const giveMove = (game: Game, squares: number): Game => {
+  game.state.character.attributes.agility = 0;
+  const gear = attributeValue(game.world, game.state.character, 'agility');
+  game.state.character.attributes.agility = (squares - 1) * 10 - gear;
+  return game;
+};
 
 const bow: ItemDefinition = {
   id: 'test-bow',
@@ -111,23 +120,23 @@ describe('weapon range', () => {
 });
 
 describe('Move', () => {
-  it('gives the player 3 squares, and up to 3 more from Agility', () => {
+  it('gives the player 1 square, and one more for every 10 Agility', () => {
     const game = graveyard();
     game.state.character.attributes.agility = 0;
-    expect(playerMove(game.world, game.state)).toBe(3);
-    game.state.character.attributes.agility = 25;
-    expect(playerMove(game.world, game.state)).toBe(5);
-    game.state.character.attributes.agility = 50;
-    expect(playerMove(game.world, game.state)).toBe(6);
+    const gear = attributeValue(game.world, game.state.character, 'agility');
+    for (const [agility, squares] of [[0, 1], [9, 1], [10, 2], [25, 3], [49, 5], [50, 6]] as const) {
+      game.state.character.attributes.agility = agility - gear;
+      expect(playerMove(game.world, game.state)).toBe(squares);
+    }
   });
 
-  it('takes a monster from its own word, its description, or the usual 2', () => {
+  it('takes a monster from its own word, its description, or the usual 3', () => {
     const plain = { ...defaultWorld.mobs.skeleton!, description: 'Old bones in rotten mail.' };
-    expect(mobMove(plain)).toBe(2);
-    expect(mobMove(defaultWorld.mobs.zombie)).toBe(1);
-    expect(mobMove(defaultWorld.mobs.ghoul)).toBe(3);
+    expect(mobMove(plain)).toBe(3);
+    expect(mobMove(defaultWorld.mobs.zombie)).toBe(2);
+    expect(mobMove(defaultWorld.mobs.ghoul)).toBe(4);
     expect(mobMove({ ...defaultWorld.mobs.skeleton!, move: 4 })).toBe(4);
-    expect(mobMove(undefined)).toBe(2);
+    expect(mobMove(undefined)).toBe(3);
   });
 });
 
@@ -175,7 +184,7 @@ describe('starting placement', () => {
 
 describe('moving on the grid', () => {
   it('spends Move for the distance crossed', () => {
-    const game = graveyard();
+    const game = giveMove(graveyard(), 3);
     const battlefield = ensureBattlefield(game.world, game.state);
     const player = battlefield.units[PLAYER_UNIT]!;
 
@@ -186,7 +195,7 @@ describe('moving on the grid', () => {
   });
 
   it('refuses a step further than the Move left', () => {
-    const game = graveyard();
+    const game = giveMove(graveyard(), 3);
     const battlefield = ensureBattlefield(game.world, game.state);
     const player = battlefield.units[PLAYER_UNIT]!;
     expect(player.move).toBe(3);
@@ -211,7 +220,7 @@ describe('moving on the grid', () => {
 
 describe('closing the distance', () => {
   it('walks into reach and swings, in the one command', () => {
-    const game = graveyard();
+    const game = giveMove(graveyard(), 3);
     const battlefield = ensureBattlefield(game.world, game.state);
     const skeleton = battlefield.units.skeleton!;
     const player = battlefield.units[PLAYER_UNIT]!;
@@ -291,7 +300,7 @@ describe('closing the distance', () => {
 
 describe('the beat', () => {
   it('gives every unit its Move back', () => {
-    const game = graveyard();
+    const game = giveMove(graveyard(), 3);
     const battlefield = ensureBattlefield(game.world, game.state);
     const player = battlefield.units[PLAYER_UNIT]!;
     moveUnit(game.state, PLAYER_UNIT, 3, 2);
@@ -358,7 +367,7 @@ describe('the beat', () => {
 
 describe('fighting by typing', () => {
   const field = () => {
-    const game = graveyard();
+    const game = giveMove(graveyard(), 3);
     ensureBattlefield(game.world, game.state);
     return game;
   };

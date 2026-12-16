@@ -52,7 +52,7 @@ Bosses and mini-bosses always leave something rare, and sometimes something fabl
 A fight happens on a grid ten squares wide and six deep. You start on the left and the monsters on the right.
 
 1. **Fights run by themselves.** Each beat, you strike if you can reach, and so do they.
-2. **You can move every beat.** Drag your portrait to a lit square. You get at least three squares a beat, and more with Agility. A diagonal counts as one.
+2. **You can move every beat.** Drag your portrait to a lit square. You get one square a beat, and one more for every 10 Agility. A diagonal counts as one.
 3. **Your weapon decides where to stand.**
 
 | Weapon | Where the foe must be |

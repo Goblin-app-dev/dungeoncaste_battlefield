@@ -36,13 +36,13 @@ const PLAYER_WALL: EntrySide = 'west';
 const MONSTER_WALL: EntrySide = 'east';
 /** The player's unit id; monsters use their own mob id. */
 export const PLAYER_UNIT = 'player';
-export const PLAYER_MOVE_BASE = 3;
-/** Extra squares at the most Agility a character may have. */
-export const PLAYER_MOVE_MOST = 3;
-export const MOB_MOVE = 2;
-export const MOB_MOVE_FAST = 3;
-export const MOB_MOVE_FASTEST = 4;
-export const MOB_MOVE_SLOW = 1;
+export const PLAYER_MOVE_BASE = 1;
+/** One more square for every this much Agility. */
+export const AGILITY_PER_SQUARE = 10;
+export const MOB_MOVE = 3;
+export const MOB_MOVE_FAST = 4;
+export const MOB_MOVE_FASTEST = 5;
+export const MOB_MOVE_SLOW = 2;
 
 const FAST = /\b(quick|quickly|fast|swift|fleet|darting|darts|flit|flits|sprints?)\b/i;
 const FASTEST = /\b(blur|streak|winged|wings|flies|flying|gallops?)\b/i;
@@ -58,13 +58,13 @@ export function chebyshev(a: Cell, b: Cell): number {
   return Math.max(Math.abs(a.col - b.col), Math.abs(a.row - b.row));
 }
 
-/** The squares the player may cross in one beat: 3, and up to 3 more from Agility. */
+/** The squares the player may cross in one beat: 1, and one more for every 10 Agility. */
 export function playerMove(world: World, state: GameState): number {
   const agility = Math.min(STAT_MOST, attributeValue(world, state.character, 'agility'));
-  return PLAYER_MOVE_BASE + Math.round((agility / STAT_MOST) * PLAYER_MOVE_MOST);
+  return PLAYER_MOVE_BASE + Math.floor(agility / AGILITY_PER_SQUARE);
 }
 
-/** What a monster says, or what its description suggests: quick is 3, slow is 1. */
+/** What a monster says, or what its description suggests: quick is 4, slow is 2, the rest 3. */
 export function mobMove(def?: MobDefinition): number {
   if (!def) return MOB_MOVE;
   if (typeof def.move === 'number') return Math.max(0, Math.round(def.move));

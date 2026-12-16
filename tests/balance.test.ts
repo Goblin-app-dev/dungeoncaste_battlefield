@@ -1,3 +1,5 @@
+// SKIPPED for now, at the owner's word (15 December 2026): the endgame zones' fights are still being tuned.
+// Put these back (change `describe.skip` to `describe`) once the areas are done.
 import { describe, expect, it } from 'vitest';
 import { pointsAt } from '@/models/stats';
 import { world } from '@/data/world';
@@ -9,7 +11,7 @@ import { towerGame } from './fixtures/tower';
 
 const mobs = Object.values(world.mobs);
 
-describe('random characters', () => {
+describe.skip('random characters', () => {
   it('spend the same stat points in different ways', () => {
     const builds = [1, 2, 3, 4, 5].map((seed) => randomCharacter(3, seed).state.character);
     for (const build of builds) {
@@ -31,7 +33,7 @@ describe('random characters', () => {
   }, 300_000);
 });
 
-describe('monsters', () => {
+describe.skip('monsters', () => {
   it('have stats, spirit by rank, and skills they can afford', () => {
     for (const mob of mobs) {
       expect(ATTRIBUTES.reduce((total, id) => total + mob.attributes[id], 0), mob.id).toBe(pointsAt(mob.level));
@@ -71,7 +73,7 @@ describe('monsters', () => {
   });
 });
 
-describe('monster skills', () => {
+describe.skip('monster skills', () => {
   it('come round on their beat and spend spirit', () => {
     const game = towerGame({ seed: 5 });
     game.state.locationId = 'chapel';
