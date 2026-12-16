@@ -243,18 +243,17 @@ export function LocationArt({
         />
         <figcaption className="art__caption">{locationName}</figcaption>
         {peek && !combat && (
-          <div
-            key={peek.key}
-            className="art__peek"
-            aria-hidden="true"
-            style={{
-              animationDuration: `${Math.min(5, Math.max(2.5, peek.lines.join(' ').length * 0.03))}s`,
-            }}
-            onAnimationEnd={onPeekDone}
-          >
-            {peek.lines.slice(-4).map((line, index) => (
-              <p key={index}>{line}</p>
-            ))}
+          <div className="art__peek" aria-hidden="true">
+            <div
+              key={peek.key}
+              className="art__peek-text"
+              style={{ animationDuration: `${Math.min(12, Math.max(6, peek.lines.join(' ').length * 0.05))}s` }}
+              onAnimationEnd={onPeekDone}
+            >
+              {peek.lines.slice(-4).map((line, index) => (
+                <p key={index}>{line}</p>
+              ))}
+            </div>
           </div>
         )}
         {combatSummary && !combat && onDismissCombatSummary && (
