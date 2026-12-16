@@ -4,8 +4,9 @@ import { frostpeakStatus } from '../engine/frostpeak';
 import { waveLevelFor } from '../engine/arena';
 import { useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
-import { playDeathChord, playSound, savedSound, setSoundEnabled, warmSoundClips } from './sound';
+import { playDeathChord, playSound, playVictoryChime, savedSound, setSoundEnabled, warmSoundClips } from './sound';
 import { useDesk, useLayout } from './layout';
+import { NO_ENCOUNTER, encounterSpoils, encounterStep, type EncounterState } from './encounter';
 import { OptionsMenu } from '../components/OptionsMenu';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
 import { NarrativeLog, type InlineKeyword } from '../components/NarrativeLog';
@@ -768,9 +769,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const prevXpRef = useRef(character.xp);
   const prevDeathsRef = useRef(state.tally.deaths ?? 0);
   const prevFightingRef = useRef(fighting);
-  const bossFightRef = useRef(false);
+  const prevBoardOpenRef = useRef(Boolean(state.battlefield));
   const prevLocIdRef = useRef(state.locationId);
-  const fightStartLogIdRef = useRef<string | undefined>(log.at(-1)?.id);
+  const encounterRef = useRef<EncounterState>(NO_ENCOUNTER);
   const [levelUp, setLevelUp] = useState<LevelUpCelebration | null>(null);
   const [deathNotice, setDeathNotice] = useState<DeathNotice | null>(null);
   const [combatSummary, setCombatSummary] = useState<CombatSummary | null>(null);
@@ -788,7 +789,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       prevDeathsRef.current = state.tally.deaths ?? 0;
       prevFightingRef.current = fighting;
       prevLocIdRef.current = state.locationId;
-      fightStartLogIdRef.current = log.at(-1)?.id;
+      prevBoardOpenRef.current = Boolean(state.battlefield);
+      encounterRef.current = { ...NO_ENCOUNTER };
       prevAchRef.current = state.achievements.length;
       prevHeldRef.current = (state.heldCards?.length ?? 0) + (state.newCards?.length ?? 0);
       prevOfferRef.current = online?.company.offer;
@@ -815,39 +817,44 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     prevDeathsRef.current = deathsNow;
 
     // Noted while they are on the board, as the dead may be gone from it by the end.
-    if (!prevFightingRef.current && fighting) bossFightRef.current = false;
-    if (fighting && Object.keys(state.battlefield?.units ?? {}).some((id) => /boss/.test(world.mobs[id]?.rank ?? ''))) {
-      bossFightRef.current = true;
-    }
+    const bossOnField =
+      fighting && Object.keys(state.battlefield?.units ?? {}).some((id) => /boss/.test(world.mobs[id]?.rank ?? ''));
+    const spoils = encounterSpoils(log, encounterRef.current.startLogId);
+    const step = encounterStep(encounterRef.current, {
+      fighting,
+      wasFighting: prevFightingRef.current,
+      boardOpen: Boolean(state.battlefield),
+      wasBoardOpen: prevBoardOpenRef.current,
+      justDied,
+      sameRoom: state.locationId === prevLocIdRef.current,
+      bossOnField,
+      livingCombatants: mobs.length > 0,
+      hasKills: spoils.kills > 0,
+      logTailId: log.at(-1)?.id,
+    });
+    encounterRef.current = step.state;
 
-    // Combat End (Victory / Escaped) notification
-    if (!prevFightingRef.current && fighting) {
-      fightStartLogIdRef.current = log.at(-1)?.id;
-      setCombatSummary(null);
-    } else if (prevFightingRef.current && !fighting && !justDied) {
-      const fled = state.locationId !== prevLocIdRef.current;
-      if (fled) {
-        setCombatSummary({ id: Date.now(), outcome: 'escaped', kills: 0, spoils: [] });
-      } else {
-        const startIdx = fightStartLogIdRef.current
-          ? log.findIndex((e) => e.id === fightStartLogIdRef.current)
-          : -1;
-        const recent = startIdx >= 0 ? log.slice(startIdx + 1) : log.slice(-12);
-        const killLines = recent.filter((e) => e.tone === 'kill');
-        if (killLines.length > 0) {
-          const spoils: string[] = [];
-          for (const kl of killLines) {
-            const takeM = /You take ([^.]+)\./.exec(kl.text);
-            if (takeM?.[1]) spoils.push(takeM[1]);
-            const dropM = /It drops ([^.]+) on the ground\./.exec(kl.text);
-            if (dropM?.[1]) spoils.push(`Dropped: ${dropM[1]}`);
-          }
-          setCombatSummary({ id: Date.now(), outcome: 'victory', kills: killLines.length, spoils, boss: bossFightRef.current });
-        }
-      }
+    // Combat End: one Victory per encounter, however many foes it took.
+    if (step.events.includes('start')) setCombatSummary(null);
+    if (step.events.includes('escaped')) {
+      setCombatSummary({ id: Date.now(), outcome: 'escaped', kills: 0, spoils: [] });
     }
+    if (step.events.includes('victory')) {
+      const summary: CombatSummary = {
+        id: Date.now(),
+        outcome: 'victory',
+        kills: spoils.kills,
+        spoils: spoils.spoils,
+        boss: step.state.boss,
+      };
+      setCombatSummary(summary);
+      // Played where the summary is made, so a banner mounting again cannot replay it.
+      playVictoryChime(soundOn, summary.boss);
+    }
+    if (step.events.includes('clear-summary')) setCombatSummary(null);
     prevFightingRef.current = fighting;
     prevLocIdRef.current = state.locationId;
+    prevBoardOpenRef.current = Boolean(state.battlefield);
     if (character.level > prevLevelRef.current) {
       const fromLevel = prevLevelRef.current;
       const fromXp = prevXpRef.current;
@@ -1436,7 +1443,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
             banner={
               boardUp && !fighting && combatSummary && !deathNotice ? (
-                <CombatEndBanner summary={combatSummary} soundEnabled={soundOn} onDismiss={() => setCombatSummary(null)} />
+                <CombatEndBanner summary={combatSummary} onDismiss={() => setCombatSummary(null)} />
               ) : undefined
             }
             onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
@@ -1802,7 +1809,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               wasDragged={itemDrag.wasDragged}
               onHoverItem={setHoverItem}
               combatSummary={!fighting && !deathNotice && !boardUp ? combatSummary : null}
-              soundEnabled={soundOn}
               onDismissCombatSummary={() => setCombatSummary(null)}
               disabled={state.gameOver}
             />

@@ -34,6 +34,7 @@ import { playerSpirit } from '../engine/combat';
 import { maxSpirit } from '../models/rework';
 import { Portrait } from './Portrait';
 import { ItemIcon } from './Icons';
+import { lootSpots } from './battlefieldLoot';
 
 export interface BattlefieldOverlayProps {
   world: World;
@@ -298,19 +299,13 @@ export function BattlefieldOverlay({
 
   if (!bf) return null;
 
+  /** The column on screen a square of the grid is drawn in. */
+  const across = (col: number) => (mirrored ? bf.cols - 1 - col : col);
+  const toRight = mirrored ? -1 : 1;
+
   const held = enemiesOnField(state);
   const pile = state.ground[state.locationId] ?? [];
-  // Loot lies on the empty squares nearest the middle of the grid, one item to a square, so none overlap.
-  const free: { col: number; row: number; d: number }[] = [];
-  const midCol = (bf.cols - 1) / 2;
-  const midRow = (bf.rows - 1) / 2;
-  for (let col = 0; col < bf.cols; col += 1) {
-    for (let row = 0; row < bf.rows; row += 1) {
-      if (!unitAt(bf, col, row)) free.push({ col, row, d: (col - midCol) ** 2 + (row - midRow) ** 2 });
-    }
-  }
-  free.sort((a, b) => a.d - b.d || a.row - b.row || a.col - b.col);
-  const spots = free.slice(0, pile.length);
+  const spots = lootSpots(bf.cols, bf.rows, pile.length, (col, row) => Boolean(unitAt(bf, col, row)), mirrored);
   const allies = party.slice(1);
   /** Dropped on your own token it goes in your pack; on an ally, it is theirs. */
   const give = (itemId: string, ally?: string) => {
@@ -339,12 +334,7 @@ export function BattlefieldOverlay({
         className={`battlefield__loot ${rarityClass(item)}${isDraggingThis ? ' is-dragging' : ''}`}
         title={`${label}: drag onto your character, an ally, or Inventory`}
         aria-label={`Take ${label}`}
-        style={{
-          left: `${(across(spot.col) / bf.cols) * 100}%`,
-          top: `${(spot.row / bf.rows) * 100}%`,
-          width: `${100 / bf.cols}%`,
-          height: `${100 / bf.rows}%`,
-        }}
+        style={{ left: spot.left, top: spot.top, width: spot.width, height: spot.height }}
         onPointerDown={(event) => {
           event.preventDefault();
           event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -370,10 +360,6 @@ export function BattlefieldOverlay({
       </button>
     );
   });
-
-  /** The column on screen a square of the grid is drawn in. */
-  const across = (col: number) => (mirrored ? bf.cols - 1 - col : col);
-  const toRight = mirrored ? -1 : 1;
 
   const self = bf.units[PLAYER_UNIT];
   // Beside the token on a side that covers nobody, else just under it.

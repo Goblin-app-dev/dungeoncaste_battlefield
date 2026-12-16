@@ -2,6 +2,7 @@ import { attributeValue } from '../src/models/character';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { lootSpots } from '@/components/battlefieldLoot';
 import { TERRAIN_PLATES, plateFor } from '@/data/battlefield-terrain';
 import { ACTIVE_SKILLS } from '@/data/skills';
 import { world as defaultWorld } from '@/data/world';
@@ -1111,5 +1112,44 @@ describe('leaving someone’s reach', () => {
     game.state.fight!.slip = game.state.fight!.beat + 1;
     stepAway(game.world, game.state, PLAYER_UNIT, player.col - 1, player.row);
     expect(swung(game)).toBe(0);
+  });
+});
+
+describe('loot lying on the grid', () => {
+  const squares = (spots: { col: number; row: number }[]) => spots.map((spot) => [spot.col, spot.row]);
+
+  it('lays each item on the empty square nearest the middle', () => {
+    expect(squares(lootSpots(3, 3, 4, () => false, false))).toEqual([
+      [1, 1],
+      [1, 0],
+      [0, 1],
+      [2, 1],
+    ]);
+  });
+
+  it('gives every item a square of its own', () => {
+    const spots = lootSpots(3, 3, 9, () => false, false);
+    expect(new Set(spots.map((spot) => `${spot.col},${spot.row}`)).size).toBe(9);
+  });
+
+  it('keeps off the squares a unit stands on', () => {
+    const spots = lootSpots(3, 3, 2, (col, row) => col === 1 && row === 1, false);
+    expect(squares(spots)).toEqual([
+      [1, 0],
+      [0, 1],
+    ]);
+  });
+
+  it('finds no room on a full grid', () => {
+    expect(lootSpots(3, 3, 2, () => true, false)).toEqual([]);
+  });
+
+  it('draws the columns the other way round on a mirrored grid', () => {
+    const plain = lootSpots(4, 1, 2, () => false, false);
+    const mirrored = lootSpots(4, 1, 2, () => false, true);
+    expect(squares(plain)).toEqual(squares(mirrored));
+    expect(plain.map((spot) => spot.left)).toEqual(['25%', '50%']);
+    expect(mirrored.map((spot) => spot.left)).toEqual(['50%', '25%']);
+    expect(mirrored.map((spot) => spot.top)).toEqual(plain.map((spot) => spot.top));
   });
 });

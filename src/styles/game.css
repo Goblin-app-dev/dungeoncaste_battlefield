@@ -744,10 +744,12 @@
   box-shadow: 0 0 0 2px var(--signal);
 }
 
+/* Kept for reference: the pre-grid combat screen no longer renders (see LocationArt), kept in case it comes back.
 .crowd--combat .being--self {
   border-color: var(--hit);
   box-shadow: 0 0 0 2px var(--hit);
 }
+*/
 
 .crowd--medium {
   --face: 72px;
@@ -868,7 +870,8 @@
   border-color: var(--signal);
 }
 
-/* In a fight the two sides face each other in columns, and the room drops into shadow. */
+/* Kept for reference: the pre-grid combat screen no longer renders (see LocationArt), kept in case it comes back.
+ In a fight the two sides face each other in columns, and the room drops into shadow. 
 .crowd--combat {
   inset: 0;
   max-width: none;
@@ -927,7 +930,7 @@
   white-space: nowrap;
 }
 
-/* The foes' pictures are on the outside too, so the sides face each other. */
+ The foes' pictures are on the outside too, so the sides face each other. 
 .crowd--combat .crowd__mobs .being {
   grid-template-columns: minmax(0, 1fr) minmax(2.4rem, 8rem);
 }
@@ -954,6 +957,7 @@
   overflow-y: auto;
   pointer-events: auto;
 }
+*/
 
 /* With a skill in hand, those it can be used on. */
 .being--lit {
@@ -14027,21 +14031,317 @@ img.relief.skill-row__mono--big {
   position: absolute;
   inset: 0;
   z-index: 20;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  background: color-mix(in srgb, var(--ink) 65%, transparent);
+  justify-items: center;
+  gap: clamp(0.2rem, 1.2vh, 0.7rem);
+  padding: clamp(0.35rem, 1.4vw, 1.1rem);
+  overflow: hidden;
   color: var(--chalk);
   text-align: center;
   pointer-events: none;
+  /* A vignette over the room, and each side's colour washing in from its own edge. */
+  background:
+    radial-gradient(
+      ellipse at 50% 46%,
+      transparent 8%,
+      color-mix(in srgb, var(--ink) 62%, transparent) 66%,
+      color-mix(in srgb, var(--ink) 90%, transparent) 100%
+    ),
+    linear-gradient(90deg, color-mix(in srgb, var(--signal) 20%, transparent), transparent 46%),
+    linear-gradient(270deg, color-mix(in srgb, var(--accent-crimson) 22%, transparent), transparent 46%);
+  animation: versus-wash 220ms ease-out both;
 }
-.versus__title { margin: 0; font-size: 1.4rem; font-weight: 700; text-transform: uppercase; }
-.versus__row { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; }
-.versus__row--mirrored { flex-direction: row-reverse; }
-.versus__side { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; max-width: 42%; }
-.versus__one { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; font-size: 0.8rem; }
-.versus__one .portrait { width: clamp(64px, 14vw, 132px); height: clamp(64px, 14vw, 132px); font-size: 2rem; overflow: hidden; }
-.versus__one .portrait img { width: 100%; height: 100%; object-fit: cover; }
-.versus__vs { font-size: 2.2rem; color: var(--accent-crimson); }
+
+/* Layout 2 puts the party on the right, so the washes trade sides with the rows. */
+.versus:has(.versus__row--mirrored) {
+  background:
+    radial-gradient(
+      ellipse at 50% 46%,
+      transparent 8%,
+      color-mix(in srgb, var(--ink) 62%, transparent) 66%,
+      color-mix(in srgb, var(--ink) 90%, transparent) 100%
+    ),
+    linear-gradient(270deg, color-mix(in srgb, var(--signal) 20%, transparent), transparent 46%),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-crimson) 22%, transparent), transparent 46%);
+}
+
+.versus__title {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.4rem, 1.6vw, 1.1rem);
+  margin: 0;
+  font-family: var(--font-page);
+  font-size: clamp(0.72rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 85%, transparent);
+  animation: versus-title 320ms ease-out backwards;
+}
+
+/* Flanking rules, so the title reads as a banner rather than a label. */
+.versus__title::before,
+.versus__title::after {
+  content: '';
+  flex: 1 1 auto;
+  width: clamp(1.2rem, 12vw, 8rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 70%, transparent), transparent);
+}
+
+.versus__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 2vw, 1.6rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.versus__row--mirrored {
+  flex-direction: row-reverse;
+}
+
+.versus__side {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.4vw, 0.9rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versus__one {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+  animation: versus-in-left 300ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation-delay: calc(var(--versus-index, 0) * 55ms);
+}
+
+.versus__side--mobs .versus__one {
+  animation-name: versus-in-right;
+}
+
+/* Mirrored, each side comes in from the edge it now stands on. */
+.versus__row--mirrored .versus__side--party .versus__one {
+  animation-name: versus-in-right;
+}
+
+.versus__row--mirrored .versus__side--mobs .versus__one {
+  animation-name: versus-in-left;
+}
+
+.versus__medallion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--versus-size);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+/* The frame sits over the clipped portrait, so the forged rim covers the picture's edge. */
+.versus__medallion::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--versus-frame) center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink) 90%, transparent))
+    drop-shadow(0 0 10px color-mix(in srgb, var(--versus-glow) 42%, transparent))
+    drop-shadow(0 6px 12px color-mix(in srgb, var(--ink) 62%, transparent));
+}
+
+.versus__medallion .portrait {
+  width: var(--versus-face);
+  height: var(--versus-face);
+  overflow: hidden;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  color: var(--text-dim);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--versus-glow) 45%, transparent);
+}
+
+.versus__medallion .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Each frame's inner opening decides how much portrait shows through it. */
+.versus__medallion--player {
+  --versus-size: clamp(78px, min(15vw, 30vh), 168px);
+  --versus-face: 69%;
+  --versus-frame: url('/images/frames/portrait-player.webp');
+  --versus-glow: var(--gold);
+}
+
+.versus__medallion--ally {
+  --versus-size: clamp(60px, min(11.5vw, 24vh), 128px);
+  --versus-face: 82%;
+  --versus-frame: url('/images/frames/token-ally.webp');
+  --versus-glow: var(--signal);
+}
+
+.versus__medallion--foe {
+  --versus-size: clamp(60px, min(11.5vw, 24vh), 128px);
+  --versus-face: 79%;
+  --versus-frame: url('/images/frames/token-hostile.webp');
+  --versus-glow: var(--mob);
+}
+
+.versus__medallion--elite {
+  --versus-size: clamp(68px, min(13vw, 27vh), 148px);
+  --versus-face: 77%;
+  --versus-frame: url('/images/frames/token-elite.webp');
+  --versus-glow: var(--accent-crimson);
+}
+
+/* A crowd shrinks to fit the room picture, crown and nameplates included. */
+.versus__side[data-count='many'] .versus__medallion {
+  --versus-size: clamp(52px, min(9vw, 19vh), 104px);
+}
+
+.versus__name {
+  max-width: 100%;
+  font-family: var(--font-ui);
+  font-size: clamp(0.55rem, 1.1vw, 0.8rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 80%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.versus__one--elite .versus__name {
+  color: var(--accent-crimson);
+}
+
+.versus__vs {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  font-family: var(--font-page);
+  font-size: clamp(1.1rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--blood);
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--accent-crimson) 55%, transparent),
+    0 2px 0 color-mix(in srgb, var(--ink) 90%, transparent);
+  animation: versus-slam 380ms cubic-bezier(0.2, 1.5, 0.35, 1) 80ms both;
+}
+
+/* The slash the emblem is struck across. */
+.versus__vs::before {
+  content: '';
+  position: absolute;
+  inset: -22% -34%;
+  z-index: -1;
+  background: color-mix(in srgb, var(--ink) 58%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--accent-crimson) 45%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--accent-crimson) 45%, transparent);
+  transform: skewX(-11deg);
+}
+
+@keyframes versus-wash {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes versus-title {
+  from {
+    opacity: 0;
+    letter-spacing: 0.6em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.34em;
+  }
+}
+
+@keyframes versus-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-1.1rem, 0, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes versus-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(1.1rem, 0, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes versus-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.9);
+    filter: brightness(2.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94);
+    filter: brightness(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .versus,
+  .versus__title,
+  .versus__one,
+  .versus__vs {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .versus {
+    padding: 0.3rem 0.4rem;
+    gap: 0.15rem;
+  }
+
+  .versus__title {
+    letter-spacing: 0.22em;
+  }
+
+  .versus__side {
+    gap: 0.2rem;
+  }
+
+  .versus__name {
+    letter-spacing: 0.06em;
+  }
+}

@@ -86,7 +86,6 @@ interface LocationArtProps {
   onHoverItem?: (hover: HoverItem | null) => void;
   /** Optional Victory / Escaped banner centered inside the room picture frame. */
   combatSummary?: CombatSummary | null;
-  soundEnabled?: boolean;
   onDismissCombatSummary?: () => void;
   disabled?: boolean;
 }
@@ -123,7 +122,6 @@ export function LocationArt({
   wasDragged,
   onHoverItem,
   combatSummary,
-  soundEnabled = true,
   onDismissCombatSummary,
   disabled,
 }: LocationArtProps) {
@@ -245,7 +243,6 @@ export function LocationArt({
         {combatSummary && !combat && onDismissCombatSummary && (
           <CombatEndBanner
             summary={combatSummary}
-            soundEnabled={soundEnabled}
             onDismiss={onDismissCombatSummary}
           />
         )}
@@ -308,9 +305,8 @@ export function LocationArt({
             )}
           </div>
         )}
-        {(combat || mobs.length + people > 0) && (
-          <div className={combat ? 'crowd crowd--combat' : 'crowd'}>
-            {combat && renderParty(false)}
+        {!combat && mobs.length + people > 0 && (
+          <div className="crowd">
             {mobs.length > 0 && (
               <ul className={`crowd__mobs crowd--${size}`} aria-label="Creatures here">
                 {mobs.map((mob) => (
