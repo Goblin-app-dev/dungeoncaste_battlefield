@@ -13241,3 +13241,60 @@ img.relief.skill-row__mono--big {
   border: 1px solid var(--gear-edge);
   box-shadow: 0 0 0 1px var(--gear-edge), 0 0 9px color-mix(in srgb, var(--gear-edge) 55%, transparent);
 }
+
+/* On a phone the map covers the whole page, header and all, and keeps its own bar clear of the notch:
+   the bar is the only way out, so nothing may lie over it. */
+@media (max-width: 959px), (orientation: landscape) and (max-height: 560px) {
+  .game__story > .character--overlay.character--map-full:not(.character--floating) {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    z-index: var(--z-overlay);
+    padding: calc(0.3rem + env(safe-area-inset-top)) calc(0.45rem + env(safe-area-inset-right))
+      calc(0.45rem + env(safe-area-inset-bottom)) calc(0.45rem + env(safe-area-inset-left));
+    background: var(--page);
+  }
+}
+
+.character__phone-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 0.4rem;
+}
+
+.character__phone-close {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* The world map too. Its window place and size are written on the element, so a phone has to overrule them. */
+@media (max-width: 959px), (orientation: landscape) and (max-height: 560px) {
+  .world-map.world-map--popup {
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none;
+    max-height: none;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    border-radius: 0;
+    z-index: var(--z-overlay) !important;
+    padding: calc(0.4rem + env(safe-area-inset-top)) calc(0.6rem + env(safe-area-inset-right))
+      calc(0.6rem + env(safe-area-inset-bottom)) calc(0.6rem + env(safe-area-inset-left));
+  }
+  .world-map--popup .win-btn--close {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+  }
+}

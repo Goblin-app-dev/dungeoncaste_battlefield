@@ -389,9 +389,15 @@ export function CharacterPanel({
             closeLabel={isMapPopup ? 'Close the map' : undefined}
           />
         </div>
+      ) : isMapPopup ? (
+        <div className="character__phone-bar">
+          <span className="character__float-title">{TAB_TITLES[tab]}</span>
+          <button type="button" className="character__phone-close" aria-label="Close the map" onClick={winReset}>
+            ×
+          </button>
+        </div>
       ) : (
-        !narrow &&
-        tab !== 'map' && (
+        !narrow && (
           <WinControls
             className="character__controls"
             title={TAB_TITLES[tab]}
