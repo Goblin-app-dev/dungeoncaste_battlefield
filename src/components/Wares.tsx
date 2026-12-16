@@ -2,10 +2,9 @@ import { rarityClass } from '../engine/gearGen';
 import { known } from '../engine/lore';
 import { useState, type DragEvent } from 'react';
 import { describeCard } from '../engine/cards';
-import { TRADE_CARDS, cardPrice, ownsCard, scholarStock, tradeCards, tradeFee } from '../engine/deck';
+import { cardOffer, cardPrice, scholarStock, sellableCards } from '../engine/deck';
 import { gearText } from '../engine/describe';
 import { goodsText, keeperBuys, purse, sellable, shopStock } from '../engine/shop';
-import { NUMBER_CARDS } from '../models/cards';
 import { buyPrice, money, sellPrice } from '../models/gear';
 import { Coins } from './Coins';
 import { ItemIcon, toneForItem } from './Icons';
@@ -22,34 +21,81 @@ interface WaresProps {
   onCommand: (command: string) => void;
 }
 
-/** Five cards nobody needs, for the one you want. */
-function CardTrade({ state, onCommand }: Pick<WaresProps, 'state' | 'onCommand'>) {
-  const wanted = NUMBER_CARDS.filter((card) => !ownsCard(state, card));
-  const [chosen, setChosen] = useState('');
-  const card = wanted.includes(chosen) ? chosen : wanted[0];
-  if (!card) return null;
-  const given = tradeCards(state, card);
-  const enough = given.length >= TRADE_CARDS;
+const SUIT_MARK: Record<string, string> = { clubs: '♣', spades: '♠', diamonds: '♦', hearts: '♥' };
+
+/** A playing card as a token: its rank and suit, red for diamonds and hearts. */
+function CardToken({ card }: { card: string }) {
+  const [rank, suit] = card.split(' of ') as [string, string];
+  const mark = SUIT_MARK[suit] ?? '?';
+  const face = /^\d+$/.test(rank) ? rank : rank[0]!.toUpperCase();
   return (
-    <div className="trade-card-box">
-      <h3>Trade for the card you want</h3>
-      <div className="card-trade">
-        <select aria-label="Card you want" value={card} onChange={(event) => setChosen(event.target.value)}>
-          {wanted.map((each) => (
-            <option key={each} value={each}>
-              {each} ({describeCard(each)})
-            </option>
-          ))}
-        </select>
-        <button type="button" disabled={!enough || purse(state) < tradeFee(card)} onClick={() => onCommand(`trade for ${card}`)}>
-          Trade for <Coins amount={tradeFee(card)} />
-        </button>
-      </div>
-      <p className="faint hint">
-        {enough
-          ? `You would give up: ${given.join(', ')}. Flag a card to keep it.`
-          : `It takes ${TRADE_CARDS} unused number cards as high or higher. You have ${given.length}.`}
-      </p>
+    <span className={`card-token card-token--${suit === 'hearts' || suit === 'diamonds' ? 'red' : 'black'}`} aria-hidden="true">
+      <span className="card-token__rank">{face}</span>
+      <span className="card-token__suit">{mark}</span>
+    </span>
+  );
+}
+
+/** The scholar's counter: what he has on the left, your cards on the right. He deals in cards and nothing else. */
+function CardCounter({ state, keeper, onCommand }: Pick<WaresProps, 'state' | 'keeper' | 'onCommand'>) {
+  const coins = purse(state);
+  const stock = scholarStock(state);
+  const own = sellableCards(state);
+  return (
+    <div className="exchange__cols">
+      <section className="exchange__pane" aria-label={`${keeper.name} cards`}>
+        <header className="exchange__pane-head">
+          <h3>{keeper.name}</h3>
+          <span className="faint">{stock.length} cards</span>
+        </header>
+        {stock.length === 0 ? (
+          <p className="muted exchange__empty">Nothing left. Come back when you have grown.</p>
+        ) : (
+          <div className="exchange__grid">
+            {stock.map((card) => (
+              <button
+                key={card}
+                type="button"
+                className={`exchange__tile${coins < cardPrice(card) ? ' is-unaffordable' : ''}`}
+                disabled={coins < cardPrice(card)}
+                title={`${card}: ${describeCard(card)}`}
+                aria-label={`Buy ${card} for ${money(cardPrice(card))}`}
+                onClick={() => onCommand(`buy ${card}`)}
+              >
+                <CardToken card={card} />
+                <span className="exchange__name">{card}</span>
+                <span className="exchange__price">{money(cardPrice(card))}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+      <section className="exchange__pane" aria-label="Your cards">
+        <header className="exchange__pane-head">
+          <h3>Your Cards</h3>
+          <span className="faint">{own.length} to sell</span>
+        </header>
+        {own.length === 0 ? (
+          <p className="muted exchange__empty">No spare cards. Flagged cards are never sold.</p>
+        ) : (
+          <div className="exchange__grid">
+            {own.map((card, index) => (
+              <button
+                key={`${card}-${index}`}
+                type="button"
+                className="exchange__tile"
+                title={`${card}: ${describeCard(card)}`}
+                aria-label={`Sell ${card} for ${money(cardOffer(card))}`}
+                onClick={() => onCommand(`sell ${card}`)}
+              >
+                <CardToken card={card} />
+                <span className="exchange__name">{card}</span>
+                <span className="exchange__price">Sell {money(cardOffer(card))}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
@@ -62,7 +108,6 @@ function CardTrade({ state, onCommand }: Pick<WaresProps, 'state' | 'onCommand'>
  */
 export function Wares({ world, state, keeper, onCommand }: WaresProps) {
   const coins = purse(state);
-  const cards = keeper.shop?.cards ? scholarStock(state) : [];
   const gear = shopStock(world, state, keeper);
   const own = sellable(world, state);
   const packLabels = itemLabels(world, state.character);
@@ -144,35 +189,10 @@ export function Wares({ world, state, keeper, onCommand }: WaresProps) {
         </p>
       )}
 
-      {/* Scholar cards (when visiting the Scholar) */}
-      {cards.length > 0 && (
-        <div className="exchange__cards">
-          <h3 className="etched-head">Cards for sale ({cards.length})</h3>
-          <div className="exchange__card-grid">
-            {cards.map((card) => (
-              <button
-                key={card}
-                type="button"
-                className="exchange__card-btn"
-                disabled={coins < cardPrice(card)}
-                title={describeCard(card)}
-                onClick={() => onCommand(`buy ${card}`)}
-              >
-                <strong>{card}</strong>
-                <span className="faint">{describeCard(card)}</span>
-                <span className="exchange__price">
-                  Buy · <Coins amount={cardPrice(card)} />
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {keeper.shop?.cards && <CardTrade state={state} onCommand={onCommand} />}
+      {keeper.shop?.cards && <CardCounter state={state} keeper={keeper} onCommand={onCommand} />}
 
       {/* Side-by-side Drag-and-Drop Shop Counter */}
-      {(gear.length > 0 || own.length > 0 || !keeper.shop?.cards) && (
+      {(gear.length > 0 || !keeper.shop?.cards) && (
         <div className="exchange__cols">
           <section
             className={`exchange__pane${dropZone === 'shop' ? (canDropOn('shop') ? ' is-drop-over' : ' is-drop-rejected') : ''}`}

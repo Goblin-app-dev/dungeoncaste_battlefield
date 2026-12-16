@@ -374,6 +374,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       setWarning({ ...zone, command: input });
       return;
     }
+    // Out of a fight, what the command says is also shown briefly over the room picture.
+    if (!fighting) peekAsk.current = { from: log[log.length - 1]?.id, room: state.locationId, until: Date.now() + 4000 };
     const result = play(input);
     if (result.meta === 'deck') openCharacter('cards');
     if (result.meta === 'travel') setWorldMapOpen(true);
@@ -680,6 +682,30 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const commandInputRef = useRef<HTMLInputElement>(null);
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
+  const peekAsk = useRef<{ from: string | undefined; room: string; until: number } | null>(null);
+  const [peek, setPeek] = useState<{ key: string; lines: string[] } | null>(null);
+  const lastLogId = log[log.length - 1]?.id;
+  useEffect(() => {
+    const ask = peekAsk.current;
+    if (!ask) return;
+    if (Date.now() > ask.until || state.locationId !== ask.room || fighting) {
+      peekAsk.current = null;
+      return;
+    }
+    const at = ask.from ? log.findIndex((entry) => entry.id === ask.from) : -1;
+    if (ask.from && at < 0) {
+      peekAsk.current = null;
+      return;
+    }
+    const kinds = ['narrative', 'location', 'discovery', 'success', 'failure'];
+    const lines = log
+      .slice(at + 1)
+      .filter((entry) => kinds.includes(entry.kind) && !entry.combat && !entry.guide)
+      .map((entry) => entry.text);
+    if (lines.length === 0) return;
+    peekAsk.current = null;
+    setPeek({ key: lastLogId ?? String(Date.now()), lines });
+  }, [lastLogId]); // eslint-disable-line react-hooks/exhaustive-deps
   const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
   const toggleSound = () => {
     const next = !soundOn;
@@ -1553,6 +1579,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               pickUp={itemDrag.pickUp}
               wasDragged={itemDrag.wasDragged}
               onHoverItem={setHoverItem}
+              peek={fighting ? null : peek}
+              onPeekDone={() => setPeek(null)}
               combatSummary={!fighting && !deathNotice && !boardUp ? combatSummary : null}
               soundEnabled={soundOn}
               onDismissCombatSummary={() => setCombatSummary(null)}

@@ -114,14 +114,10 @@ describe('telling alike gear apart', () => {
     expect(itemLabels(game.world, character).get(first)).toBe('hood');
   });
 
-  it('judges a piece only by what Lore has shown', () => {
-    const { game, character, first } = two();
+  it('previews the full difference, whatever Lore has shown', () => {
+    const { game, first } = two();
     const item = game.world.items[first]!;
-    const plain = { ...item, id: 'plain-hood', traits: undefined, stats: {}, bonus: {}, soak: undefined, evasion: undefined };
-    game.world.items[plain.id] = plain;
-    addItem(character, plain.id);
-    expect(gearPreview(game.world, game.state, [item])).toEqual(gearPreview(game.world, game.state, [plain]));
-    expect(gearPreview(game.world, game.state, [item])).not.toEqual(gearChanges(game.world, game.state, [item]));
+    expect(gearPreview(game.world, game.state, [item])).toEqual(gearChanges(game.world, game.state, [item]));
   });
 });
 

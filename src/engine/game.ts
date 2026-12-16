@@ -5,6 +5,7 @@ import {
   EQUIP_SLOTS,
   miniatureXp,
   TRAINABLE,
+  addItem,
   skillPointsLeft,
   skillRating,
   SKILL_SOURCE,
@@ -14,9 +15,9 @@ import {
 } from '../models/character';
 import { achievementMax } from '../models/cards';
 import { achievedHere, openAchievements, settleCards } from './cards';
-import { aimAt, planSkill } from './combat';
+import { aimAt, coinShare, planSkill } from './combat';
 import { cardCommand, chooseAspect, listCards } from './deck';
-import { money } from '../models/gear';
+import { COINS, money } from '../models/gear';
 import { casteTitle } from '../models/caste';
 import { asPercent } from './chance';
 import { train } from './train';
@@ -676,6 +677,13 @@ export function shareKill(game: Game, mobId: MobId): void {
 
 /** On a server: the killer's group, standing there without having struck, were still there for it. */
 export function witnessKill(game: Game, mobId: MobId): void {
+  const def = game.world.mobs[mobId];
+  // They did not strike, but they share in the coins.
+  const coins = def ? coinShare(game.world, game.state, def) : 0;
+  if (coins > 0) {
+    addItem(game.state.character, COINS, coins);
+    log(game.state, 'success', `You take your share of the coins: ${money(coins)}.`, 'kill');
+  }
   noteFeats(game.world, game.state, mobId);
   settleCards(game.world, game.state);
 }

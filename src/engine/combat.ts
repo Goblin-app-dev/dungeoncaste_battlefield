@@ -1507,6 +1507,14 @@ function fell(
   return { tier, tone: 'kill', ...spoils };
 }
 
+/** The coins from a kill, divided among everyone in the group here. Alone, all of it. */
+export function coinShare(world: World, state: GameState, def: MobDefinition): number {
+  if (!world.items[COINS]) return 0;
+  const whole = moneyFrom(def.rank, def.level, lootDraw(state, 5_000_000));
+  const group = 1 + (state.friends?.length ?? 0);
+  return whole > 0 ? Math.max(1, Math.floor(whole / group)) : 0;
+}
+
 /** What a kill gives one character. Miniatures & CR stay personal; gear & consumables drop to the room floor once. */
 export function takeSpoils(
   world: World,
@@ -1525,11 +1533,13 @@ export function takeSpoils(
     }
   }
   const personal: string[] = [];
-  if (world.items[miniature]) {
+  // Experience comes from miniatures, so a group shares it: each of them keeps one kill in every group-size.
+  const group = 1 + (state.friends?.length ?? 0);
+  if (world.items[miniature] && (state.tally.kills ?? 0) % group === 0) {
     addItem(state.character, miniature);
     personal.push(world.items[miniature]!.name);
   }
-  const coins = world.items[COINS] ? moneyFrom(def.rank, def.level, lootDraw(state, 5_000_000)) : 0;
+  const coins = coinShare(world, state, def);
   if (coins > 0) {
     addItem(state.character, COINS, coins);
     personal.push(money(coins));

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { playTrumpetFanfare } from '../app/sound';
 import { xpForLevel } from '../models/progression';
-import { LEVEL_MOST } from '../models/stats';
+import { LEVEL_MOST, POINTS_PER_LEVEL } from '../models/stats';
 
 export interface LevelUpCelebration {
   fromLevel: number;
@@ -58,6 +58,7 @@ function pctInLevel(level: number, xp: number): number {
 export function LevelUpModal({ celebration, soundEnabled, onClose, onSpendPoints }: LevelUpModalProps) {
   const { fromLevel, toLevel, fromXp, toXp } = celebration;
   const totalGained = Math.max(1, toLevel - fromLevel);
+  const statGained = totalGained * POINTS_PER_LEVEL;
 
   const [displayLevel, setDisplayLevel] = useState(fromLevel);
   const [fillPct, setFillPct] = useState(() => pctInLevel(fromLevel, fromXp));
@@ -241,7 +242,7 @@ export function LevelUpModal({ celebration, soundEnabled, onClose, onSpendPoints
 
         <div className={`levelup-rewards${announced ? ' is-shown' : ''}`}>
           <span className="levelup-reward">HP Restored</span>
-          <span className="levelup-reward">+{totalGained} Stat {totalGained === 1 ? 'Pt' : 'Pts'}</span>
+          <span className="levelup-reward">+{statGained} Stat {statGained === 1 ? 'Pt' : 'Pts'}</span>
           <span className="levelup-reward">+{totalGained} Skill {totalGained === 1 ? 'Pt' : 'Pts'}</span>
         </div>
 

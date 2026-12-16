@@ -10660,11 +10660,11 @@ html.no-anim *::after {
   padding-top: 0.45rem;
 }
 
-/* You at the bottom left, as everyone else stands at the bottom right. */
+/* The party sits at the bottom left, you on top and whoever is with you slotted under. */
 .crowd__party--idle {
   top: auto;
   bottom: 0.5rem;
-  flex-direction: column-reverse;
+  flex-direction: column;
 }
 
 /* The log: each answer a quiet row with a tick down its side, never a box. */
@@ -12438,7 +12438,7 @@ img.relief.skill-row__mono--big {
 
 /* A command's name is never cut: it takes a second line first. */
 .micro-grid {
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(128px, 150px));
 }
 
 .micro-grid .micro-card {
@@ -13297,4 +13297,84 @@ img.relief.skill-row__mono--big {
     height: 44px;
     font-size: 1.5rem;
   }
+}
+
+/* What a look or examine says scrolls up over the room picture, rests while it is read, then fades. */
+.art__peek {
+  position: absolute;
+  z-index: 3;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  max-height: 55%;
+  overflow: hidden;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--board-shade, #000) 78%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--chalk);
+  font-family: Tahoma, var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  animation: art-peek ease-out forwards;
+}
+
+.art__peek p {
+  margin: 0 0 0.35rem;
+}
+
+.art__peek p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes art-peek {
+  0% { opacity: 0; transform: translateY(1.2rem); }
+  10% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-0.4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes art-peek {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
+
+/* Card tokens for the scholar's counter: a small playing card, rank over suit. */
+.card-token {
+  display: inline-grid;
+  place-items: center;
+  align-content: center;
+  width: 2.3rem;
+  height: 3.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: linear-gradient(160deg, #f4ecda, #d9cdb0);
+  box-shadow: 0 1px 4px color-mix(in srgb, #000 55%, transparent);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card-token--black {
+  color: #1b1b22;
+}
+
+.card-token--red {
+  color: #b3262e;
+}
+
+.card-token__rank {
+  font-size: 1.15rem;
+}
+
+.card-token__suit {
+  font-size: 1.05rem;
+  margin-top: 0.15rem;
 }
