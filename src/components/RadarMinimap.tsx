@@ -276,6 +276,12 @@ function ZoneRadar({
                 {glyph}
               </text>
             )}
+            {/* Only a place you have stood in is named. */}
+            {node.visited && (
+              <text y={here ? 5.4 : 4.3} textAnchor="middle" className="radar__pin-name">
+                {shortLabel(node.loc.name)}
+              </text>
+            )}
           </g>
         );
       })}

@@ -4,7 +4,18 @@ import { LAYOUTS, PARTY_SIDES, chooseLayout, choosePartySide, useChosenLayout, u
 import { ThemePicker } from './ThemePicker';
 
 /** The theme, layout, sounds and what the battlefield shows, behind one button in the header. */
-export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onToggleSound: () => void }) {
+export function OptionsMenu({
+  soundOn,
+  onToggleSound,
+  autoLabel,
+  onOpenAuto,
+}: {
+  soundOn: boolean;
+  onToggleSound: () => void;
+  /** What the automation is set to, shown beside its entry. */
+  autoLabel?: string;
+  onOpenAuto?: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const show = useBoardOptions();
   const layout = useChosenLayout();
@@ -65,6 +76,21 @@ export function OptionsMenu({ soundOn, onToggleSound }: { soundOn: boolean; onTo
               {BOARD_OPTION_LABELS[option]}
             </label>
           ))}
+          {onOpenAuto && (
+            <button
+              type="button"
+              className="options-menu__auto"
+              title="Set when you drink, flee and answer a fight"
+              onClick={() => {
+                // Shut the menu first: its dialog is drawn outside it, and a press inside would close it anyway.
+                setOpen(false);
+                onOpenAuto();
+              }}
+            >
+              Automated Commands…
+              <span className="faint">{autoLabel ?? 'off'}</span>
+            </button>
+          )}
         </div>
       )}
     </div>

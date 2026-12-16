@@ -24,6 +24,7 @@ import { BoardSlot, BoardSplitter, type BoardPlace } from '../components/BoardSl
 import { menuFor, type MenuEntry, type MenuWho } from '../engine/menu';
 import { CardPopup } from '../components/CardPopup';
 import { CombatEndBanner, type CombatSummary } from '../components/CombatEndBanner';
+import { AutoSettings, autoSummary } from '../components/AutoSettings';
 import { DeathModal, type DeathNotice } from '../components/DeathModal';
 import { LevelUpModal, type LevelUpCelebration } from '../components/LevelUpModal';
 import { TipPopup, useSeenTips } from '../components/TipPopup';
@@ -253,17 +254,124 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   };
   const clampArtHeight = (wanted: number) => {
     const total = storyRef.current?.clientHeight || window.innerHeight - 80;
-    return Math.round(Math.max(140, Math.min(Math.max(180, total - (desk ? 330 : 170)), wanted)));
+    return Math.round(Math.max(110, Math.min(Math.max(140, total - (desk ? 220 : 170)), wanted)));
+  };
+
+  /** The description band and the command bar, each sized by its own splitter. */
+  const [proseHeight, setProseHeight] = useState<number | null>(() => {
+    try {
+      const saved = Number(localStorage.getItem('watchtower-prose-height'));
+      return Number.isFinite(saved) && saved >= 80 ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+  const [inputHeight, setInputHeight] = useState<number | null>(() => {
+    try {
+      const saved = Number(localStorage.getItem('watchtower-input-height'));
+      return Number.isFinite(saved) && saved >= 44 ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+  const paneDrag = useRef<{ kind: 'prose' | 'input'; startY: number; startH: number } | null>(null);
+  const savePane = (kind: 'prose' | 'input', next: number | null) => {
+    const key = kind === 'prose' ? 'watchtower-prose-height' : 'watchtower-input-height';
+    if (kind === 'prose') setProseHeight(next);
+    else setInputHeight(next);
+    if (storyRef.current) {
+      const name = kind === 'prose' ? '--prose-height' : '--input-height';
+      if (next === null) storyRef.current.style.removeProperty(name);
+      else storyRef.current.style.setProperty(name, `${Math.round(next)}px`);
+    }
+    try {
+      if (next === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, String(Math.round(next)));
+    } catch {
+      // Storage blocked; the size still lasts until the page closes.
+    }
+  };
+  const clampPane = (wanted: number, floor: number, reserve: number) => {
+    const total = storyRef.current?.clientHeight || window.innerHeight - 80;
+    return Math.round(Math.max(floor, Math.min(Math.max(floor, total - reserve), wanted)));
+  };
+  /** The band's own height it is holding now, for a key press that starts from the default. */
+  const paneNow = (kind: 'prose' | 'input', floor: number) => {
+    const selector = kind === 'prose' ? '.game__prose' : '.story-pane__input';
+    return storyRef.current?.querySelector<HTMLElement>(selector)?.offsetHeight ?? floor;
+  };
+  const paneSplitter = (kind: 'prose' | 'input', label: string, floor: number, reserve: number) => {
+    // The description grows as the splitter is dragged down; the command bar shrinks.
+    const sign = kind === 'prose' ? 1 : -1;
+    const heightAt = (startH: number, dy: number) => clampPane(startH + sign * dy, floor, reserve);
+    return (
+      <div
+        className="art-splitter art-splitter--pane"
+        role="separator"
+        aria-orientation="horizontal"
+        aria-label={label}
+        title={`${label}. Drag, or use the arrow keys. Double-click to reset.`}
+        tabIndex={0}
+        onPointerDown={(event) => {
+          if (event.button !== 0) return;
+          event.preventDefault();
+          event.currentTarget.setPointerCapture(event.pointerId);
+          paneDrag.current = { kind, startY: event.clientY, startH: paneNow(kind, floor) };
+        }}
+        onPointerMove={(event) => {
+          const drag = paneDrag.current;
+          if (!drag || drag.kind !== kind || !storyRef.current) return;
+          const next = heightAt(drag.startH, event.clientY - drag.startY);
+          storyRef.current.style.setProperty(kind === 'prose' ? '--prose-height' : '--input-height', `${next}px`);
+        }}
+        onPointerUp={(event) => {
+          const drag = paneDrag.current;
+          if (!drag || drag.kind !== kind) return;
+          paneDrag.current = null;
+          savePane(kind, heightAt(drag.startH, event.clientY - drag.startY));
+        }}
+        onPointerCancel={() => {
+          paneDrag.current = null;
+        }}
+        onDoubleClick={() => savePane(kind, null)}
+        onKeyDown={(event) => {
+          if (event.key === 'Home') {
+            event.preventDefault();
+            savePane(kind, null);
+            return;
+          }
+          const step = event.key === 'ArrowDown' ? 24 : event.key === 'ArrowUp' ? -24 : 0;
+          if (!step) return;
+          event.preventDefault();
+          savePane(kind, clampPane(paneNow(kind, floor) + sign * step, floor, reserve));
+        }}
+      />
+    );
   };
 
   useEffect(() => {
     const onReset = () => {
       setArtHeight(null);
-      if (storyRef.current) storyRef.current.style.removeProperty('--art-height');
+      setProseHeight(null);
+      setInputHeight(null);
+      if (storyRef.current) {
+        storyRef.current.style.removeProperty('--art-height');
+        storyRef.current.style.removeProperty('--prose-height');
+        storyRef.current.style.removeProperty('--input-height');
+      }
     };
     window.addEventListener('watchtower-layout-reset', onReset);
     return () => window.removeEventListener('watchtower-layout-reset', onReset);
   }, []);
+
+  useEffect(() => {
+    const story = storyRef.current;
+    if (!story) return;
+    if (proseHeight === null) story.style.removeProperty('--prose-height');
+    else story.style.setProperty('--prose-height', `${proseHeight}px`);
+    if (inputHeight === null) story.style.removeProperty('--input-height');
+    else story.style.setProperty('--input-height', `${inputHeight}px`);
+  }, [proseHeight, inputHeight]);
 
   const { character } = state;
   const progress = levelProgress(character);
@@ -775,6 +883,15 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const [levelUp, setLevelUp] = useState<LevelUpCelebration | null>(null);
   const [deathNotice, setDeathNotice] = useState<DeathNotice | null>(null);
   const [combatSummary, setCombatSummary] = useState<CombatSummary | null>(null);
+  const [autoOpen, setAutoOpen] = useState(false);
+  // The rules live in the browser, so the Options label follows their own change event.
+  const [autoRulesRev, setAutoRulesRev] = useState(0);
+  useEffect(() => {
+    const bump = () => setAutoRulesRev((was) => was + 1);
+    window.addEventListener('watchtower-auto-rules-changed', bump);
+    return () => window.removeEventListener('watchtower-auto-rules-changed', bump);
+  }, []);
+  const autoLabel = useMemo(() => autoSummary(state), [state, autoRulesRev]);
   const prevAchRef = useRef(state.achievements.length);
   const prevHeldRef = useRef((state.heldCards?.length ?? 0) + (state.newCards?.length ?? 0));
   const prevOfferRef = useRef<string | undefined>(online?.company.offer);
@@ -1503,6 +1620,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           onInspectItem={setLogInspectedItem}
           onOpenCards={() => openCharacter('cards')}
         />
+        {paneSplitter('input', 'Resize the command bar', 44, 160)}
         <div className="story-pane__input">
           {online && (
             <CompanyBar
@@ -1579,6 +1697,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             </span>
             <span className="vitals__level">Level {character.level}</span>
           </span>
+          <span className="app-header__purse" title="Coins on you">
+            <Coins amount={purse(state)} />
+          </span>
         </div>
         <div className="app-header__actions">
           {online && (
@@ -1591,10 +1712,12 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               {online.company.online.length} online
             </button>
           )}
-          <span className="app-header__purse" title="Coins on you">
-            <Coins amount={purse(state)} />
-          </span>
-          <OptionsMenu soundOn={soundOn} onToggleSound={toggleSound} />
+          <OptionsMenu
+            soundOn={soundOn}
+            onToggleSound={toggleSound}
+            autoLabel={autoLabel}
+            onOpenAuto={() => setAutoOpen(true)}
+          />
           {online?.company.keeper && (
             <button type="button" onClick={() => setAdmining(true)}>
               Admin
@@ -1761,23 +1884,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
                 {location.area && <span className="stage-head__area">{location.area}</span>}
               </h2>
               {!desk && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
-              <div className="segmented" role="group" aria-label="Weapon stance">
-                {(['melee', 'ranged'] as const).map((stance) => {
-                  const on = (character.readied === 'ranged') === (stance === 'ranged');
-                  return (
-                    <button
-                      key={stance}
-                      type="button"
-                      className={on ? 'is-active' : ''}
-                      aria-pressed={on}
-                      disabled={state.gameOver}
-                      onClick={() => !on && handleCommand('swap')}
-                    >
-                      {stance === 'melee' ? 'Melee' : 'Ranged'}
-                    </button>
-                  );
-                })}
-              </div>
               <DockControls className="stage-head__controls" />
             </div>
             <LocationArt
@@ -1919,6 +2025,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             </>
           )}
           {desk && !fighting && <p className="stage-prose game__prose">{location.description}</p>}
+          {desk && !fighting && swapped && paneSplitter('prose', 'Resize the room description', 80, 260)}
 
           {swapped ? logPanel : commandPanel}
 
@@ -2236,6 +2343,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           onRise={() => setDeathNotice(null)}
         />
       )}
+
+      {/* The rules builder, opened from Options so its own dialog cannot close the menu. */}
+      <AutoSettings state={state} onCommand={handleCommand} open={autoOpen} onOpenChange={setAutoOpen} />
 
       {ready && levelUp && !deathNotice && (
         <LevelUpModal
