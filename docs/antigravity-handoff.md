@@ -98,6 +98,8 @@ Afterwards check by hand: the public page loads and shows the new version (look 
 - Live: everything on `origin/main` up to the commit "Raise the service worker version for the new pictures", with your seven
   commits, 43 new pictures and the approved lamia.
 - Not live: 13 redrawn rooms, committed in `.claude/worktrees/goofy-jones-89f703` on `claude/goofy-jones-89f703` and not pushed.
+  (Overtaken on 15–16 December: that branch is gone and the rooms and pictures were replaced whole. See
+  `docs/update-2026-12-16.md`.)
   Another session draws pictures, about 12 minutes each, with about 97 still to come. Do not edit `art/` or
   `public/images/` and do not run the art script: two drawings at once slow each other down.
 - `docs/todo.md` is the owner's list of what to do next. The owner picks the order and decides the rules.

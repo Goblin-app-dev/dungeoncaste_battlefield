@@ -18,8 +18,9 @@ This is **v1, a test**. Keep it lean; bigger redesigns go in `docs/v2-lessons.md
 | `docs/royal-combinations.md` | Every royal card, Aspect, Arcana and set, and what the words mean. Made by a script |
 | `docs/deck-of-fate/` | The notes the royal cards come from. Levels 1 to 24 are built; the rest is not |
 
-**Where things stand (16 December 2026, v172):** the screen work is finished for now. See "Layouts and windows" below for
-how it is built, and "Next" in `docs/todo.md` for what is left.
+**Where things stand (16 December 2026, v175):** the screen work is finished for now, and the fight on the grid has had
+its second pass: stepped monsters, opportunity attacks, a versus screen. See "Layouts and windows" and "Fights on the
+ground" below, and "Next" in `docs/todo.md` for what is left. The last two days are in `docs/update-2026-12-16.md`.
 
 ---
 
@@ -40,7 +41,7 @@ All of these listen on this computer only.
 
 Working, tested, and playable end to end.
 
-- **562 rooms in 26 areas** (the full Mahn-Tor, Blizzard Pass and Elemental Canyon are in). Monsters run from level 1 to 50, the level cap. New characters
+- **634 rooms in 28 areas** (the full Mahn-Tor, Blizzard Pass, Elemental Canyon and Weeping Warrens are in). Monsters run from level 1 to 50, the level cap. New characters
   wake in `calib-cell`; everyone else's recall and death lead to `temple-square`. Each area's title, level range and
   way in are at the top of its file in `src/data/areas`.
 
@@ -65,10 +66,14 @@ Working, tested, and playable end to end.
 - **The borrowed text has a licence** (`public/licence/circlemud.txt`): credits on the opening screen and by `credits`
   (`src/data/credits.ts`), and nobody may ever be charged for the game. Keep all three.
 - **`tests/journey.test.ts` plays whole lives to level 20 by typing.** If it fails, a player is stuck somewhere.
-- **About 1350 tests across 78 files**, `tsc --noEmit` silent, `npm run build` clean.
+- **2,056 tests across 90 files**, `tsc --noEmit` silent, `npm run build` clean. 1,746 pass, 307 are
+  skipped on purpose (the balance and journey runs, parked while the endgame zones are tuned), and
+  three fail: `tests/faults.test.ts` wants an IPv6 loopback, the Waxen Echo is a skill short, and one
+  assertion in `tests/phase4.test.ts` reads the wrong line. Causes and patches:
+  `docs/plan-test-baseline.md`.
 - **Save schema** `SAVE_VERSION = 2` (`src/storage/save.ts`); older versions are refused and
   the player starts fresh.
-- **Service worker** `public/sw.js`, `VERSION = 'v172'`. Bump by one on every build that
+- **Service worker** `public/sw.js`, `VERSION = 'v175'`. Bump by one on every build that
   ships, or returning players keep the old bundle.
 - **Art**: pictures are drawn one at a time, 13 to 18 minutes each (`node scripts/generate-art.mjs <id>`, or `--missing [part of a name]` for everything on `art/missing.json` with no file yet; stop and restart it freely), and most of the new ones are
   still to come. Until then `STAND_INS` and `roomLike` in `src/data/portraits.ts` lend a likeness. A picture's own file always comes first.
@@ -105,9 +110,11 @@ Left out until there is something behind them: magic, stealing.
 - **Easy doors**: `enter door` opens it on the way, and turns the key if the player has it.
 - **Searching runs on the clock**: `search` queues the room in `state.sweep`, and `searchRound`
   turns over one thing per tick, at one turn each. Any other action or a fight stops it.
-- **Combat runs on one pulse**: `combatRound(game)` is one beat, the player's blow and then one
-  swing from every hostile. `App` calls it every 1.5 s while `inCombat`. `attack` lands the
-  opening blow; after that it only changes target, so typing never gives extra blows.
+- **Combat runs on its own beat**: `combatRound(game)` is one beat, the player's blow and then one
+  swing from every hostile. `App` runs it every `combatBeatMs` — 2.5 s or 3.0 s, chosen by the keeper
+  with `combatbeat` and followed by everyone in the realm — and the first two beats of a fight are the
+  versus screen and the grid. `attack` readies the opening blow; after that it only changes target,
+  so typing never gives extra blows.
 - **Blows have a percent chance to land**, then do a number in the weapon's `damage` range. A level above or
   below moves the chance 5%, and stats, cards and gear move it too. `consider` weighs a foe and gives both chances. Walking out is refused; `flee` can fail.
 - **How hard a monster is comes from its level and rank** (`engine/foes.ts`): 10% stronger than the average character
@@ -442,6 +449,30 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
   strips. No hot-key labels on the tiles.
 - To check a change: pop out, move, size and dock each window, in a fight and out, at 1920x960 and 1280x720, in both layouts. Compare
   positions before and after; they must match to the pixel.
+
+## Fights on the ground (2026-12-16, v173 to v175)
+
+- **Movement is a rule** (`engine/battlefield.ts`): the player moves `1 + floor(agility / 10)`
+  squares a beat, capped by `STAT_MOST`; a monster moves 3, or 4 if its description reads fast, 5 at
+  the very fastest, 2 if it reads heavy or slow. `def.move` overrides all of that. Move is reset each
+  beat, and once no enemy is engaged, moving on the grid is free — which is why `settleSpirit` no
+  longer tops Move up when a fight ends: that let people cross further than Agility allows.
+- **Attacks of opportunity go both ways.** Walking away from a monster beside you gives each one left
+  behind a free blow (`stepAway` → `leftBehind`), one chance a beat per side (`takeChance`); a shove
+  or a monster's own step is not the player leaving. A bowman or thrower that backs off gives the
+  player the same free blow (`chaseBlow`), and a bow of your own reaches nobody (`playerReach` is 0).
+  Free blows are plain: no skills, and they do not spend the fight's brace or reflect.
+- **Monsters walk the board one square at a time.** `components/useStepped.ts` lags the drawing, not
+  the rules: only the picture steps, and the game always reads the real square.
+- **The versus screen** (`components/Versus.tsx`) stands over the room picture for the beat before the
+  grid comes up, and Layout 2 mirrors the whole board (`useMirrored`), so the party is on the side the
+  room's panels are.
+- **An opening skill waits for the grid.** `attack <mob>` with a royal skill readies it — "You square
+  up to the … " — and it lands on the first beat, instead of resolving before the board is drawn.
+- **The room hears skills.** `announce` pushes to `state.announce` when `state.shared`, so the server
+  can tell everyone else in the room what was used.
+- To check a change: fight beside a monster, walk off, and watch the free blow; fight a bowman and
+  close on it; then do both again in Layout 2, where the board is mirrored.
 
 ## Look and feel pass (2026-12-15)
 

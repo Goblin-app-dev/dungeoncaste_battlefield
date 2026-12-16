@@ -176,7 +176,6 @@ Batch 1 takes the suite to one failure. Batch 2 closes it.
 ## Out of scope
 
 - The 307 skipped tests. They are parked on purpose and they are most of the 18-minute run.
-- The `docs/update-2026-12-13.md` window. It was computed from the slow clock and covers 11–13
-  December, not the 48 hours before it was written. It needs redoing against the real clock
-  (14–16 December) — a separate job, flagged rather than done here.
+- The record of the last two days. It was written from the slow clock and lost on the reset; it has
+  now been written again, against the real window, as `docs/update-2026-12-16.md`.
 - Any gameplay rule. Nothing above changes damage, hit chance, reach, spirit, wards or pacing.
