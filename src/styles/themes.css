@@ -40,6 +40,7 @@
   --caution: #f2df5c;
   --blood: #ff7b7b;
   --rarity-common: #5f6a7a;
+  --rarity-common-edge: #98a4b5;
   --rarity-rare: #86aed6;
   --rarity-rare-edge: #3d9bff;
   --rarity-legendary: #d19a62;
@@ -137,6 +138,7 @@
   --caution: #8a6d00;
   --blood: #ae1f1a;
   --rarity-common: #7a828e;
+  --rarity-common-edge: #5d6672;
   --rarity-rare: #2f5f92;
   --rarity-rare-edge: #0b5fc4;
   --rarity-legendary: #865320;
@@ -191,6 +193,7 @@
   --caution: #ffe868;
   --blood: #ffaaa3;
   --rarity-common: #ffffff;
+  --rarity-common-edge: #ffffff;
   --rarity-rare: #9bd0ff;
   --rarity-rare-edge: #4db2ff;
   --rarity-legendary: #ffc070;

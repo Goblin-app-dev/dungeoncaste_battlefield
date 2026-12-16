@@ -13162,7 +13162,7 @@ img.relief.skill-row__mono--big {
 .item-card__icon,
 .shop-log__icon,
 .exchange__icon {
-  --gear-edge: var(--rarity-common);
+  --gear-edge: var(--rarity-common-edge);
 }
 .inv-layout--mockup .pack-grid .item-tile:has(.gear--rare),
 .item-tile:has(.gear--rare),
@@ -13193,7 +13193,7 @@ img.relief.skill-row__mono--big {
 .item-card__icon.gear,
 .shop-log__icon.gear,
 .exchange__icon.gear {
-  border: 1px solid color-mix(in srgb, var(--gear-edge) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gear-edge) 70%, transparent);
   box-shadow: none;
   transition: border-color 140ms, box-shadow 140ms;
 }
