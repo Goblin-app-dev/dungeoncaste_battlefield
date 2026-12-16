@@ -697,10 +697,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       peekAsk.current = null;
       return;
     }
-    const kinds = ['narrative', 'location', 'discovery', 'success', 'failure', 'system'];
+    // Everything but fighting and the talk channels: your own echo, chat and the guide.
+    const skipped = ['player', 'chat'];
     const lines = log
       .slice(at + 1)
-      .filter((entry) => kinds.includes(entry.kind) && !entry.combat && !entry.guide)
+      .filter((entry) => !skipped.includes(entry.kind) && !entry.combat && !entry.guide)
       .map((entry) => entry.text);
     if (lines.length === 0) return;
     peekAsk.current = null;
