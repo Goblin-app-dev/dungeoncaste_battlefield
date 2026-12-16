@@ -5494,7 +5494,8 @@
 .item-drag-ghost {
   position: fixed;
   z-index: 120;
-  transform: translate(-50%, -50%);
+  /* The picture, not the middle of the label, is what the finger holds. */
+  transform: translate(calc(-0.65rem - 2px - 12px), -50%);
   pointer-events: none;
   display: inline-flex;
   align-items: center;
@@ -13230,5 +13231,13 @@ img.relief.skill-row__mono--big {
 }
 .pd-slot:has(.gear).is-drop-over {
   border-color: var(--gear-edge);
+  box-shadow: 0 0 0 1px var(--gear-edge), 0 0 9px color-mix(in srgb, var(--gear-edge) 55%, transparent);
+}
+
+/* What lies on the battle grid is always lit, each in its own colour; things that are not gear wear the plain one. */
+.battlefield__loot,
+.battlefield__loot:has(.gear),
+.battlefield__loot:has(.gear--rare, .gear--legendary) {
+  border: 1px solid var(--gear-edge);
   box-shadow: 0 0 0 1px var(--gear-edge), 0 0 9px color-mix(in srgb, var(--gear-edge) 55%, transparent);
 }

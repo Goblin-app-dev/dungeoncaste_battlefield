@@ -1,5 +1,6 @@
 import { known } from '../engine/lore';
 import { useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { DockContext } from './DockablePanel';
 import { WinControls } from './useFloatingWindow';
 import {
@@ -80,6 +81,8 @@ interface DragState {
 const DRAG_SLACK_PX = 6;
 /** A touch held this long is a drag, not a scroll. */
 const TOUCH_HOLD_MS = 150;
+/** With nobody to fight and nothing to pick up, the grid shuts itself after this long. */
+const EMPTY_CLOSE_MS = 3000;
 
 /**
  * The 10x6 tactical grid, shown while a fight runs. Units sit on a token layer
@@ -138,6 +141,20 @@ export function BattlefieldOverlay({
   });
 
   const alerts = useBoardAlerts(state);
+
+  // Nobody left standing and nothing left lying: the grid goes by itself.
+  const empty =
+    Boolean(bf) &&
+    !active &&
+    !mobs.some((mob) => mob.state.alive && !mob.state.dormant) &&
+    (state.ground[state.locationId] ?? []).length === 0;
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!empty) return;
+    const timer = window.setTimeout(() => closeRef.current?.(), EMPTY_CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [empty]);
 
   const holdDrag = (next: DragState | null) => {
     dragRef.current = next;
@@ -837,14 +854,16 @@ export function BattlefieldOverlay({
           )}
         </div>
       )}
-      {lootDrag && world.items[lootDrag.itemId] && (
+      {/* On the page itself: inside the window, its place would be counted from the window and not the screen. */}
+      {lootDrag && world.items[lootDrag.itemId] && createPortal(
         <div
           className="battlefield__loot-ghost"
           aria-hidden="true"
           style={{ left: `${lootDrag.x}px`, top: `${lootDrag.y}px` }}
         >
           <ItemIcon item={world.items[lootDrag.itemId]!} size={34} />
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
