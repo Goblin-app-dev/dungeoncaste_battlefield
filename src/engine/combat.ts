@@ -1500,6 +1500,10 @@ function fell(
   delete mob.wandering;
   removeBattlefieldUnit(state, mobId);
   const spoils = takeSpoils(world, state, def);
+  // In the arena the next wave comes at once, with no rest.
+  for (const message of tickArena(world, state)) {
+    log(state, 'discovery', message);
+  }
   return { tier, tone: 'kill', ...spoils };
 }
 
@@ -1852,6 +1856,10 @@ export function downPlayer(world: World, state: GameState, cause: string): void 
  * mends, and rooms you are not in refill, in time, with what you killed.
  */
 export function tickWorld(world: World, state: GameState): void {
+  // The gauntlet is the player's own, so it runs in the shared world too.
+  for (const message of tickArena(world, state)) {
+    log(state, 'discovery', message);
+  }
   if (state.shared) return;
   const blocked = inCombat(world, state) ? new Set([state.locationId]) : new Set<string>();
   wanderStep(world, state.mobs, state.turn, state.seed, blocked);
@@ -1877,9 +1885,6 @@ export function tickWorld(world: World, state: GameState): void {
     log(state, 'discovery', message);
   }
   for (const message of tickFrostpeakTrial(world, state)) {
-    log(state, 'discovery', message);
-  }
-  for (const message of tickArena(world, state)) {
     log(state, 'discovery', message);
   }
 }

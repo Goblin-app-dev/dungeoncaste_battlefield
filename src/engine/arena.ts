@@ -2,6 +2,7 @@ import { addItem } from '../models/character';
 import { COINS, money } from '../models/gear';
 import { LEVEL_MOST, healthAt } from '../models/stats';
 import type { GameState, MobId, World } from '../models/types';
+import { beginBattlefield } from './battlefield';
 import { drawAt } from './chance';
 import { genId } from './gearGen';
 
@@ -61,6 +62,7 @@ export function startArena(world: World, state: GameState): string {
   const def = world.mobs[mobId]!;
   state.combat = true;
   state.combatTarget = mobId;
+  beginBattlefield(world, state, mobId);
   return `The brass bell booms across the amphitheatre! Five waves, no rest — Wave 1/5 (Lv ${def.level}): ${def.name} charges onto the sand!`;
 }
 
@@ -103,6 +105,8 @@ export function tickArena(world: World, state: GameState): string[] {
     const nextDef = world.mobs[nextId]!;
     state.combat = true;
     state.combatTarget = nextId;
+    // The grid takes the new challenger at once, not on the next beat.
+    beginBattlefield(world, state, nextId);
     msgs.push(
       `Wave ${arena.wave - 1} cleared (+${money(waveCr)})! No rest — Wave ${arena.wave}/${arena.totalWaves} (Lv ${nextDef.level}): ${nextDef.name} bursts into the pit!`,
     );

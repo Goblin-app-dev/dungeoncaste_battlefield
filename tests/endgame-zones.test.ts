@@ -4,6 +4,7 @@ import { isExitVisible } from '../src/models/world';
 import { addItem, hasItem } from '../src/models/character';
 import { createGameState } from '../src/engine/state';
 import { playTurn } from '../src/engine/game';
+import { playerBeat } from '../src/engine/combat';
 import {
   IRON_FRONT_BUNKERS,
   IRON_FRONT_TUNNELS_OPEN,
@@ -171,4 +172,28 @@ describe('Midgaard Fighting Arena — 5-Wave Level-Scaled Gauntlet', () => {
     // Champion loot dropped (2 generated gear pieces)
     expect(state.character.inventory.filter((e) => e.itemId.startsWith('gen')).length).toBeGreaterThanOrEqual(2);
   });
+});
+
+describe('Midgaard Fighting Arena: the next wave comes at once', () => {
+  for (const shared of [false, true]) {
+    it(`puts wave 2 on the grid in the same beat wave 1 falls${shared ? ', in the shared world' : ''}`, () => {
+      const state = createGameState(world, { seed: 77 });
+      state.shared = shared;
+      state.character.level = 15;
+      state.locationId = ARENA_ROOM;
+      startArena(world, state);
+      const first = ARENA_WAVES[0]!.mobId;
+      const second = ARENA_WAVES[1]!.mobId;
+      expect(state.battlefield?.units[first]).toBeDefined();
+      for (let i = 0; i < 40 && state.arena?.wave === 1; i += 1) {
+        state.character.hp.current = state.character.hp.max;
+        state.mobs[first]!.hp = 1;
+        playerBeat(world, state);
+      }
+      expect(state.arena?.wave).toBe(2);
+      expect(state.combat).toBe(true);
+      expect(state.combatTarget).toBe(second);
+      expect(state.battlefield?.units[second]).toBeDefined();
+    });
+  }
 });
