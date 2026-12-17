@@ -1,11 +1,11 @@
 # To-do list
 
 Last updated 2026-12-16. The order of the larger work is in `design-plan.md`. The owner picks; the owner decides game rules.
-
 ## Next (from the layout work, v172)
 
 - [ ] **One test fails, and did before this work:** `tests/monster-types.test.ts`, "waxen-echo: expected 2 to be greater than or equal to 3".
       The Weeping Warrens boss (v150) has two skills where a boss of its level should have three. Until it is fixed, `scripts/publish/deploy.sh` stops at the tests.
+      Two more fail beside it, both in `docs/plan-test-baseline.md` with the cause and the patch: the IPv6 bind in `tests/faults.test.ts` and one assertion in `tests/phase4.test.ts`.
 - [ ] **Play both layouts in a real group.** They were checked alone: not with group members, other players in the room, or six
       Royal skills locked in. Watch the skill tiles, and the party portraits in Layout 2.
 - [ ] **Number keys (owner decides).** They still work, but follow the old order and not the order the tiles now stand in. Match them
@@ -107,8 +107,9 @@ Last updated 2026-12-16. The order of the larger work is in `design-plan.md`. Th
 ## Content and pictures
 
 - [ ] Individual art for every room, and the monster pictures not yet drawn (drawing session).
-- [ ] Midgaard's closed ways: reception, main street, common square, countryside.
-- [ ] More to do inside the watchtower (hall, upper room, cellar).
+- [x] Midgaard's closed ways: reception, main street, common square, countryside.
+- [x] More to do inside the watchtower (hall, upper room, cellar).
+- [ ] Pictures for the areas up to level 10: `docs/gemini-pictures-to-level-10.md` (100 places, 51 portraits, 10 to draw again).
 
 ## Optional or later
 

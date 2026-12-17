@@ -390,6 +390,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     setVersus(fighting);
   }, [fighting]);
   const boardUp = Boolean(state.battlefield) && !versus;
+  /** The board is only on screen while a fight lasts. Once it is over the room's picture comes back. */
+  const boardShown = boardUp && fighting;
   // Auto-minimize the translucent overlay map back into the sidebar when combat starts.
   useEffect(() => {
     if (fighting && radarOverlay) setRadarOverlay(false);
@@ -942,7 +944,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     const step = encounterStep(encounterRef.current, {
       fighting,
       wasFighting: prevFightingRef.current,
-      boardOpen: Boolean(state.battlefield),
+      boardOpen: Boolean(state.battlefield) && fighting,
       wasBoardOpen: prevBoardOpenRef.current,
       justDied,
       sameRoom: state.locationId === prevLocIdRef.current,
@@ -1870,7 +1872,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             })}
           </nav>
 
-          {!classicMud && !boardUp && (
+          {!classicMud && !boardShown && (
             <>
           <DockablePanel
             id="room"
@@ -1916,7 +1918,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               pickUp={itemDrag.pickUp}
               wasDragged={itemDrag.wasDragged}
               onHoverItem={setHoverItem}
-              combatSummary={!fighting && !deathNotice && !boardUp ? combatSummary : null}
+              combatSummary={!fighting && !deathNotice && !boardShown ? combatSummary : null}
               onDismissCombatSummary={() => setCombatSummary(null)}
               disabled={state.gameOver}
             />
@@ -2010,7 +2012,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           )}
 
           {/* On a desktop the battle board has the wide place, where the picture was. */}
-          {!classicMud && desk && boardUp && (
+          {!classicMud && desk && boardShown && (
             <>
               <DockablePanel
                 id="board"

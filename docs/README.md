@@ -8,6 +8,8 @@ Start with [`../HANDOFF.md`](../HANDOFF.md) (the codebase) and [`design-plan.md`
 | --- | --- |
 | [design-plan.md](design-plan.md) | The game, its rules, what is left for a release, and what comes next |
 | [todo.md](todo.md) | The working to-do list and questions waiting on the owner |
+| [update-2026-12-16.md](update-2026-12-16.md) | What changed in the two days to 16 December, measured from the history |
+| [plan-test-baseline.md](plan-test-baseline.md) | The three tests that fail, why, and the patch for each |
 | [antigravity-handoff.md](antigravity-handoff.md) | How to test, run a private copy and publish |
 | [multiplayer.md](multiplayer.md) | The shared world, accounts, groups, guilds, backups and hosting |
 | [ui-screens/](ui-screens/README.md) | A picture of every screen, for interface work |

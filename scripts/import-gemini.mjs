@@ -5,7 +5,8 @@
  *   node scripts/import-gemini.mjs            everything in art/inbox
  *   node scripts/import-gemini.mjs --check    say what would go where, and change nothing
  *
- * art/inbox holds one folder for each batch of docs/gemini-pictures.md, named places-1, portraits-3 and so on, and
+ * art/inbox holds one folder for each batch of docs/gemini-pictures.md, named places-1, portraits-3 and so on (or of
+ * docs/gemini-pictures-to-level-*.md, named low-places-1, low-repaints-1), and
  * a folder called icons for the sheets of docs/gemini-icons.md. The names Gemini gives do not matter: the files are
  * taken in the order they were saved. A file whose whole name is a number, as in 4.png, is that one of the batch, so a
  * batch can be brought in before it is whole. Pictures already in the game are replaced.
@@ -24,8 +25,9 @@ const ICON_SHEETS = Math.ceil(Object.keys(ICONS).length / 9);
 /** The names under each batch in the document, which is what the pictures were made from. */
 const batches = new Map();
 let heading;
-for (const line of readFileSync('docs/gemini-pictures.md', 'utf8').split(/\r?\n/)) {
-  heading = line.match(/^### (Places|Portraits) (\d+)$/)?.slice(1).join('-').toLowerCase() ?? heading;
+const LISTS = ['docs/gemini-pictures.md', ...readdirSync('docs').filter((name) => name.startsWith('gemini-pictures-to-level-')).map((name) => `docs/${name}`)];
+for (const line of LISTS.flatMap((list) => readFileSync(list, 'utf8').split(/\r?\n/))) {
+  heading = line.match(/^### ((?:Low )?(?:Places|Portraits|Repaints)) (\d+)$/)?.slice(1).join('-').replace(' ', '-').toLowerCase() ?? heading;
   if (line.startsWith('Save as:')) batches.set(heading, [...line.matchAll(/`([^`]+)\.jpg`/g)].map((each) => each[1]));
 }
 
@@ -68,11 +70,11 @@ for (const name of existsSync(INBOX) ? readdirSync(INBOX) : []) {
   }
   const batch = batches.get(name);
   if (!batch) {
-    console.error(`${folder}: no batch of that name in docs/gemini-pictures.md.`);
+    console.error(`${folder}: no batch of that name in ${LISTS.join(' or ')}.`);
     process.exitCode = 1;
     continue;
   }
-  const kind = name.startsWith('places') ? 'room' : 'mob';
+  const kind = /(^|-)(places|repaints)-/.test(name) ? 'room' : 'mob';
   for (const [number, path] of inOrder(folder, batch.length)) {
     const id = batch[number - 1];
     console.log(`${path} -> ${id}.jpg`);
