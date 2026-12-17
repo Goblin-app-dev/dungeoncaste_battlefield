@@ -163,6 +163,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const layout = useLayout();
   /** Layout 2: the log lies under the picture and the commands stand in the side column. */
   const swapped = layout === '2';
+  /** Layout 3: text first. The picture and the grid are not shown, but `state.battlefield` stays for the group. */
+  const classicMud = layout === '3';
   const desk = useDesk();
   const [boardSlot, setBoardSlot] = useState<BoardPlace | null>(null);
   const [boardHeight, setBoardHeight] = useState<number | null>(() => {
@@ -1868,7 +1870,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             })}
           </nav>
 
-          {!boardUp && (
+          {!classicMud && !boardUp && (
             <>
           <DockablePanel
             id="room"
@@ -2008,7 +2010,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           )}
 
           {/* On a desktop the battle board has the wide place, where the picture was. */}
-          {desk && boardUp && (
+          {!classicMud && desk && boardUp && (
             <>
               <DockablePanel
                 id="board"
