@@ -38,6 +38,7 @@ import { Portrait } from './Portrait';
 import { BattlefieldOverlay } from './BattlefieldOverlay';
 import { DockContext } from './DockablePanel';
 import type { BoardPlace } from './BoardSlot';
+import { StanceIcon } from './StanceIcon';
 import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { artIconSrc, skillIconSrc, trainableIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
@@ -102,12 +103,6 @@ interface ActionPanelProps {
   nextCombatAt?: number;
   disabled?: boolean;
 }
-
-/** The two ways to fight, each with the weapon it is fought with. */
-const STANCES = [
-  { id: 'melee', label: 'Melee', icon: '/images/items/cl_c01_02_iron_sword.webp' },
-  { id: 'ranged', label: 'Ranged', icon: '/images/items/cl_c03_13_hunter_s_bow.webp' },
-] as const;
 
 /** Live Next Beat countdown bar synced to the server's combat beat clock. */
 function BeatTimer({ beatMs, nextAt }: { beatMs: number; nextAt?: number }) {
@@ -251,7 +246,9 @@ export function ActionPanel({
   };
 
   /** Stealth and the weapon stance: tiles of their own, just ahead of the draughts. */
-  const renderStance = (inFight: boolean) => (
+  const renderStance = (inFight: boolean) => {
+    const ranged = state.character.readied === 'ranged';
+    return (
     <div className="micro-grid micro-grid--stance" aria-label="Stealth and weapon stance">
       <button
         type="button"
@@ -273,25 +270,20 @@ export function ActionPanel({
         <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
         <span className="micro-card__label">Stealth: {state.stealth ? 'On' : 'Off'}</span>
       </button>
-      {STANCES.map((stance) => {
-        const on = (state.character.readied === 'ranged') === (stance.id === 'ranged');
-        return (
-          <button
-            key={stance.id}
-            type="button"
-            className={`micro-card micro-card--stance${on ? ' is-active' : ''}`}
-            aria-pressed={on}
-            disabled={disabled}
-            title={on ? `Already fighting ${stance.label.toLowerCase()}` : `Fight ${stance.label.toLowerCase()} instead (swap)`}
-            onClick={() => !on && onCommand('swap')}
-          >
-            <img className="micro-card__icon" src={stance.icon} alt="" draggable={false} />
-            <span className="micro-card__label">{stance.label}</span>
-          </button>
-        );
-      })}
+      <button
+        type="button"
+        className={`micro-card micro-card--stance${ranged ? ' is-active' : ''}`}
+        aria-pressed={ranged}
+        disabled={disabled}
+        title={ranged ? 'Already fighting ranged' : 'Fight ranged instead (swap)'}
+        onClick={() => onCommand('swap')}
+      >
+        <StanceIcon ranged={ranged} />
+        <span className="micro-card__label">{ranged ? 'Ranged' : 'Melee'}</span>
+      </button>
     </div>
-  );
+    );
+  };
 
   // Human-readable name of whatever is queued for the next combat beat.
   const queuedLabel = state.healing

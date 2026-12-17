@@ -35,6 +35,7 @@ import { maxSpirit } from '../models/rework';
 import { Portrait } from './Portrait';
 import { ItemIcon } from './Icons';
 import { lootSpots } from './battlefieldLoot';
+import { StanceIcon } from './StanceIcon';
 
 export interface BattlefieldOverlayProps {
   world: World;
@@ -628,16 +629,16 @@ export function BattlefieldOverlay({
         {aimingSkill ? (
           <span className="battlefield__reach">Aiming {aimingSkill}</span>
         ) : (
-          <div className="segmented" role="group" aria-label="Weapon stance">
-            {(['melee', 'ranged'] as const).map((stance) => {
-              const on = (state.character.readied === 'ranged') === (stance === 'ranged');
-              return (
-                <button key={stance} type="button" className={on ? 'is-active' : ''} aria-pressed={on} onClick={() => !on && onCommand?.('swap')}>
-                  {stance === 'melee' ? 'Melee' : 'Ranged'}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            type="button"
+            className="battlefield__stance"
+            aria-pressed={state.character.readied === 'ranged'}
+            title={`Fighting ${state.character.readied === 'ranged' ? 'ranged' : 'melee'}: swap`}
+            onClick={() => onCommand?.('swap')}
+          >
+            <StanceIcon ranged={state.character.readied === 'ranged'} />
+            <span>{state.character.readied === 'ranged' ? 'Ranged' : 'Melee'}</span>
+          </button>
         )}
         {dock ? (
           <WinControls

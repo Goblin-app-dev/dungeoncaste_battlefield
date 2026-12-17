@@ -10361,6 +10361,48 @@ html.no-anim *::after {
   text-decoration: underline;
 }
 
+/* One icon for both stances; the dot in a corner says which is readied. */
+.stance-icon {
+  position: relative;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: inherit;
+}
+
+.stance-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stance-icon::after {
+  content: '';
+  position: absolute;
+  width: clamp(5px, 28%, 8px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.stance-icon--melee::after {
+  top: 0;
+  left: 0;
+}
+
+.stance-icon--ranged::after {
+  right: 0;
+  bottom: 0;
+}
+
+.battlefield__head .battlefield__stance {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .segmented {
   display: inline-flex;
   flex-shrink: 0;
