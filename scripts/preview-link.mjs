@@ -19,7 +19,7 @@ const arg = (name, fallback) => {
   return at === -1 ? fallback : process.argv[at + 1];
 };
 
-const PUBLIC_PORT = Number(arg('public', 12001));
+const PUBLIC_PORT = Number(arg('public', process.env.PORT ?? 12001));
 const REALM_PORT = Number(arg('realm', 12002));
 const ORIGINS = arg('origins', process.env.WATCHTOWER_ORIGINS ?? '');
 
@@ -28,14 +28,18 @@ const realm = spawn('node', ['server/start.mjs'], {
   env: { ...process.env, WATCHTOWER_PORT: String(REALM_PORT), WATCHTOWER_ORIGINS: ORIGINS },
 });
 
+let stopping = false;
 const stop = () => {
-  realm.kill();
-  process.exit(0);
+  if (stopping) return;
+  stopping = true;
+  realm.kill('SIGTERM');
+  const timer = setTimeout(() => process.exit(0), 7_000);
+  timer.unref();
 };
 process.on('SIGINT', stop).on('SIGTERM', stop);
 realm.on('exit', (code) => {
-  console.error(`the realm stopped (${code})`);
-  process.exit(code ?? 1);
+  if (!stopping) console.error(`the realm stopped (${code})`);
+  process.exit(stopping ? 0 : (code ?? 1));
 });
 
 /** The realm is up once it answers on its own port. */

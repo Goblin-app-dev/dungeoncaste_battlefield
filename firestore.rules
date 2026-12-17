@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection realm_state (ID: "current") -> fields:
+//     version: number (required, 1)
+//     updatedAt: number (required, epoch ms)
+//     chunkCount: number (required, non-negative integer)
+//     byteLength: number (required, non-negative integer)
+//   Collection realm_chunks (ID: "0", "1", ...) -> fields:
+//     index: number (required, non-negative integer)
+//     data: string (required, <= 250000 UTF-16 chars / <= 750 KB UTF-8 JSON chunk)
+//
+// Access Matrix (server-only via Cloud Run @google-cloud/firestore ADC, which bypasses client rules):
+//   Collection realm_state  -> get/list/create/update/delete: none (server only)
+//   Collection realm_chunks -> get/list/create/update/delete: none (server only)
+//   All other paths         -> get/list/create/update/delete: none (denied by default)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /realm_state/{docId} {
+      allow read, write: if false;
+    }
+
+    match /realm_chunks/{chunkId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

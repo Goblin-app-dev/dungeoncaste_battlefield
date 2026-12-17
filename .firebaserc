@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "sigma-arc-2skhn",
+    "production": "sigma-arc-2skhn"
+  }
+}
