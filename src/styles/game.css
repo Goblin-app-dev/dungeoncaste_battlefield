@@ -10995,9 +10995,10 @@ html.no-anim *::after {
   color: var(--chalk);
 }
 
+.micro-card__icon.stance-icon,
 .battlefield__head .battlefield__stance-icon {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
   border-radius: 3px;
 }
@@ -12351,27 +12352,27 @@ img.relief.skill-row__mono--big {
   flex: none;
   display: grid;
   place-items: center;
-  inline-size: 34px;
-  block-size: 34px;
-  margin: 3px 0 3px -4px;
-  border: var(--edge) solid var(--border-subtle);
-  border-radius: 6px;
-  background: var(--bg-canvas);
+  inline-size: 22px;
+  block-size: 22px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
 
 .draught-icon img {
   inline-size: 100%;
   block-size: 100%;
-  border-radius: 5px;
-  object-fit: cover;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .draught-icon__count {
   position: absolute;
-  right: -5px;
-  bottom: -5px;
-  min-inline-size: 1.15rem;
-  padding: 0 0.22rem;
+  right: -4px;
+  bottom: -4px;
+  min-inline-size: 0.95rem;
+  padding: 0 0.16rem;
   border: var(--edge) solid var(--border-strong);
   border-radius: 999px;
   background: var(--bg-surface);
