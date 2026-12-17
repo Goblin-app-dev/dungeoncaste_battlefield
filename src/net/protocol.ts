@@ -60,6 +60,8 @@ export type ClientMessage =
   | { type: 'move'; unitId: string; col: number; row: number }
   /** The player closed the tactical grid; the server forgets the squares for them. */
   | { type: 'dismiss' }
+  /** Layout 3: the server walks this player into range, so the grid is never shown. */
+  | { type: 'mode'; mudCombat: boolean }
   /** From the inspector, for whoever looks after the game. */
   | { type: 'records'; order: RecordsOrder };
 

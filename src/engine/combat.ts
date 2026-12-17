@@ -85,6 +85,7 @@ import {
   distanceBetween,
   getLegalMoveSquares,
   inWeaponRange,
+  weaponRange,
   moveUnit,
   chebyshev,
   type GridCoord,
@@ -748,6 +749,61 @@ function reachWords(range: RangeType): string {
   if (range === 'missile') return 'a missile weapon needs two squares between you';
   if (range === 'reach') return 'a reach weapon needs it one or two squares away';
   return 'a melee weapon needs it beside you';
+}
+
+/** The distances a weapon or skill wants to fight at. */
+function rangeBounds(range: RangeType): { min: number; max: number } {
+  if (range === 'melee') return { min: 1, max: 1 };
+  if (range === 'reach') return { min: 1, max: 2 };
+  return { min: 2, max: Number.POSITIVE_INFINITY };
+}
+
+/** A queued skill wins over the readied weapon: a bow readied does not keep a Cleave at range. */
+function wantedRange(world: World, state: GameState): { min: number; max: number } {
+  const planned = state.healing;
+  if (planned?.startsWith(SKILL_PREFIX)) {
+    const spec = getRoyalSkillSpec(planned.slice(SKILL_PREFIX.length)) as { range?: RangeType } | undefined;
+    if (spec?.range) return rangeBounds(spec.range);
+  }
+  return rangeBounds(weaponRange(world, state));
+}
+
+/**
+ * Layout 3 has no grid to drag on, so the player's feet are the engine's business.
+ * Step in to the range the queued skill or readied weapon wants, and give ground
+ * only when nothing is on them: an archer never drags a foe off a groupmate.
+ */
+export function mudReposition(world: World, state: GameState): string[] {
+  const board = state.battlefield;
+  const own = board?.units[PLAYER_UNIT];
+  if (!board || !own) return [];
+  const living = mobsHere(world, state);
+  const target =
+    living.find((mob) => mob.id === state.combatTarget) ??
+    living.find((mob) => mob.state.engaged) ??
+    living.find((mob) => mob.def.hostility === 'hostile') ??
+    living[0];
+  if (!target) return [];
+  // Retarget before stepping, so no move is spent walking toward a corpse.
+  state.combatTarget = target.id;
+  const distance = distanceBetween(board, PLAYER_UNIT, target.id);
+  if (distance === undefined) return [];
+  const { min, max } = wantedRange(world, state);
+  const name = target.def.shortName;
+  const lines: string[] = [];
+  if (distance > max) {
+    const moved = stepUnitCloser(board, PLAYER_UNIT, target.id, own.move);
+    own.move = Math.max(0, own.move - moved);
+    lines.push(moved > 0 ? `You close on the ${name}.` : `Your path to the ${name} is blocked.`);
+    return lines;
+  }
+  if (distance < min) {
+    if (living.some((mob) => mob.state.engaged)) return lines;
+    const moved = stepUnitAway(board, PLAYER_UNIT, target.id, Math.min(own.move, min - distance));
+    own.move = Math.max(0, own.move - moved);
+    lines.push(moved > 0 ? `You give ground from the ${name}.` : 'Your back is against the wall.');
+  }
+  return lines;
 }
 
 /** What the player does with this beat: what they asked for, or a blow. */

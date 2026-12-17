@@ -173,6 +173,7 @@ export function useOnline(
     play,
     moveUnit: (unitId, col, row) => send({ type: 'move', unitId, col, row }),
     closeBattlefield: () => send({ type: 'dismiss' }),
+    setMode: (mudCombat: boolean) => send({ type: 'mode', mudCombat }),
     tick: () => null,
     reset: () => undefined,
     saveNow: async () => undefined,

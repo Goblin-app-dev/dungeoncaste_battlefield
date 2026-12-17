@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 export const LAYOUTS = [
   { id: '1', label: 'Layout 1' },
   { id: '2', label: 'Layout 2' },
+  { id: '3', label: 'Layout 3 (Classic MUD)' },
 ] as const;
 
 export type LayoutId = (typeof LAYOUTS)[number]['id'];
