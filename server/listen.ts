@@ -19,8 +19,14 @@ import { keep } from './keeper';
 import { servePage } from './page';
 import type { Player, Realm, Send } from './realm';
 
-/** This computer only, in both its spellings. */
-const HOSTS = ['127.0.0.1', '::1'];
+/**
+ * This computer only, in both its spellings. A container has no useful loopback
+ * for the platform's front end to reach, so a deployment overrides it.
+ */
+const HOSTS = (process.env.WATCHTOWER_HOST ?? '127.0.0.1,::1')
+  .split(',')
+  .map((host) => host.trim())
+  .filter(Boolean);
 /** Commands a page may send at once, and how many more it earns each second. */
 const BURST = 20;
 const PER_SECOND = 5;
