@@ -637,7 +637,9 @@ export function BattlefieldOverlay({
               title={state.character.readied === 'ranged' ? 'Fighting ranged — switch to melee (swap)' : 'Fighting melee — switch to ranged (swap)'}
               onClick={() => onCommand?.('swap')}
             >
-              <img className="battlefield__stance-icon" src="/images/commands/swap.webp" alt="" draggable={false} />
+              <span className={`battlefield__stance-icon stance-icon stance-icon--${state.character.readied === 'ranged' ? 'ranged' : 'melee'}`} aria-hidden="true">
+                <img src="/images/commands/swap.webp" alt="" draggable={false} />
+              </span>
               <span>{state.character.readied === 'ranged' ? 'Ranged' : 'Melee'}</span>
             </button>
           </div>

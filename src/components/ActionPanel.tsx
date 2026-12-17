@@ -278,7 +278,9 @@ export function ActionPanel({
           title={ranged ? 'Fighting ranged — switch to melee (swap)' : 'Fighting melee — switch to ranged (swap)'}
           onClick={() => onCommand('swap')}
         >
-          <img className="micro-card__icon" src="/images/commands/swap.webp" alt="" draggable={false} />
+          <span className={`micro-card__icon stance-icon stance-icon--${ranged ? 'ranged' : 'melee'}`} aria-hidden="true">
+            <img src="/images/commands/swap.webp" alt="" draggable={false} />
+          </span>
           <span className="micro-card__label">Stance: {ranged ? 'Ranged' : 'Melee'}</span>
         </button>
       </div>
