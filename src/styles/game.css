@@ -10987,6 +10987,58 @@ html.no-anim *::after {
   order: 2;
 }
 
+.battlefield__head .battlefield__stance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  color: var(--chalk);
+}
+
+.battlefield__head .battlefield__stance-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.stance-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stance-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.stance-icon::after {
+  content: '';
+  position: absolute;
+  width: clamp(5px, 28%, 8px);
+  height: clamp(5px, 28%, 8px);
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 1px #161618;
+  pointer-events: none;
+}
+
+.stance-icon--melee::after {
+  top: 1px;
+  left: 1px;
+}
+
+.stance-icon--ranged::after {
+  right: 1px;
+  bottom: 1px;
+}
+
 .battlefield__head .battlefield__controls {
   order: 4;
   margin-left: 0.25rem;

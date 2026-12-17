@@ -629,14 +629,19 @@ export function BattlefieldOverlay({
           <span className="battlefield__reach">Aiming {aimingSkill}</span>
         ) : (
           <div className="segmented" role="group" aria-label="Weapon stance">
-            {(['melee', 'ranged'] as const).map((stance) => {
-              const on = (state.character.readied === 'ranged') === (stance === 'ranged');
-              return (
-                <button key={stance} type="button" className={on ? 'is-active' : ''} aria-pressed={on} onClick={() => !on && onCommand?.('swap')}>
-                  {stance === 'melee' ? 'Melee' : 'Ranged'}
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              className={`battlefield__stance${state.character.readied === 'ranged' ? ' is-active' : ''}`}
+              aria-pressed={state.character.readied === 'ranged'}
+              aria-label={state.character.readied === 'ranged' ? 'Weapon stance: Ranged. Switch to melee' : 'Weapon stance: Melee. Switch to ranged'}
+              title={state.character.readied === 'ranged' ? 'Fighting ranged — switch to melee (swap)' : 'Fighting melee — switch to ranged (swap)'}
+              onClick={() => onCommand?.('swap')}
+            >
+              <span className={`battlefield__stance-icon stance-icon stance-icon--${state.character.readied === 'ranged' ? 'ranged' : 'melee'}`} aria-hidden="true">
+                <img src="/images/commands/swap.webp" alt="" draggable={false} />
+              </span>
+              <span>{state.character.readied === 'ranged' ? 'Ranged' : 'Melee'}</span>
+            </button>
           </div>
         )}
         {dock ? (
