@@ -35,6 +35,7 @@ import {
   bestHealingDraught,
   downPlayer,
   endCombatIfClear,
+  mudReposition,
   inCombat,
   mobSwings,
   mobsHere,
@@ -67,6 +68,8 @@ export interface Game {
   records?: RecordBook;
   /** Looks after a shared world, and is told how. */
   keeper?: boolean;
+  /** Layout 3: the engine walks the player into range. Session only, never saved. */
+  mudCombat?: boolean;
 }
 
 export interface TurnResult {
@@ -613,6 +616,9 @@ export function combatRound(game: Game): TurnResult | null {
     };
   }
   if (auto === 'eat') state.healing = bestHealingDraught(world, state)?.id;
+  if (game.mudCombat) {
+    for (const line of mudReposition(world, state)) log(state, 'narrative', line);
+  }
   const outcome = playerBeat(world, state);
   const fell = outcome.tier === 'failure' || outcome.tier === 'critical-failure';
   log(state, fell ? 'failure' : 'success', outcome.text, outcome.tone);
