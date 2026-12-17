@@ -10987,6 +10987,21 @@ html.no-anim *::after {
   order: 2;
 }
 
+.battlefield__head .battlefield__stance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  color: var(--chalk);
+}
+
+.battlefield__head .battlefield__stance-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
 .battlefield__head .battlefield__controls {
   order: 4;
   margin-left: 0.25rem;

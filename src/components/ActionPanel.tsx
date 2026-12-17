@@ -103,12 +103,6 @@ interface ActionPanelProps {
   disabled?: boolean;
 }
 
-/** The two ways to fight, each with the weapon it is fought with. */
-const STANCES = [
-  { id: 'melee', label: 'Melee', icon: '/images/items/cl_c01_02_iron_sword.webp' },
-  { id: 'ranged', label: 'Ranged', icon: '/images/items/cl_c03_13_hunter_s_bow.webp' },
-] as const;
-
 /** Live Next Beat countdown bar synced to the server's combat beat clock. */
 function BeatTimer({ beatMs, nextAt }: { beatMs: number; nextAt?: number }) {
   const [now, setNow] = useState(() => Date.now());
@@ -251,47 +245,45 @@ export function ActionPanel({
   };
 
   /** Stealth and the weapon stance: tiles of their own, just ahead of the draughts. */
-  const renderStance = (inFight: boolean) => (
-    <div className="micro-grid micro-grid--stance" aria-label="Stealth and weapon stance">
-      <button
-        type="button"
-        className={`micro-card micro-card--stance${state.stealth ? ' is-active' : ''}`}
-        aria-pressed={Boolean(state.stealth)}
-        aria-disabled={inFight || undefined}
-        disabled={inFight || disabled || (!state.stealth && Boolean(heavy))}
-        title={
-          inFight
-            ? 'Stealth cannot change in a fight'
-            : heavy
-              ? `Blocked by heavy ${heavy.shortName}`
-              : state.stealth
-                ? 'Turn stealth off'
-                : 'Move quietly into rooms'
-        }
-        onClick={() => !inFight && onCommand('stealth')}
-      >
-        <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
-        <span className="micro-card__label">Stealth: {state.stealth ? 'On' : 'Off'}</span>
-      </button>
-      {STANCES.map((stance) => {
-        const on = (state.character.readied === 'ranged') === (stance.id === 'ranged');
-        return (
-          <button
-            key={stance.id}
-            type="button"
-            className={`micro-card micro-card--stance${on ? ' is-active' : ''}`}
-            aria-pressed={on}
-            disabled={disabled}
-            title={on ? `Already fighting ${stance.label.toLowerCase()}` : `Fight ${stance.label.toLowerCase()} instead (swap)`}
-            onClick={() => !on && onCommand('swap')}
-          >
-            <img className="micro-card__icon" src={stance.icon} alt="" draggable={false} />
-            <span className="micro-card__label">{stance.label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
+  const renderStance = (inFight: boolean) => {
+    const ranged = state.character.readied === 'ranged';
+    return (
+      <div className="micro-grid micro-grid--stance" aria-label="Stealth and weapon stance">
+        <button
+          type="button"
+          className={`micro-card micro-card--stance${state.stealth ? ' is-active' : ''}`}
+          aria-pressed={Boolean(state.stealth)}
+          aria-disabled={inFight || undefined}
+          disabled={inFight || disabled || (!state.stealth && Boolean(heavy))}
+          title={
+            inFight
+              ? 'Stealth cannot change in a fight'
+              : heavy
+                ? `Blocked by heavy ${heavy.shortName}`
+                : state.stealth
+                  ? 'Turn stealth off'
+                  : 'Move quietly into rooms'
+          }
+          onClick={() => !inFight && onCommand('stealth')}
+        >
+          <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
+          <span className="micro-card__label">Stealth: {state.stealth ? 'On' : 'Off'}</span>
+        </button>
+        <button
+          type="button"
+          className={`micro-card micro-card--stance${ranged ? ' is-active' : ''}`}
+          aria-pressed={ranged}
+          aria-label={ranged ? 'Weapon stance: Ranged. Switch to melee' : 'Weapon stance: Melee. Switch to ranged'}
+          disabled={disabled}
+          title={ranged ? 'Fighting ranged — switch to melee (swap)' : 'Fighting melee — switch to ranged (swap)'}
+          onClick={() => onCommand('swap')}
+        >
+          <img className="micro-card__icon" src="/images/commands/swap.webp" alt="" draggable={false} />
+          <span className="micro-card__label">Stance: {ranged ? 'Ranged' : 'Melee'}</span>
+        </button>
+      </div>
+    );
+  };
 
   // Human-readable name of whatever is queued for the next combat beat.
   const queuedLabel = state.healing
@@ -810,6 +802,7 @@ function commandFile(command: string): string | undefined {
     go: 'exit', enter: 'exit', climb: 'exit', descend: 'exit', open: 'open', unlock: 'open', pick: 'pick',
     attack: 'attack', kill: 'attack', fight: 'attack', stealth: 'stealth', hide: 'stealth', sneak: 'stealth',
     pull: 'pull', push: 'pull', lever: 'pull', talk: 'talk', ask: 'talk', greet: 'talk', hail: 'talk', group: 'group', follow: 'group',
+    swap: 'swap', switch: 'swap',
   };
   return by[verb];
 }
