@@ -12,6 +12,8 @@ import { loadRecords, saveRecords, type StoredRecords } from '../storage/records
 import { clearGame, loadGame, saveGame } from '../storage/persistence';
 
 export interface UseGame {
+  /** Layout 3: footwork is the engine's, so the grid is never dragged. */
+  setMode: (mudCombat: boolean) => void;
   game: Game;
   log: LogEntry[];
   play: (input: string) => TurnResult;
@@ -107,9 +109,15 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
     };
   }, [storage]);
 
+  const mudCombat = useRef(false);
+  const setMode = useCallback((on: boolean) => {
+    mudCombat.current = on;
+  }, []);
+
   const play = useCallback(
     (input: string): TurnResult => {
       gameRef.current!.records = records.paused ? undefined : records.book;
+      gameRef.current!.mudCombat = mudCombat.current;
       const result = playTurn(gameRef.current!, input);
       saveRecords(records);
       bump();
@@ -140,6 +148,7 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
 
   const tick = useCallback((): TurnResult | null => {
     gameRef.current!.records = records.paused ? undefined : records.book;
+    gameRef.current!.mudCombat = mudCombat.current;
     const result = beat(gameRef.current!);
     if (result) {
       saveRecords(records);
@@ -188,6 +197,7 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
     game,
     log,
     play,
+    setMode,
     moveUnit,
     closeBattlefield,
     tick,

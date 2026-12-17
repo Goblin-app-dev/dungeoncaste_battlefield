@@ -87,6 +87,7 @@ function readMessage(data: string): ClientMessage | undefined {
       return { type: 'move', unitId: message.unitId, col: message.col as number, row: message.row as number };
     }
     if (message?.type === 'dismiss') return { type: 'dismiss' };
+    if (message?.type === 'mode') return { type: 'mode', mudCombat: Boolean(message.mudCombat) };
     const order = ORDERS.find((each) => each === message?.order);
     if (message?.type === 'records' && order) return { type: 'records', order };
   } catch {
@@ -208,6 +209,8 @@ function serve(realm: Realm, accounts: Accounts, pages: Set<Page>, socket: WebSo
       realm.command(player, message.input);
     } else if (message?.type === 'move' && player?.send === send) {
       realm.moveUnit(player, message.unitId, message.col, message.row);
+    } else if (message?.type === 'mode' && player) {
+      player.mudCombat = Boolean((message as { mudCombat?: boolean }).mudCombat);
     } else if (message?.type === 'dismiss' && player?.send === send) {
       realm.dismissField(player);
     } else if (message?.type === 'records' && player?.send === send) {

@@ -82,6 +82,8 @@ export interface Player {
   dirty: boolean;
   /** Channels turned off. */
   quiet: string[];
+  /** Layout 3: the engine walks this player into range. Session only, never saved. */
+  mudCombat?: boolean;
   /** Who last told them something, for REPLY. */
   lastTell?: string;
   /** Beats since the page was closed. */
@@ -509,7 +511,7 @@ export class Realm {
       this.fields.seat(player, this.fightersWith(player, from));
     }
     const { paused, book } = this.records;
-    const result = run({ world: this.world, state, keeper: player.keeper, ...(paused || player.bot ? {} : { records: book }) });
+    const result = run({ world: this.world, state, keeper: player.keeper, mudCombat: Boolean(player.mudCombat), ...(paused || player.bot ? {} : { records: book }) });
     if (player.bot) this.synthetics.tidy(player);
     this.takeBack(state);
     this.shareField(player, from, hadBoard !== undefined);

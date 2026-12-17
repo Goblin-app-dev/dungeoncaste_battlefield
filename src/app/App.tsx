@@ -165,6 +165,9 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const swapped = layout === '2';
   /** Layout 3: text first. The picture and the grid are not shown, but `state.battlefield` stays for the group. */
   const classicMud = layout === '3';
+  useEffect(() => {
+    session.setMode?.(classicMud);
+  }, [classicMud, session]);
   const desk = useDesk();
   const [boardSlot, setBoardSlot] = useState<BoardPlace | null>(null);
   const [boardHeight, setBoardHeight] = useState<number | null>(() => {
