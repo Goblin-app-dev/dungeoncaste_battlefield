@@ -10,10 +10,32 @@ const SAVE_EVERY_MS = 15_000;
 
 export async function start(args: string[] = []): Promise<void> {
   const path = process.env.WATCHTOWER_REALM ?? 'server-data/realm.json';
-  const file = loadRealm(path);
+  const firestoreDb = process.env.WATCHTOWER_FIRESTORE_DB?.trim();
+  const remoteStore = firestoreDb
+    ? new (await import('./firestore-store')).FirestoreRealmStore(
+        firestoreDb,
+        process.env.WATCHTOWER_FIRESTORE_PROJECT?.trim() || undefined,
+      )
+    : undefined;
+
+  let file = remoteStore ? await remoteStore.load() : loadRealm(path);
+  if (remoteStore && file) {
+    saveRealm(path, file);
+  } else if (remoteStore && !file) {
+    file = loadRealm(path);
+  }
+
   const realm = new Realm(undefined, file);
   const accounts = new Accounts(file?.accounts);
-  const write = () => saveRealm(path, { ...realm.toFile(), accounts: accounts.toFile() });
+  const write = () => {
+    const snapshot = { ...realm.toFile(), accounts: accounts.toFile() };
+    saveRealm(path, snapshot);
+    if (remoteStore) {
+      void remoteStore.save(JSON.stringify(snapshot)).catch((error) => {
+        console.error('Could not save the realm to Firestore:', error);
+      });
+    }
+  };
 
   // Holding the port proves no other server is running to write over this.
   const bugs = join(dirname(path), 'bugs.md');
@@ -26,7 +48,10 @@ export async function start(args: string[] = []): Promise<void> {
 
   const done = orderOnAccounts(accounts, args);
   if (done) {
-    if (done.ok) write();
+    if (done.ok) {
+      write();
+      await remoteStore?.flush();
+    }
     console.log(done.text);
     process.exit(done.ok ? 0 : 1);
   }
@@ -42,13 +67,22 @@ export async function start(args: string[] = []): Promise<void> {
   };
   // As it was found, before this version of the game has written to it. A server that cannot copy it should not go on.
   backupHourly(path);
-  setInterval(save, SAVE_EVERY_MS);
+  const interval = setInterval(save, SAVE_EVERY_MS);
   realm.departed = save;
+  let stopping = false;
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGBREAK'] as const) {
     process.on(signal, () => {
+      if (stopping) return;
+      stopping = true;
+      clearInterval(interval);
       save();
-      process.exit(0);
+      if (remoteStore) {
+        void remoteStore.flush().finally(() => process.exit(0));
+      } else {
+        process.exit(0);
+      }
     });
   }
-  console.log(`The realm is open on this computer: http://localhost:${port}. Saved in ${path}.`);
+  const backing = firestoreDb ? ` Saved in ${path} and Firestore (${firestoreDb}).` : ` Saved in ${path}.`;
+  console.log(`The realm is open on this computer: http://localhost:${port}.${backing}`);
 }
