@@ -10016,6 +10016,27 @@
   white-space: nowrap;
   cursor: pointer;
 }
+.options-menu__sound {
+  border-bottom: var(--edge) solid var(--border-subtle);
+}
+.options-menu__section {
+  display: flex;
+  width: 100%;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+.options-menu__sound-options {
+  padding-left: 0.65rem;
+}
+.options-menu__sound-options label {
+  min-height: 2rem;
+}
 .options-menu__actions {
   display: flex;
   flex-wrap: wrap;

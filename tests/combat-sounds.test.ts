@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ARROW_HIT_EVENT, CombatSoundQueue, playSound, type SoundCue } from '../src/app/sound';
+import {
+  ARROW_HIT_EVENT,
+  CombatSoundQueue,
+  playSound,
+  savedFightMusic,
+  setFightMusicEnabled,
+  type SoundCue,
+} from '../src/app/sound';
 
 const played: string[] = [];
 const events: { type: string; detail: unknown }[] = [];
@@ -98,4 +105,17 @@ describe('combat sound variations', () => {
     expect(played).toHaveLength(2);
   });
 
+  it('remembers the separate Fight Music preference', () => {
+    const values = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+    });
+
+    expect(savedFightMusic()).toBe(true);
+    setFightMusicEnabled(false);
+    expect(savedFightMusic()).toBe(false);
+    setFightMusicEnabled(true);
+    expect(savedFightMusic()).toBe(true);
+  });
 });

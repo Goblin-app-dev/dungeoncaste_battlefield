@@ -9,7 +9,9 @@ import {
   playDeathChord,
   playSound,
   playVictoryChime,
+  savedFightMusic,
   savedSound,
+  setFightMusicEnabled,
   setSoundEnabled,
   warmSoundClips,
   type CombatSoundCue,
@@ -866,6 +868,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
   const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
+  const [fightMusicOn, setFightMusicOn] = useState<boolean>(() => savedFightMusic());
   useEffect(() => {
     if (!fighting && !battlefieldOpen) {
       pendingCombatSoundsRef.current.clear();
@@ -881,6 +884,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       warmSoundClips();
       playSound('ui', true);
     }
+  };
+  const toggleFightMusic = () => {
+    const next = !fightMusicOn;
+    setFightMusicOn(next);
+    setFightMusicEnabled(next);
   };
   useEffect(() => {
     if (soundOn) warmSoundClips();
@@ -1809,6 +1817,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           <OptionsMenu
             soundOn={soundOn}
             onToggleSound={toggleSound}
+            fightMusicOn={fightMusicOn}
+            onToggleFightMusic={toggleFightMusic}
             autoLabel={autoLabel}
             onOpenAuto={() => setAutoOpen(true)}
             compact={compactHeader}

@@ -4,6 +4,7 @@
  */
 
 const KEY = 'watchtower-sound';
+const FIGHT_MUSIC_KEY = 'watchtower-fight-music';
 
 export type SoundCue =
   | 'hit' | 'crit' | 'miss' | 'arrowMiss' | 'arrowHit' | 'block' | 'shieldBreak'
@@ -31,6 +32,22 @@ export function savedSound(): boolean {
 export function setSoundEnabled(on: boolean): void {
   try {
     localStorage.setItem(KEY, on ? 'on' : 'off');
+  } catch {
+    // Storage unavailable.
+  }
+}
+
+export function savedFightMusic(): boolean {
+  try {
+    return localStorage.getItem(FIGHT_MUSIC_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+export function setFightMusicEnabled(on: boolean): void {
+  try {
+    localStorage.setItem(FIGHT_MUSIC_KEY, on ? 'on' : 'off');
   } catch {
     // Storage unavailable.
   }

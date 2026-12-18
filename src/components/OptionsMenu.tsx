@@ -7,6 +7,8 @@ import { ThemePicker } from './ThemePicker';
 export function OptionsMenu({
   soundOn,
   onToggleSound,
+  fightMusicOn,
+  onToggleFightMusic,
   autoLabel,
   onOpenAuto,
   compact = false,
@@ -17,6 +19,8 @@ export function OptionsMenu({
 }: {
   soundOn: boolean;
   onToggleSound: () => void;
+  fightMusicOn: boolean;
+  onToggleFightMusic: () => void;
   /** What the automation is set to, shown beside its entry. */
   autoLabel?: string;
   onOpenAuto?: () => void;
@@ -28,6 +32,7 @@ export function OptionsMenu({
   onResetLayout?: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [sfxOpen, setSfxOpen] = useState(false);
   const show = useBoardOptions();
   const layout = useChosenLayout();
   const partySide = useChosenPartySide();
@@ -77,10 +82,28 @@ export function OptionsMenu({
               ))}
             </select>
           </label>
-          <label>
-            <input type="checkbox" checked={soundOn} onChange={onToggleSound} />
-            SFX
-          </label>
+          <div className="options-menu__sound">
+            <button
+              type="button"
+              className="options-menu__section"
+              aria-expanded={sfxOpen}
+              onClick={() => setSfxOpen((was) => !was)}
+            >
+              SFX <span aria-hidden="true">{sfxOpen ? '−' : '+'}</span>
+            </button>
+            {sfxOpen && (
+              <div className="options-menu__sound-options" role="group" aria-label="Sound options">
+                <label>
+                  <input type="checkbox" checked={soundOn} onChange={onToggleSound} />
+                  Sound effects
+                </label>
+                <label>
+                  <input type="checkbox" checked={fightMusicOn} onChange={onToggleFightMusic} />
+                  Fight Music
+                </label>
+              </div>
+            )}
+          </div>
           {compact && onToggleInspector && (
             <label>
               <input type="checkbox" checked={inspector} onChange={onToggleInspector} />
