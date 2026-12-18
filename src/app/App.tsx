@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, typ
 import type { UseGame } from './useGame';
 import {
   CombatSoundQueue,
+  playBattleMusicOnCombatStart,
   playDeathChord,
   playSound,
   playVictoryChime,
@@ -394,6 +395,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const progress = levelProgress(character);
   const spirit = Math.floor(playerSpirit(state));
   const location = getLocation(world, state.locationId);
+  const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
   const fighting = inCombat(world, state);
   // The grid keeps the picture's place from the first blow until it is shut or left.
   // A new fight shows who faces whom for a beat before the grid comes up.
@@ -401,9 +403,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const wasFighting = useRef(fighting);
   useLayoutEffect(() => {
     if (fighting === wasFighting.current) return;
+    playBattleMusicOnCombatStart(wasFighting.current, fighting, soundOn);
     wasFighting.current = fighting;
     setVersus(fighting);
-  }, [fighting]);
+  }, [fighting, soundOn]);
   const battlefieldOpen = Boolean(state.battlefield);
   const boardUp = battlefieldOpen && !versus;
   const boardShown = shouldShowBattlefield(layout, battlefieldOpen, versus, Boolean(state.newCards?.[0]));
@@ -864,7 +867,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const commandInputRef = useRef<HTMLInputElement>(null);
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
-  const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
   useEffect(() => {
     if (!fighting && !battlefieldOpen) {
       pendingCombatSoundsRef.current.clear();

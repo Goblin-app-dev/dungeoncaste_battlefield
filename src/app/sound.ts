@@ -193,6 +193,11 @@ export function playVictoryChime(enabled = !isSoundMuted(), boss = false): void 
   playAudioFile(boss ? '/audio/win-boss.mp3' : '/audio/win.mp3', 0.7);
 }
 
+/** Starts battle music independently of the VS and battlefield components' lifetimes. */
+export function playBattleMusicOnCombatStart(wasFighting: boolean, fighting: boolean, enabled: boolean): void {
+  if (!wasFighting && fighting && enabled) playAudioFile('/audio/battle.mp3', 0.72);
+}
+
 const ATTACK_CLIPS = [
   '/audio/attack-1.mp3',
   '/audio/attack-2.mp3',
@@ -239,7 +244,7 @@ const ARROW_HIT_CLIPS = [
 ];
 
 /** Every clip a fight can ask for, warmed together so none of them starts cold. */
-const CLIP_URLS = ['/audio/win.mp3', '/audio/win-boss.mp3', ...COIN_CLIPS, '/audio/heal.mp3', '/audio/drink.mp3', '/audio/legendary.mp3', '/audio/draw-blade.mp3', '/audio/bash.mp3', ...KICK_CLIPS, ...FOE_DEATH_CLIPS, ...PARRY_CLIPS, ...FOE_MISS_CLIPS, '/audio/shield-break.mp3', ...ARROW_HIT_CLIPS.map(({ src }) => src), ...ARROW_MISS_CLIPS, ...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
+const CLIP_URLS = ['/audio/battle.mp3', '/audio/win.mp3', '/audio/win-boss.mp3', ...COIN_CLIPS, '/audio/heal.mp3', '/audio/drink.mp3', '/audio/legendary.mp3', '/audio/draw-blade.mp3', '/audio/bash.mp3', ...KICK_CLIPS, ...FOE_DEATH_CLIPS, ...PARRY_CLIPS, ...FOE_MISS_CLIPS, '/audio/shield-break.mp3', ...ARROW_HIT_CLIPS.map(({ src }) => src), ...ARROW_MISS_CLIPS, ...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
 
 CLIP_URLS.push(...CRIT_CLIPS.filter((src) => !CLIP_URLS.includes(src)));
 CLIP_URLS.push(...MISS_CLIPS);

@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ARROW_HIT_EVENT, CombatSoundQueue, playSound, type SoundCue } from '../src/app/sound';
+import { ARROW_HIT_EVENT, CombatSoundQueue, playBattleMusicOnCombatStart, playSound, type SoundCue } from '../src/app/sound';
 
 const played: string[] = [];
 const events: { type: string; detail: unknown }[] = [];
+const activeAudio = new Map<string, FakeAudio>();
 
 class FakeAudio {
   paused = true;
@@ -18,7 +19,12 @@ class FakeAudio {
   play(): Promise<void> {
     played.push(this.src);
     this.paused = false;
+    activeAudio.set(this.src, this);
     return Promise.resolve();
+  }
+
+  pause(): void {
+    this.paused = true;
   }
 }
 
@@ -51,6 +57,7 @@ describe('combat sound variations', () => {
   beforeEach(() => {
     played.length = 0;
     events.length = 0;
+    activeAudio.clear();
     vi.stubGlobal('Audio', FakeAudio);
     vi.stubGlobal('CustomEvent', FakeCustomEvent);
     vi.stubGlobal('window', {
@@ -96,5 +103,18 @@ describe('combat sound variations', () => {
     expect(played).toEqual(['/audio/freesound-sword-hit.mp3', '/audio/miss-sword-swing.mp3']);
     queue.flush(true);
     expect(played).toHaveLength(2);
+  });
+
+  it('starts battle music once on combat entry and leaves it playing through presentation updates', () => {
+    playBattleMusicOnCombatStart(false, true, true);
+
+    const battleMusic = activeAudio.get('/audio/battle.mp3');
+    expect(battleMusic?.paused).toBe(false);
+    expect(played).toEqual(['/audio/battle.mp3']);
+
+    playBattleMusicOnCombatStart(true, true, true);
+
+    expect(battleMusic?.paused).toBe(false);
+    expect(played).toEqual(['/audio/battle.mp3']);
   });
 });
