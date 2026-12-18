@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ARROW_HIT_EVENT, playSound, type SoundCue } from '../src/app/sound';
+import { ARROW_HIT_EVENT, CombatSoundQueue, playSound, type SoundCue } from '../src/app/sound';
 
 const played: string[] = [];
 const events: { type: string; detail: unknown }[] = [];
@@ -82,5 +82,19 @@ describe('combat sound variations', () => {
     playSound('miss', true);
 
     expect(played.at(-1)).not.toBe('/audio/miss.mp3');
+  });
+
+  it('waits for the grid before playing the initiating attack and preserves cue order', () => {
+    const queue = new CombatSoundQueue();
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.99).mockReturnValueOnce(0);
+
+    queue.play('hit', true, false);
+    queue.play('miss', true, false);
+    expect(played).toEqual([]);
+
+    queue.flush(true);
+    expect(played).toEqual(['/audio/freesound-sword-hit.mp3', '/audio/miss-sword-swing.mp3']);
+    queue.flush(true);
+    expect(played).toHaveLength(2);
   });
 });

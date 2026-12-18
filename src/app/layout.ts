@@ -60,6 +60,16 @@ export function useLayout(): LayoutId {
   return useSyncExternalStore(subscribe, shown, shown);
 }
 
+/** The grid stays in the scene until it closes; Classic MUD keeps it off-screen. */
+export function shouldShowBattlefield(
+  layout: LayoutId,
+  open: boolean,
+  versus: boolean,
+  coveredByModal = false,
+): boolean {
+  return open && !versus && !coveredByModal && layout !== '3';
+}
+
 /** Whether there is room for the desktop arrangement, which both layouts share. */
 export function useDesk(): boolean {
   const desk = () => !phone?.matches;

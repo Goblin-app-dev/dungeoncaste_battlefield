@@ -16,6 +16,8 @@ export type SoundCue =
   | 'sfx_orc_chief_confused_grunt'
   | 'sfx_orc_lab_crackle';
 
+export type CombatSoundCue = SoundCue | 'deathChord';
+
 let ctx: AudioContext | null = null;
 
 export function savedSound(): boolean {
@@ -348,5 +350,30 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
     case 'sfx_orc_lab_crackle':
       // Disabled for now until MP3s are added to public/audio/.
       break;
+  }
+}
+
+function playCombatCue(cue: CombatSoundCue, enabled: boolean): void {
+  if (cue === 'deathChord') playDeathChord(enabled);
+  else playSound(cue, enabled);
+}
+
+/** Holds combat audio until the grid and its first beat are ready to present it. */
+export class CombatSoundQueue {
+  private cues: CombatSoundCue[] = [];
+
+  play(cue: CombatSoundCue, enabled: boolean, ready: boolean): void {
+    if (!enabled) return;
+    if (ready) playCombatCue(cue, true);
+    else this.cues.push(cue);
+  }
+
+  flush(enabled: boolean): void {
+    const queued = this.cues.splice(0);
+    for (const cue of queued) playCombatCue(cue, enabled);
+  }
+
+  clear(): void {
+    this.cues = [];
   }
 }

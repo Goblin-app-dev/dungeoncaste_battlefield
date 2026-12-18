@@ -7,7 +7,7 @@ import { DockContext } from './DockablePanel';
 import { WinControls } from './useFloatingWindow';
 import {
   PLAYER_UNIT,
-  enemiesOnField,
+  livingMobsOnField,
   canReachTarget,
   canUseRoyalSkill,
   classifyWeaponRange,
@@ -300,7 +300,7 @@ export function BattlefieldOverlay({
   const across = (col: number) => (mirrored ? bf.cols - 1 - col : col);
   const toRight = mirrored ? -1 : 1;
 
-  const held = enemiesOnField(state);
+  const held = livingMobsOnField(state);
   const pile = state.ground[state.locationId] ?? [];
   const spots = lootSpots(bf.cols, bf.rows, pile.length, (col, row) => Boolean(unitAt(bf, col, row)), mirrored);
   const allies = party.slice(1);
@@ -682,7 +682,7 @@ export function BattlefieldOverlay({
           <button
             type="button"
             className="win-btn win-btn--close"
-            title={held ? 'An enemy is still on the battlefield' : 'Close the battlefield'}
+            title={held ? 'A living mob remains on the battlefield' : 'Close the battlefield'}
             aria-label="Close the battlefield"
             disabled={held}
             onClick={() => onClose?.()}

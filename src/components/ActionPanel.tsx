@@ -47,7 +47,7 @@ import { useActionTileFit } from './useActionTileFit';
 interface ActionPanelProps {
   /** Where the battle board is drawn when this panel is too narrow for it (Layout 2). */
   boardSlot?: BoardPlace | null;
-  /** The versus screen is up, so the grid waits. */
+  /** The versus screen is up or this layout keeps the grid off-screen. */
   hideBoard?: boolean;
   /** False where the room's description is shown elsewhere (Layout 2). */
   showProse?: boolean;
@@ -366,8 +366,8 @@ export function ActionPanel({
   const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
   const selectedUnit = state.battlefield?.units[wanted] ? wanted : PLAYER_UNIT;
 
-  // The grid is the fight's place. When the fight ends the room's picture returns.
-  const board = state.battlefield && fighting && !hideBoard ? (
+  // The grid stays in the scene after combat while living mobs or loot remain.
+  const board = state.battlefield && !hideBoard ? (
     <BattlefieldOverlay
       world={world}
       state={state}

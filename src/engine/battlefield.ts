@@ -773,6 +773,17 @@ export function enemiesOnField(state: GameState): boolean {
   );
 }
 
+/** A living monster remains on the grid, whether or not it is currently fighting. */
+export function livingMobsOnField(state: GameState): boolean {
+  return Object.values(state.battlefield?.units ?? {}).some(
+    (unit) =>
+      unit.side === 'monster' &&
+      !unit.dying &&
+      state.mobs[unit.id]?.alive &&
+      !state.mobs[unit.id]?.dormant,
+  );
+}
+
 /**
  * Whoever is last to leave the grid takes what still lies on it. Returns what was
  * gathered; nothing while somebody else in the room still has their grid open.
@@ -791,9 +802,9 @@ export function collectLoot(world: World, state: GameState): string[] {
   });
 }
 
-/** The player shuts the grid. Refused while an enemy is on it. */
+/** The player shuts the grid. Refused while a living monster remains on it. */
 export function closeBoard(world: World, state: GameState): { closed: boolean; taken: string[] } {
-  if (!state.battlefield || enemiesOnField(state)) return { closed: false, taken: [] };
+  if (!state.battlefield || livingMobsOnField(state)) return { closed: false, taken: [] };
   const taken = collectLoot(world, state);
   clearBattlefield(state);
   return { closed: true, taken };

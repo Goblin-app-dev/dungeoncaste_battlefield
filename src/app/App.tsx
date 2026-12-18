@@ -4,8 +4,17 @@ import { frostpeakStatus } from '../engine/frostpeak';
 import { waveLevelFor } from '../engine/arena';
 import { useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
-import { playDeathChord, playSound, playVictoryChime, savedSound, setSoundEnabled, warmSoundClips } from './sound';
-import { useCompactHeader, useDesk, useLayout } from './layout';
+import {
+  CombatSoundQueue,
+  playDeathChord,
+  playSound,
+  playVictoryChime,
+  savedSound,
+  setSoundEnabled,
+  warmSoundClips,
+  type CombatSoundCue,
+} from './sound';
+import { shouldShowBattlefield, useCompactHeader, useDesk, useLayout } from './layout';
 import { NO_ENCOUNTER, encounterSpoils, encounterStep, type EncounterState } from './encounter';
 import { OptionsMenu } from '../components/OptionsMenu';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
@@ -395,9 +404,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     wasFighting.current = fighting;
     setVersus(fighting);
   }, [fighting]);
-  const boardUp = Boolean(state.battlefield) && !versus;
-  /** The board is only on screen while a fight lasts. Once it is over the room's picture comes back. */
-  const boardShown = boardUp && fighting;
+  const battlefieldOpen = Boolean(state.battlefield);
+  const boardUp = battlefieldOpen && !versus;
+  const boardShown = shouldShowBattlefield(layout, battlefieldOpen, versus, Boolean(state.newCards?.[0]));
+  const combatAudioReady = !versus && (boardShown || classicMud) && (!fighting || wasFighting.current);
+  const pendingCombatSoundsRef = useRef(new CombatSoundQueue());
   // Auto-minimize the translucent overlay map back into the sidebar when combat starts.
   useEffect(() => {
     if (fighting && radarOverlay) setRadarOverlay(false);
@@ -854,6 +865,13 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
   const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
+  useEffect(() => {
+    if (!fighting && !battlefieldOpen) {
+      pendingCombatSoundsRef.current.clear();
+      return;
+    }
+    if (combatAudioReady) pendingCombatSoundsRef.current.flush(soundOn);
+  }, [battlefieldOpen, combatAudioReady, fighting, soundOn]);
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
@@ -973,7 +991,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     const step = encounterStep(encounterRef.current, {
       fighting,
       wasFighting: prevFightingRef.current,
-      boardOpen: Boolean(state.battlefield) && fighting,
+      boardOpen: battlefieldOpen,
       wasBoardOpen: prevBoardOpenRef.current,
       justDied,
       sameRoom: state.locationId === prevLocIdRef.current,
@@ -1073,56 +1091,94 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       const freshEntries = prevIdx >= 0 ? log.slice(prevIdx + 1) : [latest];
       prevLogIdRef.current = latest.id;
       const audioOn = soundOn;
+      const combatSound = (cue: CombatSoundCue) => {
+        if (fighting || battlefieldOpen) {
+          pendingCombatSoundsRef.current.play(cue, audioOn, combatAudioReady);
+        } else if (cue === 'deathChord') {
+          playDeathChord(audioOn);
+        } else {
+          playSound(cue, audioOn);
+        }
+      };
+      const kicking = freshEntries.some((e) => /^(Kick|Boxing)(:| hits| misses)/.test(e.text));
+      const bashing = freshEntries.some((e) => /^Bash(:| hits)/.test(e.text));
+      const playerDied = freshEntries.some((e) => e.tone === 'death') && !justDied;
+      const critical = freshEntries.some((e) => e.tone === 'crit' || (e.tone === 'skill' && /\bcritically\b/i.test(e.text)));
+      const arrowMiss = freshEntries.some((e) => e.tone === 'miss' && /^You shoot at\b/i.test(e.text));
+      const playerMiss = freshEntries.some(
+        (e) =>
+          (e.tone === 'miss' && (/^You swing at\b/.test(e.text) || /\bfor 0\b/i.test(e.text))) ||
+          (e.tone === 'skill' && /\band miss\b/i.test(e.text)),
+      );
+      const landed = freshEntries.some((e) => e.tone === 'you' || e.tone === 'skill' || e.tone === 'kill');
+      const attackCue: CombatSoundCue | undefined = kicking
+        ? 'kick'
+        : bashing
+          ? 'bash'
+          : playerDied
+            ? 'deathChord'
+            : critical
+              ? 'crit'
+              : arrowMiss
+                ? 'arrowMiss'
+                : playerMiss
+                  ? 'miss'
+                  : landed
+                    ? character.readied === 'ranged'
+                      ? 'arrowHit'
+                      : 'hit'
+                    : undefined;
+      if (attackCue) combatSound(attackCue);
+      if (attackCue && critical && attackCue !== 'crit') combatSound('crit');
+
       // A shield's own line, which sounds alongside whatever the player's swing did.
       const blocked = (e: (typeof log)[number]) => e.tone === 'aid' && /^Your .+ takes \d+\. It can take \d+ more\.$/.test(e.text);
       // The blow that uses the last of it breaks it instead.
-      if (freshEntries.some((e) => blocked(e) && e.text.endsWith(' 0 more.'))) playSound('shieldBreak', audioOn);
-      else if (freshEntries.some(blocked)) playSound('block', audioOn);
+      if (freshEntries.some((e) => blocked(e) && e.text.endsWith(' 0 more.'))) combatSound('shieldBreak');
+      else if (freshEntries.some(blocked)) combatSound('block');
       const parried = (e: (typeof log)[number]) => e.tone === 'aid' && /^You parry /.test(e.text);
-      if (freshEntries.some(parried)) playSound('parry', audioOn);
-      // The fighter's yell, landed or not.
-      if (freshEntries.some((e) => /^(Kick|Boxing)(:| hits| misses)/.test(e.text))) playSound('kick', audioOn);
-      // Only a Bash that lands crashes.
-      if (freshEntries.some((e) => /^Bash(:| hits)/.test(e.text))) playSound('bash', audioOn);
+      if (freshEntries.some(parried)) combatSound('parry');
       // A legendary piece falling. White and blue ones drop quietly.
-      if (freshEntries.some((e) => /It drops .*\bfabled /i.test(e.text))) playSound('legendary', audioOn);
+      if (freshEntries.some((e) => /It drops .*\bfabled /i.test(e.text))) combatSound('legendary');
       const drank = (e: (typeof log)[number]) => /^You drink the /.test(e.text);
-      if (freshEntries.some(drank)) playSound('drink', audioOn);
+      if (freshEntries.some(drank)) combatSound('drink');
       // Being healed, or healing someone else. Wards and blocks are also 'aid', and are not this.
-      if (freshEntries.some((e) => e.tone === 'aid' && /(heals you for|gives you |^You give )/.test(e.text))) playSound('heal', audioOn);
+      if (freshEntries.some((e) => e.tone === 'aid' && /(heals you for|gives you |^You give )/.test(e.text))) combatSound('heal');
       // Money changing hands, not merely being counted or priced.
-      if (freshEntries.some((e) => /(You (take|sell|buy|find|collect|pick up)\b[^.]*\d CR\b|(gives you|holds) [\d,]+ CR\b)/.test(e.text))) playSound('coin', audioOn);
+      if (freshEntries.some((e) => /(You (take|sell|buy|find|collect|pick up)\b[^.]*\d CR\b|(gives you|holds) [\d,]+ CR\b)/.test(e.text))) combatSound('coin');
       // Orc Chief corrupted-packet rollback glitch + confused grunt.
       if (freshEntries.some((e) => e.text.includes("Entity 'orc-chief' state desync"))) {
-        playSound('sfx_orc_rollback_glitch', audioOn);
-        window.setTimeout(() => playSound('sfx_orc_chief_confused_grunt', audioOn), 480);
+        combatSound('sfx_orc_rollback_glitch');
+        window.setTimeout(() => combatSound('sfx_orc_chief_confused_grunt'), 480);
       }
-      // Over the blow that did it.
-      if (freshEntries.some((e) => e.tone === 'kill')) playSound('foeDeath', audioOn);
       // A foe's swing or shot going past. The player's own misses all begin "You" or "Your".
       const dodged = freshEntries.find((e) => e.tone === 'miss' && !/^You/.test(e.text) && /(misses|where you were)\.$/.test(e.text));
-      if (dodged) playSound(/Arrow/.test(dodged.text) ? 'arrowMiss' : 'foeMiss', audioOn);
-      if (freshEntries.some((e) => e.tone === 'death') && !justDied) {
-        playDeathChord(audioOn);
-      } else if (freshEntries.some((e) => e.tone === 'crit' || (e.tone === 'skill' && /\bcritically\b/i.test(e.text)))) {
-        playSound('crit', audioOn);
-      } else if (freshEntries.some((e) => e.tone === 'miss' && /^You shoot at\b/i.test(e.text))) {
-        playSound('arrowMiss', audioOn);
-      } else if (
-        freshEntries.some(
-          (e) =>
-            (e.tone === 'miss' && /^You swing at\b/i.test(e.text)) ||
-            (e.tone === 'skill' && /\band miss\b/i.test(e.text)) ||
-            /\bfor 0\b/i.test(e.text),
-        )
-      ) {
-        playSound('miss', audioOn);
-      } else if (freshEntries.some((e) => e.tone === 'you' || e.tone === 'skill' || e.tone === 'kill')) {
-        playSound(character.readied === 'ranged' ? 'arrowHit' : 'hit', audioOn);
+      if (dodged) combatSound(/Arrow/.test(dodged.text) ? 'arrowMiss' : 'foeMiss');
+      if (!attackCue) {
+        if (freshEntries.some((e) => e.tone === 'death') && !justDied) {
+          combatSound('deathChord');
+        } else if (freshEntries.some((e) => e.tone === 'crit' || (e.tone === 'skill' && /\bcritically\b/i.test(e.text)))) {
+          combatSound('crit');
+        } else if (freshEntries.some((e) => e.tone === 'miss' && /^You shoot at\b/i.test(e.text))) {
+          combatSound('arrowMiss');
+        } else if (
+          freshEntries.some(
+            (e) =>
+              (e.tone === 'miss' && /^You swing at\b/i.test(e.text)) ||
+              (e.tone === 'skill' && /\band miss\b/i.test(e.text)) ||
+              /\bfor 0\b/i.test(e.text),
+          )
+        ) {
+          combatSound('miss');
+        } else if (freshEntries.some((e) => e.tone === 'you' || e.tone === 'skill' || e.tone === 'kill')) {
+          combatSound(character.readied === 'ranged' ? 'arrowHit' : 'hit');
+        }
       }
+      // Over the blow that did it.
+      if (freshEntries.some((e) => e.tone === 'kill')) combatSound('foeDeath');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, character.level, state.achievements.length, state.heldCards?.length, state.newCards?.length, online?.company.offer, revision, soundOn]);
+  }, [ready, character.level, state.achievements.length, state.heldCards?.length, state.newCards?.length, online?.company.offer, revision, soundOn, combatAudioReady]);
 
   // Area 12 (Orc Enclave) room-entry audio cues.
   const prevOrcRoomRef = useRef(state.locationId);
@@ -1154,9 +1210,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   useEffect(() => {
     const was = readiedRef.current;
     readiedRef.current = character.readied;
-    if (was !== character.readied) playSound('drawBlade', soundOn);
+    if (was !== character.readied) {
+      pendingCombatSoundsRef.current.play('drawBlade', soundOn, combatAudioReady || !fighting);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [character.readied]);
+  }, [character.readied, combatAudioReady, fighting, soundOn]);
 
   // Load & run user-defined IF / THEN Automated Commands once per combat beat.
   const [autoRules, setAutoRules] = useState<AutoRule[]>(() => loadAutoRules(character.name));
@@ -1595,7 +1653,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             onSkill={handleSkill}
             onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
             onCloseBattlefield={closeBattlefield}
-            hideBoard={versus}
+            hideBoard={!boardShown}
             inlineBoard={!desk}
             onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
             onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
@@ -1958,7 +2016,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               pickUp={itemDrag.pickUp}
               wasDragged={itemDrag.wasDragged}
               onHoverItem={setHoverItem}
-              combatSummary={!fighting && !deathNotice && !boardShown ? combatSummary : null}
+              combatSummary={!fighting && !deathNotice && !newCard && !boardShown ? combatSummary : null}
               onDismissCombatSummary={() => setCombatSummary(null)}
               disabled={state.gameOver}
             />
