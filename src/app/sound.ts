@@ -197,6 +197,7 @@ const ATTACK_CLIPS = [
   '/audio/attack-3.mp3',
   '/audio/attack-4.mp3',
   '/audio/attack-5.mp3',
+  '/audio/violent-sword-slice.mp3',
 ];
 const HURT_CLIPS = ['/audio/hurt-1.mp3', '/audio/hurt-2.mp3'];
 const DEATH_CLIPS = ['/audio/death-1.mp3', '/audio/death-2.mp3'];

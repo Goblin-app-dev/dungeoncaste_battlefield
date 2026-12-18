@@ -34,6 +34,7 @@ const choices: { cue: SoundCue; random: number; src: string; impactMs?: number }
   { cue: 'arrowHit', random: 0, src: '/audio/arrow-hit.mp3', impactMs: 2450 },
   { cue: 'arrowHit', random: 0.34, src: '/audio/arrow-target-impact.mp3', impactMs: 0 },
   { cue: 'arrowHit', random: 0.67, src: '/audio/arrow-shot.mp3', impactMs: 400 },
+  { cue: 'hit', random: 0.99, src: '/audio/violent-sword-slice.mp3' },
   { cue: 'block', random: 0.99, src: '/audio/miss.mp3' },
   { cue: 'parry', random: 0.99, src: '/audio/parry-sword-hit.mp3' },
   { cue: 'crit', random: 0.99, src: '/audio/critical-katana.mp3' },
