@@ -6,7 +6,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, typ
 import type { UseGame } from './useGame';
 import {
   CombatSoundQueue,
-  playBattleMusicOnCombatStart,
   playDeathChord,
   playSound,
   playVictoryChime,
@@ -15,7 +14,7 @@ import {
   warmSoundClips,
   type CombatSoundCue,
 } from './sound';
-import { shouldShowBattlefield, useCompactHeader, useDesk, useLayout } from './layout';
+import { shouldShowBattlefield, shouldShowVersusOnBattlefieldOpen, useCompactHeader, useDesk, useLayout } from './layout';
 import { NO_ENCOUNTER, encounterSpoils, encounterStep, type EncounterState } from './encounter';
 import { OptionsMenu } from '../components/OptionsMenu';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
@@ -395,19 +394,18 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const progress = levelProgress(character);
   const spirit = Math.floor(playerSpirit(state));
   const location = getLocation(world, state.locationId);
-  const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
   const fighting = inCombat(world, state);
-  // The grid keeps the picture's place from the first blow until it is shut or left.
-  // A new fight shows who faces whom for a beat before the grid comes up.
+  const battlefieldOpen = Boolean(state.battlefield);
   const [versus, setVersus] = useState(false);
   const wasFighting = useRef(fighting);
+  const wasBattlefieldOpen = useRef(battlefieldOpen);
   useLayoutEffect(() => {
-    if (fighting === wasFighting.current) return;
-    playBattleMusicOnCombatStart(wasFighting.current, fighting, soundOn);
+    const showVersus = shouldShowVersusOnBattlefieldOpen(wasBattlefieldOpen.current, battlefieldOpen, fighting);
     wasFighting.current = fighting;
-    setVersus(fighting);
-  }, [fighting, soundOn]);
-  const battlefieldOpen = Boolean(state.battlefield);
+    wasBattlefieldOpen.current = battlefieldOpen;
+    if (!fighting || !battlefieldOpen) setVersus(false);
+    else if (showVersus) setVersus(true);
+  }, [battlefieldOpen, fighting]);
   const boardUp = battlefieldOpen && !versus;
   const boardShown = shouldShowBattlefield(layout, battlefieldOpen, versus, Boolean(state.newCards?.[0]));
   const combatAudioReady = !versus && (boardShown || classicMud) && (!fighting || wasFighting.current);
@@ -867,6 +865,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const commandInputRef = useRef<HTMLInputElement>(null);
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
+  const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
   useEffect(() => {
     if (!fighting && !battlefieldOpen) {
       pendingCombatSoundsRef.current.clear();

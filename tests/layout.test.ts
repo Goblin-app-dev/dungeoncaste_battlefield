@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LAYOUTS, shouldShowBattlefield } from '@/app/layout';
+import { LAYOUTS, shouldShowBattlefield, shouldShowVersusOnBattlefieldOpen } from '@/app/layout';
 
 describe('battlefield layout', () => {
   it('keeps an open grid visible through combat ending in both scene layouts', () => {
@@ -17,5 +17,12 @@ describe('battlefield layout', () => {
   it('keeps the board panel out of the way while a card modal is open without closing the grid', () => {
     expect(shouldShowBattlefield('2', true, false, true)).toBe(false);
     expect(shouldShowBattlefield('2', true, false)).toBe(true);
+  });
+
+  it('shows VS only when an open grid begins a hostile fight', () => {
+    expect(shouldShowVersusOnBattlefieldOpen(false, true, true)).toBe(true);
+    expect(shouldShowVersusOnBattlefieldOpen(true, true, true)).toBe(false);
+    expect(shouldShowVersusOnBattlefieldOpen(false, true, false)).toBe(false);
+    expect(shouldShowVersusOnBattlefieldOpen(false, false, true)).toBe(false);
   });
 });

@@ -70,6 +70,11 @@ export function shouldShowBattlefield(
   return open && !versus && !coveredByModal && layout !== '3';
 }
 
+/** Runs the VS screen once when a grid opens for an active hostile combat. */
+export function shouldShowVersusOnBattlefieldOpen(wasOpen: boolean, open: boolean, fighting: boolean): boolean {
+  return !wasOpen && open && fighting;
+}
+
 /** Whether there is room for the desktop arrangement, which both layouts share. */
 export function useDesk(): boolean {
   const desk = () => !phone?.matches;

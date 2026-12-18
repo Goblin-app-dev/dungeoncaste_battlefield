@@ -467,9 +467,9 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
   Free blows are plain: no skills, and they do not spend the fight's brace or reflect.
 - **Monsters walk the board one square at a time.** `components/useStepped.ts` lags the drawing, not
   the rules: only the picture steps, and the game always reads the real square.
-- **The versus screen** (`components/Versus.tsx`) stands over the room picture for the beat before the
-  grid comes up, and Layout 2 mirrors the whole board (`useMirrored`), so the party is on the side the
-  room's panels are.
+- **The versus screen** (`components/Versus.tsx`) stands over the room picture for one beat when a
+  grid first opens during combat; it does not replay on the same open grid. Layout 2 mirrors the
+  whole board (`useMirrored`), so the party is on the side the room's panels are.
 - **An opening skill waits for the grid.** `attack <mob>` with a royal skill readies it — "You square
   up to the … " — and it lands on the first beat, instead of resolving before the board is drawn.
 - **The room hears skills.** `announce` pushes to `state.announce` when `state.shared`, so the server

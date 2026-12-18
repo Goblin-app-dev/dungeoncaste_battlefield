@@ -25,6 +25,12 @@ describe('the battle board', () => {
     expect(markup).toContain('skeleton');
   });
 
+  it('keeps Move and weapon stance out of the battlefield header', () => {
+    const markup = draw(fighting());
+    expect(markup).not.toContain('battlefield__move');
+    expect(markup).not.toContain('battlefield__stance');
+  });
+
   it('draws loot lying on the grid, which a killed monster leaves behind', () => {
     const game = fighting();
     const itemId = Object.keys(game.world.items)[0]!;

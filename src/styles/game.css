@@ -9518,31 +9518,6 @@
   flex: 1 1 0;
 }
 
-.battlefield__move {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-}
-
-.battlefield__move-label {
-  margin-right: 0.15rem;
-  color: var(--text-faint);
-}
-
-/* One pip per square the beat still allows. */
-.battlefield__move-pip {
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 2px;
-  background: var(--signal);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 30%, transparent);
-}
-
-.battlefield__move-none {
-  color: var(--blood);
-  letter-spacing: 0.14em;
-}
-
 .battlefield__reach {
   color: var(--text-faint);
 }
@@ -10166,7 +10141,6 @@ html.no-anim *::after {
   order: 2;
   flex-basis: 100%;
 }
-.battlefield__head .battlefield__move,
 .battlefield__head .battlefield__reach {
   order: 3;
 }
@@ -10902,11 +10876,6 @@ html.no-anim *::after {
   border-radius: 0;
 }
 
-.battlefield__head .battlefield__move {
-  margin-left: auto;
-  font-family: var(--font-ai);
-}
-
 .battlefield__head .battlefield__controls {
   margin-left: 0.25rem;
 }
@@ -11006,11 +10975,6 @@ html.no-anim *::after {
   margin-left: 0;
 }
 
-.battlefield__head .battlefield__move {
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 /* A name never wider than its square, and lifted when a neighbour stands to its left. */
 .battlefield__name {
   max-width: calc(100% - 6px);
@@ -11042,10 +11006,6 @@ html.no-anim *::after {
   flex-shrink: 0;
 }
 
-.battlefield__head .battlefield__move {
-  margin-left: 0;
-}
-
 .battlefield__name {
   max-width: 220%;
 }
@@ -11064,25 +11024,11 @@ html.no-anim *::after {
   order: 0;
 }
 
-.battlefield__head .battlefield__move,
 .battlefield__head .battlefield__reach {
   order: 1;
 }
 
-.battlefield__head .segmented {
-  order: 2;
-}
-
-.battlefield__head .battlefield__stance {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.6rem;
-  color: var(--chalk);
-}
-
-.micro-card__icon.stance-icon,
-.battlefield__head .battlefield__stance-icon {
+.micro-card__icon.stance-icon {
   width: 24px;
   height: 24px;
   object-fit: contain;
@@ -13231,14 +13177,8 @@ img.relief.skill-row__mono--big {
     order: 2;
   }
 
-  .battlefield__head .battlefield__move,
   .battlefield__head .battlefield__reach {
     order: 3;
-  }
-
-  .battlefield__head .segmented {
-    order: 4;
-    margin-left: auto;
   }
 
   /* The board takes its height from its width, so a short screen scrolls the panel instead of
@@ -14010,12 +13950,6 @@ img.relief.skill-row__mono--big {
   box-sizing: border-box;
   min-height: 3.6rem;
   align-items: flex-start;
-}
-
-@media (min-width: 960px) and (max-width: 1500px) {
-  [data-desk] .dock-part--board.dockable--docked :is(.battlefield__move-label, .battlefield__move-none) {
-    display: none;
-  }
 }
 
 /* The command panel never scrolls: its tiles stay in view, and the grid gives way before a tile is clipped. */

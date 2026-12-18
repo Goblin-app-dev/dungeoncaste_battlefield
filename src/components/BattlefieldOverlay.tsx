@@ -582,7 +582,6 @@ export function BattlefieldOverlay({
   const friendSkills = chosenFriend
     ? supportSkills.filter((skill) => canUseRoyalSkill(bf, PLAYER_UNIT, skill, chosenFriend.id))
     : [];
-  const move = activePos?.move ?? 0;
   const fit = fitFor(plateFor(bf.terrain));
 
   return (
@@ -608,38 +607,7 @@ export function BattlefieldOverlay({
             </h2>
           );
         })()}
-        <span className="battlefield__move" aria-label={!held && bf.spent ? 'Free movement' : `${move} Move left this beat`}>
-          <span className="battlefield__move-label">Move</span>
-          {!held && bf.spent ? (
-            <span className="battlefield__move-none">free</span>
-          ) : (
-            <>
-              {Array.from({ length: Math.max(move, 0) }, (_, pip) => (
-                <i key={pip} className="battlefield__move-pip" />
-              ))}
-              {move === 0 && <span className="battlefield__move-none">spent</span>}
-            </>
-          )}
-        </span>
-        {aimingSkill ? (
-          <span className="battlefield__reach">Aiming {aimingSkill}</span>
-        ) : (
-          <div className="segmented" role="group" aria-label="Weapon stance">
-            <button
-              type="button"
-              className={`battlefield__stance${state.character.readied === 'ranged' ? ' is-active' : ''}`}
-              aria-pressed={state.character.readied === 'ranged'}
-              aria-label={state.character.readied === 'ranged' ? 'Weapon stance: Ranged. Switch to melee' : 'Weapon stance: Melee. Switch to ranged'}
-              title={state.character.readied === 'ranged' ? 'Fighting ranged — switch to melee (swap)' : 'Fighting melee — switch to ranged (swap)'}
-              onClick={() => onCommand?.('swap')}
-            >
-              <span className={`battlefield__stance-icon stance-icon stance-icon--${state.character.readied === 'ranged' ? 'ranged' : 'melee'}`} aria-hidden="true">
-                <img src="/images/commands/swap.webp" alt="" draggable={false} />
-              </span>
-              <span>{state.character.readied === 'ranged' ? 'Ranged' : 'Melee'}</span>
-            </button>
-          </div>
-        )}
+        {aimingSkill && <span className="battlefield__reach">Aiming {aimingSkill}</span>}
         {dock ? (
           <WinControls
             className="battlefield__controls"
