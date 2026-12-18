@@ -2,14 +2,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ARROW_HIT_EVENT,
   CombatSoundQueue,
+  playFightMusic,
   playSound,
   savedFightMusic,
   setFightMusicEnabled,
+  stopFightMusic,
+  warmFightMusic,
   type SoundCue,
 } from '../src/app/sound';
 
 const played: string[] = [];
 const events: { type: string; detail: unknown }[] = [];
+const audioInstances = new Map<string, FakeAudio>();
 
 class FakeAudio {
   paused = true;
@@ -18,7 +22,9 @@ class FakeAudio {
   volume = 1;
   currentTime = 0;
 
-  constructor(readonly src: string) {}
+  constructor(readonly src: string) {
+    audioInstances.set(src, this);
+  }
 
   load(): void {}
 
@@ -26,6 +32,10 @@ class FakeAudio {
     played.push(this.src);
     this.paused = false;
     return Promise.resolve();
+  }
+
+  pause(): void {
+    this.paused = true;
   }
 }
 
@@ -58,6 +68,7 @@ describe('combat sound variations', () => {
   beforeEach(() => {
     played.length = 0;
     events.length = 0;
+    audioInstances.clear();
     vi.stubGlobal('Audio', FakeAudio);
     vi.stubGlobal('CustomEvent', FakeCustomEvent);
     vi.stubGlobal('window', {
@@ -117,5 +128,20 @@ describe('combat sound variations', () => {
     expect(savedFightMusic()).toBe(false);
     setFightMusicEnabled(true);
     expect(savedFightMusic()).toBe(true);
+  });
+
+  it('preloads and plays Fight Music only when enabled', () => {
+    warmFightMusic();
+    playFightMusic(false);
+    expect(played).toEqual([]);
+
+    playFightMusic(true);
+    expect(played).toEqual(['/audio/fight-music.mp3']);
+    const music = audioInstances.get('/audio/fight-music.mp3');
+    expect(music?.paused).toBe(false);
+    if (music) music.currentTime = 2;
+    stopFightMusic();
+    expect(music?.paused).toBe(true);
+    expect(music?.currentTime).toBe(0);
   });
 });

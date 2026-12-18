@@ -143,6 +143,7 @@ function modernChimeNote(
  */
 const pools = new Map<string, HTMLAudioElement[]>();
 const POOL_SIZE = 3;
+const FIGHT_MUSIC_CLIP = '/audio/fight-music.mp3';
 
 /** Fetches and decodes every combat clip, so the first blow of a fight is not the quiet one. */
 export function warmSoundClips(): void {
@@ -157,6 +158,19 @@ export function warmSoundClips(): void {
     } catch {
       // A browser that will not preload simply plays cold.
     }
+  }
+}
+
+/** Preloads fight music independently of the SFX master switch. */
+export function warmFightMusic(): void {
+  if (typeof window === 'undefined' || typeof Audio === 'undefined' || pools.has(FIGHT_MUSIC_CLIP)) return;
+  try {
+    const el = new Audio(FIGHT_MUSIC_CLIP);
+    el.preload = 'auto';
+    el.load();
+    pools.set(FIGHT_MUSIC_CLIP, [el]);
+  } catch {
+    // A browser that will not preload simply plays cold.
   }
 }
 
@@ -188,6 +202,19 @@ function playAudioFile(src: string, volume = 0.72, fallback?: () => void): void 
     }
   } catch {
     fallback?.();
+  }
+}
+
+/** Plays once at battle start; playback is not tied to the VS screen's lifetime. */
+export function playFightMusic(enabled = true): void {
+  if (enabled) playAudioFile(FIGHT_MUSIC_CLIP, 0.72);
+}
+
+export function stopFightMusic(): void {
+  for (const el of pools.get(FIGHT_MUSIC_CLIP) ?? []) {
+    if (el.paused) continue;
+    el.pause();
+    el.currentTime = 0;
   }
 }
 

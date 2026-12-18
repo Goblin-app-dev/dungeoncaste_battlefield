@@ -7,12 +7,15 @@ import type { UseGame } from './useGame';
 import {
   CombatSoundQueue,
   playDeathChord,
+  playFightMusic,
   playSound,
   playVictoryChime,
   savedFightMusic,
   savedSound,
   setFightMusicEnabled,
   setSoundEnabled,
+  stopFightMusic,
+  warmFightMusic,
   warmSoundClips,
   type CombatSoundCue,
 } from './sound';
@@ -397,6 +400,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const progress = levelProgress(character);
   const spirit = Math.floor(playerSpirit(state));
   const location = getLocation(world, state.locationId);
+  const [fightMusicOn, setFightMusicOn] = useState<boolean>(() => savedFightMusic());
   const fighting = inCombat(world, state);
   const battlefieldOpen = Boolean(state.battlefield);
   const [versus, setVersus] = useState(false);
@@ -404,11 +408,12 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const wasBattlefieldOpen = useRef(battlefieldOpen);
   useLayoutEffect(() => {
     const showVersus = shouldShowVersusOnBattlefieldOpen(wasBattlefieldOpen.current, battlefieldOpen, fighting);
+    if (showVersus && fightMusicOn) playFightMusic();
     wasFighting.current = fighting;
     wasBattlefieldOpen.current = battlefieldOpen;
     if (!fighting || !battlefieldOpen) setVersus(false);
     else if (showVersus) setVersus(true);
-  }, [battlefieldOpen, fighting]);
+  }, [battlefieldOpen, fighting, fightMusicOn]);
   const boardUp = battlefieldOpen && !versus;
   const boardShown = shouldShowBattlefield(layout, battlefieldOpen, versus, Boolean(state.newCards?.[0]));
   const combatAudioReady = !versus && (boardShown || classicMud) && (!fighting || wasFighting.current);
@@ -510,8 +515,14 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   // A shared realm runs one clock: the server's beat, whatever this browser would prefer.
   const combatBeatMs = online?.company.combatBeatMs ?? paceMs;
   useEffect(() => {
-    if (!versus) return;
-    const timer = window.setTimeout(() => setVersus(false), combatBeatMs * VERSUS_SCREEN_BEATS);
+    if (!versus) {
+      stopFightMusic();
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setVersus(false);
+      stopFightMusic();
+    }, combatBeatMs * VERSUS_SCREEN_BEATS);
     return () => window.clearTimeout(timer);
   }, [versus, combatBeatMs]);
   const [soloNextCombatAt, setSoloNextCombatAt] = useState<number>(() => Date.now() + paceMs);
@@ -869,7 +880,6 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const [hoverItem, setHoverItem] = useState<HoverItem | null>(null);
   const [logInspectedItem, setLogInspectedItem] = useState<ItemDefinition | null>(null);
   const [soundOn, setSoundOn] = useState<boolean>(() => savedSound());
-  const [fightMusicOn, setFightMusicOn] = useState<boolean>(() => savedFightMusic());
   useEffect(() => {
     if (!fighting && !battlefieldOpen) {
       pendingCombatSoundsRef.current.clear();
@@ -894,6 +904,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   useEffect(() => {
     if (soundOn) warmSoundClips();
   }, [soundOn]);
+  useEffect(() => {
+    if (fightMusicOn) warmFightMusic();
+    else stopFightMusic();
+  }, [fightMusicOn]);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const toastIdRef = useRef(0);
 

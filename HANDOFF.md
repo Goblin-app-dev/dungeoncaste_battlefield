@@ -472,6 +472,8 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 - **The versus screen** (`components/Versus.tsx`) stands over the room picture for two combat beats
   when a grid first opens during combat; it does not replay on the same open grid. Layout 2 mirrors the
   whole board (`useMirrored`), so the party is on the side the room's panels are.
+- **Fight music** (`public/audio/fight-music.mp3`) starts with that VS screen when enabled in Options >
+  SFX. It stops when the VS screen ends (two combat beats), or immediately when turned off.
 - **An opening skill waits for the grid.** `attack <mob>` with a royal skill readies it — "You square
   up to the … " — and it lands on the first beat, instead of resolving before the board is drawn.
 - **The room hears skills.** `announce` pushes to `state.announce` when `state.shared`, so the server
