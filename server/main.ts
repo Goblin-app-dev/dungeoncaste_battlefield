@@ -7,6 +7,8 @@ import { Realm } from './realm';
 import { backupHourly, backupNow, loadRealm, saveRealm } from './store';
 
 const SAVE_EVERY_MS = 15_000;
+/** Cloud Run allows 10s after SIGTERM before SIGKILL; leave a second to exit. */
+const SHUTDOWN_FLUSH_MS = 9_000;
 
 export async function start(args: string[] = []): Promise<void> {
   const path = process.env.WATCHTOWER_REALM ?? 'server-data/realm.json';
@@ -29,12 +31,19 @@ export async function start(args: string[] = []): Promise<void> {
   const accounts = new Accounts(file?.accounts);
   const write = () => {
     const snapshot = { ...realm.toFile(), accounts: accounts.toFile() };
-    saveRealm(path, snapshot);
+    let localError: unknown;
+    try {
+      saveRealm(path, snapshot);
+    } catch (error) {
+      // A full or read-only disk must not stop the durable copy from being attempted.
+      localError = error;
+    }
     if (remoteStore) {
       void remoteStore.save(JSON.stringify(snapshot)).catch((error) => {
         console.error('Could not save the realm to Firestore:', error);
       });
     }
+    if (localError) throw localError;
   };
 
   // Holding the port proves no other server is running to write over this.
@@ -48,22 +57,34 @@ export async function start(args: string[] = []): Promise<void> {
 
   const done = orderOnAccounts(accounts, args);
   if (done) {
+    let ok = done.ok;
     if (done.ok) {
-      write();
-      await remoteStore?.flush();
+      try {
+        write();
+      } catch (error) {
+        console.error('Could not save the realm:', error);
+        ok = false;
+      }
+      if (remoteStore && !(await remoteStore.flush(SHUTDOWN_FLUSH_MS))) ok = false;
     }
     console.log(done.text);
-    process.exit(done.ok ? 0 : 1);
+    process.exit(ok ? 0 : 1);
   }
 
-  const save = () => {
+  const save = (): boolean => {
     try {
       write();
-      backupHourly(path);
     } catch (error) {
       // Keep playing, and try again next time.
       console.error('Could not save the realm:', error);
+      return false;
     }
+    try {
+      backupHourly(path);
+    } catch (error) {
+      console.error('Could not back the realm up:', error);
+    }
+    return true;
   };
   // As it was found, before this version of the game has written to it. A server that cannot copy it should not go on.
   backupHourly(path);
@@ -75,11 +96,20 @@ export async function start(args: string[] = []): Promise<void> {
       if (stopping) return;
       stopping = true;
       clearInterval(interval);
-      save();
+      const localSaved = save();
       if (remoteStore) {
-        void remoteStore.flush().finally(() => process.exit(0));
+        void remoteStore
+          .flush(SHUTDOWN_FLUSH_MS)
+          .then((remoteSaved) => {
+            if (!remoteSaved) console.error('The final Firestore save did not land.');
+            process.exit(localSaved && remoteSaved ? 0 : 1);
+          })
+          .catch((error) => {
+            console.error('The final Firestore save failed:', error);
+            process.exit(1);
+          });
       } else {
-        process.exit(0);
+        process.exit(localSaved ? 0 : 1);
       }
     });
   }

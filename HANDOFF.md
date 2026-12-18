@@ -73,8 +73,8 @@ Working, tested, and playable end to end.
   `docs/plan-test-baseline.md`.
 - **Save schema** `SAVE_VERSION = 2` (`src/storage/save.ts`); older versions are refused and
   the player starts fresh.
-- **Service worker** `public/sw.js`, `VERSION = 'v175'`. Bump by one on every build that
-  ships, or returning players keep the old bundle.
+- **Service worker** `public/sw.js`. CI increments `VERSION` on every push to `main` and
+  builds that version-bumped commit; pull-request CI does not change it.
 - **Art**: pictures are drawn one at a time, 13 to 18 minutes each (`node scripts/generate-art.mjs <id>`, or `--missing [part of a name]` for everything on `art/missing.json` with no file yet; stop and restart it freely), and most of the new ones are
   still to come. Until then `STAND_INS` and `roomLike` in `src/data/portraits.ts` lend a likeness. A picture's own file always comes first.
 - Twelve-step roadmap from the original plan is complete through step 12: foundation, models,
@@ -345,7 +345,7 @@ npm run build             # tsc + vite build
 `tests/world.test.ts` hard-codes the location count and the inspector's orphan and
 unused-action counts. Adding or merging a room means updating those numbers.
 
-After a build that ships, bump `public/sw.js` VERSION.
+CI increments `public/sw.js` VERSION on every push to `main`; pull-request CI leaves it unchanged.
 
 **Definition of done**: tsc silent, tests green, build clean, SW bumped, behaviour seen in a
 browser at desktop and phone size, committed with a message that says what changed and why.
@@ -403,7 +403,7 @@ size and the onlookers shrink. No CSS filter: `art/finish.mjs` sets the tones.
 The live game runs from the main folder on port 12001 behind a Cloudflare tunnel and serves its `dist`. The owner and
 their brother play on it: never push, rebuild there or restart without the owner's go-ahead for that publish.
 `origin/main` is what is live. The scripts are in `scripts/publish/`, and `docs/antigravity-handoff.md` says how to
-use them. Raise `VERSION` in `public/sw.js` when the build changes what players see.
+use them. CI raises `VERSION` in `public/sw.js` on each push to `main`.
 
 **Testing in a browser.** In development the page connects to port 12001, which is the live game. Build, and serve
 from your own server on another port with `WATCHTOWER_PORT` and `WATCHTOWER_REALM` set to a throwaway file.

@@ -5,8 +5,86 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  bump-version:
+    if: >-
+      ${{
+        github.event_name == 'push' &&
+        !(github.actor == 'github-actions[bot]' &&
+          github.event.head_commit.message == 'chore: bump service worker version')
+      }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.bump.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Increment service-worker version and push safely
+        id: bump
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            base_sha="$(git rev-parse origin/main)"
+
+            node <<'NODE'
+          const fs = require('node:fs');
+          const file = 'public/sw.js';
+          const source = fs.readFileSync(file, 'utf8');
+          const match = source.match(/const VERSION = 'v(\d+)';/);
+          if (!match) throw new Error('Could not find the service-worker VERSION');
+          const next = `const VERSION = 'v${Number(match[1]) + 1}';`;
+          fs.writeFileSync(file, source.replace(match[0], next));
+          NODE
+
+            git add public/sw.js
+            git commit -m "chore: bump service worker version"
+            commit_sha="$(git rev-parse HEAD)"
+
+            if git push origin HEAD:main; then
+              echo "sha=$commit_sha" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            git fetch origin main
+            if git merge-base --is-ancestor "$commit_sha" origin/main; then
+              echo "sha=$commit_sha" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [ "$(git rev-parse origin/main)" = "$base_sha" ]; then
+              echo "::error::Could not push the service-worker version bump."
+              exit 1
+            fi
+
+            echo "main advanced during the push; retrying ($attempt/5)"
+            sleep "$attempt"
+          done
+
+          echo "::error::Could not push the service-worker version bump after 5 attempts."
+          exit 1
+
   check:
+    needs: bump-version
+    if: >-
+      ${{
+        !cancelled() &&
+        (github.event_name == 'pull_request' ||
+         needs.bump-version.result == 'success' ||
+         (github.actor == 'github-actions[bot]' &&
+          github.event.head_commit.message == 'chore: bump service worker version'))
+      }}
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -16,6 +94,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.bump-version.outputs.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

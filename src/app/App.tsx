@@ -5,7 +5,7 @@ import { waveLevelFor } from '../engine/arena';
 import { useCallback, useEffect, useLayoutEffect, useRef, useMemo, useState, type CSSProperties } from 'react';
 import type { UseGame } from './useGame';
 import { playDeathChord, playSound, playVictoryChime, savedSound, setSoundEnabled, warmSoundClips } from './sound';
-import { useDesk, useLayout } from './layout';
+import { useCompactHeader, useDesk, useLayout } from './layout';
 import { NO_ENCOUNTER, encounterSpoils, encounterStep, type EncounterState } from './encounter';
 import { OptionsMenu } from '../components/OptionsMenu';
 import { APP_BUILD_LABEL, APP_VERSION } from '../version';
@@ -23,7 +23,7 @@ import { useDragSize } from '../components/useDragSize';
 import { BoardSlot, BoardSplitter, type BoardPlace } from '../components/BoardSlot';
 import { menuFor, type MenuEntry, type MenuWho } from '../engine/menu';
 import { CardPopup } from '../components/CardPopup';
-import { CombatEndBanner, type CombatSummary } from '../components/CombatEndBanner';
+import type { CombatSummary } from '../components/CombatEndBanner';
 import { AutoSettings, autoSummary } from '../components/AutoSettings';
 import { DeathModal, type DeathNotice } from '../components/DeathModal';
 import { LevelUpModal, type LevelUpCelebration } from '../components/LevelUpModal';
@@ -80,7 +80,8 @@ import {
   skillTargets,
 } from '../engine/combat';
 import { findVisitedPath, type PathStep } from '../engine/pathfind';
-import { beatNow, isSupport, skillAim, skillCost, skillWait, skillsReady } from '../engine/royalFight';
+import { beatNow, hotbarSkills, isSupport, skillAim, skillCost, skillWait, skillsReady } from '../engine/royalFight';
+import { PLAYER_UNIT, canUseRoyalSkill } from '../engine/battlefield';
 import { scaled } from '../engine/foes';
 import { maxSpirit } from '../models/rework';
 import { portraitOf } from '../data/portraits';
@@ -138,6 +139,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     ready,
     fresh,
     savedAt,
+    saveFailed,
     saveNow,
     storageName,
     records,
@@ -169,6 +171,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     session.setMode?.(classicMud);
   }, [classicMud, session]);
   const desk = useDesk();
+  const compactHeader = useCompactHeader();
   const [boardSlot, setBoardSlot] = useState<BoardPlace | null>(null);
   const [boardHeight, setBoardHeight] = useState<number | null>(() => {
     try {
@@ -449,6 +452,14 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [world, state.locationId, state.discovered, state.objectStates, revision],
   );
+
+  // The altar's own button is the one control; the command chip would be a second.
+  const altarOffer =
+    !desk &&
+    boardUp &&
+    !fighting &&
+    objects.some((object) => object.actions.includes('offer')) &&
+    miniatureXp(world, character) > 0;
 
   const people = peopleHere(world, state);
   const person = people.find((each) => each.id === lookingAt);
@@ -877,6 +888,21 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   useEffect(() => {
     setHoverItem(null);
   }, [characterOpen, panelTab, state.locationId]);
+
+  // One notice when the browser refuses to save. A later success clears it so a new failure can speak again.
+  const warnedSave = useRef(false);
+  useEffect(() => {
+    if (saveFailed && !warnedSave.current) {
+      warnedSave.current = true;
+      pushToast({
+        tone: 'warn',
+        title: 'Not saved',
+        body: 'This browser refused to save your progress. It may be lost when the page closes.',
+      });
+    } else if (!saveFailed) {
+      warnedSave.current = false;
+    }
+  }, [saveFailed, pushToast]);
 
   // Celebration toasts, level-up popup & audio cues (skipping initial hydrate/mount).
   const hydratedRef = useRef(false);
@@ -1308,8 +1334,13 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
         setWorldMapOpen(true);
       } else if (fighting && !characterOpen && key >= '1' && key <= '6') {
         const index = Number(key) - 1;
-        const skill = skillsReady(state)[index];
-        if (skill && skillWait(state, skill) === 0 && spirit >= skillCost(state, skill)) {
+        const skill = hotbarSkills(state)[index];
+        if (
+          skill &&
+          skillWait(state, skill) === 0 &&
+          spirit >= skillCost(state, skill) &&
+          canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget)
+        ) {
           event.preventDefault();
           handleSkill(skill.name);
         }
@@ -1547,6 +1578,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
           <ActionPanel
             boardSlot={desk ? boardSlot : null}
             showProse={!desk}
+            altarButton={altarOffer}
             world={world}
             state={state}
             fighting={fighting}
@@ -1564,12 +1596,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             onMove={(unitId, dest) => moveUnit(unitId, dest.col, dest.row)}
             onCloseBattlefield={closeBattlefield}
             hideBoard={versus}
+            inlineBoard={!desk}
             onLoot={(commands) => commands.forEach((command) => handleCommand(command))}
-            banner={
-              boardUp && !fighting && combatSummary && !deathNotice ? (
-                <CombatEndBanner summary={combatSummary} onDismiss={() => setCombatSummary(null)} />
-              ) : undefined
-            }
             onSkillTarget={(mobId) => aiming && useSkillOn(aiming.name, mobId)}
             leading={leadsGroup}
             pickUp={itemDrag.pickUp}
@@ -1724,6 +1752,11 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             onToggleSound={toggleSound}
             autoLabel={autoLabel}
             onOpenAuto={() => setAutoOpen(true)}
+            compact={compactHeader}
+            inspector={inspectorOpen}
+            onToggleInspector={() => setInspectorOpen((open) => !open)}
+            onSave={online ? undefined : () => void saveNow()}
+            onResetLayout={() => resetAllDockablePanels()}
           />
           {online?.company.keeper && (
             <button type="button" onClick={() => setAdmining(true)}>
@@ -1738,23 +1771,27 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
               Help
             </button>
           )}
-          <button
-            type="button"
-            className="app-header__wide"
-            title="Dock all floating panels and reset panel sizes"
-            onClick={() => resetAllDockablePanels()}
-          >
-            Reset Layout
-          </button>
-          <button
-            type="button"
-            className={`app-header__wide${inspectorOpen ? ' is-active' : ''}`}
-            onClick={() => setInspectorOpen((open) => !open)}
-            aria-pressed={inspectorOpen}
-          >
-            Inspector
-          </button>
-          {!online && (
+          {!compactHeader && (
+            <button
+              type="button"
+              className="app-header__wide"
+              title="Dock all floating panels and reset panel sizes"
+              onClick={() => resetAllDockablePanels()}
+            >
+              Reset Layout
+            </button>
+          )}
+          {!compactHeader && (
+            <button
+              type="button"
+              className={`app-header__wide${inspectorOpen ? ' is-active' : ''}`}
+              onClick={() => setInspectorOpen((open) => !open)}
+              aria-pressed={inspectorOpen}
+            >
+              Inspector
+            </button>
+          )}
+          {!online && !compactHeader && (
             <button
               type="button"
               className="app-header__wide"
@@ -1983,7 +2020,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
             <div className="game__exits-strip">
               {boardUp && !fighting && <ExitBar exits={exits} onGo={(label) => tapCommand(`go ${label}`)} />}
               <div className="game__exits-extras">
-                {boardUp && objects.some((obj) => obj.actions.includes('offer')) && miniatureXp(world, character) > 0 && (
+                {altarOffer && (
                   <button
                     type="button"
                     className="game__offer-all"

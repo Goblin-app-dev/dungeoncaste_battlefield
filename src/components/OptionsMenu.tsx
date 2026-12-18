@@ -9,12 +9,23 @@ export function OptionsMenu({
   onToggleSound,
   autoLabel,
   onOpenAuto,
+  compact = false,
+  inspector = false,
+  onToggleInspector,
+  onSave,
+  onResetLayout,
 }: {
   soundOn: boolean;
   onToggleSound: () => void;
   /** What the automation is set to, shown beside its entry. */
   autoLabel?: string;
   onOpenAuto?: () => void;
+  /** The header has folded its secondary buttons in here. */
+  compact?: boolean;
+  inspector?: boolean;
+  onToggleInspector?: () => void;
+  onSave?: () => void;
+  onResetLayout?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const show = useBoardOptions();
@@ -70,6 +81,38 @@ export function OptionsMenu({
             <input type="checkbox" checked={soundOn} onChange={onToggleSound} />
             SFX
           </label>
+          {compact && onToggleInspector && (
+            <label>
+              <input type="checkbox" checked={inspector} onChange={onToggleInspector} />
+              Inspector
+            </label>
+          )}
+          {compact && (onSave || onResetLayout) && (
+            <div className="options-menu__actions">
+              {onSave && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    onSave();
+                  }}
+                >
+                  Save now
+                </button>
+              )}
+              {onResetLayout && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    onResetLayout();
+                  }}
+                >
+                  Reset layout
+                </button>
+              )}
+            </div>
+          )}
           {(Object.keys(BOARD_OPTION_LABELS) as (keyof BoardOptions)[]).map((option) => (
             <label key={option}>
               <input type="checkbox" checked={show[option]} onChange={() => toggleBoardOption(option)} />

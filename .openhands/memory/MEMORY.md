@@ -94,6 +94,9 @@
 - **The game server binds only `127.0.0.1`/`::1`** (`server/listen.ts` HOSTS), so a dev page that hardcodes `wss://<public-host>:12001` cannot reach it; use the production `npm run link` flow or a local proxy for end-to-end browser testing.
 - **Battle board confinement (2026-12-17):** `ActionPanel` must only render `BattlefieldOverlay` through `boardSlot`; the old inline fallback let a transient missing slot paint the grid under the action tiles. `CombatEndBanner` dismissal also calls `closeBattlefield()`, which collects ground loot and clears the board so the grid cannot linger.
 - **Classic MUD grid includes the radar:** `PanelWorkspace locked hidden={['stage']}` with CSS grid areas `hud/hud`, `log radar`, `exits actions`; the radar body passes `chrome={false}` in classic to avoid a duplicate header. Phone classic stacks at `max-width: 719px`.
+- `npm test` is slow and may not exit promptly in this container; run affected files under `timeout` (e.g. `timeout 300 npx vitest run tests/faults.test.ts ...`) and use `npm run build` for the typecheck.
+- **Solo browser checks:** the dev build exposes `?solo` (e.g. `https://work-1-.../?solo`) with "Play alone" / "New solo game"; production builds hide it. `npm run dev -- --host 0.0.0.0` is required.
+- **Header compact breakpoint (2026-12-18):** `useCompactHeader()` and the CSS both use `(max-width: 959px), (orientation: landscape) and (max-height: 560px)`. Below it, Reset Layout / Inspector / Save move into `OptionsMenu`; title, vitals, purse, Options, Bug, Log out stay. Verified no overlap at 756px and 390px.
 
 ## Combat presentation session (2026-12-16)
 - Vitest runs `environment: 'node'` (no jsdom/testing-library) and `testTimeout: 180_000`; the full suite takes >20 min (one fuzz/balance test spams "Boot-Sized Pillbug" output). Run targeted files; run the whole suite once.
@@ -109,7 +112,6 @@
 - Firestore is opt-in via `WATCHTOWER_FIRESTORE_DB` (database id, e.g. `dungeoncaste-db`), plus optional `WATCHTOWER_FIRESTORE_PROJECT`. `server/firestore-store.ts` chunks the realm JSON into `realm_state/current` + `realm_chunks/<i>`; `firestore.rules` denies all client access.
 - **No gcloud and no ADC in this sandbox** (metadata server unreachable), so revisions, images and env vars cannot be inspected. Verify from outside instead: `GET /sw.js` for VERSION, build the tree and compare `dist/assets/index-*.js` to the hash in the live HTML, and probe the socket origin guard (own origin stays open; a foreign origin is destroyed, surfacing as HTTP 503).
 - **Version drift trap:** the Firestore store lives only on `feat/google-cloud-run-firestore` (PR #12). `main` has no `server/firestore-store.ts`, so a redeploy from main silently drops persistence.
-- `npm test` in this container never exits and reports 2 failures (`tests/faults.test.ts` "the server's two addresses" — needs the `::1` bind; `tests/phase4.test.ts` synthetic anomaly). Both are identical on `main`, so treat them as environmental: run under `timeout` and diff against a `main` baseline worktree.
 
 ## Action panel tiles (2026-12-18)
 - `ActionPanel` renders every command (room actions, skills, stance, draughts, combat commands) through `ActionTiles` in `src/components/ActionPanel.tsx`; `useActionTileFit` (`src/components/useActionTileFit.ts`) sets `--action-cols`/`--action-tile` to the largest square that fits, capped at 112px.

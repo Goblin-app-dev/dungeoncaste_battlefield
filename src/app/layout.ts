@@ -12,6 +12,8 @@ export type LayoutId = (typeof LAYOUTS)[number]['id'];
 const KEY = 'dungeoncaste-layout';
 /** The same test as the phone block in game.css: phones have one layout. */
 const PHONE = '(max-width: 959px), (orientation: landscape) and (max-height: 560px)';
+/** Below this the header folds its secondary controls into the Options menu. It matches the CSS breakpoint that hides them. */
+const COMPACT_HEADER = '(max-width: 959px), (orientation: landscape) and (max-height: 560px)';
 
 function saved(): LayoutId {
   try {
@@ -24,13 +26,16 @@ function saved(): LayoutId {
 let current = saved();
 const listeners = new Set<() => void>();
 const phone = typeof window === 'undefined' ? undefined : window.matchMedia?.(PHONE);
+const compactHeader = typeof window === 'undefined' ? undefined : window.matchMedia?.(COMPACT_HEADER);
 
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   phone?.addEventListener('change', listener);
+  compactHeader?.addEventListener('change', listener);
   return () => {
     listeners.delete(listener);
     phone?.removeEventListener('change', listener);
+    compactHeader?.removeEventListener('change', listener);
   };
 }
 
@@ -59,6 +64,12 @@ export function useLayout(): LayoutId {
 export function useDesk(): boolean {
   const desk = () => !phone?.matches;
   return useSyncExternalStore(subscribe, desk, desk);
+}
+
+/** True where the header should fold its secondary controls into the Options menu. */
+export function useCompactHeader(): boolean {
+  const compact = () => Boolean(compactHeader?.matches);
+  return useSyncExternalStore(subscribe, compact, compact);
 }
 
 /** Which side of the grid and the versus screen your party stands on. */
