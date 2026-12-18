@@ -42,6 +42,7 @@ import type { FxFriend, FxMob } from '../app/useCombatFx';
 import { artIconSrc, skillIconSrc, trainableIconSrc } from '../data/skillIcons';
 import type { HoverItem } from './ItemTooltip';
 import type { DragPayload } from './useItemDrag';
+import { useActionTileFit } from './useActionTileFit';
 
 interface ActionPanelProps {
   /** Where the battle board is drawn when this panel is too narrow for it (Layout 2). */
@@ -221,7 +222,7 @@ export function ActionPanel({
       <button
         key={slot.kind}
         type="button"
-        className={`micro-card utility-strip__draught${queued ? ' is-active' : ''}`}
+        className={`micro-card micro-card--draught${queued ? ' is-active' : ''}`}
         aria-pressed={inFight ? queued : undefined}
         disabled={!slot.item || (!ready && !queued)}
         title={
@@ -248,7 +249,7 @@ export function ActionPanel({
   const renderStance = (inFight: boolean) => {
     const ranged = state.character.readied === 'ranged';
     return (
-      <div className="micro-grid micro-grid--stance" aria-label="Stealth and weapon stance">
+      <>
         <button
           type="button"
           className={`micro-card micro-card--stance${state.stealth ? ' is-active' : ''}`}
@@ -283,7 +284,7 @@ export function ActionPanel({
           </span>
           <span className="micro-card__label">Stance: {ranged ? 'Ranged' : 'Melee'}</span>
         </button>
-      </div>
+      </>
     );
   };
 
@@ -470,144 +471,143 @@ export function ActionPanel({
           </p>
         )}
 
-        {/* The six Royal skills, 1 to 6, three to a row so every name is whole. */}
-        {skills.length > 0 ? (
-          <div className="action-cards action-cards--skills" aria-label="Combat abilities">
-            {skills.map((skill, index) => {
-              const skillCooldown = skillWait(state, skill);
-              const cost = skillCost(state, skill);
-              const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
-              const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
-              const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
-              const unready = !ready && !queued;
-              const metaText = queued
-                ? 'queued · click to cancel'
-                : !inRange
-                  ? 'out of range'
-                  : skillCooldown > 0
-                    ? `wait ${skillCooldown}b`
-                    : spirit < cost
-                      ? `need ${cost} SP`
-                      : `${cost} SP`;
-              const iconSrc = skillIconSrc(skill.name);
-              return (
-                <button
-                  key={`hotbar-${skill.name}`}
-                  type="button"
-                  className={[
-                    'action-card',
-                    'action-card--skill',
-                    aiming === skill.name || queued ? 'is-active' : '',
-                    unready ? 'is-unready' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  aria-pressed={aiming === skill.name || queued}
-                  aria-disabled={unready}
-                  title={skillText(state, skill)}
-                  onClick={() => {
-                    if (queued) onCommand('cancel');
-                    else if (ready) onSkill(skill.name);
-                  }}
-                >
-                  <span className="action-card__icon" aria-hidden="true">
-                    {iconSrc && <img src={iconSrc} alt="" draggable={false} />}
-                  </span>
-                  <span className="action-card__text">
-                    <span className="action-card__title">{skill.name}</span>
-                    <span className={`action-card__sub${ready ? ' action-card__sub--sp' : ''}`}>{metaText}</span>
-                  </span>
-                  {index < 6 && <span className="action-card__key">{index + 1}</span>}
-                </button>
-              );
-            })}
-          </div>
-        ) : (
+        {skills.length === 0 && (
           <p className="hotbar__empty faint">Auto-attacking each beat · lock a Royal card on the Deck tab for abilities.</p>
         )}
 
-        {/* Weapon techniques and the opening strike, when there are any. */}
-        {(arts.length > 0 || canAmbush) && (
-          <div className="micro-grid" aria-label="Combat techniques">
-            {canAmbush && target && (
+        {/* Every command is a tile in one free-flowing grid: the Royal skills, weapon techniques,
+            stance, draughts and the fight's three commands all take their turn in the flow. */}
+        <ActionTiles
+          count={
+            skills.length +
+            (canAmbush && target ? 1 : 0) +
+            arts.length +
+            2 +
+            draughtSlots.length +
+            3
+          }
+          label="Combat commands"
+        >
+          {skills.map((skill, index) => {
+            const skillCooldown = skillWait(state, skill);
+            const cost = skillCost(state, skill);
+            const queued = state.healing === `${SKILL_PREFIX}${skill.name}`;
+            const inRange = canUseRoyalSkill(state.battlefield, PLAYER_UNIT, skill.name, state.combatTarget);
+            const ready = !disabled && skillCooldown === 0 && spirit >= cost && inRange;
+            const unready = !ready && !queued;
+            const metaText = queued
+              ? 'queued · click to cancel'
+              : !inRange
+                ? 'out of range'
+                : skillCooldown > 0
+                  ? `wait ${skillCooldown}b`
+                  : spirit < cost
+                    ? `need ${cost} SP`
+                    : `${cost} SP`;
+            const iconSrc = skillIconSrc(skill.name);
+            return (
               <button
+                key={`hotbar-${skill.name}`}
                 type="button"
-                className="micro-card micro-card--skill"
-                disabled={disabled}
-                title="Strike before you are seen"
-                onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}
+                className={[
+                  'action-card',
+                  'action-card--skill',
+                  aiming === skill.name || queued ? 'is-active' : '',
+                  unready ? 'is-unready' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                aria-pressed={aiming === skill.name || queued}
+                aria-disabled={unready}
+                title={skillText(state, skill)}
+                onClick={() => {
+                  if (queued) onCommand('cancel');
+                  else if (ready) onSkill(skill.name);
+                }}
               >
-                <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
-                <span className="micro-card__label">Ambush</span>
+                <span className="action-card__icon" aria-hidden="true">
+                  {iconSrc && <img src={iconSrc} alt="" draggable={false} />}
+                </span>
+                <span className="action-card__text">
+                  <span className="action-card__title">{skill.name}</span>
+                  <span className={`action-card__sub${ready ? ' action-card__sub--sp' : ''}`}>{metaText}</span>
+                </span>
+                {index < 6 && <span className="action-card__key">{index + 1}</span>}
               </button>
-            )}
-            {arts.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="micro-card micro-card--skill"
-                disabled={disabled || !target}
-                title={tierOf(state, id)?.says}
-                onClick={() => onCommand(ARTS[id].name.toLowerCase())}
-              >
-                <img className="micro-card__icon" src={artIconSrc(id)} alt="" draggable={false} />
-                <span className="micro-card__label">{ARTS[id].name}</span>
-                <span className="micro-card__key">{tierOf(state, id)?.spirit ? `${tierOf(state, id)?.spirit} SP` : 'free'}</span>
-              </button>
-            ))}
-          </div>
-        )}
+            );
+          })}
 
-        {/* Stealth and the weapon stance, as tiles just ahead of the draughts. */}
-        {renderStance(true)}
+          {canAmbush && target && (
+            <button
+              type="button"
+              className="micro-card micro-card--skill"
+              disabled={disabled}
+              title="Strike before you are seen"
+              onClick={() => onCommand(`ambush ${target.def.shortName.toLowerCase()}`)}
+            >
+              <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
+              <span className="micro-card__label">Ambush</span>
+            </button>
+          )}
+          {arts.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className="micro-card micro-card--skill"
+              disabled={disabled || !target}
+              title={tierOf(state, id)?.says}
+              onClick={() => onCommand(ARTS[id].name.toLowerCase())}
+            >
+              <img className="micro-card__icon" src={artIconSrc(id)} alt="" draggable={false} />
+              <span className="micro-card__label">{ARTS[id].name}</span>
+              <span className="micro-card__key">{tierOf(state, id)?.spirit ? `${tierOf(state, id)?.spirit} SP` : 'free'}</span>
+            </button>
+          ))}
 
-        {/* The draughts on the bottom row, with what is left of each. */}
-        <div className="utility-strip utility-strip--combat" aria-label="Combat commands">
-          <div className="utility-strip__side">
-            {draughtSlots.map((slot) => renderDraught(slot, true))}
-          </div>
-          <div className="utility-strip__side utility-strip__side--middle">
-            <button
-              type="button"
-              className="micro-card micro-card--attack"
-              disabled={disabled || !target}
-              title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
-              onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
-            >
-              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
-                <CommandPicture command="attack" size={36} />
-              </span>
-              <span className="micro-card__label">Attack {target ? capital(target.def.shortName) : ''}</span>
-              <span className="micro-card__key">A</span>
-            </button>
-            <button
-              type="button"
-              className="micro-card"
-              disabled={disabled || !target}
-              title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
-              onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
-            >
-              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
-                <CommandPicture command="look" size={36} />
-              </span>
-              <span className="micro-card__label">Consider</span>
-              <span className="micro-card__key">C</span>
-            </button>
-            <button
-              type="button"
-              className="micro-card micro-card--flee"
-              disabled={disabled || ways.length === 0}
-              title={ways.length > 0 ? `Flee any way (${chance}% chance)` : 'There is no way out'}
-              onClick={() => onCommand('flee')}
-            >
-              <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
-                <CommandPicture command="go" size={36} />
-              </span>
-              <span className="micro-card__label">Flee {chance}%</span>
-              <span className="micro-card__key">F</span>
-            </button>
-          </div>
-        </div>
+          {renderStance(true)}
+
+          {draughtSlots.map((slot) => renderDraught(slot, true))}
+
+          <button
+            type="button"
+            className="micro-card micro-card--attack"
+            disabled={disabled || !target}
+            title={target ? `Strike the ${target.def.shortName}` : 'No foe chosen'}
+            onClick={() => target && onCommand(`attack ${target.def.shortName}`)}
+          >
+            <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+              <CommandPicture command="attack" size={36} />
+            </span>
+            <span className="micro-card__label">Attack {target ? capital(target.def.shortName) : ''}</span>
+            <span className="micro-card__key">A</span>
+          </button>
+          <button
+            type="button"
+            className="micro-card"
+            disabled={disabled || !target}
+            title={target ? `Size up the ${target.def.shortName}` : 'No foe chosen'}
+            onClick={() => target && onCommand(`consider ${target.def.shortName}`)}
+          >
+            <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+              <CommandPicture command="look" size={36} />
+            </span>
+            <span className="micro-card__label">Consider</span>
+            <span className="micro-card__key">C</span>
+          </button>
+          <button
+            type="button"
+            className="micro-card micro-card--flee"
+            disabled={disabled || ways.length === 0}
+            title={ways.length > 0 ? `Flee any way (${chance}% chance)` : 'There is no way out'}
+            onClick={() => onCommand('flee')}
+          >
+            <span className="micro-card__icon micro-card__icon--tile" aria-hidden="true">
+              <CommandPicture command="go" size={36} />
+            </span>
+            <span className="micro-card__label">Flee {chance}%</span>
+            <span className="micro-card__key">F</span>
+          </button>
+        </ActionTiles>
       </section>
     );
   }
@@ -686,62 +686,59 @@ export function ActionPanel({
       {!disabled && <DigitKeys actions={ordered} onRun={run} />}
       {showProse && room && <p className="stage-prose">{room.description}</p>}
 
-      {leads.length > 0 && (
-        <div className="action-cards" aria-label="Room actions">
-          {leads.map((action) => (
+      {/* Every command is a tile in one free-flowing grid. Nothing is pinned to a row or a corner:
+          the room's own actions, skills, stance and draughts all share the same flow. */}
+      <ActionTiles
+        count={leads.length + openSkills.length + rest.length + 2 + draughtSlots.length}
+        label="Room actions"
+      >
+        {leads.map((action) => (
+          <button
+            key={action.command}
+            type="button"
+            className={`action-card${action.gold ? ' action-card--primary' : ''}`}
+            disabled={disabled || action.ready === false}
+            title={action.ready === false ? 'Something has to come first' : action.command}
+            onClick={() => run(action)}
+          >
+            <span className="action-card__icon" aria-hidden="true">
+              {action.face ? (
+                <Portrait of="people" id={action.face.id} name={action.face.name} />
+              ) : (
+                <CommandPicture command={action.command} size={24} />
+              )}
+            </span>
+            <span className="action-card__text">
+              <span className="action-card__title">{action.title}</span>
+              {action.sub && <span className="action-card__sub">{action.sub}</span>}
+            </span>
+            {keyOf(action) && <span className="action-card__key">{keyOf(action)}</span>}
+          </button>
+        ))}
+
+        {openSkills.map((skill) => {
+          const cost = skillCost(state, skill);
+          const canOpen = !disabled && spirit >= cost;
+          const iconSrc = skillIconSrc(skill.name);
+          return (
             <button
-              key={action.command}
+              key={skill.name}
               type="button"
-              className={`action-card${action.gold ? ' action-card--primary' : ''}`}
-              disabled={disabled || action.ready === false}
-              title={action.ready === false ? 'Something has to come first' : action.command}
-              onClick={() => run(action)}
+              className={`micro-card micro-card--skill${aiming === skill.name ? ' is-active' : ''}`}
+              aria-pressed={aiming === skill.name}
+              disabled={!canOpen}
+              title={`${skill.name} (${cost} sp): ${skillText(state, skill)}`}
+              onClick={() => {
+                if (canOpen) onSkill(skill.name);
+              }}
             >
-              <span className="action-card__icon" aria-hidden="true">
-                {action.face ? (
-                  <Portrait of="people" id={action.face.id} name={action.face.name} />
-                ) : (
-                  <CommandPicture command={action.command} size={24} />
-                )}
-              </span>
-              <span className="action-card__text">
-                <span className="action-card__title">{action.title}</span>
-                {action.sub && <span className="action-card__sub">{action.sub}</span>}
-              </span>
-              {keyOf(action) && <span className="action-card__key">{keyOf(action)}</span>}
+              {iconSrc && <img className="micro-card__icon" src={iconSrc} alt="" draggable={false} />}
+              <span className="micro-card__label">{skill.name}</span>
+              <span className="micro-card__key">{cost} sp</span>
             </button>
-          ))}
-        </div>
-      )}
+          );
+        })}
 
-      {openSkills.length > 0 && (
-        <div className="micro-grid" aria-label="Open a fight">
-          {openSkills.map((skill) => {
-            const cost = skillCost(state, skill);
-            const canOpen = !disabled && spirit >= cost;
-            const iconSrc = skillIconSrc(skill.name);
-            return (
-              <button
-                key={skill.name}
-                type="button"
-                className={`micro-card micro-card--skill${aiming === skill.name ? ' is-active' : ''}`}
-                aria-pressed={aiming === skill.name}
-                disabled={!canOpen}
-                title={`${skill.name} (${cost} sp): ${skillText(state, skill)}`}
-                onClick={() => {
-                  if (canOpen) onSkill(skill.name);
-                }}
-              >
-                {iconSrc && <img className="micro-card__icon" src={iconSrc} alt="" draggable={false} />}
-                <span className="micro-card__label">{skill.name}</span>
-                <span className="micro-card__key">{cost} sp</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="micro-grid" aria-label="More room actions">
         {rest.map((action) => (
           <button
             key={action.command}
@@ -759,17 +756,21 @@ export function ActionPanel({
             {keyOf(action) && <span className="micro-card__key">{keyOf(action)}</span>}
           </button>
         ))}
-      </div>
 
-      {/* Stealth and the weapon stance, as tiles just ahead of the draughts. */}
-      {renderStance(false)}
+        {renderStance(false)}
 
-      <div className="utility-strip" aria-label="Draughts">
-        <div className="utility-strip__side">
-          {draughtSlots.map((slot) => renderDraught(slot, false))}
-        </div>
-      </div>
+        {draughtSlots.map((slot) => renderDraught(slot, false))}
+      </ActionTiles>
     </section>
+  );
+}
+
+function ActionTiles({ count, label, children }: { count: number; label: string; children: ReactNode }) {
+  const { ref, style } = useActionTileFit(count);
+  return (
+    <div ref={ref} className="micro-grid action-tiles" aria-label={label} style={style}>
+      {children}
+    </div>
   );
 }
 
@@ -805,6 +806,10 @@ function commandFile(command: string): string | undefined {
     attack: 'attack', kill: 'attack', fight: 'attack', stealth: 'stealth', hide: 'stealth', sneak: 'stealth',
     pull: 'pull', push: 'pull', lever: 'pull', talk: 'talk', ask: 'talk', greet: 'talk', hail: 'talk', group: 'group', follow: 'group',
     swap: 'swap', switch: 'swap',
+    listen: 'listen', hear: 'listen', eavesdrop: 'listen', disarm: 'disarm', defuse: 'disarm', disable: 'disarm',
+    force: 'force', pry: 'force', equip: 'equip', wield: 'equip', wear: 'equip', don: 'equip', hold: 'equip',
+    eat: 'eat', swallow: 'eat', dig: 'dig', excavate: 'dig',
+    cut: 'cut', slash: 'cut', slice: 'cut', saw: 'cut', rip: 'cut', tear: 'cut', hack: 'cut',
   };
   return by[verb];
 }
@@ -838,6 +843,12 @@ function commandIcon(command: string): IconKind {
   if (verb === 'pull' || verb === 'push' || verb === 'lever') return 'athletics';
   if (verb === 'offer') return 'miniature';
   if (TALK.has(verb)) return 'haggling';
+  if (verb === 'listen' || verb === 'hear' || verb === 'eavesdrop') return 'perception';
+  if (verb === 'disarm' || verb === 'defuse' || verb === 'disable') return 'disarm';
+  if (verb === 'force' || verb === 'pry' || verb === 'dig' || verb === 'excavate') return 'athletics';
+  if (verb === 'equip' || verb === 'wield' || verb === 'wear' || verb === 'don' || verb === 'hold') return 'weapon';
+  if (verb === 'eat' || verb === 'swallow') return 'food';
+  if (verb === 'cut' || verb === 'slash' || verb === 'slice' || verb === 'saw' || verb === 'rip' || verb === 'tear' || verb === 'hack') return 'misc';
   return 'perception';
 }
 

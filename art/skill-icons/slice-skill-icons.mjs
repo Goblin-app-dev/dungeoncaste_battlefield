@@ -1,7 +1,8 @@
 /**
- * Cuts the five skill icon sheets (4 columns; 3 rows, or 2 for sheet 5) into 128×128 WebP icons
- * under public/images/skills/. Each cell is trimmed to its drawing, centred on the sheet's own dark
- * ground and scaled, so every icon fills its square the same way.
+ * Cuts the four painted skill sheets (4 columns × 3 rows) plus the stat sheet (4 columns × 2 rows)
+ * into 128×128 WebP icons under public/images/skills/. Roar of Defiance comes from the command
+ * sheet, so slot 1 of the stat sheet is skipped. Each cell is trimmed to its drawing, centred on the
+ * sheet's own dark ground and scaled, so every icon fills its square the same way.
  *
  *   node art/skill-icons/slice-skill-icons.mjs
  */
@@ -14,7 +15,7 @@ const SHEETS = [
   ['02-combat-arts.jpg', 3, ['boxing', 'cleave', 'dual-wield', 'pierce', 'bash', 'push', 'trip', 'sweep', 'taunt', 'parry', 'dodge', 'turtle']],
   ['03-card-skills-spades-hearts.jpg', 3, ['sever', 'gale-cleave', 'frost-lash', 'rime-squall', 'shadow-lunge', 'riposte', 'tide-surge', 'sympathetic-lance', 'soul-tether', 'spring-of-grace', 'riptide-ward', 'undertow']],
   ['04-card-skills-diamonds-clubs.jpg', 3, ['mending-tide', 'crushing-blow', 'pinpoint-spike', 'spire-thrust', 'obsidian-sanctum', 'shrapnel-snare', 'brace-impact', 'cinder-smash', 'pyre-detonation', 'searing-brand', 'blazing-ring', 'meteor-charge']],
-  ['05-roar-and-stats.jpg', 2, ['roar-of-defiance', 'might', 'precision', 'agility', 'endurance', 'wits', 'resolve']],
+  ['05-roar-and-stats.jpg', 2, [null, 'might', 'precision', 'agility', 'endurance', 'wits', 'resolve']],
 ];
 const SIZE = 128;
 const OUT = path.resolve('public/images/skills');
@@ -31,6 +32,7 @@ for (const [file, rows, names] of SHEETS) {
   const { data } = await sharp(sheet).extract({ left: 4, top: 4, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
   const ground = { r: data[0], g: data[1], b: data[2], alpha: 1 };
   for (const [index, name] of names.entries()) {
+    if (!name) continue;
     const left = (index % 4) * cellW;
     const top = Math.floor(index / 4) * cellH;
     // Where the drawing is: pixels well away from the ground once the paper grain is blurred out,

@@ -1,7 +1,8 @@
 /**
- * Cuts the two command icon sheets (4 columns, 3 rows) into 128×128 WebP icons
- * under public/images/commands/. Each cell is trimmed to its drawing, centred on the sheet's own dark
- * ground and scaled, so every icon fills its square the same way.
+ * Cuts the three command icon sheets (4 columns; 3 rows for the core sheets, 2 for the extra sheet)
+ * into 128×128 WebP icons under public/images/commands/. Sheet 2's last occupied cell is the Roar of
+ * Defiance skill and goes to public/images/skills/ instead. Each cell is trimmed to its drawing,
+ * centred on the sheet's own dark ground and scaled, so every icon fills its square the same way.
  *
  *   node art/command-icons/slice-command-icons.mjs
  */
@@ -10,16 +11,64 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const SHEETS = [
-  ['01-command-icons-a.jpg', 3, ['look', 'scan', 'search', 'read', 'affects', 'areas', 'recall', 'get-all', 'rest', 'meditate', 'stand', 'drink']],
-  ['02-command-icons-b.jpg', 3, ['shop-list', 'exit', 'open', 'pick', 'attack', 'stealth', 'pull', 'offer', 'talk', 'group']],
+  {
+    file: '01-commands-core.jpg',
+    rows: 3,
+    icons: [
+      ['look', 'commands'],
+      ['scan', 'commands'],
+      ['read', 'commands'],
+      ['areas', 'commands'],
+      ['attack', 'commands'],
+      ['affects', 'commands'],
+      ['open', 'commands'],
+      ['pick', 'commands'],
+      ['rest', 'commands'],
+      ['drink', 'commands'],
+      ['shop-list', 'commands'],
+      ['get-all', 'commands'],
+    ],
+  },
+  {
+    file: '02-commands-rest-and-roar.jpg',
+    rows: 3,
+    icons: [
+      ['search', 'commands'],
+      ['recall', 'commands'],
+      ['meditate', 'commands'],
+      ['stand', 'commands'],
+      ['exit', 'commands'],
+      ['stealth', 'commands'],
+      ['pull', 'commands'],
+      ['offer', 'commands'],
+      ['talk', 'commands'],
+      ['group', 'commands'],
+      ['roar-of-defiance', 'skills'],
+    ],
+  },
+  {
+    file: '03-commands-extra7.jpg',
+    rows: 2,
+    icons: [
+      ['listen', 'commands'],
+      ['disarm', 'commands'],
+      ['force', 'commands'],
+      ['equip', 'commands'],
+      ['eat', 'commands'],
+      ['dig', 'commands'],
+      ['cut', 'commands'],
+    ],
+  },
 ];
 const SIZE = 128;
 const OUT = path.resolve('public/images/commands');
+const SKILL_OUT = path.resolve('public/images/skills');
 const HERE = path.resolve('art/command-icons');
 
 await mkdir(OUT, { recursive: true });
+await mkdir(SKILL_OUT, { recursive: true });
 let made = 0;
-for (const [file, rows, names] of SHEETS) {
+for (const { file, rows, icons } of SHEETS) {
   const sheet = path.join(HERE, file);
   const { width, height } = await sharp(sheet).metadata();
   const cellW = Math.floor(width / 4);
@@ -27,7 +76,7 @@ for (const [file, rows, names] of SHEETS) {
   // The ground colour, from a corner.
   const { data } = await sharp(sheet).extract({ left: 4, top: 4, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
   const ground = { r: data[0], g: data[1], b: data[2], alpha: 1 };
-  for (const [index, name] of names.entries()) {
+  for (const [index, [name, folder]] of icons.entries()) {
     const left = (index % 4) * cellW;
     const top = Math.floor(index / 4) * cellH;
     // Where the drawing is: pixels well away from the ground once the paper grain is blurred out,
@@ -58,12 +107,13 @@ for (const [file, rows, names] of SHEETS) {
     const cy = top + (y0 + y1) / 2;
     const cropLeft = Math.max(0, Math.min(width - side, Math.round(cx - side / 2)));
     const cropTop = Math.max(0, Math.min(height - side, Math.round(cy - side / 2)));
+    const out = folder === 'skills' ? SKILL_OUT : OUT;
     await sharp(sheet)
       .extract({ left: cropLeft, top: cropTop, width: side, height: side })
       .resize(SIZE, SIZE)
       .webp({ quality: 88 })
-      .toFile(path.join(OUT, `${name}.webp`));
+      .toFile(path.join(out, `${name}.webp`));
     made += 1;
   }
 }
-console.log(`Cut ${made} icons into ${path.relative(process.cwd(), OUT)}`);
+console.log(`Cut ${made} icons into ${path.relative(process.cwd(), OUT)} and ${path.relative(process.cwd(), SKILL_OUT)}`);

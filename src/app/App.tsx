@@ -1534,8 +1534,8 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
       title={fighting ? 'Command Panel · Combat' : 'Command Panel · Exploration'}
       className="dock-part--command"
       defaultRect={{ x: 24, y: 424, w: 760, h: 245 }}
-      minWidth={380}
-      minHeight={380}
+      minWidth={420}
+      minHeight={460}
     >
       <div className="game__log panel">
         {desk && (

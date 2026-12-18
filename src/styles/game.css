@@ -13913,60 +13913,11 @@ img.relief.skill-row__mono--big {
   display: none;
 }
 
-/* Every button keeps one place, for the hand to learn. The five that are always there come first and in
-   one order; what a room adds, and Rest, come after them. The draughts are fixed to the panel's foot, in
-   the same spot in a fight, with the fight's three commands just above. */
+/* Commands are not pinned to fixed places: every tile follows the flow of the grid, draughts included. */
 [data-layout='2'] .side-exits {
   box-sizing: border-box;
   min-height: 3.6rem;
   align-items: flex-start;
-}
-
-[data-desk] .dock-part--command .action-panel--explore {
-  display: flex;
-  flex-direction: column;
-}
-
-[data-desk] .dock-part--command .action-panel--explore > :is(.action-cards, .micro-grid) {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(5.2rem, 22%), 1fr));
-  gap: 0.5rem;
-  margin: 0;
-}
-
-[data-desk] .dock-part--command .action-panel--explore > [aria-label='More room actions'] {
-  order: -1;
-}
-
-[data-desk] .dock-part--command [data-command='look'] { order: -5; }
-[data-desk] .dock-part--command [data-command='scan'] { order: -4; }
-[data-desk] .dock-part--command [data-command='search room'] { order: -3; }
-[data-desk] .dock-part--command [data-command='affects'] { order: -2; }
-[data-desk] .dock-part--command [data-command='recall'] { order: -1; }
-[data-desk] .dock-part--command :is([data-command='rest'], [data-command='stand']) { order: 1; }
-
-[data-desk] .dock-part--command .utility-strip {
-  position: sticky;
-  bottom: -0.5rem;
-  z-index: 2;
-  order: 2;
-  margin-top: auto;
-  padding-block: 0.5rem;
-  background: var(--bg-canvas);
-}
-
-[data-desk] .dock-part--command .utility-strip__draught {
-  justify-content: center;
-  min-height: 5rem;
-}
-
-[data-desk] .dock-part--command .draught-icon {
-  inline-size: 44px;
-  block-size: 44px;
-}
-
-[data-desk] .dock-part--command .utility-strip__side--end {
-  min-height: 2rem;
 }
 
 @media (min-width: 960px) and (max-width: 1500px) {
@@ -13975,35 +13926,20 @@ img.relief.skill-row__mono--big {
   }
 }
 
-/* The same foot in and out of a fight, with or without a scroll bar, to the pixel. */
+/* The command panel never scrolls: its tiles stay in view, and the grid gives way before a tile is clipped. */
 [data-desk] .dock-part--command .game__scroll {
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto;
+  overflow: visible;
 }
 
 [data-desk] .dock-part--command .game__scroll > .action-panel {
   box-sizing: border-box;
-  padding-bottom: 0;
+  padding-bottom: 0.5rem;
   border: 0;
   overflow: visible;
 }
 
-[data-desk] .dock-part--command .utility-strip {
-  bottom: 0;
-}
-
-[data-desk] .dock-part--command .utility-strip__draught {
-  block-size: 5.4rem;
-}
-
-[data-desk] .dock-part--command .utility-strip__side--end {
-  box-sizing: border-box;
-  block-size: 2rem;
-  overflow: hidden;
-}
-
-/* ======================================================= Layout 1: the same commands in a wide, low panel.
-   The tiles stand at the left; the draughts have a block of their own at the bottom right, the fight's
-   three commands above them. */
+/* ======================================================= Layout 1: the same commands in a wide, low panel. */
 [data-desk][data-layout='1'] .game__prose {
   box-sizing: border-box;
   /* Always three lines, so what is under it never moves from room to room. */
@@ -14012,38 +13948,6 @@ img.relief.skill-row__mono--big {
 
 [data-desk] .dock-part--command .game__scroll {
   container: commands / inline-size;
-}
-
-@container commands (min-width: 46rem) {
-  [data-desk] .dock-part--command .game__scroll > .action-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 21rem;
-    /* The last row takes the slack, so the draughts' block always reaches the panel's foot. */
-    grid-template-rows: repeat(6, auto) 1fr;
-    align-content: stretch;
-    align-items: start;
-    gap: 0.5rem 1.25rem;
-  }
-
-  [data-desk] .dock-part--command .action-panel > * {
-    grid-column: 1;
-  }
-
-  [data-desk] .dock-part--command .action-panel > .utility-strip {
-    grid-area: 1 / 2 / -1 / 3;
-    align-self: end;
-    margin: 0;
-    border-top: 0;
-  }
-
-  [data-desk] .dock-part--command .action-panel--explore > :is(.action-cards, .micro-grid),
-  [data-desk] .dock-part--command .action-panel--combat .micro-grid {
-    grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
-  }
-
-  [data-desk] .dock-part--command .action-cards--skills {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
 }
 
 /* Room for the fight's commands and the draughts together, however short the screen. */
@@ -14473,5 +14377,286 @@ img.relief.skill-row__mono--big {
 
   .versus__name {
     letter-spacing: 0.06em;
+  }
+}
+
+/* ============================================================================
+   Undocked action tiles
+   Every command — the draughts included — is a free tile in one grid. Nothing
+   is pinned to a row or a corner, the panel never scrolls, each icon fills 75%
+   of its tile, and the label lies over the foot of the art on a dark scrim.
+   ========================================================================== */
+
+:root {
+  --action-tile-min: 4.5rem;
+  --action-tile-max: 6rem;
+}
+
+/* The window cannot shrink past the room the tiles need. */
+html,
+body,
+#root,
+.game {
+  min-width: 360px;
+  min-height: 560px;
+}
+
+/* No scrollbars anywhere in the command panel. */
+[data-desk] .dock-part--command :is(.game__scroll, .game__log, .action-panel),
+.dock-part--command :is(.game__scroll, .game__log, .action-panel) {
+  overflow: visible;
+  scrollbar-width: none;
+}
+
+[data-desk] .dock-part--command :is(.game__scroll, .game__log, .action-panel)::-webkit-scrollbar,
+.dock-part--command :is(.game__scroll, .game__log, .action-panel)::-webkit-scrollbar {
+  display: none;
+}
+
+/* The panel is one column; the grid takes the height that is left. */
+[data-desk] .dock-part--command .game__scroll > .action-panel,
+[data-desk] .dock-part--command .action-panel,
+.dock-part--command .action-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.45rem;
+  min-height: 0;
+  overflow: visible;
+}
+
+[data-desk] .dock-part--command .game__scroll {
+  min-height: 12rem;
+}
+
+[data-desk] .dock-part--command.dockable--docked {
+  min-width: 18rem;
+  min-height: 16rem;
+}
+
+/* One flow for every button. The fit hook narrows the tile before anything clips. */
+[data-desk] .dock-part--command .action-panel .micro-grid.action-tiles,
+[data-desk] .dock-part--command .action-tiles,
+.action-panel .micro-grid.action-tiles,
+.action-tiles {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(
+    var(--action-cols, auto-fill),
+    minmax(var(--action-tile, var(--action-tile-min)), var(--action-tile, var(--action-tile-max)))
+  );
+  grid-auto-rows: var(--action-tile, var(--action-tile-max));
+  align-content: start;
+  justify-content: start;
+  gap: 0.5rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+/* The flow alone decides where a tile sits. */
+[data-desk] .dock-part--command .action-tiles > *,
+.action-tiles > * {
+  order: 0;
+  grid-area: auto;
+  grid-column: auto;
+  grid-row: auto;
+}
+
+/* A tile: the art centred in the square, the label over its foot. */
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card),
+.action-tiles > :is(.action-card, .micro-card) {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: auto;
+  text-align: center;
+}
+
+/* The icon is 75% of the tile, its aspect kept, and centred. */
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) > img,
+.action-tiles > :is(.action-card, .micro-card) > img {
+  display: block;
+  width: calc(75% + 1.5 * var(--edge));
+  height: calc(75% + 1.5 * var(--edge));
+  max-width: calc(75% + 1.5 * var(--edge));
+  max-height: calc(75% + 1.5 * var(--edge));
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__icon, .action-card__icon, .draught-icon):not(img),
+.action-tiles > :is(.action-card, .micro-card) :is(.micro-card__icon, .action-card__icon, .draught-icon):not(img) {
+  display: grid;
+  place-items: center;
+  width: calc(75% + 1.5 * var(--edge));
+  height: calc(75% + 1.5 * var(--edge));
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__icon, .action-card__icon, .draught-icon) > img,
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__icon, .action-card__icon, .draught-icon) > svg,
+.action-tiles > :is(.action-card, .micro-card) :is(.micro-card__icon, .action-card__icon, .draught-icon) > img,
+.action-tiles > :is(.action-card, .micro-card) :is(.micro-card__icon, .action-card__icon, .draught-icon) > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A scrim under the words keeps light text readable on any icon. */
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card)::after,
+.action-tiles > :is(.action-card, .micro-card)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 55%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.66) 38%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* The label sits over the lower part of the art, not under it. */
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__label, .action-card__text),
+.action-tiles > :is(.action-card, .micro-card) :is(.micro-card__label, .action-card__text) {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.05rem;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0.35rem 0.22rem 0.22rem;
+  font-family: var(--font-ui);
+  font-size: clamp(0.52rem, 13cqi, 0.72rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--chalk);
+  text-align: center;
+  text-shadow: 0 1px 2px #000, 0 0 5px rgba(0, 0, 0, 0.95);
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) .action-card__title,
+.action-tiles > :is(.action-card, .micro-card) .action-card__title {
+  display: block;
+  max-width: 100%;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.05;
+  color: inherit;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.action-card__sub, .micro-card__label small),
+.action-tiles > :is(.action-card, .micro-card) :is(.action-card__sub, .micro-card__label small) {
+  display: block;
+  max-width: 100%;
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text-dim);
+  white-space: normal;
+  overflow: visible;
+}
+
+/* On a small tile the second line would cover the whole picture, so only the name stays. */
+@container (max-width: 90px) {
+  [data-desk] .action-tiles > :is(.action-card, .micro-card) .action-card__text .action-card__sub,
+  .action-tiles > :is(.action-card, .micro-card) .action-card__text .action-card__sub {
+    display: none;
+  }
+}
+
+/* At the smallest sizes the label must stay inside its tile, so the status line goes and the padding tightens. */
+@container (max-width: 48px) {
+  [data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__label, .action-card__text),
+  .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__label, .action-card__text) {
+    gap: 0;
+    padding: 0.12rem 0.12rem 0.08rem;
+    font-size: 0.45rem;
+    line-height: 1;
+  }
+
+  [data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) .micro-card__label small,
+  .dock-part--command .action-tiles > :is(.action-card, .micro-card) .micro-card__label small {
+    display: none;
+  }
+}
+
+/* The smallest tiles still need room for the longest word. */
+@container (max-width: 38px) {
+  [data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__label, .action-card__text),
+  .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.micro-card__label, .action-card__text) {
+    padding: 0.08rem 0.06rem 0.06rem;
+    font-size: 0.4rem;
+  }
+}
+
+/* The key stays a corner badge, clear of the words. */
+[data-desk] .dock-part--command .action-tiles > :is(.action-card, .micro-card) :is(.action-card__key, .micro-card__key),
+.action-tiles > :is(.action-card, .micro-card) :is(.action-card__key, .micro-card__key) {
+  position: absolute;
+  top: 0.18rem;
+  right: 0.22rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.2rem;
+  font-family: var(--font-machine);
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--chalk);
+  background: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+/* What is left of each draught stays on the bottle. */
+[data-desk] .dock-part--command .action-tiles .draught-icon__count,
+.action-tiles .draught-icon__count {
+  z-index: 3;
+  font-size: 0.62rem;
+  line-height: 1rem;
+  min-inline-size: 1rem;
+}
+
+/* In the phone layout the room's words already fill the log tab; the command panel
+   spends its height on the tiles instead of repeating them. */
+@media (max-width: 959px) {
+  .dock-part--command .action-panel .stage-prose {
+    display: none;
   }
 }

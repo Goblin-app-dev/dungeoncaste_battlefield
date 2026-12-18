@@ -3,8 +3,8 @@ import type { AttributeId, SkillId } from '../models/types';
 
 /**
  * Painted 128×128 WebP icons under `public/images/skills/`, cut from the sheets in art/skill-icons
- * by art/skill-icons/slice-skill-icons.mjs: the 25 Royal abilities (by name, below), the skills,
- * the combat techniques and the six stats.
+ * by art/skill-icons/slice-skill-icons.mjs (Roar of Defiance comes from the command sheet): the 25
+ * Royal abilities (by name, below), the skills, the combat techniques and the six stats.
  */
 export const SKILL_ICON_FILE: Record<string, string> = {
   'Sever': 'sever.webp',
