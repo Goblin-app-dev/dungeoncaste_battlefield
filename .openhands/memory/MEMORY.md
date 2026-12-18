@@ -116,3 +116,4 @@
 - The `.action-tiles` rules live at the end of `src/styles/game.css`. The command panel/grid never scroll; icons are 75% of the tile (`calc(75% + 1.5 * var(--edge))` corrects for border-box), and labels sit over a bottom scrim.
 - Phone layout (`max-width: 959px`) hides the duplicate `.stage-prose` in the command panel; container queries hide `.action-card__sub` at <=90px, hide draught status and tighten padding at <=48px, and shrink the font at <=38px so 35px tiles keep labels inside the tile.
 - The docked command panel is min 18rem wide / 16rem tall; the floating panel uses `minWidth={420}` / `minHeight={460}`; `html/body/#root/.game` enforce 360x560 minimum.
+- Pip card art is wired through `src/data/cardIcons.ts` (`pipCardSrc`) into `CardsPane` (waiting list + 4×9 active album), `CardPopup`, `InventoryPane` unused chips, and `Wares` scholar tokens; royal cards keep the generic/token faces.

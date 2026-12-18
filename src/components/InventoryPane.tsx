@@ -7,6 +7,7 @@ import { savings } from '../engine/bank';
 import { goodsText, purse } from '../engine/shop';
 import { EQUIP_SLOTS, attributeValue, spareQty } from '../models/character';
 import { suitTotal } from '../models/cards';
+import { pipCardSrc } from '../data/cardIcons';
 import { COINS, SLOT_LABELS, guards, handWeapon, heldShield, inUse, money, sellPrice, slotsFor, wearTrouble, placesFor } from '../models/gear';
 import { lockedCards } from '../models/royals';
 import type { EquipSlot, GameState, ItemDefinition, World } from '../models/types';
@@ -525,18 +526,22 @@ export function InventoryPane({
             <section className="etched-frame inv-cards" aria-label="Unused cards">
               <h3 className="etched-head">Unused Cards ({state.heldCards?.length ?? 0})</h3>
               <div className="inv-cards__strip">
-                {(state.heldCards ?? []).map((card, idx) => (
-                  <button
-                    key={`${card}-${idx}`}
-                    type="button"
-                    className="inv-cards__chip"
-                    disabled={fighting}
-                    title={`Click to use ${card} (or manage on the Cards tab)`}
-                    onClick={() => onCommand(`use ${card.toLowerCase()}`)}
-                  >
-                    <span>{card}</span>
-                  </button>
-                ))}
+                {(state.heldCards ?? []).map((card, idx) => {
+                  const art = pipCardSrc(card);
+                  return (
+                    <button
+                      key={`${card}-${idx}`}
+                      type="button"
+                      className="inv-cards__chip"
+                      disabled={fighting}
+                      title={`Click to use ${card} (or manage on the Cards tab)`}
+                      onClick={() => onCommand(`use ${card.toLowerCase()}`)}
+                    >
+                      {art && <img className="inv-cards__art" src={art} alt="" loading="lazy" />}
+                      <span>{card}</span>
+                    </button>
+                  );
+                })}
               </div>
             </section>
           )}

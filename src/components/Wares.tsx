@@ -6,6 +6,7 @@ import { cardOffer, cardPrice, scholarStock, sellableCards } from '../engine/dec
 import { gearText } from '../engine/describe';
 import { goodsText, keeperBuys, purse, sellable, shopStock } from '../engine/shop';
 import { buyPrice, money, sellPrice } from '../models/gear';
+import { pipCardSrc } from '../data/cardIcons';
 import { Coins } from './Coins';
 import { ItemIcon, toneForItem } from './Icons';
 import { isGearUpgrade } from './InventoryPane';
@@ -23,8 +24,12 @@ interface WaresProps {
 
 const SUIT_MARK: Record<string, string> = { clubs: '♣', spades: '♠', diamonds: '♦', hearts: '♥' };
 
-/** A playing card as a token: its rank and suit, red for diamonds and hearts. */
+/** A playing card as a token: its painted pip face, or its rank and suit for a royal. */
 function CardToken({ card }: { card: string }) {
+  const art = pipCardSrc(card);
+  if (art) {
+    return <img className="card-token card-token--art" src={art} alt="" loading="lazy" />;
+  }
   const [rank, suit] = card.split(' of ') as [string, string];
   const mark = SUIT_MARK[suit] ?? '?';
   const face = /^\d+$/.test(rank) ? rank : rank[0]!.toUpperCase();

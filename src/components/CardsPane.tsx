@@ -4,6 +4,7 @@ import { cardOffer, isFlagged } from '../engine/deck';
 import { shopsHere } from '../engine/shop';
 import { money } from '../models/gear';
 import { lockedCards, royalOf } from '../models/royals';
+import { pipCardSrc } from '../data/cardIcons';
 import { Wares } from './Wares';
 import { DeckTableBody } from './DeckTable';
 import {
@@ -77,9 +78,11 @@ export function CardsPane({ world, state, fighting = false, onCommand }: CardsPa
               {heldNumbers.length === 0 && <li className="muted">No pip cards waiting.</li>}
               {heldNumbers.map((card) => {
                 const flagged = isFlagged(state, card);
+                const art = pipCardSrc(card);
                 return (
-                  <li key={card}>
-                    <div>
+                  <li key={card} className="deck__card">
+                    {art && <img className="deck__card-art" src={art} alt="" loading="lazy" />}
+                    <div className="deck__card-text">
                       <strong>{card}</strong>
                       <span className="faint">{describeCard(card)}</span>
                     </div>
@@ -121,10 +124,18 @@ export function CardsPane({ world, state, fighting = false, onCommand }: CardsPa
                       {SUIT_MARKS[suit]} {SUIT_LABELS[suit]}
                     </th>
                     {CARD_VALUES.map((value) => {
-                      const held = character.cards.includes(cardId(value, suit));
+                      const id = cardId(value, suit);
+                      const held = character.cards.includes(id);
                       return (
-                        <td key={value} className={held ? 'is-held' : ''}>
-                          {value}
+                        <td
+                          key={value}
+                          className={held ? 'album__cell is-held' : 'album__cell'}
+                          title={`${id}${held ? ' — in use' : ''}`}
+                        >
+                          <img className="album__art" src={pipCardSrc(id)} alt="" loading="lazy" />
+                          <span className="album__value" aria-hidden="true">
+                            {value}
+                          </span>
                           {held && <span className="visually-hidden"> held</span>}
                         </td>
                       );

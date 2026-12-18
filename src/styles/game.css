@@ -1837,6 +1837,25 @@
   gap: 0.5rem;
 }
 
+.deck__card {
+  align-items: flex-start;
+}
+
+.deck__card-art {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--rule-strong);
+  border-radius: calc(var(--radius) * 0.45);
+  background: var(--card-ground);
+}
+
+.deck__card-text {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
 .deck li .faint {
   display: block;
   font-size: 0.8rem;
@@ -2124,6 +2143,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .card-popup__card span {
@@ -2196,6 +2216,46 @@
 }
 
 .album td.is-held {
+  background: var(--signal);
+  color: var(--on-signal);
+  font-weight: 700;
+}
+
+.album td.album__cell {
+  position: relative;
+  padding: 0.16rem;
+  vertical-align: middle;
+}
+
+.album__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius) * 0.35);
+  opacity: 0.32;
+  filter: grayscale(0.5);
+}
+
+.album td.is-held .album__art {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 2px var(--signal);
+}
+
+.album__value {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0.2rem;
+  padding: 0 0.16rem;
+  border-radius: 3px;
+  background: var(--veil);
+  color: var(--chalk);
+  font-size: 0.58rem;
+  line-height: 1.25;
+}
+
+.album td.is-held .album__value {
   background: var(--signal);
   color: var(--on-signal);
   font-weight: 700;
@@ -6281,12 +6341,24 @@
 }
 
 .inv-cards__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-family: var(--font-machine);
   font-size: 0.76rem;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   background: var(--page-raised);
   border: 1px solid var(--rule);
+}
+
+.inv-cards__art {
+  width: 1.5rem;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--card-ground);
 }
 
 .inv-cards__chip:hover:not(:disabled) {
@@ -13389,6 +13461,12 @@ img.relief.skill-row__mono--big {
 
 .card-token--red {
   color: var(--accent-crimson);
+}
+
+.card-token--art {
+  object-fit: cover;
+  padding: 0;
+  background: var(--card-ground);
 }
 
 .card-token__rank {
