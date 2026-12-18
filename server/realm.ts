@@ -26,7 +26,7 @@ import {
   type TurnResult,
 } from '../src/engine/game';
 import { createGameState, initialMobStates, log, trimLog } from '../src/engine/state';
-import { getLocation, initialObjectStates } from '../src/models/world';
+import { getLocation, initialObjectStates, insideKey } from '../src/models/world';
 import type {
   GameState,
   InventoryEntry,
@@ -59,6 +59,8 @@ import { fromSaveFile, toSaveFile, type SaveFile } from '../src/storage/save';
 import { scaled, TURN_PERCENT } from '../src/engine/foes';
 import { happens } from '../src/engine/chance';
 import { clearStates, receiveAid } from '../src/engine/royalFight';
+import { FROSTPEAK_AREA, frostpeakMobIds } from '../src/engine/frostpeak';
+import { WASTE_AREA, wasteMobIds } from '../src/engine/waste';
 import type { AccountsFile } from './accounts';
 import { shownName } from './names';
 import { social } from './social/commands';
@@ -651,6 +653,48 @@ export class Realm {
     }
   }
 
+  /**
+   * The part of a state a page needs each tick: its room's monsters, objects and
+   * ground. The first frame after joining carries everything; after that the
+   * page merges this patch into what it already holds.
+   */
+  private localState(state: GameState): Omit<GameState, 'log'> {
+    const room = state.locationId;
+    const location = this.world.locations[room];
+    const objects = location?.objects ?? [];
+    const home = new Set(location?.mobs ?? []);
+    const mobs: GameState['mobs'] = {};
+    for (const [id, mob] of Object.entries(state.mobs)) {
+      if (home.has(id) || mob.at === room) mobs[id] = mob;
+    }
+    // Whatever the fight or the board points at has to travel with the patch.
+    for (const id of [state.combatTarget, ...(state.joining ?? []), ...Object.keys(state.battlefield?.units ?? {})]) {
+      if (id && state.mobs[id]) mobs[id] = state.mobs[id];
+    }
+    // The zone trials count monsters across rooms, so the page needs those too.
+    const area = location?.area;
+    const watched = [
+      ...(area === WASTE_AREA ? wasteMobIds(this.world) : []),
+      ...(area === FROSTPEAK_AREA ? frostpeakMobIds(this.world) : []),
+      ...(state.wastePurge && !state.wastePurge.cleared ? wasteMobIds(this.world) : []),
+      ...(state.frostpeakTrial && state.frostpeakTrial.outcome !== 'saved' ? frostpeakMobIds(this.world) : []),
+    ];
+    for (const id of watched) if (state.mobs[id]) mobs[id] = state.mobs[id];
+    const objectStates: GameState['objectStates'] = {};
+    for (const id of objects) {
+      const known = state.objectStates[id];
+      if (known) objectStates[id] = known;
+    }
+    const ground: GameState['ground'] = {};
+    if (state.ground[room]?.length) ground[room] = state.ground[room];
+    for (const id of objects) {
+      const key = insideKey(id);
+      if (state.ground[key]?.length) ground[key] = state.ground[key];
+    }
+    const { log: _lines, ...rest } = state;
+    return { ...rest, mobs, objectStates, ground };
+  }
+
   private takeBack(state: GameState): void {
     for (const [id, mob] of Object.entries(state.mobs)) {
       const { engaged: _, ...shared } = mob;
@@ -1186,8 +1230,9 @@ export class Realm {
       player.dirty = false;
       player.state.friends = this.friendsIn(player, player.state.locationId).map((friend) => friend.name);
       this.lend(player.state);
-      const { log: lines, ...state } = player.state;
+      const { log: lines, ...full } = player.state;
       const fresh = player.sent === 0;
+      const state = fresh ? full : this.localState(player.state);
       const unsent = lines.filter((entry) => Number(entry.id.slice(4)) > player.sent);
       player.sent = Number(lines.at(-1)?.id.slice(4) ?? player.sent);
       const news = player.records !== records;

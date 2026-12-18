@@ -1,6 +1,6 @@
 export interface ToastItem {
   id: number;
-  tone: 'level' | 'achieve' | 'card' | 'offer';
+  tone: 'level' | 'achieve' | 'card' | 'offer' | 'warn';
   title: string;
   body: string;
   actionLabel?: string;
