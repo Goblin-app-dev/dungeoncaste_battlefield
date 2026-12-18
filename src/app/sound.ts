@@ -198,11 +198,21 @@ const ATTACK_CLIPS = [
   '/audio/attack-4.mp3',
   '/audio/attack-5.mp3',
   '/audio/violent-sword-slice.mp3',
+  '/audio/freesound-sword-hit.mp3',
 ];
 const HURT_CLIPS = ['/audio/hurt-1.mp3', '/audio/hurt-2.mp3'];
 const DEATH_CLIPS = ['/audio/death-1.mp3', '/audio/death-2.mp3'];
 
 const ARROW_MISS_CLIPS = ['/audio/arrow-miss-1.mp3', '/audio/arrow-miss-2.mp3', '/audio/arrow-miss-3.mp3'];
+
+const MISS_CLIPS = [
+  '/audio/miss-sword-swing.mp3',
+  '/audio/miss-sword-sound-2.mp3',
+  '/audio/miss-sword-sound-3.mp3',
+  '/audio/miss-sword-slice-2.mp3',
+  '/audio/miss-sword-slice-3.mp3',
+  '/audio/violent-sword-slice.mp3',
+];
 
 const BLOCK_CLIPS = ['/audio/shield-block-1.mp3', '/audio/shield-block-2.mp3', '/audio/shield-block-3.mp3', '/audio/miss.mp3'];
 
@@ -230,6 +240,7 @@ const ARROW_HIT_CLIPS = [
 const CLIP_URLS = ['/audio/win.mp3', '/audio/win-boss.mp3', ...COIN_CLIPS, '/audio/heal.mp3', '/audio/drink.mp3', '/audio/legendary.mp3', '/audio/draw-blade.mp3', '/audio/bash.mp3', ...KICK_CLIPS, ...FOE_DEATH_CLIPS, ...PARRY_CLIPS, ...FOE_MISS_CLIPS, '/audio/shield-break.mp3', ...ARROW_HIT_CLIPS.map(({ src }) => src), ...ARROW_MISS_CLIPS, ...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
 
 CLIP_URLS.push(...CRIT_CLIPS.filter((src) => !CLIP_URLS.includes(src)));
+CLIP_URLS.push(...MISS_CLIPS);
 
 function pickClip(clips: string[]): string {
   return clips[Math.floor(Math.random() * clips.length)] ?? clips[0]!;
@@ -311,6 +322,7 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
       playAudioFile(pickClip(ARROW_MISS_CLIPS), 0.7);
       return;
     case 'miss':
+      playAudioFile(pickClip(MISS_CLIPS), 0.62);
       return;
     case 'hurt':
       playAudioFile(pickClip(HURT_CLIPS), 0.7);

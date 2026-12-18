@@ -34,7 +34,14 @@ const choices: { cue: SoundCue; random: number; src: string; impactMs?: number }
   { cue: 'arrowHit', random: 0, src: '/audio/arrow-hit.mp3', impactMs: 2450 },
   { cue: 'arrowHit', random: 0.34, src: '/audio/arrow-target-impact.mp3', impactMs: 0 },
   { cue: 'arrowHit', random: 0.67, src: '/audio/arrow-shot.mp3', impactMs: 400 },
-  { cue: 'hit', random: 0.99, src: '/audio/violent-sword-slice.mp3' },
+  { cue: 'hit', random: 0.8, src: '/audio/violent-sword-slice.mp3' },
+  { cue: 'hit', random: 0.99, src: '/audio/freesound-sword-hit.mp3' },
+  { cue: 'miss', random: 0, src: '/audio/miss-sword-swing.mp3' },
+  { cue: 'miss', random: 0.17, src: '/audio/miss-sword-sound-2.mp3' },
+  { cue: 'miss', random: 0.34, src: '/audio/miss-sword-sound-3.mp3' },
+  { cue: 'miss', random: 0.5, src: '/audio/miss-sword-slice-2.mp3' },
+  { cue: 'miss', random: 0.67, src: '/audio/miss-sword-slice-3.mp3' },
+  { cue: 'miss', random: 0.99, src: '/audio/violent-sword-slice.mp3' },
   { cue: 'block', random: 0.99, src: '/audio/miss.mp3' },
   { cue: 'parry', random: 0.99, src: '/audio/parry-sword-hit.mp3' },
   { cue: 'crit', random: 0.99, src: '/audio/critical-katana.mp3' },
@@ -70,9 +77,10 @@ describe('combat sound variations', () => {
     }
   });
 
-  it('does not play the shield-block clip for melee misses', () => {
+  it('does not use the block-only miss clip for melee misses', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99);
     playSound('miss', true);
 
-    expect(played).toHaveLength(0);
+    expect(played.at(-1)).not.toBe('/audio/miss.mp3');
   });
 });
