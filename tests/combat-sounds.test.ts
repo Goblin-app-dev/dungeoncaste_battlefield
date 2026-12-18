@@ -1,0 +1,77 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ARROW_HIT_EVENT, playSound, type SoundCue } from '../src/app/sound';
+
+const played: string[] = [];
+const events: { type: string; detail: unknown }[] = [];
+
+class FakeAudio {
+  paused = true;
+  ended = false;
+  preload = '';
+  volume = 1;
+  currentTime = 0;
+
+  constructor(readonly src: string) {}
+
+  load(): void {}
+
+  play(): Promise<void> {
+    played.push(this.src);
+    this.paused = false;
+    return Promise.resolve();
+  }
+}
+
+class FakeCustomEvent<T> {
+  detail: T;
+
+  constructor(readonly type: string, init?: { detail?: T }) {
+    this.detail = init?.detail as T;
+  }
+}
+
+const choices: { cue: SoundCue; random: number; src: string; impactMs?: number }[] = [
+  { cue: 'arrowHit', random: 0, src: '/audio/arrow-hit.mp3', impactMs: 2450 },
+  { cue: 'arrowHit', random: 0.34, src: '/audio/arrow-target-impact.mp3', impactMs: 0 },
+  { cue: 'arrowHit', random: 0.67, src: '/audio/arrow-shot.mp3', impactMs: 400 },
+  { cue: 'block', random: 0.99, src: '/audio/miss.mp3' },
+  { cue: 'parry', random: 0.99, src: '/audio/parry-sword-hit.mp3' },
+  { cue: 'crit', random: 0.99, src: '/audio/critical-katana.mp3' },
+];
+
+describe('combat sound variations', () => {
+  beforeEach(() => {
+    played.length = 0;
+    events.length = 0;
+    vi.stubGlobal('Audio', FakeAudio);
+    vi.stubGlobal('CustomEvent', FakeCustomEvent);
+    vi.stubGlobal('window', {
+      dispatchEvent: (event: FakeCustomEvent<unknown>) => {
+        events.push(event);
+        return true;
+      },
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it.each(choices)('randomly plays $src for $cue', ({ cue, random, src, impactMs }) => {
+    vi.spyOn(Math, 'random').mockReturnValue(random);
+
+    playSound(cue, true);
+
+    expect(played.at(-1)).toBe(src);
+    if (cue === 'arrowHit') {
+      expect(events.at(-1)).toMatchObject({ type: ARROW_HIT_EVENT, detail: impactMs });
+    }
+  });
+
+  it('does not play the shield-block clip for melee misses', () => {
+    playSound('miss', true);
+
+    expect(played).toHaveLength(0);
+  });
+});

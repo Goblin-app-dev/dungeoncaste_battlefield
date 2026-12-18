@@ -203,11 +203,11 @@ const DEATH_CLIPS = ['/audio/death-1.mp3', '/audio/death-2.mp3'];
 
 const ARROW_MISS_CLIPS = ['/audio/arrow-miss-1.mp3', '/audio/arrow-miss-2.mp3', '/audio/arrow-miss-3.mp3'];
 
-const BLOCK_CLIPS = ['/audio/shield-block-1.mp3', '/audio/shield-block-2.mp3', '/audio/shield-block-3.mp3'];
+const BLOCK_CLIPS = ['/audio/shield-block-1.mp3', '/audio/shield-block-2.mp3', '/audio/shield-block-3.mp3', '/audio/miss.mp3'];
 
 const FOE_MISS_CLIPS = ['/audio/foe-miss-1.mp3', '/audio/foe-miss-2.mp3'];
 
-const PARRY_CLIPS = ['/audio/parry-1.mp3', '/audio/parry-2.mp3'];
+const PARRY_CLIPS = ['/audio/parry-1.mp3', '/audio/parry-2.mp3', '/audio/parry-sword-hit.mp3'];
 
 const FOE_DEATH_CLIPS = ['/audio/foe-death-1.mp3', '/audio/foe-death-2.mp3'];
 
@@ -215,8 +215,20 @@ const KICK_CLIPS = ['/audio/kick-1.mp3', '/audio/kick-2.mp3', '/audio/kick-3.mp3
 
 const COIN_CLIPS = ['/audio/coins-1.mp3', '/audio/coins-2.mp3'];
 
+const CRIT_CLIPS = ['/audio/crit.mp3', '/audio/critical-katana.mp3'];
+
+export const ARROW_HIT_EVENT = 'dungeoncaste:arrow-hit-sound';
+
+const ARROW_HIT_CLIPS = [
+  { src: '/audio/arrow-hit.mp3', impactMs: 2450 },
+  { src: '/audio/arrow-target-impact.mp3', impactMs: 0 },
+  { src: '/audio/arrow-shot.mp3', impactMs: 400 },
+];
+
 /** Every clip a fight can ask for, warmed together so none of them starts cold. */
-const CLIP_URLS = ['/audio/win.mp3', '/audio/win-boss.mp3', ...COIN_CLIPS, '/audio/heal.mp3', '/audio/drink.mp3', '/audio/legendary.mp3', '/audio/draw-blade.mp3', '/audio/bash.mp3', ...KICK_CLIPS, ...FOE_DEATH_CLIPS, ...PARRY_CLIPS, ...FOE_MISS_CLIPS, '/audio/shield-break.mp3', ...BLOCK_CLIPS, '/audio/arrow-hit.mp3', ...ARROW_MISS_CLIPS, ...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
+const CLIP_URLS = ['/audio/win.mp3', '/audio/win-boss.mp3', ...COIN_CLIPS, '/audio/heal.mp3', '/audio/drink.mp3', '/audio/legendary.mp3', '/audio/draw-blade.mp3', '/audio/bash.mp3', ...KICK_CLIPS, ...FOE_DEATH_CLIPS, ...PARRY_CLIPS, ...FOE_MISS_CLIPS, '/audio/shield-break.mp3', ...ARROW_HIT_CLIPS.map(({ src }) => src), ...ARROW_MISS_CLIPS, ...ATTACK_CLIPS, ...HURT_CLIPS, ...DEATH_CLIPS, '/audio/crit.mp3', '/audio/miss.mp3', '/audio/level-up.mp3'];
+
+CLIP_URLS.push(...CRIT_CLIPS.filter((src) => !CLIP_URLS.includes(src)));
 
 function pickClip(clips: string[]): string {
   return clips[Math.floor(Math.random() * clips.length)] ?? clips[0]!;
@@ -243,7 +255,7 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
       });
       return;
     case 'crit':
-      playAudioFile('/audio/crit.mp3', 0.74, () => {
+      playAudioFile(pickClip(CRIT_CLIPS), 0.74, () => {
         const ac = audio();
         if (!ac) return;
         tone(ac, 260, 90, 0.14, 'sawtooth', 0.14);
@@ -286,14 +298,18 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
     case 'block':
       playAudioFile(pickClip(BLOCK_CLIPS), 0.7);
       return;
-    case 'arrowHit':
-      playAudioFile('/audio/arrow-hit.mp3', 0.7);
+    case 'arrowHit': {
+      const clip = ARROW_HIT_CLIPS[Math.floor(Math.random() * ARROW_HIT_CLIPS.length)]!;
+      playAudioFile(clip.src, 0.7);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent<number>(ARROW_HIT_EVENT, { detail: clip.impactMs }));
+      }
       return;
+    }
     case 'arrowMiss':
       playAudioFile(pickClip(ARROW_MISS_CLIPS), 0.7);
       return;
     case 'miss':
-      playAudioFile('/audio/miss.mp3', 0.62);
       return;
     case 'hurt':
       playAudioFile(pickClip(HURT_CLIPS), 0.7);
