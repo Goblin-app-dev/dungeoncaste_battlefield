@@ -172,10 +172,10 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const logSize = useDragSize('watchtower-log-width', 'watchtower-log-height');
 
   const layout = useLayout();
-  /** Layout 2: the log lies under the picture and the commands stand in the side column. */
-  const swapped = layout === '2';
   /** Layout 3: text first. The picture and the grid are not shown, but `state.battlefield` stays for the group. */
   const classicMud = layout === '3';
+  /** Layout 2 and Classic MUD keep the log left, with the radar and commands stacked at right. */
+  const swapped = layout === '2' || classicMud;
   useEffect(() => {
     session.setMode?.(classicMud);
   }, [classicMud, session]);

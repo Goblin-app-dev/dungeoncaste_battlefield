@@ -437,9 +437,11 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
 
 ## Layouts and windows (2026-12-16, v169 to v172)
 
-- **Two desktop layouts**, picked in Options and kept in the browser (`src/app/layout.ts`). Layout 1 has the commands under the
-  picture and the log at the side; Layout 2 swaps them and the room's sides. `data-layout` on the main element is 1 or 2;
-  `data-desk` is on both and never on a phone. Phones always get Layout 1 in its old form: scope desktop styles to `[data-desk]`.
+- **Three desktop layouts**, picked in Options and kept in the browser (`src/app/layout.ts`). Layout 1 has the commands under the
+  picture and the log at the side; Layout 2 swaps them and the room's sides. Classic MUD (Layout 3) puts the scroll on the
+  broad left and stacks the radar above the command icons on the right, without room art or the grid. `data-layout` on the
+  main element is 1, 2 or 3; `data-desk` is on desktop and never on a phone. Phones always get Layout 1 in its old form:
+  scope desktop styles to `[data-desk]`.
 - `App.tsx` builds each panel once (`commandPanel`, `logPanel`, `radar`) and puts it in the place its layout gives it.
 - **Every window is a `DockablePanel`**: room, battle board, log, commands, and in Layout 2 the radar. In Layout 1 the radar is part
   of the log. ─ shrinks, □ fills, × docks to exactly where it was. Reset Layout docks all and forgets every size.

@@ -13890,7 +13890,8 @@ img.relief.skill-row__mono--big {
   fill: var(--accent-gold);
 }
 
-[data-layout='2'] .radar-dock:not(.is-collapsed) {
+[data-layout='2'] .radar-dock:not(.is-collapsed),
+[data-layout='3'] .radar-dock:not(.is-collapsed) {
   height: clamp(180px, 38%, 360px);
   /* Never eats the room the command box needs for its own bottom row. */
   max-height: calc(100% - 300px);
@@ -14039,14 +14040,13 @@ img.relief.skill-row__mono--big {
   max-height: max(110px, calc(100dvh - 14rem));
 }
 
-/* Layout 3: one column to read in. The picture and the grid stand down; the log and the bar have the room. */
-[data-layout='3'] .game__main {
-  grid-template-columns: minmax(0, 1fr);
+/* Classic MUD: the log fills the broad left column while radar and commands stack at right. */
+[data-layout='3'] .game__prose {
+  max-width: 92ch;
 }
 
-[data-layout='3'] .game__prose,
 [data-layout='3'] .story-pane {
-  max-width: 92ch;
+  max-width: none;
 }
 
 /* A splitter that lives inside a pane rather than between two of them. */
