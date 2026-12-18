@@ -4,7 +4,7 @@ import { DEFAULT_COMBAT_BEAT_MS, VERSUS_SCREEN_BEATS } from '@/net/protocol';
 
 describe('battlefield layout', () => {
   it('keeps the VS screen aligned to two combat beats', () => {
-    expect(DEFAULT_COMBAT_BEAT_MS * VERSUS_SCREEN_BEATS).toBe(5000);
+    expect(DEFAULT_COMBAT_BEAT_MS * VERSUS_SCREEN_BEATS).toBe(6000);
     expect(4000 * VERSUS_SCREEN_BEATS).toBe(8000);
   });
 

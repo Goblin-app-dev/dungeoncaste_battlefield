@@ -111,9 +111,9 @@ Left out until there is something behind them: magic, stealing.
 - **Searching runs on the clock**: `search` queues the room in `state.sweep`, and `searchRound`
   turns over one thing per tick, at one turn each. Any other action or a fight stops it.
 - **Combat runs on its own beat**: `combatRound(game)` is one beat, the player's blow and then one
-  swing from every hostile. `App` runs it every `combatBeatMs` — 2.5 s by default, configurable from
+  swing from every hostile. `App` runs it every `combatBeatMs` — 3 s by default, configurable from
   2.5 to 6 s by the keeper with `combatbeat` and followed by everyone in the realm. The VS screen
-  lasts two beats (5 s by default) before the grid. `attack` readies the opening blow; after that it only changes target,
+  lasts two beats (6 s by default) before the grid. `attack` readies the opening blow; after that it only changes target,
   so typing never gives extra blows.
 - **Blows have a percent chance to land**, then do a number in the weapon's `damage` range. A level above or
   below moves the chance 5%, and stats, cards and gear move it too. `consider` weighs a foe and gives both chances. Walking out is refused; `flee` can fail.

@@ -15,7 +15,7 @@ export const TICK_MS = 1500;
 export const COMBAT_BEAT_CHOICES = [2500, 3000, 4000, 5000, 6000] as const;
 export type CombatBeatMs = (typeof COMBAT_BEAT_CHOICES)[number];
 /** Default tactical combat round duration (ms). */
-export const DEFAULT_COMBAT_BEAT_MS: CombatBeatMs = 2500;
+export const DEFAULT_COMBAT_BEAT_MS: CombatBeatMs = 3000;
 /** Combat beats reserved for the VS screen before the battlefield grid appears. */
 export const VERSUS_SCREEN_BEATS = 2;
 
@@ -126,7 +126,7 @@ export interface Company {
   offer?: string;
   /** This player looks after the world. */
   keeper?: boolean;
-  /** Live server combat beat pacing in ms (2500 or 3000). */
+  /** Live server combat beat pacing in ms. */
   combatBeatMs?: number;
   /** Epoch ms when the next synced server combat beat fires. */
   nextCombatAt?: number;
