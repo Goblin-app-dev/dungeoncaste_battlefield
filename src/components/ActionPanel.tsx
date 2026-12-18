@@ -248,46 +248,47 @@ export function ActionPanel({
     );
   };
 
-  /** Stealth and the weapon stance: tiles of their own, just ahead of the draughts. */
-  const renderStance = (inFight: boolean) => {
+  /** Stealth and weapon stance are separate tiles so weapon stance can lead every action row. */
+  const renderStealth = (inFight: boolean) => (
+    <button
+      type="button"
+      className={`micro-card micro-card--stance${state.stealth ? ' is-active' : ''}`}
+      aria-pressed={Boolean(state.stealth)}
+      aria-disabled={inFight || undefined}
+      disabled={inFight || disabled || (!state.stealth && Boolean(heavy))}
+      title={
+        inFight
+          ? 'Stealth cannot change in a fight'
+          : heavy
+            ? `Blocked by heavy ${heavy.shortName}`
+            : state.stealth
+              ? 'Turn stealth off'
+              : 'Move quietly into rooms'
+      }
+      onClick={() => !inFight && onCommand('stealth')}
+    >
+      <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
+      <span className="micro-card__label">Stealth: {state.stealth ? 'On' : 'Off'}</span>
+    </button>
+  );
+
+  const renderWeaponStance = () => {
     const ranged = state.character.readied === 'ranged';
     return (
-      <>
-        <button
-          type="button"
-          className={`micro-card micro-card--stance${state.stealth ? ' is-active' : ''}`}
-          aria-pressed={Boolean(state.stealth)}
-          aria-disabled={inFight || undefined}
-          disabled={inFight || disabled || (!state.stealth && Boolean(heavy))}
-          title={
-            inFight
-              ? 'Stealth cannot change in a fight'
-              : heavy
-                ? `Blocked by heavy ${heavy.shortName}`
-                : state.stealth
-                  ? 'Turn stealth off'
-                  : 'Move quietly into rooms'
-          }
-          onClick={() => !inFight && onCommand('stealth')}
-        >
-          <img className="micro-card__icon" src={trainableIconSrc('stealth')} alt="" draggable={false} />
-          <span className="micro-card__label">Stealth: {state.stealth ? 'On' : 'Off'}</span>
-        </button>
-        <button
-          type="button"
-          className={`micro-card micro-card--stance${ranged ? ' is-active' : ''}`}
-          aria-pressed={ranged}
-          aria-label={ranged ? 'Weapon stance: Ranged. Switch to melee' : 'Weapon stance: Melee. Switch to ranged'}
-          disabled={disabled}
-          title={ranged ? 'Fighting ranged — switch to melee (swap)' : 'Fighting melee — switch to ranged (swap)'}
-          onClick={() => onCommand('swap')}
-        >
-          <span className={`micro-card__icon stance-icon stance-icon--${ranged ? 'ranged' : 'melee'}`} aria-hidden="true">
-            <img src="/images/commands/swap.webp" alt="" draggable={false} />
-          </span>
-          <span className="micro-card__label">Stance: {ranged ? 'Ranged' : 'Melee'}</span>
-        </button>
-      </>
+      <button
+        type="button"
+        className={`micro-card micro-card--stance${ranged ? ' is-active' : ''}`}
+        aria-pressed={ranged}
+        aria-label={ranged ? 'Weapon stance: Ranged. Switch to melee' : 'Weapon stance: Melee. Switch to ranged'}
+        disabled={disabled}
+        title={ranged ? 'Fighting ranged — switch to melee (swap)' : 'Fighting melee — switch to ranged (swap)'}
+        onClick={() => onCommand('swap')}
+      >
+        <span className={`micro-card__icon stance-icon stance-icon--${ranged ? 'ranged' : 'melee'}`} aria-hidden="true">
+          <img src="/images/commands/swap.webp" alt="" draggable={false} />
+        </span>
+        <span className="micro-card__label">Stance: {ranged ? 'Ranged' : 'Melee'}</span>
+      </button>
     );
   };
 
@@ -477,8 +478,7 @@ export function ActionPanel({
           <p className="hotbar__empty faint">Auto-attacking each beat · lock a Royal card on the Deck tab for abilities.</p>
         )}
 
-        {/* Every command is a tile in one free-flowing grid: the Royal skills, weapon techniques,
-            stance, draughts and the fight's three commands all take their turn in the flow. */}
+        {/* Weapon stance leads the free-flowing grid; all other combat tiles follow in their usual order. */}
         <ActionTiles
           count={
             skills.length +
@@ -490,6 +490,7 @@ export function ActionPanel({
           }
           label="Combat commands"
         >
+          {renderWeaponStance()}
           {skills.map((skill, index) => {
             const skillCooldown = skillWait(state, skill);
             const cost = skillCost(state, skill);
@@ -566,7 +567,7 @@ export function ActionPanel({
             </button>
           ))}
 
-          {renderStance(true)}
+          {renderStealth(true)}
 
           {draughtSlots.map((slot) => renderDraught(slot, true))}
 
@@ -690,12 +691,12 @@ export function ActionPanel({
       {!disabled && <DigitKeys actions={ordered} onRun={run} />}
       {showProse && room && <p className="stage-prose">{room.description}</p>}
 
-      {/* Every command is a tile in one free-flowing grid. Nothing is pinned to a row or a corner:
-          the room's own actions, skills, stance and draughts all share the same flow. */}
+      {/* Weapon stance leads the free-flowing grid; the room's other actions retain their order. */}
       <ActionTiles
         count={leads.length + openSkills.length + rest.length + 2 + draughtSlots.length}
         label="Room actions"
       >
+        {renderWeaponStance()}
         {leads.map((action) => (
           <button
             key={action.command}
@@ -761,7 +762,7 @@ export function ActionPanel({
           </button>
         ))}
 
-        {renderStance(false)}
+        {renderStealth(false)}
 
         {draughtSlots.map((slot) => renderDraught(slot, false))}
       </ActionTiles>
