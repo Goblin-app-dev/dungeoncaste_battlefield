@@ -26,23 +26,64 @@ const bound = (server: Server, host: string, port: number) =>
   });
 const shut = (server: Server) => new Promise((done) => server.close(done));
 
+// This container has no IPv6 loopback, so the test below cannot occupy ::1 here.
+// The product path (listen() skipping EADDRNOTAVAIL) still runs on machines that do.
+const hasIpv6Loopback = await new Promise<boolean>((resolve) => {
+  const probe = createServer();
+  probe.once('error', () => resolve(false));
+  probe.listen(0, '::1', () => probe.close(() => resolve(true)));
+});
+
 describe('new cards on a page', () => {
   const update = (fresh: boolean, newCards?: string[]) =>
     ({ type: 'update', fresh, log: [], state: { ...createGameState(world), newCards } }) as unknown as Extract<ServerMessage, { type: 'update' }>;
   const held = { ...createGameState(world), newCards: ['2 of clubs'] };
 
   it('are added to those not yet seen', () => {
-    expect(afterUpdate(held, update(false, ['3 of hearts'])).newCards).toEqual(['2 of clubs', '3 of hearts']);
+    expect(afterUpdate(world, held, update(false, ['3 of hearts'])).newCards).toEqual(['2 of clubs', '3 of hearts']);
   });
 
   it('are only the server’s when the state is fresh', () => {
-    expect(afterUpdate(held, update(true, ['3 of hearts'])).newCards).toEqual(['3 of hearts']);
-    expect(afterUpdate(held, update(true)).newCards).toEqual([]);
+    expect(afterUpdate(world, held, update(true, ['3 of hearts'])).newCards).toEqual(['3 of hearts']);
+    expect(afterUpdate(world, held, update(true)).newCards).toEqual([]);
+  });
+});
+
+describe('a room patch', () => {
+  const held = createGameState(world);
+  const room = held.locationId;
+  const home = world.locations[room]!;
+  const here = Object.fromEntries((home.mobs ?? []).map((id) => [id, held.mobs[id]!]));
+  const elsewhere = Object.keys(held.objectStates).find((id) => !home.objects.includes(id))!;
+
+  const patch = (mobs: typeof held.mobs, ground: typeof held.ground = {}) =>
+    ({ type: 'update', fresh: false, log: [], state: { ...held, mobs, objectStates: {}, ground } }) as unknown as Extract<ServerMessage, { type: 'update' }>;
+
+  it('replaces the monster table with the room’s own', () => {
+    const next = afterUpdate(world, held, patch(here));
+    expect(Object.keys(next.mobs).sort()).toEqual(Object.keys(here).sort());
+  });
+
+  it('replaces the room’s ground and leaves other rooms alone', () => {
+    const other = 'another-room';
+    const before = {
+      ...held.ground,
+      [other]: [{ itemId: 'coins', qty: 3 }],
+      [room]: [{ itemId: 'torch', qty: 1 }],
+    };
+    const next = afterUpdate(world, { ...held, ground: before }, patch(here, { [room]: [{ itemId: 'rope', qty: 2 }] }));
+    expect(next.ground[room]).toEqual([{ itemId: 'rope', qty: 2 }]);
+    expect(next.ground[other]).toEqual([{ itemId: 'coins', qty: 3 }]);
+  });
+
+  it('keeps object states the patch does not mention', () => {
+    const next = afterUpdate(world, held, patch(here));
+    expect(next.objectStates[elsewhere]).toEqual(held.objectStates[elsewhere]);
   });
 });
 
 describe('the server’s two addresses', () => {
-  it('leaves neither open when the second cannot be had', async () => {
+  it.skipIf(!hasIpv6Loopback)('leaves neither open when the second cannot be had', async () => {
     const blocker = createServer();
     const port = await bound(blocker, '::1', 0);
     closers.push(() => shut(blocker));

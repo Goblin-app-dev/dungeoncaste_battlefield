@@ -1,5 +1,5 @@
 import { known } from '../engine/lore';
-import { useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { useStepped } from './useStepped';
 import { useMirrored } from '../app/layout';
@@ -66,8 +66,6 @@ export interface BattlefieldOverlayProps {
   onClose?: () => void;
   /** Sends a command for loot dragged off the grid. */
   onLoot?: (commands: string[]) => void;
-  /** The Victory / Escaped notice, drawn over the grid. */
-  banner?: ReactNode;
 }
 
 interface DragState {
@@ -113,7 +111,6 @@ export function BattlefieldOverlay({
   active = true,
   onClose,
   onLoot,
-  banner,
 }: BattlefieldOverlayProps) {
   const show = useBoardOptions();
   const bf = state.battlefield;
@@ -601,7 +598,6 @@ export function BattlefieldOverlay({
       role="group"
       aria-label="Tactical battlefield"
     >
-      {!minimized && banner}
       <div className="battlefield__head stage-head">
         {(() => {
           const room = world.locations[state.locationId];

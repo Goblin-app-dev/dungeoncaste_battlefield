@@ -51,6 +51,8 @@ interface ActionPanelProps {
   hideBoard?: boolean;
   /** False where the room's description is shown elsewhere (Layout 2). */
   showProse?: boolean;
+  /** The altar's own Offer All button is on screen, so the chip would be a second control. */
+  altarButton?: boolean;
   world: World;
   state: GameState;
   fighting: boolean;
@@ -92,8 +94,8 @@ interface ActionPanelProps {
   onCloseBattlefield?: () => void;
   /** Commands for loot dragged off the grid. */
   onLoot?: (commands: string[]) => void;
-  /** The Victory / Escaped notice, which sits over the grid. */
-  banner?: ReactNode;
+  /** On a phone the board has no window of its own, so it renders in this panel. */
+  inlineBoard?: boolean;
 
   /** The combat beat length the realm runs (ms). */
   combatBeatMs?: number;
@@ -139,6 +141,7 @@ export function ActionPanel({
   boardSlot,
   hideBoard,
   showProse = true,
+  altarButton = false,
   world,
   state,
   fighting,
@@ -164,7 +167,7 @@ export function ActionPanel({
   onHoverItem: _onHoverItem,
   onCloseBattlefield,
   onLoot,
-  banner,
+  inlineBoard = false,
 
   combatBeatMs = DEFAULT_COMBAT_BEAT_MS,
   onPace,
@@ -363,11 +366,8 @@ export function ActionPanel({
   const wanted = selectedUnitId === PLAYER_UNIT || leading ? selectedUnitId : PLAYER_UNIT;
   const selectedUnit = state.battlefield?.units[wanted] ? wanted : PLAYER_UNIT;
 
-  /**
-   * The grid outlives the fight: it stays while anything stands in the room and
-   * after the last of them falls, until the player closes it.
-   */
-  const board = state.battlefield && !hideBoard ? (
+  // The grid is the fight's place. When the fight ends the room's picture returns.
+  const board = state.battlefield && fighting && !hideBoard ? (
     <BattlefieldOverlay
       world={world}
       state={state}
@@ -389,15 +389,17 @@ export function ActionPanel({
       soundEnabled={soundEnabled}
       onClose={onCloseBattlefield}
       onLoot={onLoot}
-      banner={banner}
       onCommand={onCommand}
     />
   ) : null;
   // Away from this panel the board stands in a window of its own, not this panel's.
+  // A missing slot must not fall back to this panel on desktop: that paints the grid under the action tiles.
   const battlefield =
     board && boardSlot
       ? createPortal(<DockContext.Provider value={boardSlot.dock}>{board}</DockContext.Provider>, boardSlot.element)
-      : board;
+      : board && inlineBoard
+        ? board
+        : null;
 
   if (fighting) {
 
@@ -632,10 +634,12 @@ export function ActionPanel({
     seen.add(key);
     actions.push(action);
   };
-  if (offerXp > 0) {
+  if (offerXp > 0 && !altarButton) {
     add({ command: 'offer miniatures', title: 'Offer Miniatures', sub: `+${offerXp} XP`, lead: true, gold: true });
   }
-  for (const step of [...steps].sort((a, b) => Number(b.ready) - Number(a.ready))) {
+  for (const step of [...steps]
+    .filter((step) => !altarButton || step.command.toLowerCase() !== 'offer miniatures')
+    .sort((a, b) => Number(b.ready) - Number(a.ready))) {
     add({ ...describeCommand(step.command, roomObjects), tap: true, ready: step.ready, lead: true });
   }
   for (const command of hints) {

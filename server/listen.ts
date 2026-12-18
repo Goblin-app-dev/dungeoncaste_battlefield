@@ -131,6 +131,8 @@ function serve(realm: Realm, accounts: Accounts, pages: Set<Page>, socket: WebSo
   let joining = false;
   let allowance = BURST;
   let last = Date.now();
+  /** When the player was last told a command was dropped, so a burst says it once. */
+  let toldDropped = 0;
 
   const send: Send = (message: ServerMessage) => {
     if (socket.readyState === socket.OPEN) socket.send(JSON.stringify(message));
@@ -186,7 +188,15 @@ function serve(realm: Realm, accounts: Accounts, pages: Set<Page>, socket: WebSo
     const now = Date.now();
     allowance = Math.min(BURST, allowance + ((now - last) / 1000) * PER_SECOND);
     last = now;
-    if (allowance < 1) return;
+    if (allowance < 1) {
+      // Silence here looks like a broken hotkey or drag. Say it once, not once per frame.
+      if (player && now - toldDropped > 1_000) {
+        toldDropped = now;
+        realm.tell(player, 'You are doing that too quickly, so that command was dropped.', 'system');
+        realm.flush();
+      }
+      return;
+    }
     allowance -= 1;
 
     const message = readMessage(String(data));

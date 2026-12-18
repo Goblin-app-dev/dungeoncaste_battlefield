@@ -1,6 +1,6 @@
 # Plan: the nine baseline test failures, and what is left of them
 
-**Status: for review. Nothing in this document has been implemented.**
+**Status: implemented 2026-12-18.** All three remaining failures are closed; see the table below.
 
 Written 2026-12-16. Supersedes the version of this file drafted on 13 December.
 
@@ -39,11 +39,11 @@ CSS defect. The owner's call on the reception landing went the same way too — 
 `tsc --noEmit` is clean. The 307 skips are the balance and journey runs the owner parked on purpose
 (`df0c4a5`), plus a handful of deliberate `describe.skip`s.
 
-| # | File | Test | Class | Product change? |
+| # | File | Test | Class | Fix |
 | --- | --- | --- | --- | --- |
-| A | `tests/faults.test.ts:47` | `leaves neither open when the second cannot be had` | Environment-only | no |
-| B | `tests/monster-types.test.ts:129` | `makes each monster up to its number from its type` | Content gap (real) | **yes, mob data** |
-| C | `tests/phase4.test.ts:129` | `never leads, cannot be attacked, and its name is taken` | Stale assertion | no |
+| A | `tests/faults.test.ts:47` | `leaves neither open when the second cannot be had` | Environment-only | `it.skipIf` after a `::1` probe |
+| B | `tests/monster-types.test.ts:129` | `makes each monster up to its number from its type` | Content gap (real) | Waxen Echo now has `Drink Deep` as a third own skill |
+| C | `tests/phase4.test.ts:129` | `never leads, cannot be attacked, and its name is taken` | Stale assertion | now reads `ann.said()` |
 
 B is already on the owner's list (`docs/todo.md`, "waxen-echo: expected 2 to be greater than or
 equal to 3", which notes that `scripts/publish/deploy.sh` stops at the tests). C is new — it is not
@@ -93,8 +93,12 @@ The rule: every typed monster brings as many skills as its level and rank allow
 (`src/data/mobKits.ts:57`, `skillsAllowed(10, 'boss')` = 2 for the level band + 1 for boss = **3**).
 `kitFor` (`src/engine/foes.ts:167`) fills the gap from the type's own kit, but the horror table only
 opens **one** skill by level 10 — `Cold Touch` (from 1); `Darkness` and `Numbing Wail` start at 11,
-`Scream` at 25 (`src/data/mobKits.ts`, horror row). The Echo declares one skill of its own,
-`"skills": ["Strike"]` (`src/data/mobs.ts:7667`), so it can only ever reach 2.
+`Scream` at 25 (`src/data/mobKits.ts`, horror row). The Echo declared `Strike` and `Piercing Gaze`,
+so it reached only 2. It now also carries `Drink Deep` (`src/data/mobs.ts`), giving it three of its
+own before the kit is consulted.
+
+**Done:** option 1, extended by one skill. `Drink Deep` fits the vat it rises from and adds no
+state that the `level < 11` rule forbids.
 
 **Options**
 

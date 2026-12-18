@@ -144,9 +144,14 @@ export interface GroupMember {
 export type ServerMessage =
   | {
       type: 'update';
+      /**
+       * The whole state on a `fresh` frame. After that only the room's
+       * `mobs`, `objectStates` and `ground` are sent; the page merges them.
+       */
       state: Omit<GameState, 'log'>;
       /** Only the lines the browser has not had. All of them when `fresh`. */
       log: LogEntry[];
+      /** The first frame after joining: replace everything the page holds. */
       fresh: boolean;
       company: Company;
       /** Firsts and the largest kill. Sent only when they have changed. */
