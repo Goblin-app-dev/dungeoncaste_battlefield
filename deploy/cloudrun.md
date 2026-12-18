@@ -13,6 +13,7 @@ defaults are wrong for a container:
 | `WATCHTOWER_PORT` | 12001 | `8080` | Cloud Run routes to `$PORT`; 12001 is never reached |
 | `WATCHTOWER_HOST` | `127.0.0.1,::1` | `0.0.0.0` | the platform forwards to the pod's address, not its loopback |
 | `WATCHTOWER_ORIGINS` | empty | `dungeoncaste-mud.cloud.run` | `allowedOrigin` destroys any socket whose origin is not listed |
+| `WATCHTOWER_FIRESTORE_DB` | unset | `dungeoncaste-db` | without it the realm lives only on the container's disk and dies with it |
 
 A deploy missing `WATCHTOWER_HOST` still serves the page — the HTTP handler answers — but
 every WebSocket upgrade fails, so the game loads and never connects. Check it by hand:
@@ -39,29 +40,39 @@ gcloud run deploy dungeoncaste-mud \
   --region <region> \
   --allow-unauthenticated \
   --max-instances=1 --min-instances=1 --session-affinity \
-  --set-env-vars WATCHTOWER_PORT=8080,WATCHTOWER_HOST=0.0.0.0,WATCHTOWER_ORIGINS=dungeoncaste-mud.cloud.run
+  --set-env-vars WATCHTOWER_PORT=8080,WATCHTOWER_HOST=0.0.0.0,WATCHTOWER_ORIGINS=dungeoncaste-mud.cloud.run,WATCHTOWER_FIRESTORE_DB=dungeoncaste-db
 ```
 
 `--max-instances=1` and `--session-affinity` are not tuning: the realm is held in process
 memory, so a second instance is a second, divergent world and a socket that hops instances
 is dropped.
 
-## The realm is on an ephemeral disk
+## The realm is kept in Firestore
 
-`server/main.ts` saves to `server-data/realm.json` unless `WATCHTOWER_REALM` says otherwise.
-On Cloud Run that filesystem dies with the container, so **every deploy, crash and cold
-start resets every character.** Until the realm is mounted from somewhere durable, treat
-each deploy as wiping the world.
+`server-data/` is excluded from the image by `.gcloudignore`, so the container starts with no
+realm file. Set `WATCHTOWER_FIRESTORE_DB` and `server/firestore-store.ts` restores the realm
+from a named Firestore database (default project; override with
+`WATCHTOWER_FIRESTORE_PROJECT`). The server also writes `server-data/realm.json` inside the
+container, but that copy is only a cache: it is lost on every cold start.
 
-To keep it, mount a bucket and point the realm at it:
+Create the database once, in the same project as the service:
 
 ```bash
-gcloud run deploy dungeoncaste-mud \
-  ... \
-  --add-volume name=realm,type=cloud-storage,bucket=<bucket> \
-  --add-volume-mount volume=realm,mount-path=/app/server-data \
-  --set-env-vars WATCHTOWER_REALM=/app/server-data/realm.json,...
+gcloud firestore databases create \
+  --database=dungeoncaste-db \
+  --location=<region> \
+  --type=firestore-native
 ```
+
+`firestore.rules` denies all client access; only the service's own credentials read and
+write it. The store splits the realm JSON into chunks under `realm_chunks/` and keeps the
+manifest in `realm_state/current`.
+
+On `SIGTERM` the server writes the realm once more and waits up to 9 seconds (Cloud Run's
+stop window is 10) for the Firestore commit. If the final commit does not land the process
+exits non-zero, so the failed revision is visible in the service's logs rather than looking
+like a clean stop. Without `WATCHTOWER_FIRESTORE_DB` the realm is on an ephemeral disk and
+every deploy, crash and cold start resets every character.
 
 ## After deploying
 

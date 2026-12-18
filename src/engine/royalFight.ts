@@ -121,6 +121,11 @@ export function skillsReady(state: GameState): ActiveSkill[] {
     .filter((skill) => skill.level <= state.character.level);
 }
 
+/** The six skills the fight panel draws, in the order its 1–6 keys run them. */
+export function hotbarSkills(state: GameState): ActiveSkill[] {
+  return skillsReady(state).slice(0, 6);
+}
+
 /** Hearts that shield, heal or steady can be used on one friend. What other suits share goes to the whole group. */
 export const isSupport = (skill: ActiveSkill) =>
   isHeart(skill) &&

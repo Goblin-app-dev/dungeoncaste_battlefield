@@ -33,6 +33,8 @@ export interface UseGame {
   /** Nobody has played here before, so a character is still to be made. */
   fresh: boolean;
   savedAt: string | null;
+  /** Storage refused the last write (quota, private mode). Playing continues. */
+  saveFailed: boolean;
   storageName: string;
   records: StoredRecords;
   resetRecords: () => void;
@@ -41,6 +43,9 @@ export interface UseGame {
 
 /** A new character wakes where new characters do. */
 const newCharacter = (options: CreateGameOptions): Game => createGame({ startAt: world.arrival, ...options });
+
+/** A fight beats every few seconds; writing the whole save that often is wasted work. */
+const SAVE_DEBOUNCE_MS = 2_000;
 
 /** Each new game gets its own luck; tests pass a seed to fix them. */
 function randomSeed(): number {
@@ -58,6 +63,9 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
   const loaded = useRef(false);
   // Writes run one after another, so a slow save cannot land after a reset.
   const writes = useRef<Promise<void>>(Promise.resolve());
+  // The latest game waiting for the debounce to expire.
+  const pending = useRef<Game | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   if (gameRef.current === null) gameRef.current = newCharacter({ seed: randomSeed() });
 
   const [revision, bump] = useReducer((value: number) => value + 1, 0);
@@ -65,21 +73,51 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
   const [fresh, setFresh] = useState(false);
   const [records] = useState(loadRecords);
   const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
 
-  const persist = useCallback(
+  const write = useCallback(
     (game: Game) => {
       writes.current = writes.current.then(async () => {
         if (gameRef.current !== game) return;
         try {
           await saveGame(storage, game.world, game.state);
           setSavedAt(new Date().toISOString());
+          setSaveFailed(false);
         } catch {
-          // Storage can fail (quota, private mode). Playing must not stop.
+          // Storage can fail (quota, private mode). Playing must not stop, but it is worth saying.
+          setSaveFailed(true);
         }
       });
       return writes.current;
     },
     [storage],
+  );
+
+  /** Writes whatever is waiting now, for Save, quit, and the page going away. */
+  const flush = useCallback(() => {
+    if (timer.current !== null) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+    const game = pending.current;
+    pending.current = null;
+    return game ? write(game) : writes.current;
+  }, [write]);
+
+  const persist = useCallback(
+    (game: Game) => {
+      pending.current = game;
+      if (timer.current === null) {
+        timer.current = setTimeout(() => {
+          timer.current = null;
+          const latest = pending.current;
+          pending.current = null;
+          if (latest) void write(latest);
+        }, SAVE_DEBOUNCE_MS);
+      }
+      return writes.current;
+    },
+    [write],
   );
 
   useEffect(() => {
@@ -108,6 +146,21 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
       cancelled = true;
     };
   }, [storage]);
+
+  // A tab that is hidden or closed should not lose the last couple of seconds.
+  useEffect(() => {
+    const flushNow = () => void flush();
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushNow();
+    };
+    window.addEventListener('pagehide', flushNow);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', flushNow);
+      document.removeEventListener('visibilitychange', onVisibility);
+      flushNow();
+    };
+  }, [flush]);
 
   const mudCombat = useRef(false);
   const setMode = useCallback((on: boolean) => {
@@ -187,8 +240,8 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
   );
 
   const saveNow = useCallback(async () => {
-    await persist(gameRef.current!);
-  }, [persist]);
+    await flush();
+  }, [flush]);
 
   const game = gameRef.current;
   const log = useMemo(() => game.state.log, [game, revision]);
@@ -208,6 +261,7 @@ export function useGame(storageArg?: StorageAdapter): UseGame {
     ready,
     fresh,
     savedAt,
+    saveFailed,
     storageName: storage.name,
     records,
     resetRecords,

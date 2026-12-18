@@ -2766,7 +2766,7 @@
     font-size: 0.72rem;
   }
 
-  /* The tabs below do these jobs on a phone. */
+  /* The header folds its secondary buttons into Options at this width (App uses the same test). */
   .app-header__wide {
     display: none;
   }
@@ -5767,6 +5767,10 @@
 
 .toast--offer {
   border-left-color: var(--ally);
+}
+
+.toast--warn {
+  border-left-color: var(--blood);
 }
 
 .toast__body {
@@ -9964,6 +9968,16 @@
   min-height: 2.25rem;
   white-space: nowrap;
   cursor: pointer;
+}
+.options-menu__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--rule);
+}
+.options-menu__actions button {
+  flex: 1 1 auto;
 }
 .battlefield--still *,
 .battlefield--still *::before,

@@ -7675,7 +7675,7 @@ const sources: MobSource[] = [
     "rank": "boss",
     "type": "horror",
     "attributes": { "might": 15, "precision": 13, "agility": 12, "endurance": 16, "wits": 12, "resolve": 14 },
-    "skills": ["Strike", "Piercing Gaze"],
+    "skills": ["Strike", "Piercing Gaze", "Drink Deep"],
     "hostility": "hostile",
     "alertness": "watchful",
     "deathText": "The Waxen Echo melts back into a still pool of pale wax and quicksilver.",

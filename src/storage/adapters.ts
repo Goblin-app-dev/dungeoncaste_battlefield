@@ -21,17 +21,32 @@ function request<T>(input: IDBRequest<T>): Promise<T> {
 
 export class IndexedDbAdapter implements StorageAdapter {
   readonly name = 'indexeddb';
+  private database?: Promise<IDBDatabase>;
 
+  /** One connection for the life of the page: reopening it per save was the slow part. */
   private open(): Promise<IDBDatabase> {
-    return new Promise((resolve, reject) => {
+    if (this.database) return this.database;
+    this.database = new Promise((resolve, reject) => {
       const openRequest = indexedDB.open(DB_NAME, DB_VERSION);
       openRequest.onupgradeneeded = () => {
         const database = openRequest.result;
         if (!database.objectStoreNames.contains(STORE)) database.createObjectStore(STORE);
       };
-      openRequest.onsuccess = () => resolve(openRequest.result);
+      openRequest.onsuccess = () => {
+        const database = openRequest.result;
+        // A newer copy of the page wants to upgrade: let it, and reconnect next time.
+        database.onversionchange = () => {
+          database.close();
+          this.database = undefined;
+        };
+        resolve(database);
+      };
       openRequest.onerror = () => reject(openRequest.error ?? new Error('Cannot open database'));
     });
+    this.database.catch(() => {
+      this.database = undefined;
+    });
+    return this.database;
   }
 
   private async withStore<T>(
@@ -39,18 +54,14 @@ export class IndexedDbAdapter implements StorageAdapter {
     run: (store: IDBObjectStore) => IDBRequest<T>,
   ): Promise<T> {
     const database = await this.open();
-    try {
-      const transaction = database.transaction(STORE, mode);
-      const result = await request(run(transaction.objectStore(STORE)));
-      await new Promise<void>((resolve, reject) => {
-        transaction.oncomplete = () => resolve();
-        transaction.onerror = () => reject(transaction.error ?? new Error('Transaction failed'));
-        transaction.onabort = () => reject(transaction.error ?? new Error('Transaction aborted'));
-      });
-      return result;
-    } finally {
-      database.close();
-    }
+    const transaction = database.transaction(STORE, mode);
+    const result = await request(run(transaction.objectStore(STORE)));
+    await new Promise<void>((resolve, reject) => {
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error ?? new Error('Transaction failed'));
+      transaction.onabort = () => reject(transaction.error ?? new Error('Transaction aborted'));
+    });
+    return result;
   }
 
   load(slot: string): Promise<SaveFile | null> {

@@ -117,7 +117,7 @@ export function useOnline(
         return;
       }
       const { world, state } = game.current!;
-      game.current = { world, state: afterUpdate(state, message) };
+      game.current = { world, state: afterUpdate(world, state, message) };
       setCompany(message.company);
       if (message.records) setRecords(message.records);
       setTrouble(null);
@@ -131,7 +131,13 @@ export function useOnline(
       inside = false;
       ws.onopen = () => ws.send(JSON.stringify({ type: 'join', ...pass.current } satisfies ClientMessage));
       ws.onmessage = (event) => {
-        if (!stopped) receive(JSON.parse(String(event.data)) as ServerMessage);
+        if (stopped) return;
+        try {
+          receive(JSON.parse(String(event.data)) as ServerMessage);
+        } catch (error) {
+          // One malformed frame must not take the page's connection handling down with it.
+          console.error('Could not read a message from the game server:', error);
+        }
       };
       ws.onclose = (event) => {
         if (stopped) return;
@@ -182,6 +188,7 @@ export function useOnline(
     ready,
     fresh: false,
     savedAt: null,
+    saveFailed: false,
     storageName: 'the server',
     records,
     resetRecords: () => send({ type: 'records', order: 'reset' }),

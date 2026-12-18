@@ -104,13 +104,36 @@ export class FirestoreRealmStore {
     return this.inflight;
   }
 
-  /** Waits for any queued/in-flight write to finish (up to timeoutMs). */
-  async flush(timeoutMs = 5_000): Promise<void> {
-    if (!this.inflight) return;
-    await Promise.race([
-      this.inflight.catch(() => undefined),
-      new Promise<void>((resolve) => setTimeout(resolve, timeoutMs)),
-    ]);
+  /**
+   * Waits for the queue to drain. Resolves `true` only when nothing is left to
+   * write; a failed commit or a timeout resolves `false` so the caller can exit
+   * non-zero instead of reporting a clean stop.
+   */
+  async flush(timeoutMs = 5_000): Promise<boolean> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timedOut = new Promise<'timeout'>((resolve) => {
+      timer = setTimeout(() => resolve('timeout'), timeoutMs);
+    });
+    try {
+      while (this.pendingJson !== undefined || this.inflight) {
+        if (!this.inflight && this.pendingJson !== undefined) {
+          this.inflight = this.drain().finally(() => {
+            this.inflight = undefined;
+          });
+        }
+        const outcome = await Promise.race([
+          this.inflight!.then(
+            () => 'done' as const,
+            () => 'failed' as const,
+          ),
+          timedOut,
+        ]);
+        if (outcome !== 'done') return false;
+      }
+      return true;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
 
   private async drain(): Promise<void> {
@@ -118,7 +141,13 @@ export class FirestoreRealmStore {
       const next = this.pendingJson;
       this.pendingJson = undefined;
       if (next === this.lastSavedJson) continue;
-      await this.writeSnapshot(next);
+      try {
+        await this.writeSnapshot(next);
+      } catch (error) {
+        // Keep the snapshot queued so the next tick or the shutdown flush retries it.
+        if (this.pendingJson === undefined) this.pendingJson = next;
+        throw error;
+      }
       this.lastSavedJson = next;
     }
   }

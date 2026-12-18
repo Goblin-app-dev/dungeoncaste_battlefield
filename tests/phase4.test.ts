@@ -126,7 +126,7 @@ describe('Synthetic Anomalies', () => {
     ann.does('group leader vex');
     expect(ann.player.party!.leader).toBe(ann.player);
     ann.does('attack vex');
-    expect(ann.last()).toContain('do not see');
+    expect(ann.said()).toContain('do not see');
     expect(realm.nameTrouble('Vex')).toBeTruthy();
     ann.does('group leave');
     expect([ann.player.party, vex.body.party, vex.recruitedBy]).toEqual([undefined, undefined, undefined]);
