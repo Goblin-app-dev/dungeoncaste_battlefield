@@ -4,9 +4,27 @@ The buttons under a room's text (Look, Scan, Search Room, Affects, Areas, Recall
 line icons drawn for other things: Scan and Search Room share one picture, Look uses the lore icon, Areas the
 tracking icon. Each command wants a picture of its own, in the style of the skill icons.
 
-**Style (same as the skill and stat icons):** `@basic_white_equip_style`: greyscale charcoal and ink sketch with muted
-watercolor, no lettering, centred on a plain light ground, sliced to 128x128 WebP into `public/images/skills/`
-(or `public/images/commands/`). One object per icon, readable at 20 px.
+## Style (LOCKED — UI / COMMAND / SKILL ICONS)
+
+- **Base:** Raw, gritty hand-drawn greyscale graphite and charcoal pencil sketch on a flat, solid dark charcoal
+  background (#161618). Visible hatching, cross-hatching, and thin hand-inked dark outlines everywhere. NO clean
+  vector fills, NO smooth airbrushed digital painting, NO pure digital white highlights (shade pale highlights in
+  ivory/grey).
+- **Color:** 90–95% monochrome cool greyscale. Add a single selective, translucent watercolor splash to ONE small
+  detail per icon, with uneven wet pigment pooling (richer and more saturated in part of the splash, fading softly
+  so the raw pencil hatching always shows through — never flat opaque paint or edge-to-edge coloring).
+- **Light sources:** Whenever an icon includes a lantern, candle, flame, or other light source, ALWAYS add a warm
+  amber-gold watercolor splash inside/around the light (translucent pooling pigment, no digital bloom or neon glow).
+- **Composition:** Tangible, weathered medieval artifacts with bold silhouettes readable at 20–32 px, upper-left
+  lighting, filling ~70% of each cell with wide empty padding.
+- **Strictly NO** neon glows, NO colored auras, NO halos, NO grid lines, NO frames, NO borders, NO floor shadows,
+  NO scenery, NO text or labels.
+
+## Delivery
+
+One object per icon, no lettering, sliced to 128x128 WebP into `public/images/skills/` (or
+`public/images/commands/`), readable at 20 px. This locked style supersedes the earlier `@basic_white_equip_style`
+light-ground look for these icons.
 
 | # | File name | Command(s) | What to draw |
 | --- | --- | --- | --- |
