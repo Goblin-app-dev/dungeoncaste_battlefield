@@ -111,9 +111,9 @@ Left out until there is something behind them: magic, stealing.
 - **Searching runs on the clock**: `search` queues the room in `state.sweep`, and `searchRound`
   turns over one thing per tick, at one turn each. Any other action or a fight stops it.
 - **Combat runs on its own beat**: `combatRound(game)` is one beat, the player's blow and then one
-  swing from every hostile. `App` runs it every `combatBeatMs` — 2.5 s or 3.0 s, chosen by the keeper
-  with `combatbeat` and followed by everyone in the realm — and the first two beats of a fight are the
-  versus screen and the grid. `attack` readies the opening blow; after that it only changes target,
+  swing from every hostile. `App` runs it every `combatBeatMs` — 2.5 s by default, configurable from
+  2.5 to 6 s by the keeper with `combatbeat` and followed by everyone in the realm. The VS screen
+  lasts two beats (5 s by default) before the grid. `attack` readies the opening blow; after that it only changes target,
   so typing never gives extra blows.
 - **Blows have a percent chance to land**, then do a number in the weapon's `damage` range. A level above or
   below moves the chance 5%, and stats, cards and gear move it too. `consider` weighs a foe and gives both chances. Walking out is refused; `flee` can fail.
@@ -469,8 +469,8 @@ The notes give Aspects no level; 5 was chosen so that they open with the second 
   Free blows are plain: no skills, and they do not spend the fight's brace or reflect.
 - **Monsters walk the board one square at a time.** `components/useStepped.ts` lags the drawing, not
   the rules: only the picture steps, and the game always reads the real square.
-- **The versus screen** (`components/Versus.tsx`) stands over the room picture for one beat when a
-  grid first opens during combat; it does not replay on the same open grid. Layout 2 mirrors the
+- **The versus screen** (`components/Versus.tsx`) stands over the room picture for two combat beats
+  when a grid first opens during combat; it does not replay on the same open grid. Layout 2 mirrors the
   whole board (`useMirrored`), so the party is on the side the room's panels are.
 - **An opening skill waits for the grid.** `attack <mob>` with a royal skill readies it — "You square
   up to the … " — and it lands on the first beat, instead of resolving before the board is drawn.

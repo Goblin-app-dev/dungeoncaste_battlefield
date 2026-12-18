@@ -207,9 +207,9 @@ describe('keeping', () => {
     expect(back.player.state.character.inventory.length).toBeGreaterThan(0);
   });
 
-  it('decouples worldBeat from combatBeat and supports live 2.5s / 3.0s toggling', () => {
+  it('defaults to a 2.5s combat beat and supports live pace changes', () => {
     const realm = new Realm();
-    expect(realm.combatBeatMs).toBe(3000);
+    expect(realm.combatBeatMs).toBe(2500);
     const ann = enter(realm, 'Ann', 'temple-square');
     realm.setCombatBeatMs(2500);
     realm.flush();

@@ -15,7 +15,9 @@ export const TICK_MS = 1500;
 export const COMBAT_BEAT_CHOICES = [2500, 3000, 4000, 5000, 6000] as const;
 export type CombatBeatMs = (typeof COMBAT_BEAT_CHOICES)[number];
 /** Default tactical combat round duration (ms). */
-export const DEFAULT_COMBAT_BEAT_MS: CombatBeatMs = 3000;
+export const DEFAULT_COMBAT_BEAT_MS: CombatBeatMs = 2500;
+/** Combat beats reserved for the VS screen before the battlefield grid appears. */
+export const VERSUS_SCREEN_BEATS = 2;
 
 /** The server's reason for closing. Trying again by itself would be wrong. */
 export const CLOSED_ELSEWHERE = 4001;

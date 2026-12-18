@@ -106,6 +106,7 @@ import {
   COMBAT_BEAT_CHOICES,
   DEFAULT_COMBAT_BEAT_MS,
   TICK_MS,
+  VERSUS_SCREEN_BEATS,
   type CombatBeatMs,
   type Company,
   type Neighbour,
@@ -510,7 +511,7 @@ export function App({ session, online, onSignIn, onQuit, startNew = false }: App
   const combatBeatMs = online?.company.combatBeatMs ?? paceMs;
   useEffect(() => {
     if (!versus) return;
-    const timer = window.setTimeout(() => setVersus(false), combatBeatMs);
+    const timer = window.setTimeout(() => setVersus(false), combatBeatMs * VERSUS_SCREEN_BEATS);
     return () => window.clearTimeout(timer);
   }, [versus, combatBeatMs]);
   const [soloNextCombatAt, setSoloNextCombatAt] = useState<number>(() => Date.now() + paceMs);

@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { LAYOUTS, shouldShowBattlefield, shouldShowVersusOnBattlefieldOpen } from '@/app/layout';
+import { DEFAULT_COMBAT_BEAT_MS, VERSUS_SCREEN_BEATS } from '@/net/protocol';
 
 describe('battlefield layout', () => {
+  it('keeps the VS screen aligned to two combat beats', () => {
+    expect(DEFAULT_COMBAT_BEAT_MS * VERSUS_SCREEN_BEATS).toBe(5000);
+    expect(4000 * VERSUS_SCREEN_BEATS).toBe(8000);
+  });
+
   it('keeps an open grid visible through combat ending in both scene layouts', () => {
     for (const { id } of LAYOUTS.filter(({ id }) => id !== '3')) {
       expect(shouldShowBattlefield(id, true, false), id).toBe(true);

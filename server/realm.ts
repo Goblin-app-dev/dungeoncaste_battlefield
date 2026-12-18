@@ -197,7 +197,7 @@ export class Realm {
   readonly world: World;
   /** Beats since the realm began. */
   clock = 0;
-  /** Synced tactical combat round duration (2500ms or 3000ms). */
+  /** Synced tactical combat round duration. */
   combatBeatMs: CombatBeatMs = DEFAULT_COMBAT_BEAT_MS;
   /** Combat beats a newcomer to a fight waits out: the versus screen, then the grid. */
   openingBeats = 0;
