@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PLAYER_UNIT } from '../engine/battlefield';
-import { playSound } from './sound';
+import { ARROW_HIT_EVENT, playSound } from './sound';
 
 /** A foe as the effects need it: how hurt it is, what it carries, who it swings at. */
 export interface FxMob {
@@ -78,13 +78,34 @@ export function useCombatFx({
   const lastHealIdRef = useRef<string | undefined>(undefined);
   const popSeq = useRef(0);
   const activeTimers = useRef<Set<number>>(new Set());
+  const pendingArrow = useRef<{ timerId: number; run: () => void } | null>(null);
 
   useEffect(() => {
     const timers = activeTimers.current;
     return () => {
       for (const id of timers) window.clearTimeout(id);
       timers.clear();
+      pendingArrow.current = null;
     };
+  }, []);
+
+  useEffect(() => {
+    const rescheduleArrow = (event: Event) => {
+      const impactMs = (event as CustomEvent<unknown>).detail;
+      const pending = pendingArrow.current;
+      if (!pending || typeof impactMs !== 'number' || !Number.isFinite(impactMs) || impactMs < 0) return;
+      window.clearTimeout(pending.timerId);
+      activeTimers.current.delete(pending.timerId);
+      const timerId = window.setTimeout(() => {
+        activeTimers.current.delete(timerId);
+        pendingArrow.current = null;
+        pending.run();
+      }, impactMs);
+      activeTimers.current.add(timerId);
+      pendingArrow.current = { timerId, run: pending.run };
+    };
+    window.addEventListener(ARROW_HIT_EVENT, rescheduleArrow);
+    return () => window.removeEventListener(ARROW_HIT_EVENT, rescheduleArrow);
   }, []);
 
   // A wave still waiting on its moment must not land after the fight is over, or sound after it.
@@ -92,6 +113,7 @@ export function useCombatFx({
     if (active) return;
     for (const id of activeTimers.current) window.clearTimeout(id);
     activeTimers.current.clear();
+    pendingArrow.current = null;
     setPops([]);
     setFx([]);
   }, [active]);
@@ -257,7 +279,7 @@ export function useCombatFx({
       activeTimers.current.add(id);
     };
 
-    const scheduleWave = (wavePops: FloatPop[], waveFx: HitFx[], delayMs: number) => {
+    const scheduleWave = (wavePops: FloatPop[], waveFx: HitFx[], delayMs: number, arrow = false) => {
       if (wavePops.length === 0 && waveFx.length === 0) return;
       const run = () => {
         if (wavePops.length > 0) setPops((current) => [...current.slice(-18), ...wavePops]);
@@ -271,7 +293,15 @@ export function useCombatFx({
         scheduleTimer(() => setFx((cur) => cur.filter((f) => !fxIds.has(f.id))), 480);
       };
       if (delayMs === 0) run();
-      else scheduleTimer(run, delayMs);
+      else if (arrow) {
+        const timerId = window.setTimeout(() => {
+          activeTimers.current.delete(timerId);
+          pendingArrow.current = null;
+          run();
+        }, delayMs);
+        activeTimers.current.add(timerId);
+        pendingArrow.current = { timerId, run };
+      } else scheduleTimer(run, delayMs);
     };
 
     const stepMs = waves.length <= 1 ? 0 : Math.max(420, Math.min(1150, Math.round((beatMs * 0.78) / waves.length)));
@@ -279,7 +309,7 @@ export function useCombatFx({
     // An arrow that hits waits for its own sound; everyone else keeps their place in the beat.
     const arrow = ranged && mobWasHurt && hasPhase1;
     waves.forEach((wave, index) => {
-      if (arrow && index === 0) scheduleWave(wave.pops, wave.fx, ARROW_LANDS_MS);
+      if (arrow && index === 0) scheduleWave(wave.pops, wave.fx, ARROW_LANDS_MS, true);
       else scheduleWave(wave.pops, wave.fx, (arrow ? index - 1 : index) * stepMs);
     });
   }, [party, mobs, lastHeal, beatMs, soundEnabled, active, ranged]);
